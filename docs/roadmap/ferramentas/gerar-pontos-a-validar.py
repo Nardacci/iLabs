@@ -7,6 +7,7 @@ import re
 from datetime import date
 
 AREAS = [
+    ("Principal", "Administrador do sistema e Qualidade (acesso e cadastros)"),
     ("Estoque", "Estoque e Compras (com a Qualidade quando tocar a liberação do lote)"),
     ("Controle da Qualidade", "Controle da Qualidade"),
     ("Garantia da Qualidade", "Garantia da Qualidade"),
@@ -17,6 +18,8 @@ AREAS = [
     ("OPE", "Produção e Garantia da Qualidade"),
 ]
 ARQUIVOS = {  # ficha -> (módulo, código, título)
+    "fluxo-p1-acesso-e-assinatura.md": ("Principal", "P1", "Acesso e assinatura"),
+    "fluxo-p2-cadastros-base.md": ("Principal", "P2", "Cadastros-base e ordem de cadastro"),
     "fluxo-01-recebimento-quarentena.md": ("Estoque", "1", "Recebimento e quarentena"),
     "fluxo-02-compras-e-fornecedor.md": ("Estoque", "2", "Compras e fornecedor"),
     "fluxo-04-reprovado-reanalise-revalidacao.md": ("Estoque", "4", "Reprovado, reanálise e revalidação"),

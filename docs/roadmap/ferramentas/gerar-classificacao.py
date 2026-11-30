@@ -48,7 +48,7 @@ for c, (t, _, _) in dados.items():
 for k, desc in sig:
     L.append(f"| **{k}** | {desc} | {mistos.get(k, 0)} |")
 L.append("\n*Os tipos mistos (por exemplo \"A+B\") contam no primeiro tipo: a parte fixa vem da norma e a parte configurável é da empresa.*\n")
-ordem_modulos = ["Estoque", "Controle da Qualidade", "Garantia da Qualidade", "Controle de Documentos", "Produção", "Comercial", "Rastreabilidade", "OPE"]
+ordem_modulos = ["Principal", "Estoque", "Controle da Qualidade", "Garantia da Qualidade", "Controle de Documentos", "Produção", "Comercial", "Rastreabilidade", "OPE"]
 for mod in ordem_modulos:
     fichas = [(a, v) for a, v in ARQUIVOS.items() if v[0] == mod]
     q_mod = [c for c, v in perguntas.items() if v[0] == mod]

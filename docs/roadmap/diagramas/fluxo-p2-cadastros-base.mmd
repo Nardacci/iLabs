@@ -1,0 +1,24 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  subgraph F0["1 · Base: listas e estrutura"]
+    direction LR
+    A1["Listas de apoio<br/>(unidade, centro de custo...)"]:::passo --> A2["Estrutura organizacional<br/>(áreas e setores, uma árvore)"]:::trava
+  end
+  subgraph F1["2 · Pessoas e empresas"]
+    direction LR
+    B1["Profissionais<br/>e funções"]:::trava --> B2["Empresas, com papéis<br/>(um cadastro por CNPJ)"]:::trava
+  end
+  subgraph F2["3 · Locais e materiais"]
+    direction LR
+    C1["Almoxarifado, locais<br/>e endereços"]:::trava --> C2{"O que o material exige<br/>já está cadastrado?"}:::trava
+    C2 -- não --> X1(["Não grava"]):::bloqueio
+    C2 -- sim --> C3["Material e produto"]:::trava
+  end
+  subgraph F3["4 · Equipamentos e encerramento"]
+    direction LR
+    D1["Equipamentos, ambientes<br/>e pontos de água"]:::trava --> D2(["Cadastro ativo.<br/>Nada se exclui: só se inativa<br/>com motivo e histórico"]):::fim
+  end
+  F0 --> F1 --> F2 --> F3

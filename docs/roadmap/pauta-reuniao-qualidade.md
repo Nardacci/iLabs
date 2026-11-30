@@ -1,6 +1,6 @@
 # Pauta das reuniões com a Qualidade
 
-**Montada em 22/11/2026, em parte de forma automática, a partir das fichas de fluxo.** Para quem conduz as reuniões: a Qualidade concentra 73 das 219 perguntas das fichas e os textos de norma que faltam. Proponho **três reuniões**, para não cansar.
+**Montada em 30/11/2026, em parte de forma automática, a partir das fichas de fluxo.** Para quem conduz as reuniões: a Qualidade concentra 73 das 233 perguntas das fichas e os textos de norma que faltam. Proponho **três reuniões**, para não cansar.
 
 > **Atenção (22/11/2026):** não há, hoje, pessoas da empresa para essas reuniões. **Use esta pauta na implantação com o cliente.** Enquanto isso, valem as propostas de "Como decidir quando não há área para perguntar".
 

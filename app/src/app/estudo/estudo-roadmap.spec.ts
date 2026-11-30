@@ -133,5 +133,9 @@ describe('Estudo do roadmap (página de leitura)', () => {
     expect(await violacoesDeAcessibilidade(abrir('gqindustria'))).toEqual([]);
     TestBed.resetTestingModule();
     expect(await violacoesDeAcessibilidade(abrir('cobertura'))).toEqual([]);
+    TestBed.resetTestingModule();
+    expect(await violacoesDeAcessibilidade(abrir('fluxop1'))).toEqual([]);
+    TestBed.resetTestingModule();
+    expect(await violacoesDeAcessibilidade(abrir('fluxop2'))).toEqual([]);
   }, 60000);
 });

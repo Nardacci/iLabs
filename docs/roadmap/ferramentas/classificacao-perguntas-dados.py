@@ -257,4 +257,20 @@ DADOS.update({
     "17-7": ("D", "**Duas escolhas separadas e explicadas:** quem preenche e quem assina", "Desenho do produto"),
     "17-8": ("B", "**Subetapas-padrão com versão;** aplicar **mostra o que será substituído**", "Art. 125"),
     "17-9": ("D", "**Meta de desenho:** criar um campo **sem treinamento técnico**", "Desenho do produto"),
+    # ---- Ficha P1 · Acesso e assinatura (Principal)
+    "P1-1": ("B", "**Parâmetro `dupla_etapa_admin`, desligado por padrão;** recomendação de ligar para os administradores", "Guia 33, item 11.12"),
+    "P1-2": ("D", "**Mantém:** o administrador do sistema não aprova nada na Qualidade; a empresa nova precisa de um segundo perfil com a função de aprovar, e o passo a passo de implantação avisa", "Desenho do acesso"),
+    "P1-3": ("B", "**Parâmetros por empresa:** número de tentativas e janela (padrão: 5 em 15 minutos) e tempo de bloqueio; **desbloqueio pelo administrador, com motivo**", "Guia 33, item 11.12"),
+    "P1-4": ("B", "**Parâmetro por empresa;** padrão de 48 horas, link de uso único", "Escolha da empresa"),
+    "P1-5": ("Decidido", "**Sem validade periódica** (decisão de 02/11/2026); só vira parâmetro por empresa, desligado por padrão, se um procedimento interno exigir", "Decisão de 02/11/2026"),
+    "P1-6": ("B", "**Padrão proposto: as permissões se somam** quando a pessoa tem mais de um perfil; sem escolha de perfil por sessão", "Guia 33, item 11.12"),
+    "P1-7": ("Decidido", "**10 minutos**, com aviso antes de encerrar; **parâmetro por empresa** (`inatividade_minutos`), conferido no servidor", "Decisão de 02/11/2026"),
+    "P1-8": ("B", "**Regra do banco: pelo menos 5 caracteres** em qualquer decisão que exige motivo", "Arts. 124 e 125"),
+    # ---- Ficha P2 · Cadastros-base e ordem de cadastro (Principal)
+    "P2-1": ("D", "**Árvore sem limite fixo de níveis, pronta para mais de uma planta;** o cliente define a estrutura na implantação", "Decisão de 06/11/2026"),
+    "P2-2": ("B", "**Padrão: um cadastro por CNPJ, com vários papéis;** restrição de papel é parâmetro", "Art. 179"),
+    "P2-3": ("D", "**Padrão: o produto é complemento do material;** produto sem material (em desenvolvimento) fica fora da primeira fatia", "Desenho do produto"),
+    "P2-4": ("B", "**Padrão: bloqueia inativar local com saldo** e avisa nos demais casos; o registro antigo continua legível e assinado", "Art. 125"),
+    "P2-5": ("D", "**Carga única na implantação, com as mesmas regras de cada tela;** depois a importação fecha", "Escolha de implantação"),
+    "P2-6": ("B", "**Intervalos e tolerância de calibração são parâmetros da empresa;** a Qualidade registra o resultado e a calibração vencida bloqueia o uso", "Art. 110"),
 })

@@ -1,0 +1,24 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  subgraph E["1 · Entrar"]
+    direction LR
+    A1["Empresa cadastrada<br/>e pessoa convidada"]:::passo --> A2["Senha definida pelo link<br/>(expira, uso único)"]:::trava --> A3{"E-mail e senha<br/>corretos?"}:::trava
+    A3 -- não --> X1(["Mensagem única;<br/>bloqueio após tentativas"]):::bloqueio
+    A3 -- sim --> A4["Duas etapas<br/>(obrigatória para quem aprova)"]:::trava
+  end
+  subgraph P["2 · Ter permissão"]
+    direction LR
+    B1["Perfil: função × ação"]:::passo --> B2{"O banco confere<br/>em toda gravação:<br/>pode?"}:::trava
+    B2 -- não --> X2(["Recusado pelo servidor,<br/>mesmo pelo endereço da tela"]):::bloqueio
+    B2 -- sim --> B3["Ação executada"]:::passo
+  end
+  subgraph S["3 · Assinar e registrar"]
+    direction LR
+    C1["Senha de novo<br/>e significado"]:::trava --> C2{"Quem elaborou<br/>é a mesma pessoa?"}:::trava
+    C2 -- sim --> X3(["Assinatura recusada"]):::bloqueio
+    C2 -- não --> C3(["Assinatura, hora do servidor<br/>e auditoria imutável"]):::fim
+  end
+  E --> P --> S

@@ -63,8 +63,8 @@ Este documento é do **analista de negócios** que conduz o estudo. Reúne, em u
 - **Situação da norma:** os textos oficiais lidos e os que ainda faltam.
 - **Os módulos e a ANVISA**, **a Garantia da Qualidade e os outros módulos**, **os cadastros globais** e **os fluxos do legado**.
 - **As telas de exemplo** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade e Controle de Documentos): a teoria aplicada passo a passo, com a base na norma e as integrações.
-- **As 30 fichas de fluxo**, agrupadas por módulo, cada uma com o diagrama, a tabela etapa a etapa e os pontos a decidir.
-- **Como decidimos sem área para perguntar** e **a classificação das 219 perguntas**, com a proposta para cada uma.
+- **As 32 fichas de fluxo**, agrupadas por módulo, cada uma com o diagrama, a tabela etapa a etapa e os pontos a decidir.
+- **Como decidimos sem área para perguntar** e **a classificação das 233 perguntas**, com a proposta para cada uma.
 - **O roteiro de implantação** e os **anexos** (glossário, o que a norma diz, decisões registradas).
 
 !!! Como ler as fichas

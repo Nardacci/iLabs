@@ -7,7 +7,7 @@
 **22/11/2026. Rascunho para validação do responsável.**
 
 ## 1. O que este resumo é e o que não é
-- **O que é:** um resumo do estudo de 30 fichas, que cobre os nove módulos.
+- **O que é:** um resumo do estudo de 32 fichas, que cobre os nove módulos.
 - **De onde vem o "Hoje":** da **leitura do código do LabMedSys** e, onde há código de defeito (`DV-...`), dos **testes de tela já feitos no legado** (repositório do legado). O que está marcado "pelo código" **não foi testado na tela**.
 - **De onde vem "A norma espera":** do texto da **RDC 658/2022** (Boas Práticas de Fabricação), do **Guia 33/2020** (sistemas de computador) e da **Lei 11.903/2009 com a Lei 14.338/2022** (rastreabilidade). Foram lidos os artigos citados, não a norma inteira.
 - **De onde vem "O iLabs deve":** das **propostas** do estudo (documento "Classificação das perguntas"). **São propostas, não decisões do cliente.** O que depende de escolha da empresa vira **parâmetro configurável**; o cliente confirma na implantação.
@@ -87,12 +87,12 @@ O remédio precisa ser **produzido e controlado de forma consistente, conforme o
 
 ## 5. O que ainda não se sabe
 - **Normas não lidas:** a regulamentação nova do mapa de distribuição e o cronograma; o ato que revogou a RDC 157/2017; IN 19/2017 e IN 100/2021; RDC 430/2020; a norma de registro; a instrução normativa das amostras; Farmacopeia; o regulamento de estabilidade.
-- **Respostas do cliente:** as 219 perguntas das fichas estão classificadas (70 a norma manda, 109 parâmetro da empresa, 8 dependem de texto, 25 dependem do cliente, 7 decididas). **Nenhuma foi validada por quem opera uma fábrica.**
+- **Respostas do cliente:** as 233 perguntas das fichas estão classificadas (70 a norma manda, 117 parâmetro da empresa, 8 dependem de texto, 29 dependem do cliente, 9 decididas). **Nenhuma foi validada por quem opera uma fábrica.**
 - **Testes de tela:** o legado foi testado só em parte; o que está "pelo código" ainda precisa de teste.
 
 ## 6. Onde achar mais
 - **O que cada módulo faz e o que a ANVISA espera:** "Para que serve cada módulo e o que a ANVISA espera".
-- **O detalhe de cada fluxo:** as 30 fichas, por módulo.
+- **O detalhe de cada fluxo:** as 32 fichas, por módulo.
 - **Como decidimos sem área para consultar, e cada pergunta com a proposta:** "Como decidir quando não há área para perguntar" e "Classificação das perguntas".
 - **O que a norma diz, artigo por artigo:** "O que a norma diz".
 - **Normas lidas e as que faltam:** "Textos oficiais lidos e o que ainda falta".

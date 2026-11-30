@@ -1,18 +1,44 @@
 # Classificação das perguntas das fichas: a norma manda, parâmetro, texto que falta ou cliente
 
-**Gerada em 26/11/2026 a partir de `ferramentas/classificacao-perguntas-dados.py`. Rascunho: as propostas aguardam a aprovação do responsável.** Aplica a regra do documento "Como decidir quando não há área para perguntar" a cada pergunta das fichas. **Cobertura: 219 de 219 perguntas.** As que faltam seguem nas fichas e em "Pontos a validar, por área".
+**Gerada em 30/11/2026 a partir de `ferramentas/classificacao-perguntas-dados.py`. Rascunho: as propostas aguardam a aprovação do responsável.** Aplica a regra do documento "Como decidir quando não há área para perguntar" a cada pergunta das fichas. **Cobertura: 233 de 233 perguntas.** As que faltam seguem nas fichas e em "Pontos a validar, por área".
 
 > **Como ler:** em cada pergunta, o **tipo** diz como ela se resolve e a **proposta** diz o que o iLabs faz. **Você aprova por exceção:** se concorda, nada a fazer; se discorda de uma, passe o código (por exemplo `13a-2`) e a mudança.
 
 | Tipo | O que significa | Perguntas |
 |---|---|---|
 | **A** | A norma manda: comportamento fixo, conferido pelo banco | 70 |
-| **B** | A norma deixa para a empresa: parâmetro configurável (sem número inventado, padrão mais rigoroso) | 109 |
+| **B** | A norma deixa para a empresa: parâmetro configurável (sem número inventado, padrão mais rigoroso) | 117 |
 | **C** | Depende de texto que não temos: padrão seguro, a confirmar | 8 |
-| **D** | Depende do cliente ou do desenho do produto: flexível, definido na implantação | 25 |
-| **Decidido** | Decisão já tomada pelo responsável | 7 |
+| **D** | Depende do cliente ou do desenho do produto: flexível, definido na implantação | 29 |
+| **Decidido** | Decisão já tomada pelo responsável | 9 |
 
 *Os tipos mistos (por exemplo "A+B") contam no primeiro tipo: a parte fixa vem da norma e a parte configurável é da empresa.*
+
+## Principal (14 de 14 classificadas)
+
+### Ficha P1 · Acesso e assinatura
+
+| Código | Tipo | Pergunta | Proposta do iLabs | Base |
+|---|---|---|---|---|
+| **P1-1** | B | **Duas etapas para administradores:** hoje só obrigatória para quem aprova; incluir os administradores? | **Parâmetro `dupla_etapa_admin`, desligado por padrão;** recomendação de ligar para os administradores | Guia 33, item 11.12 |
+| **P1-2** | D | **Administrador sem poder de aprovar:** numa empresa nova com uma só pessoa, ninguém aprova até existir um segundo perfil. Aceitável? | **Mantém:** o administrador do sistema não aprova nada na Qualidade; a empresa nova precisa de um segundo perfil com a função de aprovar, e o passo a passo de implantação avisa | Desenho do acesso |
+| **P1-3** | B | **Bloqueio por tentativas:** 5 erros em 15 minutos e bloqueio de 15 minutos são adequados? Quem desbloqueia e com que motivo? | **Parâmetros por empresa:** número de tentativas e janela (padrão: 5 em 15 minutos) e tempo de bloqueio; **desbloqueio pelo administrador, com motivo** | Guia 33, item 11.12 |
+| **P1-4** | B | **Validade do convite:** 48 horas bastam? | **Parâmetro por empresa;** padrão de 48 horas, link de uso único | Escolha da empresa |
+| **P1-5** | Decidido | **Troca periódica de senha:** algum procedimento da empresa exige? Se sim, vira parâmetro por empresa, desligado por padrão. | **Sem validade periódica** (decisão de 02/11/2026); só vira parâmetro por empresa, desligado por padrão, se um procedimento interno exigir | Decisão de 02/11/2026 |
+| **P1-6** | B | **Mais de um perfil:** as permissões se **somam**, ou a pessoa escolhe o perfil ativo na sessão? (O caso `CT-PRI-052` do legado trata da soma.) | **Padrão proposto: as permissões se somam** quando a pessoa tem mais de um perfil; sem escolha de perfil por sessão | Guia 33, item 11.12 |
+| **P1-7** | Decidido | **Inatividade:** 10 minutos servem para todos os módulos, inclusive o laboratório, onde a digitação de resultado pode demorar? | **10 minutos**, com aviso antes de encerrar; **parâmetro por empresa** (`inatividade_minutos`), conferido no servidor | Decisão de 02/11/2026 |
+| **P1-8** | B | **Motivo mínimo:** 5 caracteres bastam como piso para qualquer decisão que exige motivo? | **Regra do banco: pelo menos 5 caracteres** em qualquer decisão que exige motivo | Arts. 124 e 125 |
+
+### Ficha P2 · Cadastros-base e ordem de cadastro
+
+| Código | Tipo | Pergunta | Proposta do iLabs | Base |
+|---|---|---|---|---|
+| **P2-1** | D | **Estrutura organizacional:** a empresa tem mais de uma planta ou prédio? Quantos níveis a árvore precisa ter hoje? | **Árvore sem limite fixo de níveis, pronta para mais de uma planta;** o cliente define a estrutura na implantação | Decisão de 06/11/2026 |
+| **P2-2** | B | **Empresa com vários papéis:** o mesmo CNPJ pode ser fornecedor e cliente ao mesmo tempo? Há restrição por papel? | **Padrão: um cadastro por CNPJ, com vários papéis;** restrição de papel é parâmetro | Art. 179 |
+| **P2-3** | D | **Material e produto:** o produto (medicamento) é sempre um material, ou há produto sem material (por exemplo, produto em desenvolvimento)? | **Padrão: o produto é complemento do material;** produto sem material (em desenvolvimento) fica fora da primeira fatia | Desenho do produto |
+| **P2-4** | B | **Inativar com dependentes:** ao inativar um cadastro em uso (por exemplo, um local com saldo), o sistema **bloqueia**, **avisa** ou deixa inativar e mantém o uso antigo? | **Padrão: bloqueia inativar local com saldo** e avisa nos demais casos; o registro antigo continua legível e assinado | Art. 125 |
+| **P2-5** | D | **Carga inicial:** a implantação carrega os dados por planilha uma única vez, ou a importação fica aberta para uso contínuo? | **Carga única na implantação, com as mesmas regras de cada tela;** depois a importação fecha | Escolha de implantação |
+| **P2-6** | B | **Calibração do equipamento de medição:** os intervalos e a tolerância são da empresa? Quem registra o resultado da calibração? | **Intervalos e tolerância de calibração são parâmetros da empresa;** a Qualidade registra o resultado e a calibração vencida bloqueia o uso | Art. 110 |
 
 ## Estoque (58 de 58 classificadas)
 
