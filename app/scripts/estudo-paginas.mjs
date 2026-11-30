@@ -143,6 +143,14 @@ const PAGINAS_SEM_ORDEM = [
   f('fluxop1', 'P1', 'Acesso e assinatura', 'Cadastros', 'fluxo-p1-acesso-e-assinatura.md'),
   f('fluxop2', 'P2', 'Cadastros-base e ordem de cadastro', 'Cadastros', 'fluxo-p2-cadastros-base.md'),
   {
+    id: 'roteirop1',
+    codigo: 'P1',
+    titulo: 'Roteiro de teste: acesso e assinatura',
+    modulo: 'Cadastros',
+    tipo: 'Roteiro de teste',
+    arquivo: 'roteiro-de-teste-p1-acesso-e-assinatura.md',
+  },
+  {
     id: 'repetidos',
     codigo: '',
     titulo: 'Cadastros repetidos',

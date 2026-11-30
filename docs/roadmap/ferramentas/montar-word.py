@@ -20,6 +20,8 @@ Ao abrir no Word, ele pergunta se atualiza os campos: responda Sim, para montar 
 
 O documento é gerado; para mudar o conteúdo, edite os .md e gere de novo.
 
+Documento de um único arquivo (por exemplo, um roteiro de teste): `--md docs/roadmap/roteiro-de-teste-p1-acesso-e-assinatura.md --titulo-doc "Roteiro de teste P1" --sigla PRI`.
+
 Documento de um módulo (exemplo, Garantia da Qualidade): acrescente `--modulo gq --titulo-doc "Garantia da Qualidade" --sigla GQ`
 e exporte as telas de exemplo só do módulo: node ferramentas/exportar-praticas.mjs /tmp/praticas-gq.md "Garantia da Qualidade".
 """
@@ -355,6 +357,7 @@ def main():
     ap.add_argument("--modelo")
     ap.add_argument("--gerador", help="caminho de gerar_docx.py (repositório do legado, somente leitura)")
     ap.add_argument("--estados", default=None, help="pasta com os .png dos diagramas de situação (um por ficha)")
+    ap.add_argument("--md", default=None, help="gera o Word de um único documento Markdown (por exemplo, um roteiro de teste)")
     ap.add_argument("--modulo", default=None, help='gera o documento de um módulo (por enquanto: "gq")')
     ap.add_argument("--titulo-doc", default=None)
     ap.add_argument("--subtitulo", default=None)
@@ -381,7 +384,12 @@ def main():
 
     leg = carregar_modulo(a.gerador, "gerar_docx_legado")
     leg.ACRONIMOS_EXTRA = ACRONIMOS_ILABS
-    fonte = montar_fonte_gq(a.estados, a.praticas) if a.modulo == "gq" else montar_fonte(a.estados, a.praticas)
+    if a.md:
+        fonte = normalizar(Path(a.md).read_text(encoding="utf-8"), 0)
+    elif a.modulo == "gq":
+        fonte = montar_fonte_gq(a.estados, a.praticas)
+    else:
+        fonte = montar_fonte(a.estados, a.praticas)
     if a.fonte_md:
         Path(a.fonte_md).write_text(fonte, encoding="utf-8")
 
