@@ -1,6 +1,6 @@
 # Pautas das reuniões com as outras áreas
 
-**Montadas em 22/11/2026, em parte de forma automática, a partir das fichas de fluxo.** Complementam a [pauta da Qualidade](pauta-reuniao-qualidade.md): aqui ficam as áreas que **operam** o dia a dia (Estoque e Compras, Produção, Comercial e Assuntos Regulatórios). Uma reunião por área, com as decisões que só ela toma, as perguntas das fichas e os textos que ela pode fornecer.
+**Montadas em 30/11/2026, em parte de forma automática, a partir das fichas de fluxo.** Complementam a [pauta da Qualidade](pauta-reuniao-qualidade.md): aqui ficam as áreas que **operam** o dia a dia (Estoque e Compras, Produção, Comercial e Assuntos Regulatórios). Uma reunião por área, com as decisões que só ela toma, as perguntas das fichas e os textos que ela pode fornecer.
 
 > **Atenção (22/11/2026):** não há, hoje, pessoas da empresa para essas reuniões. **Use estas pautas na implantação com o cliente.** Enquanto isso, valem as propostas de "Como decidir quando não há área para perguntar".
 

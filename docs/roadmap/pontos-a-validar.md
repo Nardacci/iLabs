@@ -1,6 +1,6 @@
 # Pontos a validar: todas as perguntas das fichas, por área
 
-**Reunidos em 22/11/2026, de forma automática, a partir da seção "Pontos a validar com a área" de cada uma das 30 fichas de fluxo.** São **219 perguntas**. Este documento **não tem conteúdo novo**: serve para levar às reuniões, uma área por vez. Quem responde cada grupo está indicado no título. Cada pergunta tem um código (por exemplo `14d-3` = ficha 14d, pergunta 3) para você anotar a resposta no chat e eu atualizar a ficha.
+**Reunidos em 30/11/2026, de forma automática, a partir da seção "Pontos a validar com a área" de cada uma das 32 fichas de fluxo.** São **233 perguntas**. Este documento **não tem conteúdo novo**: serve para levar às reuniões, uma área por vez. Quem responde cada grupo está indicado no título. Cada pergunta tem um código (por exemplo `14d-3` = ficha 14d, pergunta 3) para você anotar a resposta no chat e eu atualizar a ficha.
 
 > **Atenção (decisão de 22/11/2026):** **não há áreas da empresa para consultar** (o sistema é feito para um cliente futuro). Por isso esta lista serve para **a implantação com o cliente**; enquanto isso, valem as **propostas** do documento "Como decidir quando não há área para perguntar". Quem responde cada grupo (títulos abaixo) é o **papel que o cliente terá**.
 
@@ -8,6 +8,7 @@
 
 | Quem responde | Fichas | Perguntas |
 |---|---|---|
+| Administrador do sistema e Qualidade (acesso e cadastros) | 2 | 14 |
 | Estoque e Compras (com a Qualidade quando tocar a liberação do lote) | 9 | 58 |
 | Controle da Qualidade | 3 | 23 |
 | Garantia da Qualidade | 5 | 37 |
@@ -16,7 +17,7 @@
 | Comercial (com a Qualidade e Assuntos Regulatórios) | 3 | 24 |
 | Assuntos Regulatórios | 2 | 16 |
 | Produção e Garantia da Qualidade | 1 | 9 |
-| **Total** | **30** | **219** |
+| **Total** | **32** | **233** |
 
 ## Antes das reuniões: textos que precisamos pedir à Qualidade
 
@@ -30,6 +31,28 @@ Várias perguntas dependem de documentos que **não estão no repositório**. Se
 6. **Regulamento de estabilidade** (condições padronizadas dos estudos): ficha 11b.
 
 A lista vem do documento "O que a norma diz", seção final, e das fichas 15a, 16a e 16b.
+
+## Principal: responde Administrador do sistema e Qualidade (acesso e cadastros)
+
+### Ficha P1 · Acesso e assinatura
+
+- **P1-1** **Duas etapas para administradores:** hoje só obrigatória para quem aprova; incluir os administradores?
+- **P1-2** **Administrador sem poder de aprovar:** numa empresa nova com uma só pessoa, ninguém aprova até existir um segundo perfil. Aceitável?
+- **P1-3** **Bloqueio por tentativas:** 5 erros em 15 minutos e bloqueio de 15 minutos são adequados? Quem desbloqueia e com que motivo?
+- **P1-4** **Validade do convite:** 48 horas bastam?
+- **P1-5** **Troca periódica de senha:** algum procedimento da empresa exige? Se sim, vira parâmetro por empresa, desligado por padrão.
+- **P1-6** **Mais de um perfil:** as permissões se **somam**, ou a pessoa escolhe o perfil ativo na sessão? (O caso `CT-PRI-052` do legado trata da soma.)
+- **P1-7** **Inatividade:** 10 minutos servem para todos os módulos, inclusive o laboratório, onde a digitação de resultado pode demorar?
+- **P1-8** **Motivo mínimo:** 5 caracteres bastam como piso para qualquer decisão que exige motivo?
+
+### Ficha P2 · Cadastros-base e ordem de cadastro
+
+- **P2-1** **Estrutura organizacional:** a empresa tem mais de uma planta ou prédio? Quantos níveis a árvore precisa ter hoje?
+- **P2-2** **Empresa com vários papéis:** o mesmo CNPJ pode ser fornecedor e cliente ao mesmo tempo? Há restrição por papel?
+- **P2-3** **Material e produto:** o produto (medicamento) é sempre um material, ou há produto sem material (por exemplo, produto em desenvolvimento)?
+- **P2-4** **Inativar com dependentes:** ao inativar um cadastro em uso (por exemplo, um local com saldo), o sistema **bloqueia**, **avisa** ou deixa inativar e mantém o uso antigo?
+- **P2-5** **Carga inicial:** a implantação carrega os dados por planilha uma única vez, ou a importação fica aberta para uso contínuo?
+- **P2-6** **Calibração do equipamento de medição:** os intervalos e a tolerância são da empresa? Quem registra o resultado da calibração?
 
 ## Estoque: responde Estoque e Compras (com a Qualidade quando tocar a liberação do lote)
 

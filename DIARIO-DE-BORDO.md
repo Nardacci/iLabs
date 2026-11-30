@@ -2,6 +2,16 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-11-30 · Claude · Fichas do Principal (P1 e P2) e decisões sobre os testes
+
+- **Decisões do responsável:** (1) escrever as fichas dos fluxos de **prioridade Alta** (N1 a N6, P1 e P2); (2) os robôs testam no **ambiente de testes da versão nova** (o LabMedSys atualizado, que só abre pela VPN); (3) começar pelo início, **pelo fluxo e não pelo módulo**: Principal primeiro; depois Estoque, CQ e GQ.
+- **Entregue:** as duas primeiras fichas novas, do **Principal**: **P1 · Acesso e assinatura** (`fluxo-p1-acesso-e-assinatura.md`: cadastrar a empresa, convidar, entrar, duas etapas, senha, perfis e permissões, dar e tirar acesso, assinar, acessos e auditoria) e **P2 · Cadastros-base e ordem de cadastro** (`fluxo-p2-cadastros-base.md`: listas de apoio, estrutura organizacional, profissionais, empresas, locais do estoque, material e produto, equipamentos, inativar e carga inicial). Cada uma com diagrama, tabela etapa a etapa, falhas do sistema atual com o achado de origem e **perguntas a validar**.
+- **Seção nova, base dos testes:** as duas fichas terminam com **"Casos de teste do fluxo"** (etapa a etapa, com os casos `CT-PRI` do plano do legado e o que cada teste confirma). É o formato que os robôs vão executar; as demais fichas ainda não têm essa seção.
+- **Geradores:** as duas fichas entraram nas listas do estudo, nas perguntas a validar e na classificação: **233 perguntas classificadas** (70 A, 117 B, 8 C, 29 D, 9 decididas). O Guia do analista e o texto do Word foram atualizados (32 fichas, 233 perguntas).
+- **Restam para escrever (prioridade Alta):** N1 reclamações e desvios do mercado, N2 execução do recolhimento, N3 sistema da qualidade, N4 revisão periódica do produto, N5 validação e revalidação, N6 reagentes, padrões e meios de cultura.
+- **Limite:** os casos de teste vêm do plano do legado e os resultados dele não foram reconferidos aqui; nenhuma tela foi testada nesta rodada.
+- **Próxima etapa:** escrever as fichas N1 a N6; acrescentar a seção "Casos de teste do fluxo" às fichas existentes; depois, os prompts dos robôs (`PROMPT-*.md`), um por fluxo, começando por P1 e P2.
+
 ## 2026-11-30 · Claude · Cobertura dos fluxos pela norma (todos os módulos)
 
 - **Pedido do responsável:** atacar os fluxos de todos os módulos; depois, preparar prompts para os robôs de teste executarem **exatamente** os fluxos criados e realizar os testes seguindo os fluxos.

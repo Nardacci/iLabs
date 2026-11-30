@@ -24,7 +24,7 @@
 | II.II e II.III (12 a 14) | Boas Práticas e requisitos do Controle da Qualidade | CQ | 3, 11a e 11b | Coberto |
 | II.IV (15 a 20) | Revisão periódica do produto, normalmente anual | GQ | nenhuma | **Lacuna** |
 | II.V (21 e 22) | Gestão de risco da qualidade | GQ | nenhuma (aparece só na classificação de desvio e mudança) | **Lacuna** |
-| III.I a III.III (23 a 38) | Responsabilidades, organograma, pessoal-chave | Principal | matriz de permissões; sem ficha | Em parte |
+| III.I a III.III (23 a 38) | Responsabilidades, organograma, pessoal-chave | Principal | matriz de permissões e ficha P1 (acesso e assinatura, escrita em 30/11/2026) | Em parte |
 | III.IV (39 a 46) | Treinamento | GQ | 13a | Coberto |
 | III.V e III.VI (47 a 61) | Higiene, saúde do pessoal (exame médico na admissão) e consultores | GQ ou Principal | nenhuma | **Lacuna** |
 | IV (62 a 102) | Instalações físicas | Fora do sistema | 14a (limpeza e manutenção) e 11a (ambiente e água) para o que é registro | Fora do escopo |
@@ -77,8 +77,8 @@ A prioridade é **proposta minha**. **Alta** quer dizer que a norma liga a decis
 | N13 | **Materiais impressos e embalagem codificada:** guarda segura, identificação por entrega, destruição de obsoletos e do material não usado | 200 a 204 e 219 | Estoque e Produção | Média |
 | N14 | **Reprocesso e recuperação de lotes:** decisão excepcional, justificativa, testes adicionais e validade | 224 a 226 e 355 a 356 | Produção | Baixa |
 | N15 | **Falta de produto por restrição de fabricação:** aviso ao titular do registro | 228 | Produção | Baixa |
-| P1 | **Principal, acesso e assinatura** (ficha do fluxo, hoje só desenho e telas de exemplo) | Guia 33, 11.12 | Principal | **Alta** |
-| P2 | **Principal, cadastros-base e ordem de cadastro** (ficha do fluxo, hoje só estudo e telas de exemplo) | 124 e 125 | Principal | **Alta** |
+| P1 | **Principal, acesso e assinatura** (**ficha escrita em 30/11/2026**: `fluxo-p1-acesso-e-assinatura.md`) | Guia 33, 11.12 | Principal | **Alta** |
+| P2 | **Principal, cadastros-base e ordem de cadastro** (**ficha escrita em 30/11/2026**: `fluxo-p2-cadastros-base.md`) | 124 e 125 | Principal | **Alta** |
 
 ## 4. O que isso muda no caminho até os testes
 1. **Decidir** quais fluxos novos (N1 a N15, P1 e P2) viram ficha. Sugestão: as de prioridade **Alta** primeiro; as demais depois dos primeiros testes.

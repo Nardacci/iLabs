@@ -140,6 +140,8 @@ const PAGINAS_SEM_ORDEM = [
     tipo: 'Estudo',
     arquivo: 'garantia-da-qualidade-e-os-outros-modulos.md',
   },
+  f('fluxop1', 'P1', 'Acesso e assinatura', 'Cadastros', 'fluxo-p1-acesso-e-assinatura.md'),
+  f('fluxop2', 'P2', 'Cadastros-base e ordem de cadastro', 'Cadastros', 'fluxo-p2-cadastros-base.md'),
   {
     id: 'repetidos',
     codigo: '',
