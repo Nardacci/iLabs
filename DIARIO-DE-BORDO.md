@@ -2,6 +2,16 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-11-30 · Claude · Cobertura dos fluxos pela norma (todos os módulos)
+
+- **Pedido do responsável:** atacar os fluxos de todos os módulos; depois, preparar prompts para os robôs de teste executarem **exatamente** os fluxos criados e realizar os testes seguindo os fluxos.
+- **Entregue:** `docs/roadmap/cobertura-dos-fluxos-pela-norma.md` (site: `/estudo/roadmap/cobertura`, grupo "Para começar"). Mapa de **todos os capítulos da RDC 658/2022** contra as 30 fichas: de 34 linhas, **14 cobertas, 9 em parte, 10 lacunas e 1 fora do escopo do sistema** (estimativa a conferir: olhei título, escopo e palavras-chave das fichas, não reli cada uma).
+- **Fluxos novos propostos (prioridade é proposta):** **Alta** N1 reclamações e desvios do mercado (arts. 319 a 342), N2 execução do recolhimento (343 a 360), N3 sistema da qualidade e revisão pela direção, N4 revisão periódica do produto, N5 validação e revalidação, N6 reagentes, padrões e meios de cultura; **Média** N7 a N13; **Baixa** N14 e N15; mais P1 e P2 (fichas do Principal: acesso e assinatura; cadastros-base).
+- **Leitura da norma:** li o assunto de cada artigo da RDC 658/2022 (texto em inglês); os artigos de reclamação, recolhimento, laboratório, contaminação cruzada, higiene e embalagem foram lidos só no começo do texto.
+- **Mudança de ferramenta:** o servidor GitHub antigo saiu do ar; PRs e checagens agora passam por `gh api` (REST).
+- **Perguntas ao responsável:** quais fluxos novos viram ficha; onde os robôs testam (sistema atual, versão nova ou iLabs); quantos fluxos por rodada.
+- **Próxima etapa:** com as respostas, escrever as fichas novas e depois os prompts dos robôs (arquivos `PROMPT-*.md`), um por fluxo ou módulo.
+
 ## 2026-11-30 · Claude · Capítulo "A GQ na indústria e o que a ANVISA exige"
 
 - **Pedido do responsável:** incluir no Word da Garantia da Qualidade o resumo do que representa ter um módulo desse na indústria de medicamentos e o que a ANVISA exige.

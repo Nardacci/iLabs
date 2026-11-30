@@ -165,6 +165,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'matriz-de-permissoes-ilabs.md',
   },
   {
+    id: 'cobertura',
+    codigo: '',
+    titulo: 'Cobertura dos fluxos pela norma',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'cobertura-dos-fluxos-pela-norma.md',
+  },
+  {
     id: 'funcoes',
     codigo: '',
     titulo: 'Funções do profissional',
