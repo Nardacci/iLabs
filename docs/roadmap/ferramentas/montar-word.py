@@ -226,6 +226,7 @@ INTRO_GQ = """# Como ler este documento
 Este documento reúne, em um só arquivo, **tudo o que o estudo produziu sobre o módulo Garantia da Qualidade (GQ)** do iLabs: para que serve, o que a ANVISA espera, os cinco fluxos (treinamento, desvios e CAPA, mudanças, autoinspeção e auditoria, assuntos regulatórios), as telas de exemplo, as permissões, as perguntas em aberto e o roteiro de implantação.
 
 !!! Como está organizado
+- **A GQ na indústria e o que a ANVISA exige:** o que representa ter um módulo assim numa fábrica de medicamentos, o que a norma pede por tema e o que o estudo ainda não cobre.
 - **Para que serve e o que a ANVISA espera:** o resumo do módulo e os trechos da norma sobre ele.
 - **A GQ e os outros módulos:** o que cada módulo entrega à GQ e recebe dela.
 - **Os cinco fluxos**, cada um com diagrama, tabela etapa a etapa e pontos a decidir.
@@ -285,6 +286,9 @@ def montar_fonte_gq(estados_dir, praticas_md):
     lido = lambda nome: (PASTA / nome).read_text(encoding="utf-8")
     partes = [INTRO_GQ]
     pg = "\\pagebreak\n"
+
+    # 0. O que representa na indústria e o que a ANVISA exige (resumo)
+    partes.append(pg + normalizar(lido("gq-na-industria-e-a-anvisa.md"), 0))
 
     # 1. Para que serve e o que a ANVISA espera
     partes.append(pg + "# Para que serve a Garantia da Qualidade e o que a ANVISA espera\n")

@@ -202,6 +202,14 @@ const PAGINAS_SEM_ORDEM = [
   ),
   f('fluxo11a', '11a', 'Água e ambiente', 'Controle da Qualidade', 'fluxo-11a-agua-e-ambiente.md'),
   f('fluxo11b', '11b', 'Estabilidade', 'Controle da Qualidade', 'fluxo-11b-estabilidade.md'),
+  {
+    id: 'gqindustria',
+    codigo: '',
+    titulo: 'A GQ na indústria e o que a ANVISA exige',
+    modulo: 'Garantia da Qualidade',
+    tipo: 'Estudo',
+    arquivo: 'gq-na-industria-e-a-anvisa.md',
+  },
   f('fluxo13a', '13a', 'Treinamento', 'Garantia da Qualidade', 'fluxo-13a-treinamento.md'),
   f('fluxo13b', '13b', 'Desvios e CAPA', 'Garantia da Qualidade', 'fluxo-13b-desvios-e-capa.md'),
   f(
