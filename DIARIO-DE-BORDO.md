@@ -2,6 +2,16 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-11-30 · Claude · Roteiro de teste do fluxo P1 (contexto, fluxo e passo a passo)
+
+- **Pedido do responsável:** criar um documento com o contexto, o passo a passo e o fluxo.
+- **Entendimento:** é o **roteiro de execução** do fluxo, no formato que o legado já usa: contexto (para quem é, onde roda, quem testa, o que já se sabe, como classificar), **o fluxo (diagrama)** e **passo a passo por etapa** (o que fazer, o que deve aparecer, caso do plano, o que registrar), com a tabela de resultados no fim.
+- **Entregue:** `docs/roadmap/roteiro-de-teste-p1-acesso-e-assinatura.md` (site: `/estudo/roadmap/roteirop1`) e o Word `iLabs - Roteiro de teste P1 acesso e assinatura.docx` (13 páginas). Segue as **9 etapas da ficha P1** com 70 passos; cada passo cita o caso `RG-PRI` (regressão da versão nova) e `CT-PRI` (plano do legado). As etapas que a ficha pede e a versão nova provavelmente não tem (cadastro da empresa, convite com link, duas etapas, "esqueci a senha", janela de assinatura) viram passos de **procurar e registrar "Não existe na versão nova"**.
+- **Regras para o robô, no roteiro:** nenhuma senha, token ou endereço de servidor em arquivo ou captura (a senha provisória que aparecer **não é copiada**); `t.admin` só administra e nunca tem a senha trocada; teste que não roda vira registro (erro exato, uma repetição, Bloqueado); dados de teste ficam no ambiente.
+- **Base:** o plano de regressão e os manuais por tela da versão nova (legado), as 4 rodadas já feitas (37 defeitos) e a ficha P1. Os resultados antigos **não foram reconferidos** aqui.
+- **Ferramenta:** `montar-word.py --md <arquivo>` gera o Word de um único documento.
+- **Próxima etapa:** definir onde os robôs gravam os resultados; escrever o **prompt do robô** que executa este roteiro (arquivo `PROMPT-*.md`); fazer o roteiro da ficha P2 e dos fluxos de Estoque, CQ e GQ; escrever as fichas N1 a N6.
+
 ## 2026-11-30 · Claude · Fichas do Principal (P1 e P2) e decisões sobre os testes
 
 - **Decisões do responsável:** (1) escrever as fichas dos fluxos de **prioridade Alta** (N1 a N6, P1 e P2); (2) os robôs testam no **ambiente de testes da versão nova** (o LabMedSys atualizado, que só abre pela VPN); (3) começar pelo início, **pelo fluxo e não pelo módulo**: Principal primeiro; depois Estoque, CQ e GQ.
