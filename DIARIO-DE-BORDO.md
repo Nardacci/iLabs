@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-04 (4) · Claude · Migração 24 (cadastro único de material) APLICADA no Supabase
+
+- **Autorização do responsável:** "sim" (04/12/2026), à pergunta direta "você autoriza aplicar a migração 24 no Supabase?", depois dos testes verdes (1112 de 1112).
+- **Antes:** conferi o banco real (só leitura). As três funções genéricas que a migração reescreve estavam idênticas às que o arquivo mantém; 0 materiais, 0 pessoas jurídicas, 1 empresa; nada do material existia; funções-base presentes. Migrações 3 a 7 e outras não aparecem no registro do Supabase (foram aplicadas pelo painel), mas os objetos de que a 24 depende existiam.
+- **Aplicada** pela ferramenta de migração (`material_cadastro_unico`), sem erro. O texto aplicado tem os mesmos comandos do arquivo, **sem os comentários** e com o cabeçalho trocado; o arquivo do repositório não foi editado (continua com "NÃO APLICADA" no cabeçalho, porque migração aplicada não se edita).
+- **Depois:** RLS nas 5 tabelas novas e em todas as do `ilab`; 30 gatilhos nas tabelas novas; `materiais` com 35 colunas; função do catálogo e perfil Administrador; permissões iguais às dos testes (só `gtin_valido` entra entre as funções chamáveis por quem está logado; visitante só `consultar_convite`; sem exclusão física); `gtin_valido` confere. Avisos de segurança: só os já conhecidos, nenhum novo. Registro em `banco/execucao/2026-12-04-migracao-24/resultado.md`.
+- **Atenção:** as regras de gravação foram provadas só nos testes locais; **nenhum dado de teste foi criado no banco real** (continua com 0 materiais). Um ajuste nas decisões do cadastro único agora vira uma migração nova. O responsável ainda não viu a tela do protótipo (informou em 04/12).
+- **Para quem continuar:** o responsável vê o protótipo ("Ver na prática" em `/estudo/roadmap/material`) e confirma ou corrige as decisões; depois atualizar o roteiro de telas e as fichas que citam Item, Produto e Insumo (pedido "ok" do responsável); a tela Material de verdade vem com o módulo de cadastros.
+
 ## 2026-12-04 (3) · Claude · Protótipo clicável do cadastro único de material ("Ver na prática")
 
 - **Pedido do responsável:** "pode seguir" depois da migração 24. Entendido como o próximo passo (protótipo da tela Material). **A aplicação da migração no Supabase NÃO foi feita**: a regra do projeto exige autorização explícita do responsável para isso e "pode seguir" a uma pergunta de várias partes não foi tomada como essa autorização.
