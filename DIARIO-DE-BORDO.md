@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-04 (3) · Claude · Protótipo clicável do cadastro único de material ("Ver na prática")
+
+- **Pedido do responsável:** "pode seguir" depois da migração 24. Entendido como o próximo passo (protótipo da tela Material). **A aplicação da migração no Supabase NÃO foi feita**: a regra do projeto exige autorização explícita do responsável para isso e "pode seguir" a uma pergunta de várias partes não foi tomada como essa autorização.
+- **Entregue:** nova prática `material` em `app/src/app/estudo/pratica.dados.ts` (7 passos: classificação em árvore; material com núcleo e controles em **abas**; insumo farmacêutico; fornecedor e fabricante; medicamento com registro, validade e GTIN em abas; alerta de vencimento do registro; o que muda depois do primeiro uso) e **abas acessíveis** no componente (`estudo-pratica.ts`: `role=tablist`, setas, Home e End, só a aba aberta no Tab). Botão "Ver na prática" na página `/estudo/roadmap/material`. Dados inventados; nada é gravado; as regras são as da migração 24.
+- **Testes:** 316 do app passam (9 novos: dados, abas, teclado, foco, acessibilidade) e um e2e novo no `estudo.spec.ts` (5 passam). Conferi a tela com captura do navegador.
+- **Atenção:** a base na norma só está citada no passo dos controles (IN 139/2022, art. 10, lida pelas perguntas e respostas da ANVISA, não pelo texto integral); nos demais passos a tela diz "ainda não identificada". O passo "Depois do primeiro uso" fala de lote, que ainda não existe no banco do iLabs: o texto avisa isso.
+- **Para quem continuar:** autorização do responsável para aplicar a migração 24; depois atualizar o roteiro de telas e as fichas que citam Item, Produto e Insumo.
+
 ## 2026-12-04 (2) · Claude · Migração 24: cadastro único de material no banco (não aplicada)
 
 - **Pedido do responsável:** "pode seguir" depois da proposta do cadastro único de material. As decisões 3 a 10 foram seguidas como padrão.
