@@ -33,7 +33,7 @@
 |---|---|---|
 | **Lote** | Um grupo de produto feito (ou recebido) **junto, de uma vez**, com um número único. É como o "número de série da fornada". | Lote L-045 de um xarope, com 1.000 frascos. |
 | **Matéria-prima** | O ingrediente que entra no remédio. | O princípio ativo, o açúcar do xarope. |
-| **Item** | Qualquer coisa que o sistema controla: ingrediente, embalagem ou remédio pronto. | |
+| **Material** (antes Item, Produto ou Insumo) | Qualquer coisa que o sistema controla: ingrediente, embalagem, material de limpeza ou remédio pronto. É **um só cadastro**, com um tipo; o que só alguns têm (DCB do insumo, registro do medicamento, acondicionamento da embalagem) fica numa **extensão**. | O comprimido de amoxicilina e a amoxicilina em pó são dois materiais de tipos diferentes. |
 | **Produto acabado** | O remédio **pronto**, embalado. | A caixa de comprimidos. |
 | **Quarentena** | **Material parado**, "de castigo", até alguém provar que está bom. Não pode ser usado nem vendido. | Chegou um ingrediente: fica em quarentena até o laboratório liberar. |
 | **Laudo** | O **resultado oficial** da análise do laboratório: aprovado ou reprovado. | "Laudo aprovado: pode usar." |

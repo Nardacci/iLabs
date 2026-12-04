@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-04 (5) · Claude · Roteiro de telas e fichas atualizados para o Material único
+
+- **Pedido do responsável:** "ok" ao item "atualizar o roteiro de telas e as fichas que citam Item, Produto e Insumo". Alcance do iLabs: **todos os módulos** (confirmado pelo responsável em 04/12).
+- **Feito:** (1) `cadastros-globais.csv`, coluna "No iLabs hoje": Item/material e Classificação do material viram "Banco feito (migração 24, aplicada em 04/12/2026); sem tela"; Registro ANVISA "banco feito no medicamento"; DCB, substância controlada, apresentação/embalagem, conservação, destinação e forma/via/classe viram "Parcial" (texto ou marca no material, sem lista de apoio); `ordem-de-cadastro.csv` e `dependencias.json` regerados com `dependencias.py` (a linha fixa do Produto também mudou no gerador). (2) `ordem-de-cadastro.md`: aviso de que Item e Produto passam a ser um só; Produto vira a extensão Medicamento. (3) `roadmap-de-telas.md`: Onda 1 com o **Material** (substitui Item, Produto, 3 Insumos, Item de análise e Tipo de material) e a classificação com 6 cadastros. (4) `telas-do-legado-para-o-novo.csv`: 5 linhas (Item e as 4 classificações). (5) `glossario.md`: "Material" no lugar de "Item". (6) Nota padrão de 04/12/2026 em **24 fichas** de fluxo que falam de Item, Produto ou Insumo (todas as que citam 4 vezes ou mais): onde diz Item, Produto, Insumo ou Item de análise, leia Material.
+- **Atenção:** o texto interno das fichas **não foi reescrito** (só a nota no alto; a coluna "Onde no sistema" continua com os nomes do legado, de propósito). Os Words das fichas e do estudo **não foram regerados**. A planilha de telas (`telas-do-legado-para-o-novo.csv`) continua cobrindo só as telas dos cinco módulos do IVB: **as telas da Produção, Comercial, Rastreabilidade e OPE ainda não estão na planilha** (o aviso de 18/11 diz que o iLabs tem nove módulos, mas a classificação das telas desses quatro nunca foi feita). `dependencias.json` mudou também na ordem de listas (o gerador não é determinístico), sem mudança de conteúdo além do texto "No iLabs hoje".
+- **Para quem continuar:** classificar as telas da Produção, Comercial, Rastreabilidade e OPE na planilha (nova rodada de estudo); regerar os Words quando o responsável pedir; construir a tela Material de verdade.
+
 ## 2026-12-04 (4) · Claude · Migração 24 (cadastro único de material) APLICADA no Supabase
 
 - **Autorização do responsável:** "sim" (04/12/2026), à pergunta direta "você autoriza aplicar a migração 24 no Supabase?", depois dos testes verdes (1112 de 1112).

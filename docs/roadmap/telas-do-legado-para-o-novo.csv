@@ -31,10 +31,10 @@ Principal;Cadastros e tabelas de apoio;Pontos de água;C;6;Pontos de água (CQ: 
 Principal;Cadastros e tabelas de apoio;Utensílios;A;-;Depende da Produção (limpeza e preparação);
 Principal;Cadastros e tabelas de apoio;Utilidades;A;-;Depende da Produção (utilidades da fábrica);
 Principal;Cadastros e tabelas de apoio;Grau de contaminação;CS;6;Grau de contaminação das áreas;
-Estoque;Estoque: Cadastros (28);Grupo do Item;FU;1;Classificação do material (árvore única: grupo, subgrupo, classe);
-Estoque;Estoque: Cadastros (28);Subgrupo do Item;FU;1;Classificação do material (árvore única);
-Estoque;Estoque: Cadastros (28);Classe do Item;FU;1;Classificação do material (árvore única);
-Estoque;Estoque: Cadastros (28);Classificação do Item;FU;1;Classificação do material (árvore única);
+Estoque;Estoque: Cadastros (28);Grupo do Item;FU;1;"Classificação do material (árvore única de até 4 níveis; banco aplicado, migração 24)";
+Estoque;Estoque: Cadastros (28);Subgrupo do Item;FU;1;"Classificação do material (árvore única de até 4 níveis; banco aplicado, migração 24)";
+Estoque;Estoque: Cadastros (28);Classe do Item;FU;1;"Classificação do material (árvore única de até 4 níveis; banco aplicado, migração 24)";
+Estoque;Estoque: Cadastros (28);Classificação do Item;FU;1;"Classificação do material (árvore única de até 4 níveis; banco aplicado, migração 24)";
 Estoque;Estoque: Cadastros (28);Unidade de Medida;F;0;Unidades de medida (um só cadastro para todos os módulos);
 Estoque;Estoque: Cadastros (28);Conversão de Unidade;CS;1;Conversão de unidades;
 Estoque;Estoque: Cadastros (28);Estoque Rua;FU;1;Almoxarifados e endereços (árvore: almoxarifado, rua, coluna, andar);
@@ -44,7 +44,7 @@ Estoque;Estoque: Cadastros (28);NCM;CS;1;NCM (só se o recebimento por nota fisc
 Estoque;Estoque: Cadastros (28);Local de Armazenagem;FU;1;Almoxarifados e endereços (árvore);A sigla do local entra no número do lote (reunião 12/11)
 Estoque;Estoque: Cadastros (28);Centro de Custo;F;0;Centros de custo (um só);
 Estoque;Estoque: Cadastros (28);Natureza da Operação;P;1;Fiscal: confirmar se o recebimento por nota fiscal faz parte do IVB;
-Estoque;Estoque: Cadastros (28);Item;C;1;Materiais (insumo, embalagem, produto): lote, validade, quarentena, reanálise, controlado;"Tabela já existe no banco; edital 3.1"
+Estoque;Estoque: Cadastros (28);Item;C;1;"Material (cadastro único: núcleo, controles num só conjunto e extensões insumo, medicamento e embalagem; também substitui Produto e Insumos da Produção e Item de análise do CQ)";"Edital 3.1; banco aplicado em 04/12/2026 (migração 24); tela ainda não construída"
 Estoque;Estoque: Cadastros (28);Substância Controlada;P;1;Portaria 344: confirmar se o IVB trabalha com controlados;O Item tem a marca de controlado
 Estoque;Estoque: Cadastros (28);Conta Financeira;A;-;Contas (financeiro);
 Estoque;Estoque: Cadastros (28);Conversão Fornecedor;FU;1;Apresentação do material por fornecedor (dentro da qualificação);

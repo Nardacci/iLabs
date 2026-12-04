@@ -159,12 +159,14 @@ Já existe: entrada com bloqueio e segundo fator, perfis e permissões conferida
 
 ### Onda 1: Cadastros-mãe e avisos (8 telas)
 
+> **Atualização de 04/12/2026:** o **Material** deixou de ser "o Item do Estoque" e passou a ser o cadastro único de produto, item e material de **todos os módulos** (20 cadastros viram 3 telas: Material, Classificação do material e a lista de apoio de apresentação). Detalhe em [Cadastro único de material](cadastro-unico-de-material.md).
+
 | Tela nova | Substitui no legado | Observação |
 |---|---|---|
 | Pessoas jurídicas (com papéis) | Pessoa jurídica | Fornecedor, fabricante, transportadora, cliente. A tabela já existe no banco |
 | Almoxarifados e endereços (árvore) | Almoxarifado, Local de Armazenagem, Rua, Coluna, Andar, Endereço do Estoque, Local físico (7 telas) | Uma árvore em vez de sete listas. A sigla do local entra no número do lote |
-| Materiais | Item | Lote, validade, quarentena obrigatória para matéria-prima, reanálise visível, controlado. Tabela já existe |
-| Classificação do material | Grupo, Subgrupo, Classe, Classificação (4 telas) | Uma árvore |
+| **Material** (cadastro único) | Item (Estoque), Produto e três Insumos (Produção), Item de análise e Tipo de material (CQ) | **Atualizado em 04/12/2026:** um só cadastro, com abas e extensões (insumo, medicamento, embalagem); lote, validade, quarentena obrigatória para matéria-prima, reanálise visível, controlado. **Banco aplicado (migração 24); tela ainda não construída**; protótipo no estudo ("Ver na prática" do cadastro único de material) |
+| Classificação do material | Grupo, Subgrupo, Classe, Classificação (4 telas), mais Categoria de produto e Classificação de insumos da Produção (6 cadastros) | Uma árvore de até 4 níveis. Banco aplicado (migração 24) |
 | Condições de armazenagem | Condição de Armazenagem | Cadastro simples |
 | Conversão de unidades | Conversão de Unidade | Cadastro simples |
 | Configuração da Plataforma | Configuração, Parâmetros do Estoque | Parâmetros por empresa, hoje no código |

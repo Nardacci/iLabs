@@ -4,6 +4,8 @@
 
 *Como ler: **laranja** = o sistema confere (trava); **vermelho** = bloqueio; **verde** = resultado. Clique na imagem para ampliar.*
 
+> **Atualização de 04/12/2026: cadastro único de material.** Onde esta ficha diz *Item*, *Produto*, *Insumo* ou *Item de análise*, leia **Material**: um só cadastro, no Principal, com tipo e extensões (insumo farmacêutico, medicamento, embalagem). Lote, validade, quarentena, ANVISA e Polícia Federal são controles do material, definidos **uma vez** e lidos por todos os módulos. A coluna "Onde no sistema" continua citando os nomes do legado. O banco já está aplicado (migração 24); a tela ainda não existe. Veja [Cadastro único de material](cadastro-unico-de-material.md).
+
 *Coluna "Onde no sistema": o caminho no sistema atual (legado), no formato **Módulo › Menu › Tela**. Os nomes de menu seguem as telas do módulo Produção. Onde diz "tela nova", a tela não existe hoje e será criada.*
 
 > **Em uma frase:** é a **"receita" oficial do remédio**: o que entra (a fórmula), em que quantidade, em que salas e equipamentos, e a **ordem de produção** que manda fabricar uma quantidade, com o modelo do caderno onde tudo é anotado.

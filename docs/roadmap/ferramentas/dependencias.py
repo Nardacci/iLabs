@@ -107,7 +107,7 @@ for t in OPERACAO:
     for c in conceitos: c['tabelas'].discard(t)
 for c in conceitos: c['tabelas'] -= PRODUTO
 conceitos.append({'id': CONCEITO_PRODUTO, 'nome': 'Produto (complemento do material, vem da Produção)', 'destino': 'Principal (complemento do Item)',
-                  'noIlabs': 'Não existe', 'legado': '', 'tabelas': set(PRODUTO)})
+                  'noIlabs': 'Banco feito (extensão Medicamento e Insumo, migração 24, aplicada em 04/12/2026); sem tela', 'legado': '', 'tabelas': set(PRODUTO)})
 por_id[CONCEITO_PRODUTO] = conceitos[-1]
 dono = {}
 for c in conceitos:
