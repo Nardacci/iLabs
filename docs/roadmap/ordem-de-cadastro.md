@@ -6,6 +6,8 @@ Planilha: [`ordem-de-cadastro.csv`](ordem-de-cadastro.csv) (51 cadastros, com o 
 ## 1. A pergunta que este passo responde
 **Numa implantação, o que preciso ter cadastrado antes de cadastrar cada coisa?** Exemplo seu: o Item. Aqui está a resposta para os 51 cadastros globais (os 50 do passo 1 mais o **Produto**, que separei do Item porque tem exigências próprias).
 
+> **Atualização de 04/12/2026: decidido, desenhado e aplicado.** Item, Produto e Insumo viram **um só cadastro, o Material**, com extensões (insumo farmacêutico, medicamento, embalagem). O banco já está aplicado (migração 24, `ilab.materiais` e as extensões), sem tela. Nesta ordem, **Item e Produto passam a ser o mesmo cadastro**: o Produto deixa de ser um nível à parte e vira a extensão Medicamento do Material. Veja [Cadastro único de material](cadastro-unico-de-material.md).
+
 ## 2. Como foi calculado
 - Para cada cadastro, olhei os campos das tabelas do legado que apontam para outro cadastro (ligações declaradas no banco e campos `ID_...` que apontam para uma tabela do mesmo módulo).
 - Separei duas forças:
@@ -33,7 +35,7 @@ Feitos em parte: Endereço · Empresa · Anexo.
 |---|---|---|
 | Profissional | Ocupação, município (opcional) | feito |
 | Perfil e permissões | Estrutura organizacional (opcional) | feito |
-| **Pessoa jurídica** (fornecedor, fabricante, cliente…) | País, município, operadora (opcional) | tabela, sem tela |
+| **Pessoa jurídica** (fornecedor, fabricante, cliente…) | País, município, operadora (opcional) | banco feito (migração 24), sem tela |
 | **Almoxarifado, locais e endereços** (árvore) | **Condição e tipo de armazenagem (exigida)** | tabela, sem tela |
 | Local físico | **Conta contábil/gerencial (exigida)**, centro de custo (opcional) | não existe; a confirmar o que é |
 | **Ambiente** (sala/área) | Estrutura organizacional (opcional), grau de contaminação | não existe |
@@ -44,7 +46,7 @@ Feitos em parte: Endereço · Empresa · Anexo.
 | Cadastro | Precisa antes de | No iLabs |
 |---|---|---|
 | **Item / material** | **Unidade de medida (exigida)**; opcionais no legado: pessoa jurídica (dono/cliente), almoxarifado padrão, condição de armazenagem, classificação, substância controlada, NCM, conta | tabela, sem tela |
-| **Produto** (complemento do material) | **Forma física (exigida)**; opcionais: classe terapêutica, via, apresentação, conservação, destinação | não existe |
+| **Produto** (complemento do material) | **Forma física (exigida)**; opcionais: classe terapêutica, via, apresentação, conservação, destinação | **vira a extensão Medicamento do Material** (banco feito, migração 24; forma, via e classe como texto por ora), sem tela |
 | **Equipamento**, **Instrumento**, **Utensílio e utilidade** | Estrutura organizacional, **pessoa jurídica (fabricante e fornecedor)**, ambiente (todos opcionais no legado) | não existem |
 | **Ponto de água** | Ambiente (opcional), tipo de água | não existe |
 | Conta de usuário · Notificações | Perfil | feito · não existe |
@@ -65,7 +67,7 @@ O legado mostra que o **banco exige quase nada**: só o código, a descrição e
 |---|---|---|
 | **Qualificação de fornecedor** | Presa à nota fiscal; nunca bloqueava o recebimento | Liga **pessoa jurídica + material** (fase 2, depois do Item) |
 | **Local de armazenagem ↔ Item** | Círculo: o Item apontava para o Local e o Local para o Item, o grupo e o subgrupo | O Local não depende do Item. "O que pode ser guardado aqui" vira uma ligação opcional, feita depois |
-| **Produto ↔ Item** | Já ligados (`ID_ITEM_ESTOQUE`) | Mantém: o Produto é complemento do Item |
+| **Produto ↔ Item** | Já ligados (`ID_ITEM_ESTOQUE`) | **Passam a ser um só (Material)**: o Produto é a extensão Medicamento, e os Insumos da Produção são a extensão Insumo |
 | **Equipamento ↔ Ambiente** | Tabela de ligação | Mantém como ligação (equipamento pode existir antes do ambiente) |
 
 ## 6. Ligações do legado que **não** levamos como dependência

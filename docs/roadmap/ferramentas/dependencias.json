@@ -390,15 +390,15 @@
     19
    ],
    "origem": {
+    "19": [
+     "INSTRUMENTO_AMBIENTE.ID_AMBIENTE"
+    ],
     "12": [
      "INSTRUMENTO.ID_FABRICANTE",
      "INSTRUMENTO.ID_FORNECEDOR"
     ],
     "6": [
      "INSTRUMENTO.ID_ESTRUTURA_FUNCIONAL"
-    ],
-    "19": [
-     "INSTRUMENTO_AMBIENTE.ID_AMBIENTE"
     ]
    },
    "noCicloObrigatorio": [],
@@ -419,9 +419,6 @@
     19
    ],
    "origem": {
-    "19": [
-     "UTILIDADE_AMBIENTE.ID_AMBIENTE"
-    ],
     "12": [
      "UTENSILIO.ID_FABRICANTE",
      "UTENSILIO.ID_FORNECEDOR",
@@ -431,6 +428,9 @@
     "6": [
      "UTENSILIO.ID_ESTRUTURA_FUNCIONAL",
      "UTILIDADE.ID_ESTRUTURA_FUNCIONAL"
+    ],
+    "19": [
+     "UTILIDADE_AMBIENTE.ID_AMBIENTE"
     ]
    },
    "noCicloObrigatorio": [],
@@ -440,7 +440,7 @@
    "id": 24,
    "nome": "Item / material (matéria-prima, embalagem, produto acabado)",
    "destino": "Principal",
-   "noIlabs": "Tabela sem tela",
+   "noIlabs": "Banco feito (migração 24, aplicada em 04/12/2026); sem tela",
    "tabelas": 7,
    "nivel": 1,
    "nivelComOpcionais": 2,
@@ -499,7 +499,7 @@
    "id": 25,
    "nome": "Classificação do material (grupo, subgrupo, classe, classificação, tipo de item)",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Banco feito (migração 24, aplicada em 04/12/2026); sem tela",
    "tabelas": 5,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -527,7 +527,7 @@
    "id": 27,
    "nome": "Denominação Comum Brasileira (DCB) e tipo",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: DCB como texto na extensão Insumo (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 4,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -541,7 +541,7 @@
    "id": 28,
    "nome": "Substância controlada e Portaria 344",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: marca no material (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 5,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -555,7 +555,7 @@
    "id": 29,
    "nome": "Forma farmacêutica, forma física, via de administração, classe terapêutica",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: texto no medicamento (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 6,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -569,7 +569,7 @@
    "id": 30,
    "nome": "Apresentação, embalagem, acondicionamento, concentração",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: acondicionamento e apresentação na extensão Embalagem (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 8,
    "nivel": 1,
    "nivelComOpcionais": 1,
@@ -589,7 +589,7 @@
    "id": 31,
    "nome": "Conservação e cuidados de conservação",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: texto no medicamento (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 3,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -603,7 +603,7 @@
    "id": 32,
    "nome": "Destinação do produto e categoria do produto",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Parcial: destinação como texto no medicamento; categoria na classificação (migração 24, aplicada em 04/12/2026); sem lista de apoio",
    "tabelas": 3,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -630,6 +630,10 @@
     29
    ],
    "origem": {
+    "51": [
+     "FORMULA_PRODUTO.ID_PRODUTO",
+     "ITENS_REVESTIMENTO.ID_PRODUTO"
+    ],
     "24": [
      "ITENS_FORMULA.ID_INSUMO_PRINCIPAL",
      "ITENS_REVESTIMENTO.ID_INSUMO_PRINCIPAL"
@@ -640,10 +644,6 @@
     ],
     "29": [
      "ITENS_FORMULA.ID_TIPO_EXCIPIENTE"
-    ],
-    "51": [
-     "FORMULA_PRODUTO.ID_PRODUTO",
-     "ITENS_REVESTIMENTO.ID_PRODUTO"
     ]
    },
    "noCicloObrigatorio": [],
@@ -677,7 +677,7 @@
    "id": 35,
    "nome": "Registro do produto na ANVISA e situação",
    "destino": "Principal",
-   "noIlabs": "Não existe",
+   "noIlabs": "Banco feito no medicamento (migração 24, aplicada em 04/12/2026); sem tela",
    "tabelas": 7,
    "nivel": 0,
    "nivelComOpcionais": 0,
@@ -786,16 +786,16 @@
     26
    ],
    "origem": {
+    "26": [
+     "ITEM_REGRA_AMOSTRAGEM.ID_UNIDADE_MEDIDA",
+     "REGRA_ANALISE.ID_UNIDADE_MEDIDA"
+    ],
     "41": [
      "REGRA_AMOSTRAGEM.ID_TIPO_ANALISE",
      "REGRA_ANALISE.ID_TIPO_ANALISE",
      "REGRA_ANALISE.ID_TIPO_REGRA_ANALISE",
      "REGRA_ESTABILIDADE.ID_TIPO_ANALISE",
      "REGRA_ESTABILIDADE.ID_TIPO_ITEM_ANALISE"
-    ],
-    "26": [
-     "ITEM_REGRA_AMOSTRAGEM.ID_UNIDADE_MEDIDA",
-     "REGRA_ANALISE.ID_UNIDADE_MEDIDA"
     ]
    },
    "noCicloObrigatorio": [],
@@ -925,7 +925,7 @@
    "id": 51,
    "nome": "Produto (complemento do material, vem da Produção)",
    "destino": "Principal (complemento do Item)",
-   "noIlabs": "Não existe",
+   "noIlabs": "Banco feito (extensão Medicamento e Insumo, migração 24, aplicada em 04/12/2026); sem tela",
    "tabelas": 2,
    "nivel": 1,
    "nivelComOpcionais": 2,

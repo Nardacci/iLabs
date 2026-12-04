@@ -4,6 +4,8 @@
 
 *Como ler: **laranja** = o sistema confere (trava); **vermelho** = bloqueio; **verde** = resultado. Clique na imagem para ampliar.*
 
+> **Atualização de 04/12/2026: cadastro único de material.** Onde esta ficha diz *Item*, *Produto*, *Insumo* ou *Item de análise*, leia **Material**: um só cadastro, no Principal, com tipo e extensões (insumo farmacêutico, medicamento, embalagem). Lote, validade, quarentena, ANVISA e Polícia Federal são controles do material, definidos **uma vez** e lidos por todos os módulos. A coluna "Onde no sistema" continua citando os nomes do legado. O banco já está aplicado (migração 24); a tela ainda não existe. Veja [Cadastro único de material](cadastro-unico-de-material.md).
+
 *Coluna "Onde no sistema": o caminho no sistema atual (legado), no formato **Módulo › Menu › Tela**. Onde diz "tela nova", a tela não existe hoje e será criada.*
 
 > **Em uma frase:** cada embalagem do lote precisa trazer **quem é o produto e o lote** (registro, lote, data de fabricação, validade) e um **código quadrado que leva à bula digital**. Dar um **número de série único a cada caixinha** e **juntá-las em caixas** deixou de ser exigência da ANVISA e fica como **recurso opcional** do iLabs.
