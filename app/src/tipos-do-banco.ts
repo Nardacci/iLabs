@@ -234,6 +234,48 @@ export type Database = {
         }
         Relationships: []
       }
+      classificacoes_material: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          pai_id: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          pai_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          pai_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       convites: {
         Row: {
           id: string
@@ -997,6 +1039,26 @@ export type Database = {
           atualizado_por: string | null
           situacao: string
           ativo: boolean | null
+          classificacao_id: string | null
+          ncm: string | null
+          controla_validade: boolean
+          controla_destruicao: boolean
+          exige_teor: boolean
+          exige_umidade: boolean
+          exige_amostra_retencao: boolean
+          exige_amostra_referencia: boolean
+          exige_estudo_estabilidade: boolean
+          controle_anvisa: boolean
+          controle_policia_federal: boolean
+          controle_exercito: boolean
+          substancia_controlada: boolean
+          condicao_armazenagem: string | null
+          refrigerado: boolean
+          estoque_minimo: number | null
+          estoque_maximo: number | null
+          almoxarifado_padrao_id: string | null
+          exige_fornecedor_aprovado: boolean
+          exige_fabricante: boolean
         }
         Insert: {
           id?: string
@@ -1014,6 +1076,26 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          classificacao_id?: string | null
+          ncm?: string | null
+          controla_validade?: boolean
+          controla_destruicao?: boolean
+          exige_teor?: boolean
+          exige_umidade?: boolean
+          exige_amostra_retencao?: boolean
+          exige_amostra_referencia?: boolean
+          exige_estudo_estabilidade?: boolean
+          controle_anvisa?: boolean
+          controle_policia_federal?: boolean
+          controle_exercito?: boolean
+          substancia_controlada?: boolean
+          condicao_armazenagem?: string | null
+          refrigerado?: boolean
+          estoque_minimo?: number | null
+          estoque_maximo?: number | null
+          almoxarifado_padrao_id?: string | null
+          exige_fornecedor_aprovado?: boolean
+          exige_fabricante?: boolean
         }
         Update: {
           id?: string
@@ -1031,6 +1113,227 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          classificacao_id?: string | null
+          ncm?: string | null
+          controla_validade?: boolean
+          controla_destruicao?: boolean
+          exige_teor?: boolean
+          exige_umidade?: boolean
+          exige_amostra_retencao?: boolean
+          exige_amostra_referencia?: boolean
+          exige_estudo_estabilidade?: boolean
+          controle_anvisa?: boolean
+          controle_policia_federal?: boolean
+          controle_exercito?: boolean
+          substancia_controlada?: boolean
+          condicao_armazenagem?: string | null
+          refrigerado?: boolean
+          estoque_minimo?: number | null
+          estoque_maximo?: number | null
+          almoxarifado_padrao_id?: string | null
+          exige_fornecedor_aprovado?: boolean
+          exige_fabricante?: boolean
+        }
+        Relationships: []
+      }
+      materiais_embalagem: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          acondicionamento: string | null
+          apresentacao: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          acondicionamento?: string | null
+          apresentacao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          acondicionamento?: string | null
+          apresentacao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      materiais_fornecedores: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          pessoa_juridica_id: string
+          papel: string
+          codigo_no_fornecedor: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          pessoa_juridica_id: string
+          papel: string
+          codigo_no_fornecedor?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          pessoa_juridica_id?: string
+          papel?: string
+          codigo_no_fornecedor?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      materiais_insumo: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          dcb: string | null
+          importado: boolean
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          dcb?: string | null
+          importado?: boolean
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          dcb?: string | null
+          importado?: boolean
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      materiais_medicamento: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          notificacao_simplificada: boolean
+          registro_anvisa: string | null
+          registro_validade: string | null
+          validade_produto_meses: number | null
+          classe_terapeutica: string | null
+          forma_farmaceutica: string | null
+          via_administracao: string | null
+          restricao_uso: string | null
+          destinacao: string | null
+          conservacao: string | null
+          composicao: string | null
+          gtin: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          notificacao_simplificada?: boolean
+          registro_anvisa?: string | null
+          registro_validade?: string | null
+          validade_produto_meses?: number | null
+          classe_terapeutica?: string | null
+          forma_farmaceutica?: string | null
+          via_administracao?: string | null
+          restricao_uso?: string | null
+          destinacao?: string | null
+          conservacao?: string | null
+          composicao?: string | null
+          gtin?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          notificacao_simplificada?: boolean
+          registro_anvisa?: string | null
+          registro_validade?: string | null
+          validade_produto_meses?: number | null
+          classe_terapeutica?: string | null
+          forma_farmaceutica?: string | null
+          via_administracao?: string | null
+          restricao_uso?: string | null
+          destinacao?: string | null
+          conservacao?: string | null
+          composicao?: string | null
+          gtin?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
         }
         Relationships: []
       }
@@ -1763,6 +2066,7 @@ export type Database = {
       registrar_atividade: { Args: never; Returns: undefined }
       registrar_impressao: { Args: { p_tabela: string; p_filtros: Json; p_linhas: number }; Returns: undefined }
       registrar_troca_de_senha: { Args: { p_usuario_id: string; p_ip?: string; p_navegador?: string }; Returns: undefined }
+      registros_a_vencer: { Args: { p_dias?: number }; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
       salvar_profissional: { Args: { p_id: string; p_dados: Json; p_ocupacoes: string[]; p_funcoes: string[]; p_principal: string; p_motivo: string }; Returns: string }
       trocar_perfil_usuario: { Args: { p_usuario_id: string; p_perfil_ids: string[]; p_motivo: string }; Returns: undefined }
       usos_cadastro: { Args: { p_tabela: string; p_id: string }; Returns: number }

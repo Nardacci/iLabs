@@ -1,6 +1,6 @@
 # Um só cadastro de material (proposta para enxugar as telas)
 
-**Rascunho de 04/12/2026, para validação do responsável.** Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
+**Rascunho de 04/12/2026, para validação do responsável.** O modelo no banco já está desenhado e testado (migração 24, não aplicada): ver a seção 8. Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
 
 **O que este documento faz:** mostra onde o legado guarda produto, item e material (com os campos contados nas tabelas), o que se repete, propõe **um cadastro único** com extensões e diz quais telas deixam de existir. Continua o estudo [`cadastros-repetidos.md`](cadastros-repetidos.md), que já concluía "Item no Principal, Produto como complemento", e o detalha.
 
@@ -119,6 +119,8 @@ Falha do legado vira requisito corrigido, com o achado de origem:
 
 ## 7. Decisões (com a proposta padrão, para você corrigir onde discordar)
 
+*Em 04/12/2026 o responsável respondeu "pode seguir": as decisões 3 a 10 foram seguidas **como padrão** para desenhar o banco. Qualquer uma pode ser corrigida; a migração ainda não foi aplicada.*
+
 | # | Decisão | Proposta padrão |
 |---|---|---|
 | 1 | Um só cadastro de material, com tipo e extensões | **Confirmado pelo responsável em 04/12/2026** |
@@ -132,10 +134,30 @@ Falha do legado vira requisito corrigido, com o achado de origem:
 | 9 | Kits | **Fora**: já removido do iLabs (decisão anterior) |
 | 10 | GTIN | No medicamento; a confirmar com a Rastreabilidade onde nasce hoje |
 
-## 8. Próximos passos
+## 8. O que o banco impõe (migração 24)
 
-1. Você valida este documento (principalmente as decisões 3 a 8).
-2. Eu desenho o modelo de dados do Material no banco (migração nova, com RLS por empresa e histórico) e o confronto com `banco/` antes de qualquer migração.
-3. Protótipo clicável da tela **Material** (abas e extensões), para você ver na prática, como fizemos com as práticas.
-4. Atualizo o roteiro de telas e as fichas dos fluxos que citam Item, Produto e Insumo (recebimento, regras de análise, produto, fórmula e ordem).
+Arquivo `banco/migracoes/20261204090000_material_cadastro_unico.sql` (**não aplicada**: só com autorização do responsável) e `banco/testes/testes_material_cadastro_unico.mjs` (91 testes; total do banco: 1112, nenhum dos 1021 anteriores quebrou). Modelo em `banco/modelo-de-dados.md`.
+
+| Decisão deste documento | Como ficou no banco |
+|---|---|
+| Material único, tipo e extensões | `materiais` ampliada; `materiais_insumo`, `materiais_medicamento` e `materiais_embalagem` (um para um); o tipo define qual extensão vale |
+| Classificação em árvore | `classificacoes_material`, até 4 níveis, sem ciclo |
+| Insumos diversos como "material de apoio" | Novo tipo `material_apoio` |
+| Item de análise do CQ some | Não há tabela equivalente: o CQ vai apontar para `materiais` |
+| Registro ANVISA uma vez, com alerta | No medicamento; registro vencido é recusado; `ilab.registros_a_vencer(dias)`; produto com notificação simplificada não precisa de registro |
+| GTIN no medicamento | Com dígito verificador (GS1); aceita GTIN-8, 12, 13 e 14 |
+| Um controle, um lugar | Um só conjunto de controles em `materiais` |
+| Tipo e controles não mudam depois do uso | Recusado quando outro registro já aponta para o material (hoje só os vínculos de fornecedor e extensão apontam, e esses não contam) |
+| Fornecedor aprovado por material | `materiais_fornecedores` (pessoa jurídica com o papel de fornecedor ou fabricante) |
+| Código e descrição únicos | Entre os não excluídos; código com letras, ponto, hífen e sublinhado |
+| Custo e dados fiscais depois | Fora desta migração (Estoque e Comercial) |
+
+**O que ficou de fora de propósito:** peso e medidas, empilhamento e nível de segurança (dependem do Estoque); substância controlada e DCB como listas de apoio (por ora, a DCB é texto e a substância controlada é uma marca); classe terapêutica, forma e via como texto; lote (ainda não existe no banco do iLabs); a regra "um material usado por lote" só passa a valer de verdade quando o lote existir.
+
+## 9. Próximos passos
+
+1. Você corrige as decisões 3 a 10 onde discordar (a migração ainda não foi aplicada).
+2. Autorizar a aplicação da migração 24 no Supabase (só depois, com os testes verdes).
+3. Protótipo clicável da tela **Material** (abas e extensões), para você ver na prática.
+4. Atualizar o roteiro de telas e as fichas dos fluxos que citam Item, Produto e Insumo (recebimento, regras de análise, produto, fórmula e ordem).
 5. Só depois, a ordem de construção dentro do passo 2 do estudo.

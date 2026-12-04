@@ -105,3 +105,33 @@ O Administrador criado com a empresa tem tudo **menos** assinar aprovações (re
 
 Regras: escrita só pelas funções `ilab.kb_criar_documento`, `ilab.kb_nova_versao`, `ilab.alterar_cadastro` e `ilab.mudar_situacao`; documento da ANVISA exige a data da consulta; confidencial só para a função `kb.documentos_confidenciais`; o arquivo fica no bucket privado `kb-documentos`, no caminho `empresa/documento/versão.extensão`. `ilab.kb_arquivo_ja_existe(checksum)` avisa de arquivo repetido.
 
+## Migração 24: cadastro único de material
+
+Arquivo `migracoes/20261204090000_material_cadastro_unico.sql`. **Ainda não aplicada no Supabase** (só testada, 91 testes em `testes/testes_material_cadastro_unico.mjs`; total do banco: 1112). Desenho e decisões em `../docs/roadmap/cadastro-unico-de-material.md`.
+
+Um só cadastro de material no lugar dos 20 cadastros de produto, item e material do legado (Estoque, Produção, CQ e GQ). `materiais` ganha o núcleo completo; o que só alguns tipos têm vai para extensões de um para um.
+
+```mermaid
+erDiagram
+  empresas ||--o{ classificacoes_material : tem
+  classificacoes_material ||--o{ classificacoes_material : "contém (até 4 níveis)"
+  classificacoes_material ||--o{ materiais : classifica
+  almoxarifados ||--o{ materiais : "almoxarifado padrão"
+  materiais ||--o| materiais_insumo : "insumo farmacêutico"
+  materiais ||--o| materiais_medicamento : "medicamento"
+  materiais ||--o| materiais_embalagem : "embalagem"
+  materiais ||--o{ materiais_fornecedores : "fornecedor ou fabricante"
+  pessoas_juridicas ||--o{ materiais_fornecedores : "é"
+```
+
+| Tabela | Para que serve | Falha do legado que resolve |
+|---|---|---|
+| `materiais` (ampliada) | Núcleo: tipo (agora com "material de apoio"), classificação, NCM, **um só conjunto** de controles de qualidade (lote, validade, destruição, teor, umidade, retenção, referência, estabilidade) e regulatórios (ANVISA, Polícia Federal, Exército, substância controlada), armazenagem, estoque mínimo e máximo, fornecedor aprovado | Os mesmos controles configurados em três lugares (Item, Insumos diversos e Insumos de produção), que podiam se contradizer (CT-PRO-054); estoque mínimo maior que o máximo aceito |
+| `classificacoes_material` | Uma árvore (até 4 níveis) | Grupo, subgrupo, classe, classificação do item, categoria de produto e classificação de insumos |
+| `materiais_insumo` | DCB e importado, só para insumo ativo e excipiente | Insumo principal, diversos e de produção (três cadastros) |
+| `materiais_medicamento` | Registro na ANVISA e validade (ou notificação simplificada), forma, via, classe terapêutica, composição, conservação, GTIN com dígito verificador | Registro vencido aceito (CT-PRO-041 a 045); registro em três lugares (Produto, histórico da GQ e pedido de IUM) |
+| `materiais_embalagem` | Acondicionamento e apresentação, só para embalagens | Embalagem/apresentação e acondicionamento duplicados entre Estoque e Produção |
+| `materiais_fornecedores` | Pessoa jurídica (fornecedor ou fabricante) por material, com o código dele no fornecedor | Qualificação presa à nota fiscal; a da GQ passa a ligar a este vínculo |
+
+Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
+
