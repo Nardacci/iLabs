@@ -1,0 +1,17 @@
+flowchart LR
+  classDef mat fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef ext fill:#ffffff,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef uso fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef apoio fill:#eef2ff,stroke:#3b4ba8,color:#17191c
+  A[Apoio no Principal<br/>Classificação em árvore, Unidade,<br/>DCB, Substância controlada, NCM]:::apoio
+  M[MATERIAL<br/>um cadastro, no Principal<br/>núcleo, controles de qualidade,<br/>controles regulatórios, armazenagem]:::mat
+  A --> M
+  M -- extensão --> X1[Insumo farmacêutico: DCB, classe, ativa ou excipiente]:::ext
+  M -- extensão --> X2[Medicamento: registro ANVISA, forma, via, IUM e GTIN]:::ext
+  M -- extensão --> X3[Embalagem: acondicionamento e apresentação]:::ext
+  M -- usa --> U1[Estoque: lote, saldo, endereço]:::uso
+  M -- usa --> U2[CQ: regras de amostragem e análise]:::uso
+  M -- usa --> U3[Produção: fórmula, ordem, insumos]:::uso
+  M -- usa --> U4[Comercial: preço, requisição, convênio]:::uso
+  M -- usa --> U5[GQ: registro, histórico ANVISA, mudança]:::uso
+  M -- usa --> U6[Rastreabilidade: o IUM lê o medicamento]:::uso

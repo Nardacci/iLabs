@@ -159,6 +159,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'cadastros-repetidos.md',
   },
   {
+    id: 'material',
+    codigo: '',
+    titulo: 'Cadastro único de material',
+    modulo: 'Cadastros',
+    tipo: 'Estudo',
+    arquivo: 'cadastro-unico-de-material.md',
+  },
+  {
     id: 'ordem',
     codigo: '',
     titulo: 'Ordem de cadastro',
