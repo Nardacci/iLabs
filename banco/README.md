@@ -16,7 +16,7 @@ Primeira migração do banco do iLabPharma: **empresas, acesso, cadastros base e
 | `migracoes/20261106090000_criar_minha_empresa.sql` | **Migração 4 (não aplicada):** a pessoa logada cria a própria empresa (`ilab.criar_minha_empresa`), com CNPJ validado, responsável técnico e perfis, de forma atômica |
 | `migracoes/20261106100000_inativar_cadastro_com_motivo.sql` | **Migração 5 (não aplicada):** inativar e reativar cadastros com motivo obrigatório (`ilab.mudar_situacao_cadastro`) |
 | `testes/testes_criar_empresa.mjs`, `testes/testes_inativar_cadastro.mjs` | Os 34 testes das migrações 4 e 5 (total do banco: **249 testes**) |
-| `migracoes/20261204090000_material_cadastro_unico.sql` | **Migração 24 (não aplicada):** cadastro único de material (núcleo completo, classificação em árvore, extensões de insumo, medicamento e embalagem, fornecedores do material, alerta de vencimento do registro na ANVISA). 91 testes em `testes/testes_material_cadastro_unico.mjs` |
+| `migracoes/20261204090000_material_cadastro_unico.sql` | **Migração 24 (aplicada em 04/12/2026, ver `execucao/2026-12-04-migracao-24/`):** cadastro único de material (núcleo completo, classificação em árvore, extensões de insumo, medicamento e embalagem, fornecedores do material, alerta de vencimento do registro na ANVISA). 91 testes em `testes/testes_material_cadastro_unico.mjs` |
 | `execucao/` | Registro de cada aplicação e de cada rodada de testes (sem credenciais) |
 
 ## Decisões

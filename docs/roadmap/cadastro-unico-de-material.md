@@ -1,6 +1,6 @@
 # Um só cadastro de material (proposta para enxugar as telas)
 
-**Rascunho de 04/12/2026, para validação do responsável.** O modelo no banco já está desenhado e testado (migração 24, não aplicada): ver a seção 8. **Para ver a tela na prática, use o botão "Ver na prática" desta página** (7 passos, com as abas do Material e o que o banco recusa). Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
+**Rascunho de 04/12/2026, para validação do responsável.** O modelo no banco está desenhado, testado e **aplicado no Supabase em 04/12/2026** (migração 24): ver a seção 8. **Para ver a tela na prática, use o botão "Ver na prática" desta página** (7 passos, com as abas do Material e o que o banco recusa). Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
 
 **O que este documento faz:** mostra onde o legado guarda produto, item e material (com os campos contados nas tabelas), o que se repete, propõe **um cadastro único** com extensões e diz quais telas deixam de existir. Continua o estudo [`cadastros-repetidos.md`](cadastros-repetidos.md), que já concluía "Item no Principal, Produto como complemento", e o detalha.
 
@@ -119,7 +119,7 @@ Falha do legado vira requisito corrigido, com o achado de origem:
 
 ## 7. Decisões (com a proposta padrão, para você corrigir onde discordar)
 
-*Em 04/12/2026 o responsável respondeu "pode seguir": as decisões 3 a 10 foram seguidas **como padrão** para desenhar o banco. Qualquer uma pode ser corrigida; a migração ainda não foi aplicada.*
+*Em 04/12/2026 o responsável respondeu "pode seguir": as decisões 3 a 10 foram seguidas **como padrão** para desenhar o banco. Qualquer uma pode ser corrigida; a migração foi aplicada em 04/12/2026, então um ajuste vira uma migração nova.*
 
 | # | Decisão | Proposta padrão |
 |---|---|---|
@@ -136,7 +136,7 @@ Falha do legado vira requisito corrigido, com o achado de origem:
 
 ## 8. O que o banco impõe (migração 24)
 
-Arquivo `banco/migracoes/20261204090000_material_cadastro_unico.sql` (**não aplicada**: só com autorização do responsável) e `banco/testes/testes_material_cadastro_unico.mjs` (91 testes; total do banco: 1112, nenhum dos 1021 anteriores quebrou). Modelo em `banco/modelo-de-dados.md`.
+Arquivo `banco/migracoes/20261204090000_material_cadastro_unico.sql` (**aplicada no Supabase em 04/12/2026**, com autorização do responsável; ver `banco/execucao/2026-12-04-migracao-24/resultado.md`) e `banco/testes/testes_material_cadastro_unico.mjs` (91 testes; total do banco: 1112, nenhum dos 1021 anteriores quebrou). Modelo em `banco/modelo-de-dados.md`.
 
 | Decisão deste documento | Como ficou no banco |
 |---|---|
@@ -156,8 +156,8 @@ Arquivo `banco/migracoes/20261204090000_material_cadastro_unico.sql` (**não apl
 
 ## 9. Próximos passos
 
-1. Você corrige as decisões 3 a 10 onde discordar (a migração ainda não foi aplicada).
-2. Autorizar a aplicação da migração 24 no Supabase (só depois, com os testes verdes).
+1. Você corrige as decisões 3 a 10 onde discordar (a migração já foi aplicada: um ajuste vira uma migração nova).
+2. ~~Autorizar a aplicação da migração 24 no Supabase~~ **Feito (04/12/2026):** autorizada e aplicada, conferida no banco real.
 3. ~~Protótipo clicável da tela Material~~ **Feito (04/12/2026):** botão "Ver na prática" desta página, com 7 passos (classificação, núcleo e controles em abas, insumo, fornecedor, medicamento em abas, alerta de vencimento e o que muda depois do uso). Dados inventados; nada é gravado.
 4. Atualizar o roteiro de telas e as fichas dos fluxos que citam Item, Produto e Insumo (recebimento, regras de análise, produto, fórmula e ordem).
 5. Só depois, a ordem de construção dentro do passo 2 do estudo.

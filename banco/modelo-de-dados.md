@@ -107,7 +107,7 @@ Regras: escrita só pelas funções `ilab.kb_criar_documento`, `ilab.kb_nova_ver
 
 ## Migração 24: cadastro único de material
 
-Arquivo `migracoes/20261204090000_material_cadastro_unico.sql`. **Ainda não aplicada no Supabase** (só testada, 91 testes em `testes/testes_material_cadastro_unico.mjs`; total do banco: 1112). Desenho e decisões em `../docs/roadmap/cadastro-unico-de-material.md`.
+Arquivo `migracoes/20261204090000_material_cadastro_unico.sql`. **Aplicada no Supabase em 04/12/2026** (ver `execucao/2026-12-04-migracao-24/resultado.md`); 91 testes em `testes/testes_material_cadastro_unico.mjs`, total do banco: 1112. Desenho e decisões em `../docs/roadmap/cadastro-unico-de-material.md`.
 
 Um só cadastro de material no lugar dos 20 cadastros de produto, item e material do legado (Estoque, Produção, CQ e GQ). `materiais` ganha o núcleo completo; o que só alguns tipos têm vai para extensões de um para um.
 

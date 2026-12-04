@@ -3493,7 +3493,7 @@ export const PRATICAS: readonly PraticaFicha[] = [
     titulo: 'Cadastrar um material, do insumo ao medicamento (um só cadastro)',
     rotuloSituacao: 'Situação do cadastro',
     resumo:
-      'Acompanhe o cadastro único de material (dados inventados): a classificação, um insumo ativo com os seus controles, o fornecedor, um medicamento com registro na ANVISA, o alerta de vencimento e o que muda depois do primeiro uso. É o que hoje se espalha por vinte cadastros em quatro módulos. As regras já estão no banco (migração 24, ainda não aplicada); esta tela só mostra.',
+      'Acompanhe o cadastro único de material (dados inventados): a classificação, um insumo ativo com os seus controles, o fornecedor, um medicamento com registro na ANVISA, o alerta de vencimento e o que muda depois do primeiro uso. É o que hoje se espalha por vinte cadastros em quatro módulos. As regras já estão no banco (migração 24, aplicada em 04/12/2026); esta tela só mostra.',
     passos: [
       {
         titulo: 'Classificar o material',
