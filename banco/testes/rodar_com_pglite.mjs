@@ -181,5 +181,8 @@ await mExp.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
 const m23 = await import('./testes_kb_ia_perguntar.mjs');
 await m23.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
 
+const m24 = await import('./testes_material_cadastro_unico.mjs');
+await m24.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
+
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);
