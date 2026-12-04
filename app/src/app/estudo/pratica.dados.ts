@@ -9,6 +9,12 @@ export interface Campo {
   exigido?: boolean;
 }
 
+/** Uma aba da tela (por exemplo, "Controles de qualidade" do Material). */
+export interface AbaPratica {
+  nome: string;
+  campos: readonly Campo[];
+}
+
 export interface PassoPratica {
   titulo: string;
   /** Caminho da tela, no formato Módulo › Menu › Tela. */
@@ -17,6 +23,8 @@ export interface PassoPratica {
   /** Situação do lote depois deste passo. */
   situacao: string;
   campos: readonly Campo[];
+  /** Quando a tela tem abas, cada uma com os seus campos (a primeira repete os de `campos`). */
+  abas?: readonly AbaPratica[];
   /** O que o banco garante neste passo (da ficha). */
   garantia: string;
   /** Base na norma (RDC 658/2022 etc.) só quando o artigo foi identificado; senão, fica o aviso padrão da tela. */
@@ -3475,6 +3483,242 @@ export const PRATICAS: readonly PraticaFicha[] = [
         tentativa: {
           acao: 'Apagar uma linha do histórico de alterações',
           resposta: 'Recusado: "O histórico não pode ser apagado nem alterado."',
+        },
+      },
+    ],
+  },
+  {
+    id: 'material',
+    ficha: 'material',
+    titulo: 'Cadastrar um material, do insumo ao medicamento (um só cadastro)',
+    rotuloSituacao: 'Situação do cadastro',
+    resumo:
+      'Acompanhe o cadastro único de material (dados inventados): a classificação, um insumo ativo com os seus controles, o fornecedor, um medicamento com registro na ANVISA, o alerta de vencimento e o que muda depois do primeiro uso. É o que hoje se espalha por vinte cadastros em quatro módulos. As regras já estão no banco (migração 24, ainda não aplicada); esta tela só mostra.',
+    passos: [
+      {
+        titulo: 'Classificar o material',
+        tela: 'Principal › Cadastros › Classificação do material',
+        quem: 'Estoque e Qualidade',
+        situacao: 'Classificação criada',
+        campos: [
+          { rotulo: 'Código', valor: 'MP.ATIVO.ANTI.B', exigido: true },
+          { rotulo: 'Nome', valor: 'Betalactâmicos', exigido: true },
+          { rotulo: 'Fica dentro de', valor: 'Matéria-prima › Insumos ativos › Antibióticos' },
+          { rotulo: 'Nível', valor: '4 de 4 (o máximo)' },
+        ],
+        garantia:
+          'Uma só árvore no lugar de grupo, subgrupo, classe, classificação, categoria de produto e classificação de insumos. No máximo 4 níveis, sem ciclo, e o mesmo nome não se repete no mesmo lugar.',
+        integra:
+          'Estoque, Controle da Qualidade e Produção (todos usam a mesma classificação do material)',
+        tentativa: {
+          acao: 'Criar um quinto nível dentro de "Betalactâmicos"',
+          resposta: 'Recusado: "A classificação do material tem no máximo 4 níveis."',
+        },
+      },
+      {
+        titulo: 'Cadastrar o material (núcleo e controles)',
+        tela: 'Principal › Cadastros › Material',
+        quem: 'Estoque e Qualidade',
+        situacao: 'Material ativo',
+        campos: [
+          { rotulo: 'Código', valor: 'MAT-0001', exigido: true },
+          { rotulo: 'Descrição', valor: 'Amoxicilina tri-hidratada (fictícia)', exigido: true },
+          { rotulo: 'Tipo', valor: 'Insumo ativo', exigido: true },
+          { rotulo: 'Unidade', valor: 'kg', exigido: true },
+          { rotulo: 'Classificação', valor: 'Betalactâmicos' },
+          { rotulo: 'NCM', valor: '30049099 (8 dígitos)' },
+        ],
+        abas: [
+          {
+            nome: 'Geral',
+            campos: [
+              { rotulo: 'Código', valor: 'MAT-0001', exigido: true },
+              { rotulo: 'Descrição', valor: 'Amoxicilina tri-hidratada (fictícia)', exigido: true },
+              { rotulo: 'Tipo', valor: 'Insumo ativo', exigido: true },
+              { rotulo: 'Unidade', valor: 'kg', exigido: true },
+              { rotulo: 'Classificação', valor: 'Betalactâmicos' },
+              { rotulo: 'NCM', valor: '30049099 (8 dígitos)' },
+            ],
+          },
+          {
+            nome: 'Controles de qualidade',
+            campos: [
+              { rotulo: 'Controla lote', valor: 'Sim' },
+              { rotulo: 'Controla validade', valor: 'Sim' },
+              { rotulo: 'Exige análise (quarentena até a liberação)', valor: 'Sim' },
+              { rotulo: 'Guarda amostra de retenção e de referência', valor: 'Sim' },
+              { rotulo: 'Estudo de estabilidade', valor: 'Não' },
+              { rotulo: 'Prazo de reteste', valor: '365 dias' },
+            ],
+          },
+          {
+            nome: 'Regulatório',
+            campos: [
+              { rotulo: 'Controle ANVISA', valor: 'Sim' },
+              { rotulo: 'Controle da Polícia Federal', valor: 'Sim' },
+              { rotulo: 'Controle do Exército', valor: 'Não' },
+              { rotulo: 'Substância controlada', valor: 'Sim' },
+            ],
+          },
+          {
+            nome: 'Armazenagem',
+            campos: [
+              { rotulo: 'Condição de armazenagem', valor: 'Entre 2 e 8 °C' },
+              { rotulo: 'Refrigerado', valor: 'Sim' },
+              { rotulo: 'Estoque mínimo e máximo', valor: '10 kg e 100 kg' },
+              { rotulo: 'Exige fornecedor aprovado', valor: 'Sim' },
+            ],
+          },
+        ],
+        garantia:
+          'Um só conjunto de controles, lido por Estoque, Controle da Qualidade e Produção (no legado o mesmo controle era configurado em três cadastros e podia se contradizer). Código e descrição únicos; o estoque mínimo não passa do máximo; a alteração só vale pela função, com motivo, e entra na auditoria.',
+        base: 'Amostras de retenção e referência: IN 139/2022, art. 10 (guarda por pelo menos um ano após a validade do produto acabado; lido pelas perguntas e respostas da ANVISA, não pelo texto integral). Os demais controles são proposta do iLabs.',
+        integra:
+          'Estoque (lote e saldo), Controle da Qualidade (regras de amostragem e análise) e Produção (fórmula)',
+        tentativa: {
+          acao: 'Salvar estoque mínimo 100 e máximo 10',
+          resposta:
+            'Recusado: o estoque mínimo não pode ser maior que o máximo. (No sistema antigo, isto salvava.)',
+        },
+      },
+      {
+        titulo: 'Dados do insumo farmacêutico',
+        tela: 'Principal › Cadastros › Material › aba Insumo',
+        quem: 'Estoque e Qualidade',
+        situacao: 'Material ativo',
+        campos: [
+          { rotulo: 'DCB (nome oficial da substância)', valor: 'Amoxicilina', exigido: true },
+          { rotulo: 'Importado', valor: 'Não' },
+        ],
+        garantia:
+          'O insumo ativo exige a DCB. Só insumo ativo e excipiente têm esta aba; um produto acabado não tem. Um material tem no máximo uma extensão de insumo.',
+        integra: 'Produção (fórmula) e Controle da Qualidade (regras de análise)',
+        tentativa: {
+          acao: 'Salvar o insumo ativo sem a DCB',
+          resposta: 'Recusado: "O insumo ativo precisa da DCB (nome oficial da substância)."',
+        },
+      },
+      {
+        titulo: 'Ligar o fornecedor e o fabricante',
+        tela: 'Principal › Cadastros › Material › aba Fornecedores',
+        quem: 'Estoque e Garantia da Qualidade',
+        situacao: 'Material ativo',
+        campos: [
+          {
+            rotulo: 'Pessoa jurídica',
+            valor: 'Fornecedora Exemplo Ltda. (CNPJ fictício)',
+            exigido: true,
+          },
+          { rotulo: 'Papel', valor: 'Fornecedor', exigido: true },
+          { rotulo: 'Código do material no fornecedor', valor: 'AMX-500' },
+          { rotulo: 'Também como', valor: 'Fabricante (outro vínculo, mesmo cadastro)' },
+        ],
+        garantia:
+          'Só vira fornecedor ou fabricante quem está cadastrado com esse papel na pessoa jurídica. O mesmo vínculo não se repete. A qualificação feita pela Garantia da Qualidade liga a este vínculo (e não à nota fiscal, como no legado).',
+        integra:
+          'Garantia da Qualidade (qualificação do fornecedor) e Estoque (recebimento só de fornecedor aprovado)',
+        tentativa: {
+          acao: 'Ligar uma pessoa jurídica cadastrada só como cliente',
+          resposta: 'Recusado: "A pessoa jurídica não está cadastrada como fornecedor."',
+        },
+      },
+      {
+        titulo: 'Cadastrar o medicamento (produto acabado)',
+        tela: 'Principal › Cadastros › Material › aba Medicamento',
+        quem: 'Assuntos regulatórios e Qualidade',
+        situacao: 'Material ativo',
+        campos: [
+          {
+            rotulo: 'Descrição',
+            valor: 'Comprimido de amoxicilina 500 mg (fictício)',
+            exigido: true,
+          },
+          { rotulo: 'Tipo', valor: 'Produto acabado', exigido: true },
+          { rotulo: 'Unidade', valor: 'cx', exigido: true },
+          { rotulo: 'Classificação', valor: 'Medicamentos › Antibacterianos' },
+        ],
+        abas: [
+          {
+            nome: 'Geral',
+            campos: [
+              {
+                rotulo: 'Descrição',
+                valor: 'Comprimido de amoxicilina 500 mg (fictício)',
+                exigido: true,
+              },
+              { rotulo: 'Tipo', valor: 'Produto acabado', exigido: true },
+              { rotulo: 'Unidade', valor: 'cx', exigido: true },
+              { rotulo: 'Classificação', valor: 'Medicamentos › Antibacterianos' },
+            ],
+          },
+          {
+            nome: 'Medicamento',
+            campos: [
+              {
+                rotulo: 'Registro na ANVISA',
+                valor: '1.0000.0001-1 (fictício)',
+                exigido: true,
+              },
+              { rotulo: 'Validade do registro', valor: 'daqui a 14 meses', exigido: true },
+              { rotulo: 'Notificação simplificada', valor: 'Não' },
+              { rotulo: 'Forma farmacêutica', valor: 'Comprimido revestido' },
+              { rotulo: 'Via de administração', valor: 'Oral' },
+              { rotulo: 'Classe terapêutica', valor: 'Antibacteriano' },
+              { rotulo: 'GTIN', valor: '4006381333931 (exemplo, com dígito verificador)' },
+            ],
+          },
+        ],
+        garantia:
+          'Registro e validade, ou notificação simplificada (o produto notificado não tem número de registro). Registro vencido não é aceito. O GTIN precisa ter 8, 12, 13 ou 14 dígitos e o dígito verificador correto. O registro mora uma só vez aqui (no legado ficava no Produto, no histórico da GQ e copiado no pedido de IUM).',
+        integra:
+          'Rastreabilidade (o IUM lê o medicamento), Garantia da Qualidade (registro e histórico) e Comercial (preço e cotação)',
+        tentativa: {
+          acao: 'Salvar o registro com a validade já vencida',
+          resposta:
+            'Recusado: "O registro na ANVISA está vencido. Informe o registro renovado." (No sistema antigo, isto salvava.)',
+        },
+      },
+      {
+        titulo: 'Alerta de vencimento do registro',
+        tela: 'Principal › Cadastros › Material › Registros a vencer',
+        quem: 'Assuntos regulatórios',
+        situacao: 'Registro a vencer',
+        campos: [
+          { rotulo: 'Prazo do alerta', valor: '90 dias' },
+          { rotulo: 'Vence em 0 dia', valor: 'Solução oral 100 mg/mL (fictícia)' },
+          { rotulo: 'Vence em 30 dias', valor: 'Cápsula de exemplo (fictícia)' },
+          {
+            rotulo: 'Não aparece',
+            valor: 'Produto com notificação simplificada (não tem registro)',
+          },
+        ],
+        garantia:
+          'O alerta lista os registros que vencem dentro do prazo, do mais próximo ao mais distante, só da empresa de quem consulta. Evita descobrir o vencimento depois de vencido.',
+        integra: 'Garantia da Qualidade (assuntos regulatórios) e Produção (liberação de lote)',
+        tentativa: {
+          acao: 'Consultar o alerta pedindo os registros de outra empresa',
+          resposta:
+            'A lista vem vazia: cada empresa só enxerga os próprios dados, mesmo chamando a função direto.',
+        },
+      },
+      {
+        titulo: 'Depois do primeiro uso',
+        tela: 'Estoque › Recebimento de Material (lote)',
+        quem: 'Estoque',
+        situacao: 'Material em uso',
+        campos: [
+          { rotulo: 'Material', valor: 'Amoxicilina tri-hidratada (fictícia)' },
+          { rotulo: 'Lote', valor: 'LOTE-001 (fictício)', exigido: true },
+          { rotulo: 'Validade do lote', valor: 'daqui a 2 anos', exigido: true },
+          { rotulo: 'Quarentena', valor: 'Até a liberação do Controle da Qualidade' },
+        ],
+        garantia:
+          'Depois que um lote, uma fórmula ou uma regra de análise usa o material, o tipo e os controles de lote e validade não mudam mais: inativa-se e cadastra-se outro. Só se exclui o que nunca foi usado. A regra já existe no banco; vale para o lote quando o Estoque for construído.',
+        integra: 'Estoque, Produção e Controle da Qualidade',
+        tentativa: {
+          acao: 'Mudar o tipo do material de "Insumo ativo" para "Excipiente"',
+          resposta:
+            'Recusado: "Este material já foi usado: o tipo e os controles de lote e validade não mudam mais. Inative-o e cadastre outro."',
         },
       },
     ],

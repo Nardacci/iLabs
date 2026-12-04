@@ -64,19 +64,63 @@ import { PRATICAS } from './pratica.dados';
               {{ p.rotuloSituacao }} depois deste passo:
               <span class="chip-tag">{{ s.situacao }}</span>
             </p>
-            <dl class="pratica-campos">
-              @for (c of s.campos; track c.rotulo) {
-                <div class="pratica-campo">
-                  <dt>
-                    {{ c.rotulo }}
-                    @if (c.exigido) {
-                      <span class="pratica-exigido">o banco exige</span>
-                    }
-                  </dt>
-                  <dd>{{ c.valor }}</dd>
-                </div>
-              }
-            </dl>
+            @if (s.abas; as abas) {
+              <div
+                class="pratica-abas"
+                role="tablist"
+                aria-label="Abas da tela"
+                tabindex="-1"
+                (keydown)="teclaAba($event, abas.length)"
+              >
+                @for (a of abas; track a.nome; let i = $index) {
+                  <button
+                    type="button"
+                    role="tab"
+                    class="pratica-aba"
+                    [id]="'pratica-aba-' + i"
+                    [attr.aria-selected]="i === aba()"
+                    [attr.aria-controls]="'pratica-painel'"
+                    [attr.tabindex]="i === aba() ? 0 : -1"
+                    (click)="aba.set(i)"
+                  >
+                    {{ a.nome }}
+                  </button>
+                }
+              </div>
+              <div
+                id="pratica-painel"
+                role="tabpanel"
+                [attr.aria-labelledby]="'pratica-aba-' + aba()"
+              >
+                <dl class="pratica-campos">
+                  @for (c of abas[aba()]?.campos ?? []; track c.rotulo) {
+                    <div class="pratica-campo">
+                      <dt>
+                        {{ c.rotulo }}
+                        @if (c.exigido) {
+                          <span class="pratica-exigido">o banco exige</span>
+                        }
+                      </dt>
+                      <dd>{{ c.valor }}</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
+            } @else {
+              <dl class="pratica-campos">
+                @for (c of s.campos; track c.rotulo) {
+                  <div class="pratica-campo">
+                    <dt>
+                      {{ c.rotulo }}
+                      @if (c.exigido) {
+                        <span class="pratica-exigido">o banco exige</span>
+                      }
+                    </dt>
+                    <dd>{{ c.valor }}</dd>
+                  </div>
+                }
+              </dl>
+            }
             <p class="pratica-quem"><strong>Quem faz:</strong> {{ s.quem }}</p>
 
             <div class="pratica-garantia">
@@ -217,6 +261,31 @@ import { PRATICAS } from './pratica.dados';
       margin: 0.1rem 0 0;
       font-weight: 600;
     }
+    .pratica-abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .pratica-aba {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .pratica-aba:hover {
+      background: var(--accent-soft);
+    }
+    .pratica-aba[aria-selected='true'] {
+      border-color: var(--line);
+      background: var(--surface);
+      font-weight: 700;
+    }
     .pratica-exigido {
       margin-left: 0.4rem;
       padding: 0 0.4rem;
@@ -254,6 +323,8 @@ export class EstudoPratica {
   protected readonly praticas = PRATICAS;
   protected readonly indice = signal(0);
   protected readonly tentou = signal(false);
+  /** Aba aberta, quando a tela do passo tem abas. */
+  protected readonly aba = signal(0);
 
   protected readonly pratica = computed(() => PRATICAS.find((p) => p.id === this.id()));
   protected readonly passo = computed(() => this.pratica()?.passos[this.indice()]);
@@ -264,5 +335,25 @@ export class EstudoPratica {
   protected ir(i: number): void {
     this.indice.set(i);
     this.tentou.set(false);
+    this.aba.set(0);
+  }
+
+  /** Setas, Home e End trocam de aba (padrão de abas acessíveis). */
+  protected teclaAba(e: KeyboardEvent, total: number): void {
+    const proxima =
+      e.key === 'ArrowRight'
+        ? (this.aba() + 1) % total
+        : e.key === 'ArrowLeft'
+          ? (this.aba() - 1 + total) % total
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? total - 1
+              : null;
+    if (proxima === null) return;
+    e.preventDefault();
+    this.aba.set(proxima);
+    const abas = (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="tab"]');
+    abas.item(proxima).focus();
   }
 }

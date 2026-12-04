@@ -1,6 +1,6 @@
 # Um só cadastro de material (proposta para enxugar as telas)
 
-**Rascunho de 04/12/2026, para validação do responsável.** O modelo no banco já está desenhado e testado (migração 24, não aplicada): ver a seção 8. Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
+**Rascunho de 04/12/2026, para validação do responsável.** O modelo no banco já está desenhado e testado (migração 24, não aplicada): ver a seção 8. **Para ver a tela na prática, use o botão "Ver na prática" desta página** (7 passos, com as abas do Material e o que o banco recusa). Pedido do responsável: "temos vários cadastros de produtos, minha ideia é ter um só; quero enxugar essas telas espalhadas pelos módulos". No iLabs o alcance é **todos os módulos** (Principal, Estoque, Controle da Qualidade, Garantia da Qualidade, Controle de Documentos, Produção, Comercial, Rastreabilidade e OPE).
 
 **O que este documento faz:** mostra onde o legado guarda produto, item e material (com os campos contados nas tabelas), o que se repete, propõe **um cadastro único** com extensões e diz quais telas deixam de existir. Continua o estudo [`cadastros-repetidos.md`](cadastros-repetidos.md), que já concluía "Item no Principal, Produto como complemento", e o detalha.
 
@@ -158,6 +158,6 @@ Arquivo `banco/migracoes/20261204090000_material_cadastro_unico.sql` (**não apl
 
 1. Você corrige as decisões 3 a 10 onde discordar (a migração ainda não foi aplicada).
 2. Autorizar a aplicação da migração 24 no Supabase (só depois, com os testes verdes).
-3. Protótipo clicável da tela **Material** (abas e extensões), para você ver na prática.
+3. ~~Protótipo clicável da tela Material~~ **Feito (04/12/2026):** botão "Ver na prática" desta página, com 7 passos (classificação, núcleo e controles em abas, insumo, fornecedor, medicamento em abas, alerta de vencimento e o que muda depois do uso). Dados inventados; nada é gravado.
 4. Atualizar o roteiro de telas e as fichas dos fluxos que citam Item, Produto e Insumo (recebimento, regras de análise, produto, fórmula e ordem).
 5. Só depois, a ordem de construção dentro do passo 2 do estudo.

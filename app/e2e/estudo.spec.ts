@@ -59,6 +59,29 @@ test.describe('Estudo do roadmap', () => {
     await conferirAcessibilidade(page, 'na prática, recebimento');
   });
 
+  test('o cadastro único de material tem "Ver na prática", com abas e a recusa do banco', async ({
+    page,
+  }) => {
+    await entrarComSessaoDeTeste(page);
+    await simularSupabase(page, {
+      rpc: { meu_estado: ESTADO_NORMAL, minhas_permissoes: PERMISSOES_DO_ADMIN },
+      tabelas: {},
+    });
+    await page.goto('/estudo/roadmap/material');
+    await page.getByRole('link', { name: /Ver na prática/ }).click();
+    await expect(page).toHaveURL(/\/estudo\/pratica\/material$/);
+    await page.getByRole('button', { name: /Cadastrar o material/ }).click();
+    await page.getByRole('tab', { name: 'Controles de qualidade' }).click();
+    await expect(page.getByRole('tab', { name: 'Controles de qualidade' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByText('Prazo de reteste')).toBeVisible();
+    await page.getByRole('button', { name: /Tentar errar/ }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Recusado' })).toBeVisible();
+    await conferirAcessibilidade(page, 'na prática, material');
+  });
+
   test('as fichas 2 a 8, 11, 12, 13 e a ordem de cadastro também têm o botão "Ver na prática"', async ({
     page,
   }) => {
