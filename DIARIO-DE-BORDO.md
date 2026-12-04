@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-04 · Claude · Cadastro único de material (proposta para enxugar as telas)
+
+- **Pedido do responsável:** voltar a construir o iLabs; ter **um só cadastro de produto** e enxugar as telas espalhadas pelos módulos. Esclareceu que no iLabs o alcance é **todos os módulos** (não só os cinco do IVB).
+- **Entregue:** `docs/roadmap/cadastro-unico-de-material.md` (site: `/estudo/roadmap/material`): 20 cadastros de produto, item e material em 4 módulos (Estoque 9, Produção 8, CQ 2, GQ 1), contados nas tabelas do legado; Comercial, Rastreabilidade e OPE só consomem ou copiam o produto. Proposta: **Material** no Principal (núcleo, controles num só conjunto, extensões Insumo, Medicamento e Embalagem), **20 cadastros viram 3 telas** (Material com abas, Classificação em árvore, lista de apoio), 8 regras para o banco e 10 decisões com padrão proposto. Dois diagramas (`cadastro-unico-hoje`, `cadastro-unico-proposta`).
+- **Achados com número:** Diversos e Produção repetem 11 campos (9 controles) e 8 dos 9 têm par no Item (pelos nomes, a confirmar nas telas); registro ANVISA em três lugares; Rastreabilidade copia o produto no pedido de IUM; GTIN não aparece no cadastro de Produto da Produção (a confirmar onde nasce).
+- **Atenção:** nada de banco ou tela mudou. Não vi dados cadastrados nem abri as telas uma a uma. Contagem de **telas** exata ainda deve ser conferida contra o menu do legado. Kits já estava removido do iLabs. A decisão 1 (um só cadastro) foi confirmada pelo responsável; as decisões 3 a 8 aguardam validação.
+- **Para quem continuar:** validar com o responsável; depois desenhar o modelo do Material no banco (migração nova, RLS por empresa, histórico) e o protótipo clicável da tela; atualizar `roadmap-de-telas` e as fichas que citam Item, Produto e Insumo.
+
 ## 2026-11-30 · Claude · Roteiro de teste do fluxo P1 (contexto, fluxo e passo a passo)
 
 - **Pedido do responsável:** criar um documento com o contexto, o passo a passo e o fluxo.

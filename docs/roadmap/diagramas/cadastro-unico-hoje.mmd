@@ -1,0 +1,30 @@
+flowchart LR
+  classDef mod fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef dup fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  subgraph EST[Estoque]
+    E1[Item - 74 campos]:::dup
+    E2[Grupo, Subgrupo, Classe, Classificação]:::dup
+    E3[Apresentação do item e do fornecedor]:::dup
+    E4[Embalagem e Acondicionamento]:::dup
+  end
+  subgraph PRO[Produção]
+    P1[Produto - 41 campos]:::dup
+    P2[Insumo principal, diversos e de produção]:::dup
+    P3[Categoria de produto e classificação de insumos]:::mod
+    P4[Embalagem e Acondicionamento]:::dup
+  end
+  subgraph CQ[Controle da Qualidade]
+    C1[Item de análise - 5 campos]:::dup
+    C2[Tipo de material]:::mod
+  end
+  subgraph GQ[Garantia da Qualidade]
+    G1[Histórico do produto na ANVISA - 30 campos]:::mod
+  end
+  subgraph COM[Comercial]
+    M1[Preço, requisição, convênio e cotação: só guardam o código do produto]:::mod
+  end
+  subgraph RAS[Rastreabilidade]
+    R1[Pedido de IUM: copia descrição, composição, conservação e GTIN do produto]:::dup
+  end
+  P1 -- ID_ITEM_ESTOQUE --> E1
+  P2 -- ID_ITEM_ESTOQUE --> E1
