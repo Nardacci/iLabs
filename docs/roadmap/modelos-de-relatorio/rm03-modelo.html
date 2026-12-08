@@ -10,6 +10,9 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#111;margin:0}
 .cel:last-child{border-right:0}
 .rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em}
 .val{font-weight:bold;font-size:9pt}
+.logo{display:flex;align-items:center;justify-content:center;padding:4px}
+.caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
+.caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
 .exemplo{color:#8a5a00}
 .titulo{text-align:center;padding:6px 0 4px}
 .titulo .auto{font-weight:bold;font-size:10pt;letter-spacing:.06em}
@@ -33,15 +36,16 @@ tr{page-break-inside:avoid}
 <div class="marca">MODELO</div>
 
 <!-- FAIXA 1: empresa (vem do cadastro) -->
-<div class="faixa grade" style="grid-template-columns:2.2fr 1.3fr 1fr 1fr 1fr">
+<div class="faixa grade" style="grid-template-columns:30mm 2.2fr 1.3fr 1fr 1fr 1fr">
+  <div class="cel logo" style="grid-row:1 / span 2"><div class="caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
   <div class="cel"><span class="rot">Razão social</span><span class="val exemplo">Laboratório Exemplo Farmacêutico Ltda.</span></div>
   <div class="cel"><span class="rot">CNPJ</span><span class="val exemplo">00.000.000/0001-00</span></div>
   <div class="cel"><span class="rot">Aut. de funcionamento (AFE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
   <div class="cel"><span class="rot">Licença sanitária · validade</span><span class="val exemplo">000000000-0 · 31/05/2027</span></div>
   <div class="cel"><span class="rot">Autorização especial (AE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
-  <div class="cel" style="grid-column:1 / span 2"><span class="rot">Endereço do estabelecimento</span><span class="val exemplo">Rua Exemplo, 100 · Bairro Modelo · Cidade Modelo · UF · 00000-000</span></div>
+  <div class="cel" style="grid-column:2 / span 2"><span class="rot">Endereço do estabelecimento</span><span class="val exemplo">Rua Exemplo, 100 · Bairro Modelo · Cidade Modelo · UF · 00000-000</span></div>
   <div class="cel"><span class="rot">Telefone</span><span class="val exemplo">(00) 0000-0000</span></div>
-  <div class="cel" style="grid-column:4 / span 2"><span class="rot">Responsável técnico · conselho e nº</span><span class="val exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div>
+  <div class="cel" style="grid-column:5 / span 2"><span class="rot">Responsável técnico · conselho e nº</span><span class="val exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div>
 </div>
 
 <!-- FAIXA 2: relatório -->
@@ -75,6 +79,7 @@ tr{page-break-inside:avoid}
 <p>Todos os valores em <span class="exemplo"><b>laranja</b></span> são fictícios. Ao emitir, o sistema troca cada um pelo dado do cadastro ou da movimentação. O rodapé de cada página (número da emissão, data e hora, quem emitiu, página x de y, classificação) é gerado em toda emissão.</p>
 <table>
 <tr><th>Campo</th><th>De onde vem</th><th>Se faltar ou estiver vencido</th></tr>
+<tr><td>Logo da empresa (canto superior esquerdo, até 30 × 18 mm)</td><td>Cadastro da empresa (imagem PNG ou SVG, com tamanho e formato conferidos pelo banco)</td><td>O logo é opcional: sem logo, o espaço fica em branco e o relatório sai normalmente. Trocar o logo fica no histórico</td></tr>
 <tr><td>Razão social, CNPJ, endereço, telefone</td><td>Cadastro da empresa</td><td>O relatório não sai</td></tr>
 <tr><td>AFE, licença sanitária, autorização especial (número e validade)</td><td>Cadastro da empresa (um registro por documento, com validade)</td><td>Relatório regulatório não sai com documento em branco ou vencido; o sistema diz qual</td></tr>
 <tr><td>Responsável técnico e representante legal</td><td>Cadastro de profissional e função (com conselho e número)</td><td>O relatório não sai</td></tr>

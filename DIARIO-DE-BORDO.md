@@ -2,6 +2,10 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Modelo RM03: espaço para o logo da empresa
+
+- **Pedido do responsável:** faltava um espaço para o logo. Incluído no canto superior esquerdo da faixa da empresa (até 30 × 18 mm); a página de nota informa que o logo vem do cadastro da empresa (imagem conferida pelo banco), é **opcional** e a troca fica no histórico. Arquivos: `docs/roadmap/modelos-de-relatorio/rm03-modelo.pdf` e `.html`.
+
 ## 2026-12-08 · Claude · Modelo de relatório (PDF) com cabeçalho padrão, a partir da RM03
 
 - **Pedido do responsável:** organizar o layout dos relatórios, começando pela RM03 (relação mensal de medicamentos de controle especial), e pensar no cabeçalho de todos.
