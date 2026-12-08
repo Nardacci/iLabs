@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mapa de movimentação de material · Modelo de relatório</title>
+<style>
+@page { size: A4 landscape; margin: 10mm 10mm 16mm 10mm; }
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#111;margin:0}
+.faixa{border:1px solid #333;margin-bottom:5px}
+.grade{display:grid}
+.cel{padding:3px 6px;border-right:1px solid #bbb}
+.cel:last-child{border-right:0}
+.rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em}
+.val{font-weight:bold;font-size:9pt}
+.exemplo{color:inherit}
+.logo{display:flex;align-items:center;justify-content:center;padding:4px}
+.caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
+.caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.titulo{text-align:center;padding:8px 0 4px}
+.titulo .nome{font-weight:bold;font-size:12pt}
+.titulo .sub{font-size:8pt;color:#444;margin-top:3px}
+.aviso{background:#fff4d6;border:1px solid #d9a400;padding:2px 6px;font-size:7.5pt;margin-top:4px;display:inline-block}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+thead{display:table-header-group}
+th{background:#e9e9e9;border:1px solid #333;font-size:7pt;padding:2px 3px;text-align:center}
+td{border:1px solid #999;padding:2px 4px;font-size:7.5pt;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.c{text-align:center}
+tr{page-break-inside:avoid}
+tr.grupo td{background:#d9d9d9;font-weight:bold;border-color:#333}
+tr.total td{background:#f1f1f1;font-weight:bold}
+tr.geral td{background:#d9d9d9;font-weight:bold;border-top:2px solid #333}
+.flag{color:#b00020;font-weight:bold}
+.conf{margin:6px 0;padding:3px 8px;border:1px solid #2e7d32;background:#eaf5ea;font-size:8pt}
+h3{font-size:9pt;margin:8px 0 3px}
+.dois{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.dois table td,.dois table th{font-size:7.5pt}
+.assin{display:flex;gap:40px;margin-top:22px}
+.assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
+.marca{position:fixed;top:40%;left:12%;font-size:70pt;color:rgba(200,0,0,.08);transform:rotate(-20deg);font-weight:bold;pointer-events:none}
+.nota{page-break-before:always}
+.nota h2{font-size:13pt;margin:0 0 4px}
+.nota p{margin:2px 0 8px;font-size:9pt}
+.nota table{table-layout:auto}
+.nota td,.nota th{font-size:8.5pt;text-align:left}
+</style>
+<!--CHCSS--><style>
+.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:30mm 1fr 2.4fr 1.3fr;font-family:Arial,Helvetica,sans-serif;color:#111}
+.ch-cel{padding:3px 6px;border-right:1px solid #bbb}.ch-cel:last-child{border-right:0}
+.ch-rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em;margin-top:3px}
+.ch-rot:first-child{margin-top:0}
+.ch-val{font-weight:bold;font-size:9pt;display:block}.ch-val.n{font-weight:normal}
+.ch-logo{display:flex;align-items:center;justify-content:center;padding:4px}
+.ch-caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
+.ch-caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.ch-tit{text-align:center;padding:6px 4px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ch-sup{font-weight:bold;font-size:10pt;letter-spacing:.06em}
+.ch-nome{font-weight:bold;font-size:11.5pt;margin:2px 0}
+.ch-sub{font-size:8pt;color:#444;margin-top:2px}
+.ch-selo{display:inline-block;border:1px solid #333;padding:2px 28px;font-weight:bold;margin-top:4px;font-size:8.5pt}
+.ch-aviso{background:#fff4d6;border:1px solid #d9a400;padding:2px 6px;font-size:7.5pt;margin-top:4px;display:inline-block}
+.ch-assin{display:flex;gap:40px;margin-top:22px;font-family:Arial,Helvetica,sans-serif}
+.ch-assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
+</style><!--/CHCSS-->
+</head><body>
+
+
+<!--CH--><div class="ch">
+  <div class="ch-cel ch-logo"><div class="ch-caixa-logo" style="border:0"></div></div>
+  <div class="ch-cel"><span class="ch-rot">Código do relatório</span><span class="ch-val">MOV-01 · layout v1.0</span><span class="ch-rot">Tipo</span><span class="ch-val n">Gerencial</span></div>
+  <div class="ch-cel ch-tit"><div class="ch-nome">MAPA DE MOVIMENTAÇÃO DE MATERIAL</div><div class="ch-sub">Visão por material · valores em R$ · critério de custo: custo médio</div></div>
+  <div class="ch-cel"><span class="ch-rot">Período</span><span class="ch-val">01/12/2026 a 08/12/2026</span><span class="ch-rot">Tipo de período</span><span class="ch-val n">Período em aberto</span><span class="ch-rot">Posição em</span><span class="ch-val">08/12/2026 14:32</span><span class="ch-rot">Filtros</span><span class="ch-val n">Todos os grupos · todas as situações</span><span class="ch-aviso">Período em aberto: vale até a hora de emissão</span></div>
+</div><!--/CH-->
+
+<table class="exemplo-tab">
+<colgroup><col style="width:21%"><col style="width:4%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:7%"><col style="width:6.5%"><col style="width:8%"></colgroup>
+<thead>
+<tr><th rowspan="2">Material</th><th rowspan="2">Unid.</th><th colspan="2">Saldo anterior</th><th colspan="2">Entradas</th><th colspan="2">Saídas (consumo e venda)</th><th colspan="2">Ajustes (inventário e perdas)</th><th colspan="2">Saldo atual</th></tr>
+<tr><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th></tr>
+</thead>
+<tbody class="exemplo">
+<tr class="grupo"><td colspan="12" style="color:#111">1001 · MATÉRIA-PRIMA</td></tr>
+<tr><td>MP0001 · Substância Exemplo A</td><td class="c">KG</td><td class="n">100,000</td><td class="n">1.500,00</td><td class="n">50,000</td><td class="n">900,00</td><td class="n">30,000</td><td class="n">480,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">120,000</td><td class="n">1.920,00</td></tr>
+<tr><td>MP0002 · Substância Exemplo B</td><td class="c">KG</td><td class="n">40,000</td><td class="n">800,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">10,000</td><td class="n">200,00</td><td class="n">−0,500</td><td class="n">−10,00</td><td class="n">29,500</td><td class="n">590,00</td></tr>
+<tr><td>MP0003 · Substância Exemplo C <span class="flag">⚠ sem custo</span></td><td class="c">KG</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">20,000</td><td class="n flag">0,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">20,000</td><td class="n flag">0,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (mesma unidade: KG)</td><td class="n">140,000</td><td class="n">2.300,00</td><td class="n">70,000</td><td class="n">900,00</td><td class="n">40,000</td><td class="n">680,00</td><td class="n">−0,500</td><td class="n">−10,00</td><td class="n">169,500</td><td class="n">2.510,00</td></tr>
+
+<tr class="grupo"><td colspan="12" style="color:#111">1002 · MATERIAL DE EMBALAGEM</td></tr>
+<tr><td>EM0001 · Frasco Exemplo 100 mL <span class="flag">⚠ lote vencido</span></td><td class="c">UN</td><td class="n">5.000</td><td class="n">2.500,00</td><td class="n">10.000</td><td class="n">5.500,00</td><td class="n">4.000</td><td class="n">2.133,33</td><td class="n">0</td><td class="n">0,00</td><td class="n">11.000</td><td class="n">5.866,67</td></tr>
+<tr><td>EM0002 · Caixa Exemplo</td><td class="c">CX</td><td class="n">800</td><td class="n">400,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">150,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">500</td><td class="n">250,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (unidades diferentes: só o valor é somado)</td><td class="n">—</td><td class="n">2.900,00</td><td class="n">—</td><td class="n">5.500,00</td><td class="n">—</td><td class="n">2.283,33</td><td class="n">—</td><td class="n">0,00</td><td class="n">—</td><td class="n">6.116,67</td></tr>
+
+<tr class="grupo"><td colspan="12" style="color:#111">1003 · PRODUTO ACABADO</td></tr>
+<tr><td>PA0001 · Medicamento Exemplo A 10 mg, caixa com 30</td><td class="c">CX</td><td class="n">200</td><td class="n">4.000,00</td><td class="n">600</td><td class="n">12.600,00</td><td class="n">500</td><td class="n">10.375,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">6.225,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (mesma unidade: CX)</td><td class="n">200</td><td class="n">4.000,00</td><td class="n">600</td><td class="n">12.600,00</td><td class="n">500</td><td class="n">10.375,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">6.225,00</td></tr>
+
+<tr class="geral"><td colspan="2">TOTAL GERAL (só valor)</td><td class="n">—</td><td class="n">9.200,00</td><td class="n">—</td><td class="n">19.000,00</td><td class="n">—</td><td class="n">13.338,33</td><td class="n">—</td><td class="n">−10,00</td><td class="n">—</td><td class="n">14.851,67</td></tr>
+</tbody></table>
+
+<div class="conf">✔ <b>Conferência:</b> saldo anterior + entradas − saídas ± ajustes = saldo atual, <b>em quantidade e em valor, em todos os itens e nos totais</b> <span class="exemplo">(9.200,00 + 19.000,00 − 13.338,33 − 10,00 = 14.851,67)</span>.</div>
+
+<div class="dois">
+<div>
+<h3>Saldo atual por situação (valor R$)</h3>
+<table class="exemplo-tab"><thead><tr><th>Grupo</th><th>Disponível</th><th>Em quarentena</th><th>Reprovado</th><th>Vencido</th><th>Total</th></tr></thead>
+<tbody class="exemplo">
+<tr><td>1001 · Matéria-prima</td><td class="n">2.310,00</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">2.510,00</td></tr>
+<tr><td>1002 · Material de embalagem</td><td class="n">5.616,67</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">6.116,67</td></tr>
+<tr><td>1003 · Produto acabado</td><td class="n">6.225,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">6.225,00</td></tr>
+<tr class="total"><td>Total</td><td class="n">14.151,67</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">14.851,67</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Exceções deste relatório</h3>
+<table class="exemplo-tab"><thead><tr><th>Exceção</th><th>Onde</th><th>Qtd.</th></tr></thead>
+<tbody class="exemplo">
+<tr><td>Entrada ou saldo sem custo</td><td>MP0003</td><td class="n">1</td></tr>
+<tr><td>Lote vencido em estoque</td><td>EM0001 · R$ 500,00</td><td class="n">1</td></tr>
+<tr><td>Ajuste de inventário no período</td><td>MP0002 · −0,500 KG</td><td class="n">1</td></tr>
+<tr><td>Movimentação sem lote</td><td>—</td><td class="n">0</td></tr>
+</tbody></table>
+</div></div>
+<!--AS--><div class="ch-assin"><div>Responsável pelo estoque</div><div>Garantia da Qualidade</div></div><!--/AS-->
+
+</body></html>

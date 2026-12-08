@@ -78,6 +78,17 @@ ${ch.assinaturas(def('mapa-movimentacao'))}
     const p = await b.newPage(); await p.goto('file://' + f);
     await p.pdf({ path: path.join(__dirname, html + '.pdf'), format: 'A4', landscape: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: ch.rodape(d), margin: MARGEM }); await p.close();
   }
+  // Relatório limpo (sem marca "MODELO", sem página de nota, sem cor de exemplo)
+  {
+    const d = def('mapa-movimentacao');
+    let h = fs.readFileSync(path.join(__dirname, 'mapa-movimentacao-modelo.html'), 'utf-8');
+    h = h.replace(/<div class="marca">MODELO<\/div>/, '').replace(/<div class="nota">[\s\S]*<\/div>\s*<\/body>/, '</body>').replace('.exemplo{color:#8a5a00}', '.exemplo{color:inherit}');
+    h = h.replace(/(<style>[\s\S]*?\.exemplo\{)color:#8a5a00(\})/g, '$1color:inherit$2');
+    h = h.replace(/<div class="ch-caixa-logo">[\s\S]*?<\/span><\/div>/, '<div class="ch-caixa-logo" style="border:0"></div>');
+    const f = path.join(__dirname, 'mapa-movimentacao-relatorio.html'); fs.writeFileSync(f, h);
+    const pg = await b.newPage(); await pg.goto('file://' + f);
+    await pg.pdf({ path: path.join(__dirname, 'mapa-movimentacao-relatorio.pdf'), format: 'A4', landscape: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: ch.rodape(d), margin: MARGEM }); await pg.close();
+  }
   const html = paginaPadrao(); fs.writeFileSync(path.join(__dirname, 'padrao-cabecalho-rodape.html'), html);
   await imprime(html, 'padrao-cabecalho-rodape.pdf', ch.rodape(def('mapa-movimentacao')).replace('MOV-01', 'Padrão'));
   await b.close();
