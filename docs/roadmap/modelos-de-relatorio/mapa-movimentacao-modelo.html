@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mapa de movimentação de material · Modelo de relatório</title>
+<style>
+@page { size: A4 landscape; margin: 10mm 10mm 16mm 10mm; }
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#111;margin:0}
+.faixa{border:1px solid #333;margin-bottom:5px}
+.grade{display:grid}
+.cel{padding:3px 6px;border-right:1px solid #bbb}
+.cel:last-child{border-right:0}
+.rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em}
+.val{font-weight:bold;font-size:9pt}
+.exemplo{color:#8a5a00}
+.logo{display:flex;align-items:center;justify-content:center;padding:4px}
+.caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
+.caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.titulo{text-align:center;padding:8px 0 4px}
+.titulo .nome{font-weight:bold;font-size:12pt}
+.titulo .sub{font-size:8pt;color:#444;margin-top:3px}
+.aviso{background:#fff4d6;border:1px solid #d9a400;padding:2px 6px;font-size:7.5pt;margin-top:4px;display:inline-block}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+thead{display:table-header-group}
+th{background:#e9e9e9;border:1px solid #333;font-size:7pt;padding:2px 3px;text-align:center}
+td{border:1px solid #999;padding:2px 4px;font-size:7.5pt;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.c{text-align:center}
+tr{page-break-inside:avoid}
+tr.grupo td{background:#d9d9d9;font-weight:bold;border-color:#333}
+tr.total td{background:#f1f1f1;font-weight:bold}
+tr.geral td{background:#d9d9d9;font-weight:bold;border-top:2px solid #333}
+.flag{color:#b00020;font-weight:bold}
+.conf{margin:6px 0;padding:3px 8px;border:1px solid #2e7d32;background:#eaf5ea;font-size:8pt}
+h3{font-size:9pt;margin:8px 0 3px}
+.dois{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.dois table td,.dois table th{font-size:7.5pt}
+.assin{display:flex;gap:40px;margin-top:22px}
+.assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
+.marca{position:fixed;top:40%;left:12%;font-size:70pt;color:rgba(200,0,0,.08);transform:rotate(-20deg);font-weight:bold;pointer-events:none}
+.nota{page-break-before:always}
+.nota h2{font-size:13pt;margin:0 0 4px}
+.nota p{margin:2px 0 8px;font-size:9pt}
+.nota table{table-layout:auto}
+.nota td,.nota th{font-size:8.5pt;text-align:left}
+</style></head><body>
+<div class="marca">MODELO</div>
+
+<div class="faixa grade" style="grid-template-columns:30mm 1fr 2.4fr 1.3fr">
+  <div class="cel logo"><div class="caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
+  <div class="cel"><span class="rot">Código do relatório</span><span class="val">MOV-01 · layout v1.0</span><span class="rot" style="margin-top:4px">Tipo</span><span class="val" style="font-weight:normal">Gerencial</span></div>
+  <div class="cel titulo"><div class="nome">MAPA DE MOVIMENTAÇÃO DE MATERIAL</div><div class="sub">Visão por material · valores em R$ · critério de custo: <span class="exemplo">custo médio</span></div></div>
+  <div class="cel"><span class="rot">Período</span><span class="val exemplo">01/12/2026 a 08/12/2026</span>
+    <span class="rot" style="margin-top:3px">Posição em</span><span class="val exemplo">08/12/2026 14:32</span>
+    <span class="rot" style="margin-top:3px">Filtros</span><span class="val exemplo" style="font-weight:normal">Todos os grupos · todas as situações</span>
+    <span class="aviso">Período em aberto: o saldo vale até a hora acima</span></div>
+</div>
+
+<table class="exemplo-tab">
+<colgroup><col style="width:21%"><col style="width:4%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:8%"><col style="width:6.5%"><col style="width:7%"><col style="width:6.5%"><col style="width:8%"></colgroup>
+<thead>
+<tr><th rowspan="2">Material</th><th rowspan="2">Unid.</th><th colspan="2">Saldo anterior</th><th colspan="2">Entradas</th><th colspan="2">Saídas (consumo e venda)</th><th colspan="2">Ajustes (inventário e perdas)</th><th colspan="2">Saldo atual</th></tr>
+<tr><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th><th>Qtd</th><th>Valor R$</th></tr>
+</thead>
+<tbody class="exemplo">
+<tr class="grupo"><td colspan="12" style="color:#111">1001 · MATÉRIA-PRIMA</td></tr>
+<tr><td>MP0001 · Substância Exemplo A</td><td class="c">KG</td><td class="n">100,000</td><td class="n">1.500,00</td><td class="n">50,000</td><td class="n">900,00</td><td class="n">30,000</td><td class="n">480,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">120,000</td><td class="n">1.920,00</td></tr>
+<tr><td>MP0002 · Substância Exemplo B</td><td class="c">KG</td><td class="n">40,000</td><td class="n">800,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">10,000</td><td class="n">200,00</td><td class="n">−0,500</td><td class="n">−10,00</td><td class="n">29,500</td><td class="n">590,00</td></tr>
+<tr><td>MP0003 · Substância Exemplo C <span class="flag">⚠ sem custo</span></td><td class="c">KG</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">20,000</td><td class="n flag">0,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">0,000</td><td class="n">0,00</td><td class="n">20,000</td><td class="n flag">0,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (mesma unidade: KG)</td><td class="n">140,000</td><td class="n">2.300,00</td><td class="n">70,000</td><td class="n">900,00</td><td class="n">40,000</td><td class="n">680,00</td><td class="n">−0,500</td><td class="n">−10,00</td><td class="n">169,500</td><td class="n">2.510,00</td></tr>
+
+<tr class="grupo"><td colspan="12" style="color:#111">1002 · MATERIAL DE EMBALAGEM</td></tr>
+<tr><td>EM0001 · Frasco Exemplo 100 mL <span class="flag">⚠ lote vencido</span></td><td class="c">UN</td><td class="n">5.000</td><td class="n">2.500,00</td><td class="n">10.000</td><td class="n">5.500,00</td><td class="n">4.000</td><td class="n">2.133,33</td><td class="n">0</td><td class="n">0,00</td><td class="n">11.000</td><td class="n">5.866,67</td></tr>
+<tr><td>EM0002 · Caixa Exemplo</td><td class="c">CX</td><td class="n">800</td><td class="n">400,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">150,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">500</td><td class="n">250,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (unidades diferentes: só o valor é somado)</td><td class="n">—</td><td class="n">2.900,00</td><td class="n">—</td><td class="n">5.500,00</td><td class="n">—</td><td class="n">2.283,33</td><td class="n">—</td><td class="n">0,00</td><td class="n">—</td><td class="n">6.116,67</td></tr>
+
+<tr class="grupo"><td colspan="12" style="color:#111">1003 · PRODUTO ACABADO</td></tr>
+<tr><td>PA0001 · Medicamento Exemplo A 10 mg, caixa com 30</td><td class="c">CX</td><td class="n">200</td><td class="n">4.000,00</td><td class="n">600</td><td class="n">12.600,00</td><td class="n">500</td><td class="n">10.375,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">6.225,00</td></tr>
+<tr class="total"><td colspan="2">Total do grupo (mesma unidade: CX)</td><td class="n">200</td><td class="n">4.000,00</td><td class="n">600</td><td class="n">12.600,00</td><td class="n">500</td><td class="n">10.375,00</td><td class="n">0</td><td class="n">0,00</td><td class="n">300</td><td class="n">6.225,00</td></tr>
+
+<tr class="geral"><td colspan="2">TOTAL GERAL (só valor)</td><td class="n">—</td><td class="n">9.200,00</td><td class="n">—</td><td class="n">19.000,00</td><td class="n">—</td><td class="n">13.338,33</td><td class="n">—</td><td class="n">−10,00</td><td class="n">—</td><td class="n">14.851,67</td></tr>
+</tbody></table>
+
+<div class="conf">✔ <b>Conferência:</b> saldo anterior + entradas − saídas ± ajustes = saldo atual, <b>em quantidade e em valor, em todos os itens e nos totais</b> <span class="exemplo">(9.200,00 + 19.000,00 − 13.338,33 − 10,00 = 14.851,67)</span>.</div>
+
+<div class="dois">
+<div>
+<h3>Saldo atual por situação (valor R$)</h3>
+<table class="exemplo-tab"><thead><tr><th>Grupo</th><th>Disponível</th><th>Em quarentena</th><th>Reprovado</th><th>Vencido</th><th>Total</th></tr></thead>
+<tbody class="exemplo">
+<tr><td>1001 · Matéria-prima</td><td class="n">2.310,00</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">2.510,00</td></tr>
+<tr><td>1002 · Material de embalagem</td><td class="n">5.616,67</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">6.116,67</td></tr>
+<tr><td>1003 · Produto acabado</td><td class="n">6.225,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">6.225,00</td></tr>
+<tr class="total"><td>Total</td><td class="n">14.151,67</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">14.851,67</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Exceções deste relatório</h3>
+<table class="exemplo-tab"><thead><tr><th>Exceção</th><th>Onde</th><th>Qtd.</th></tr></thead>
+<tbody class="exemplo">
+<tr><td>Entrada ou saldo sem custo</td><td>MP0003</td><td class="n">1</td></tr>
+<tr><td>Lote vencido em estoque</td><td>EM0001 · R$ 500,00</td><td class="n">1</td></tr>
+<tr><td>Ajuste de inventário no período</td><td>MP0002 · −0,500 KG</td><td class="n">1</td></tr>
+<tr><td>Movimentação sem lote</td><td>—</td><td class="n">0</td></tr>
+</tbody></table>
+</div></div>
+<div class="assin"><div>Responsável pelo estoque</div><div>Garantia da Qualidade</div></div>
+
+<div class="nota">
+<h2>Nota do modelo (esta página não faz parte do relatório)</h2>
+<p>Valores em <span class="exemplo"><b>laranja</b></span> são fictícios. Os números do exemplo fecham em quantidade e em valor. O código "MOV-01" é ilustrativo.</p>
+<table>
+<tr><th>Elemento</th><th>De onde vem</th><th>Regra</th></tr>
+<tr><td>Período e "posição em"</td><td>Escolhidos na emissão; a posição é a hora do servidor</td><td>Período que não é mês fechado sai com o <b>aviso amarelo</b>; o saldo diz até quando vale</td></tr>
+<tr><td>Critério de custo e moeda</td><td>Parâmetro da empresa (padrão proposto: custo médio, R$)</td><td>O valor da saída é calculado <b>no momento da movimentação</b> e guardado; o relatório só soma</td></tr>
+<tr><td>Saldo anterior, entradas, saídas, ajustes</td><td>Movimentações do Estoque (recebimento, produção, devolução, saída, atendimento, ajuste de inventário, perda, descarte)</td><td>As colunas <b>Ajustes</b> mostram o que no relatório antigo ficava sem coluna</td></tr>
+<tr><td>Conferência</td><td>Calculada pelo banco antes de emitir</td><td>Se não fechar, <b>o relatório não sai</b> e diz em qual material; se fechar com ajuste, o ajuste aparece na coluna</td></tr>
+<tr><td>Totais de grupo e geral</td><td>Banco</td><td><b>Quantidade só é somada quando a unidade é a mesma</b>; com unidades diferentes mostra "—" e soma só o valor</td></tr>
+<tr><td>Marcas "⚠ sem custo" e "⚠ lote vencido"</td><td>Custo e validade do lote</td><td>Marcam, <b>não bloqueiam</b>, e entram na tabela de exceções</td></tr>
+<tr><td>Saldo por situação</td><td>Situação do lote (disponível, quarentena, reprovado, vencido)</td><td>A soma das situações <b>é igual</b> ao saldo atual do grupo</td></tr>
+<tr><td>Nome do grupo em quebra de página</td><td>Banco</td><td>Quando o grupo continua na página seguinte, a linha do grupo é repetida com "(continuação)" e o cabeçalho da tabela também</td></tr>
+<tr><td>Valores com 2 casas, quantidades com 3 (fracionáveis) ou 0 (unidades)</td><td>Cadastro do material (unidade e casas decimais)</td><td>Não se mistura</td></tr>
+<tr><td>Assinaturas</td><td>Linhas em branco</td><td>Assinatura nunca vem fixa (DV-EST-N-174)</td></tr>
+<tr><td>Logo e rodapé de emissão</td><td>Logo: cadastro da empresa (opcional). Rodapé: registro de emissão no banco</td><td>Sem registro de emissão não há relatório</td></tr>
+</table>
+<p style="margin-top:10px"><b>Substitui, no iLabs:</b> "Mapa de movimentação de material" e, na outra visão (por tipo de movimentação e conta contábil), o RC08. Os dois são visões do mesmo relatório de movimentação.</p>
+</div>
+</body></html>

@@ -35,21 +35,9 @@ tr{page-break-inside:avoid}
 </style></head><body>
 <div class="marca">MODELO</div>
 
-<!-- FAIXA 1: empresa (vem do cadastro) -->
-<div class="faixa grade" style="grid-template-columns:30mm 2.2fr 1.3fr 1fr 1fr 1fr">
-  <div class="cel logo" style="grid-row:1 / span 2"><div class="caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
-  <div class="cel"><span class="rot">Razão social</span><span class="val exemplo">Laboratório Exemplo Farmacêutico Ltda.</span></div>
-  <div class="cel"><span class="rot">CNPJ</span><span class="val exemplo">00.000.000/0001-00</span></div>
-  <div class="cel"><span class="rot">Aut. de funcionamento (AFE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
-  <div class="cel"><span class="rot">Licença sanitária · validade</span><span class="val exemplo">000000000-0 · 31/05/2027</span></div>
-  <div class="cel"><span class="rot">Autorização especial (AE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
-  <div class="cel" style="grid-column:2 / span 2"><span class="rot">Endereço do estabelecimento</span><span class="val exemplo">Rua Exemplo, 100 · Bairro Modelo · Cidade Modelo · UF · 00000-000</span></div>
-  <div class="cel"><span class="rot">Telefone</span><span class="val exemplo">(00) 0000-0000</span></div>
-  <div class="cel" style="grid-column:5 / span 2"><span class="rot">Responsável técnico · conselho e nº</span><span class="val exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div>
-</div>
-
 <!-- FAIXA 2: relatório -->
-<div class="faixa grade" style="grid-template-columns:1fr 2.4fr 1.1fr">
+<div class="faixa grade" style="grid-template-columns:30mm 1fr 2.4fr 1.1fr">
+  <div class="cel logo"><div class="caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
   <div class="cel" style="border-bottom:0"><span class="rot">Código do relatório</span><span class="val">RM03 · layout v1.0</span><span class="rot" style="margin-top:4px">Origem</span><span class="val" style="font-weight:normal">Formulário oficial da autoridade sanitária</span></div>
   <div class="cel titulo" style="border-bottom:0">
     <div class="auto">AUTORIDADE SANITÁRIA</div>
@@ -71,7 +59,7 @@ tr{page-break-inside:avoid}
 <tr style="font-weight:bold;background:#f3f3f3"><td colspan="4" style="text-align:right">Total do período · por medicamento (Exemplo A: 20,0000 · Exemplo B: 5,0000)</td><td class="n">25,0000</td><td colspan="7"></td></tr>
 </tbody></table>
 
-<div class="assin"><div>Responsável técnico<br><span class="exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div><div>Representante legal<br><span class="exemplo">Nome Exemplo de Souza</span></div></div>
+<div class="assin"><div>Responsável técnico</div><div>Representante legal</div></div>
 
 <!-- NOTA DO MODELO -->
 <div class="nota">
@@ -80,15 +68,13 @@ tr{page-break-inside:avoid}
 <table>
 <tr><th>Campo</th><th>De onde vem</th><th>Se faltar ou estiver vencido</th></tr>
 <tr><td>Logo da empresa (canto superior esquerdo, até 30 × 18 mm)</td><td>Cadastro da empresa (imagem PNG ou SVG, com tamanho e formato conferidos pelo banco)</td><td>O logo é opcional: sem logo, o espaço fica em branco e o relatório sai normalmente. Trocar o logo fica no histórico</td></tr>
-<tr><td>Razão social, CNPJ, endereço, telefone</td><td>Cadastro da empresa</td><td>O relatório não sai</td></tr>
-<tr><td>AFE, licença sanitária, autorização especial (número e validade)</td><td>Cadastro da empresa (um registro por documento, com validade)</td><td>Relatório regulatório não sai com documento em branco ou vencido; o sistema diz qual</td></tr>
-<tr><td>Responsável técnico e representante legal</td><td>Cadastro de profissional e função (com conselho e número)</td><td>O relatório não sai</td></tr>
+<tr><td>Faixa da empresa (razão social, CNPJ, AFE, licença, autorização especial)</td><td>Cadastro da empresa</td><td><b>Não faz parte do modelo por enquanto</b> (decisão de 08/12/2026). Opção por tipo de relatório, desligada; só se liga se a norma ou o cliente exigir</td></tr>
+<tr><td>Nomes sob as linhas de assinatura</td><td>Linhas em branco: <b>assinatura nunca vem fixa no relatório</b> (DV-EST-N-174)</td><td>Não se aplica</td></tr>
 <tr><td>Código, nome, origem e versão do layout</td><td>Cadastro de relatórios (fixo por versão)</td><td>Não se aplica</td></tr>
 <tr><td>Período, tipo de período e filtros</td><td>Escolhidos na emissão; o banco escreve por extenso</td><td>Período que não é mês fechado sai com aviso no cabeçalho</td></tr>
 <tr><td>Linhas da tabela</td><td>Movimentação de venda de produtos controlados (Material do tipo medicamento com controle especial), lote e cliente</td><td>Linha sem lote, nota fiscal ou comprador completo é listada como pendência, não some</td></tr>
 <tr><td>Rodapé: nº da emissão, data e hora, emitido por, página x de y, classificação</td><td>Registro de emissão no banco (trilha que não se apaga); hora do servidor</td><td>Sem registro de emissão não há relatório</td></tr>
-<tr><td>Assinaturas</td><td>Campos para assinar a folha impressa; nomes vêm do cadastro</td><td>Não se aplica</td></tr>
 </table>
-<p style="margin-top:10px"><b>A confirmar na implantação:</b> se o formulário oficial permite acrescentar a faixa de empresa e o rodapé de emissão; padrão proposto: acrescentar sem alterar título, campos e colunas do modelo oficial.</p>
+<p style="margin-top:10px"><b>A confirmar na implantação:</b> se o formulário oficial permite acrescentar o rodapé de emissão (e, se exigida, a faixa da empresa); padrão proposto: acrescentar sem alterar título, campos e colunas do modelo oficial.</p>
 </div>
 </body></html>
