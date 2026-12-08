@@ -92,3 +92,18 @@ Relatório de desvio · ação imediata · pré-avaliação · avaliação por �
 6. **Abrangência:** o desvio de um lote **alcança outros lotes** do mesmo produto ou material? Quem decide?
 7. **Reprovar o plano:** volta ao plano, à CAPA ou ao desvio? Quantas vezes pode?
 8. **Desvio vindo da auditoria:** a auditoria "não conforme" abre o desvio automaticamente (ficha 13d)?
+
+## 7. O que a apostila de GQ acrescenta (08/12/2026, informativo)
+Fonte: apostila de Garantia da Qualidade, aulas 4 e 5. É material de ensino da versão Nova, **não é regra nem resultado de teste**; vira requisito do iLabs só depois da validação do responsável.
+
+- **Quatro medidas diferentes, não uma só:** **contenção** (segregar o que pode estar afetado), **correção** (restabelecer o funcionamento), **ação corretiva** (eliminar a causa comprovada) e **ação preventiva** (tratar causas de problemas que ainda não aconteceram, em equipamentos ou processos semelhantes). Hoje a ficha trata a contenção (etapa 2) e os planos corretivo e preventivo (etapas 7 a 9), mas **não separa a correção**.
+- **Fatos, hipóteses e conclusões** ficam **separados** na investigação, e a avaliação alcança **lotes, tempo de exposição, estabilidade, movimentações, instrumentos e procedimentos**.
+- **Técnicas de investigação:** **5 Porquês** (cadeia de respostas, cada uma com evidência) e **Ishikawa** (causas organizadas em máquina, método, mão de obra, material, medição e meio ambiente). A apostila insiste: são **técnicas, não provas de causa**, e pode haver **mais de uma causa**.
+- **Matriz de risco:** probabilidade (1 a 5) × gravidade (1 a 5) = índice (por exemplo, 3 × 4 = 12), com **risco residual** depois das ações. **Os limites de aceitabilidade são da organização**, não são universais.
+- **Plano em 5W2H** (o quê e por quê, onde e quando, quem e como, quanto custa) com a **evidência esperada** de cada ação, e **PDCA** (planejar, fazer, verificar, agir) como ciclo de melhoria. Nem todo desvio exige plano do mesmo tamanho: **depende da natureza e do risco**.
+
+**Proposta para o iLabs (a validar):**
+- **Risco** com **escala e limites cadastrados pela empresa** (padrão: matriz 5 × 5, com faixas baixo, médio, alto e crítico configuráveis). O desvio guarda **probabilidade, gravidade, índice e faixa** na pré-avaliação (etapa 3, que hoje não classifica) e de novo **depois das ações** (risco residual). Faixa acima do limite **exige CAPA e a assinatura da Qualidade para seguir**.
+- A investigação tem **campos separados** para **fatos, hipóteses e conclusão**; a **causa raiz só pode ser marcada com evidência anexada** ([GED](fluxo-12c-ged-arquivos-e-integridade.md), vínculo explícito). Os 5 Porquês e o Ishikawa são **formas de preencher** o campo, não substituem a evidência.
+- Cada ação do plano tem **o quê, quem, quando, como e a evidência esperada** (o 5W2H); o custo é **opcional**.
+- **Contenção, correção, corretiva e preventiva** viram **quatro tipos de ação** do mesmo plano, e **só a eficácia provada conclui** (já previsto acima).

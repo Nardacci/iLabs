@@ -90,3 +90,6 @@ Busquei no portal (defeitos, manuais e resultados da GQ e do Controle de Documen
 2. **Usar as apostilas como texto de apoio**, com o aviso de que são informativas: por exemplo, ligar o glossário do estudo a elas.
 3. **Decidir quais conceitos da seção 4 entram nas fichas do iLabs** (minha sugestão: o GED como ficha nova, a matriz de risco e a investigação em 13b e 13c, a classificação das constatações em 13d e o vocabulário regulatório em 13e).
 4. **Pedir os resultados das rodadas** citadas (CD-R03A/B, CD-R04A, GQ-R02A/B/C) se quiserem que as observações da seção 5 virem defeitos ou casos de teste.
+
+## 8. O que foi feito com isto (08/12/2026)
+Por decisão do responsável, o portal serve para construir o iLabs; as páginas defasadas da versão Nova **não** serão atualizadas por causa das apostilas. O que serve ao iLabs entrou nas fichas, como **proposta a validar**: nova ficha [12c, GED](fluxo-12c-ged-arquivos-e-integridade.md) e uma seção 7 ("O que a apostila de GQ acrescenta") em [13a](fluxo-13a-treinamento.md) (competências), [13b](fluxo-13b-desvios-e-capa.md) (risco e investigação), [13c](fluxo-13c-controle-de-mudancas.md) (qualificação e natureza da mudança), [13d](fluxo-13d-autoinspecao-e-auditoria.md) (constatações) e [13e](fluxo-13e-assuntos-regulatorios.md) (vocabulário e prazos).

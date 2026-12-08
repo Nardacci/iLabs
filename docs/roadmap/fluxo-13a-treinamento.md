@@ -82,3 +82,16 @@ Solicitação de treinamento · programação da turma e aprovação · alocaç�
 5. **Treinamento externo:** o certificado externo substitui a avaliação interna? Quem confere a instituição?
 6. **POP novo:** o treinamento é **obrigatório antes** de o documento entrar em vigor, ou pode ocorrer **depois**, com prazo?
 7. **Instrutor:** qualquer profissional pode ser instrutor? É conferido por função ou por designação em cada turma (hoje, pelo nome)?
+
+## 7. O que a apostila de GQ acrescenta (08/12/2026, informativo)
+Fonte: apostila de Garantia da Qualidade, aula 8. É material de ensino da versão Nova, **não é regra nem resultado de teste**; vira requisito do iLabs só depois da validação do responsável.
+
+- **Presença não é competência.** Treinamento desenvolve conhecimento; **competência é a capacidade de aplicar**. Participar de uma turma não prova que a pessoa pode trabalhar sem supervisão.
+- **Duas matrizes diferentes.** A **matriz de treinamento** mostra, por requisito, se está **válido, pendente ou vencido** (no exemplo da apostila, 13 válidos, 3 pendentes e 3 vencidos: cobertura de 13 de 19 aplicáveis, 68,4%; um requisito "não aplicável" fica fora da conta). A **matriz de competências** mostra a **capacidade demonstrada** de cada pessoa em cada tarefa, numa escala (exemplo: 0 sem capacitação, 1 básico, 2 executa com supervisão, 3 com autonomia, 4 orienta outros). O legado **só tem a primeira**, e a apostila diz que **não foi comprovado** que ela controle níveis nem bloqueie operações de outros módulos.
+- **Quatro dimensões de avaliação:** participação, aprendizagem, aplicação e eficácia. **Cobertura de 100% não garante competência.**
+- **Tipo e motivo** são coisas diferentes: o tipo classifica (operacional, documental, BPF, sistemas, capacitação técnica); o motivo explica por quê (admissão, reciclagem, ação corretiva, nova revisão de POP).
+
+**Proposta para o iLabs (a validar):**
+- A **matriz de competências** é um cadastro novo, **por tarefa e por pessoa**, com **escala definida pela empresa** (padrão: 0 a 4 como acima), **nível exigido por tarefa** e **data de reavaliação**.
+- O banco **recusa** que uma pessoa com nível abaixo do exigido **assine ou execute sozinha** a tarefa que o exige (a mesma ideia do treinamento antes da vigência, só que por tarefa). Se isso **bloqueia** ou só **avisa** é **parâmetro da empresa**; padrão proposto: **bloqueia nas tarefas críticas** (pesagem, liberação, aprovação).
+- **Cobertura** aparece sempre com os números ("13 de 19"), nunca só em percentual, e sem o requisito "não aplicável".

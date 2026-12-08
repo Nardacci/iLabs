@@ -91,3 +91,20 @@ Solicitação de mudança e anexos · revisão · áreas e pareceres · liberaç
 6. **Produto e lote:** a mudança de produto exige **qual lote** (o primeiro fabricado depois da mudança)? A Produção informa?
 7. **Validação e qualificação:** a mudança deve **exigir validação** ou qualificação (hoje, só protótipo na GQ)?
 8. **Documentos:** a mudança lista os **documentos a revisar** e só se conclui com eles em vigor?
+
+## 7. O que a apostila de GQ acrescenta (08/12/2026, informativo)
+Fonte: apostila de Garantia da Qualidade, aulas 6 e 10. É material de ensino da versão Nova, **não é regra nem resultado de teste**; vira requisito do iLabs só depois da validação do responsável.
+
+- **Três naturezas de mudança:** **permanente, temporária e emergencial** (a apostila diz que **não foram confirmadas no sistema**). A temporária **precisa de condição de encerramento**; **urgência não elimina o controle**.
+- **A solicitação descreve** situação atual, situação proposta, justificativa, benefícios, solicitante e **impactos possíveis**. No caso da apostila, trocar uma compressora dobrou a capacidade (de 50 mil para 100 mil comprimidos por hora), e a apostila lembra que **ganho de capacidade não prova que o produto continua atendendo às especificações**.
+- **Qualificação e validação ligadas ao plano:** **DQ** (projeto), **IQ** (instalação), **OQ** (operação) e **PQ** (desempenho). **Aprovar a proposta não libera o uso:** só libera depois das evidências.
+- **O que precisa estar pronto para liberar** (exemplo da apostila): cadastro validado, qualificação, risco e autorização (Principal e GQ); estudos satisfatórios e condições regulatórias atendidas (CQ e Regulatório); documentos vigentes e treinamentos concluídos (CD e GQ); evidências preservadas e controles de recebimento prontos (GED e Estoque).
+- **Efeito cascata:** uma referência cadastral indisponível pode impedir um recebimento; uma decisão de qualidade que não chega ao Estoque pode permitir movimentação indevida. A apostila trata isso como **risco a investigar**, não como falha confirmada.
+- **Fabricante novo não é equivalente automático** do antigo, mesmo com o material de mesmo nome: exige qualificação (avaliação documental, técnica e auditoria, quando aplicável) e avaliação regulatória.
+- **O próprio sistema pode ser objeto de mudança** (atualização do iLab Pharma), com revisão de procedimentos e treinamento.
+
+**Proposta para o iLabs (a validar):**
+- A mudança tem **natureza** (permanente, temporária, emergencial). A **temporária exige data de encerramento** e **volta ao padrão sozinha** (já previsto na etapa 10); a **emergencial** pode **começar antes da aprovação completa**, mas **o banco abre a pendência de regularização com prazo** e ninguém a fecha sem a assinatura da Qualidade.
+- A mudança com **equipamento ou sistema** tem **etapas de qualificação** (DQ, IQ, OQ, PQ) como **itens do plano**: **só passa a "liberada" com todas concluídas e com evidência** no [GED](fluxo-12c-ged-arquivos-e-integridade.md). Se uma mudança dispensa qualificação, **a dispensa tem justificativa assinada**.
+- A **liberação** confere, **na gravação**, uma **lista de condições** por área (qualificação, regulatório, documentos vigentes, treinamento, Estoque pronto), como na tabela da apostila; **cada condição fica no histórico**.
+- **Troca de fabricante** de um material abre **qualificação do fornecedor** e **avaliação regulatória** (o Material já guarda fornecedor e fabricante em papéis separados: [cadastro único de material](cadastro-unico-de-material.md)).
