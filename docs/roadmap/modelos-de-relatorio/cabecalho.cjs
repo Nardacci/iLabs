@@ -3,17 +3,16 @@
 // Na versão real, a definição fica num cadastro de relatórios com versão, e a EMISSÃO (número, data,
 // hora, usuário, páginas) é gerada pelo banco. Aqui os dados da emissão são fictícios.
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LOGO_SVG = `<svg viewBox="0 0 851 162" style="width:46mm;height:auto;display:block" role="img" aria-label="iLabPharma"><defs><linearGradient id="chl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8015"/><stop offset=".55" stop-color="#d9dde5"/><stop offset="1" stop-color="#ff8015"/></linearGradient></defs><g font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="-7"><text x="0" y="125" font-size="154" fill="url(#chl)">i</text><text x="43" y="125" font-size="154" fill="#ff8015" textLength="340" lengthAdjust="spacingAndGlyphs">Lab</text><text x="398" y="125" font-size="154" fill="#1f2937" textLength="440" lengthAdjust="spacingAndGlyphs">Pharma</text></g></svg>`;
 const EMISSAO_EXEMPLO = { numero: '2026-000123', data_hora: '08/12/2026 14:32', usuario: 'Usuário Exemplo' };
 
 const CSS = `
-.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:30mm 1fr 2.4fr 1.3fr;font-family:Arial,Helvetica,sans-serif;color:#111}
+.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:58mm 1fr 58mm;font-family:Arial,Helvetica,sans-serif;color:#111}
 .ch-cel{padding:3px 6px;border-right:1px solid #bbb}.ch-cel:last-child{border-right:0}
 .ch-rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em;margin-top:3px}
 .ch-rot:first-child{margin-top:0}
 .ch-val{font-weight:bold;font-size:9pt;display:block}.ch-val.n{font-weight:normal}
-.ch-logo{display:flex;align-items:center;justify-content:center;padding:4px}
-.ch-caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
-.ch-caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.ch-logo{display:flex;align-items:center;justify-content:flex-start;padding:4px 8px}
 .ch-tit{text-align:center;padding:6px 4px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .ch-sup{font-weight:bold;font-size:10pt;letter-spacing:.06em}
 .ch-nome{font-weight:bold;font-size:11.5pt;margin:2px 0}
@@ -24,7 +23,7 @@ const CSS = `
 .ch-assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
 `;
 
-function referencia(r, filtros) {
+function referencia(r) {
   let h = '';
   const m = r.modo;
   if (m === 'periodo' || m === 'periodo_e_posicao') {
@@ -33,8 +32,6 @@ function referencia(r, filtros) {
   }
   if (m === 'posicao' || m === 'periodo_e_posicao') h += `<span class="ch-rot">Posição em</span><span class="ch-val">${esc(r.posicao)}</span>`;
   if (m === 'mes') h += `<span class="ch-rot">Mês de referência</span><span class="ch-val">${esc(r.mes)}</span>`;
-  if (filtros) h += `<span class="ch-rot">Filtros</span><span class="ch-val n">${esc(filtros)}</span>`;
-  if (r.aberto) h += `<span class="ch-aviso">Período em aberto: vale até a hora de emissão</span>`;
   return h;
 }
 
@@ -42,12 +39,10 @@ function cabecalho(d) {
   const sup = d.titulo_superior ? `<div class="ch-sup">${esc(d.titulo_superior)}</div>` : '';
   const sub = d.subtitulo ? `<div class="ch-sub">${esc(d.subtitulo)}</div>` : '';
   const selo = d.selo ? `<div class="ch-selo">${esc(d.selo)}</div>` : '';
-  const origem = d.origem ? `<span class="ch-rot">Origem</span><span class="ch-val n">${esc(d.origem)}</span>` : '';
   return `<div class="ch">
-  <div class="ch-cel ch-logo"><div class="ch-caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
-  <div class="ch-cel"><span class="ch-rot">Código do relatório</span><span class="ch-val">${esc(d.codigo)} · layout v${esc(d.versao_layout)}</span><span class="ch-rot">Tipo</span><span class="ch-val n">${esc(d.tipo)}</span>${origem}</div>
+  <div class="ch-cel ch-logo">${LOGO_SVG}</div>
   <div class="ch-cel ch-tit">${sup}<div class="ch-nome">${esc(d.titulo)}</div>${sub}${selo}</div>
-  <div class="ch-cel">${referencia(d.referencia, d.filtros)}</div>
+  <div class="ch-cel">${referencia(d.referencia)}</div>
 </div>`;
 }
 

@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Ajustes do responsável no cabeçalho e no Mapa de movimentação
+
+- **Pedido do responsável (sobre o PDF do Mapa):** colocar a marca do logo; remover a célula com código e tipo ao lado do logo; centralizar o título; e retirar o que estava riscado de vermelho (filtros e aviso de período em aberto no cabeçalho, faixa de conferência, tabelas de saldo por situação e de exceções).
+- **Feito:** cabeçalho padrão agora com três células simétricas (logo, título centralizado, referência); marca iLabPharma como logo de exemplo; código e versão só no rodapé; filtros registrados na emissão mas não impressos; Mapa sem conferência, saldo por situação e exceções (a conferência continua sendo feita pelo banco antes de emitir, sem aparecer impressa). Todos os PDFs de `docs/roadmap/modelos-de-relatorio/` foram regenerados e a especificação foi atualizada.
+- **Atenção:** li o risco vermelho sobre os títulos das duas tabelas finais como "remover as duas"; se a intenção era só mexer nelas, é fácil restaurar. O saldo por situação (quarentena, reprovado, vencido) fica então **sem lugar no Mapa**: precisa de outro relatório (a proposta 5 da análise).
+
 ## 2026-12-08 · Claude · Cabeçalho e rodapé parametrizados dos relatórios
 
 - **Pedido do responsável:** os cabeçalhos estavam cada um de um jeito; padronizar com parâmetros (título, período etc. mudam por relatório).
