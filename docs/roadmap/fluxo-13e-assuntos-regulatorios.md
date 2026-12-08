@@ -89,3 +89,20 @@ Processo regulatório · programação · monitoramento e anexos · check-list e
 5. **Exigência da ANVISA:** tem **prazo de resposta**? Quem acompanha? (A tela do legado estava quebrada.)
 6. **Mudança regulatória:** toda mudança com item "regulatórios" **abre uma obrigação**? Quem decide?
 7. **Lote piloto e HMP:** têm fluxo próprio (protótipo no legado) ou seguem o mesmo?
+
+## 7. O que a apostila de GQ acrescenta (08/12/2026, informativo)
+Fonte: apostila de Garantia da Qualidade, aula 9. É material de ensino da versão Nova, **não é regra nem resultado de teste**, e a própria apostila avisa que **não estabelece prazos legais**; vira requisito do iLabs só depois da validação do responsável.
+
+- **Vocabulário que o cadastro precisa entender:** **AFE** (autorização de funcionamento da empresa), **AE** (autorização especial, para atividades sob controle especial), **licença sanitária** (do estabelecimento, no órgão local), **CBPF** (certificado de boas práticas de fabricação), **registro de medicamento** (do produto), **IFA** (insumo farmacêutico ativo), **DOU** (Diário Oficial da União), **CTD** (documento técnico comum) e **RDC/IN**.
+- **A regularização da empresa não substitui a do medicamento**, e a exigência de cada instrumento depende de atividade, estabelecimento e produto.
+- **Etapas de um processo regulatório:** necessidade e abertura, planejamento e documentação, revisão interna, peticionamento e protocolo, acompanhamento, decisão e manutenção.
+- **Exigência técnica não é rejeição:** pede esclarecimento ou informação; responde-se **dentro do prazo, pelo canal oficial**.
+- **Prazo interno e prazo regulatório são coisas diferentes.** O **interno** é da empresa, pode ter margem de segurança e ser replanejado com autorização; o **regulatório** vem da norma ou do ato e **a empresa não pode alterar**.
+- **Mudanças pós-registro** (troca de fabricante, por exemplo) entram na avaliação da mudança ([ficha 13c](fluxo-13c-controle-de-mudancas.md)).
+
+**Proposta para o iLabs (a validar):**
+- A **programação** guarda **dois prazos**: o **regulatório** (só edita quem tem a função de Assuntos Regulatórios, **com justificativa assinada**, e a mudança fica no histórico) e o **interno** (sempre **antes** do regulatório, o banco recusa o contrário).
+- O processo distingue **o instrumento** (AFE, AE, licença sanitária, CBPF, registro) e **a quem se aplica** (empresa, estabelecimento ou produto); o **registro do produto** continua ligado ao **Material** do tipo medicamento (que já exige registro ou notificação, sem registro vencido: [cadastro único de material](cadastro-unico-de-material.md)).
+- **Exigência técnica** é um **registro próprio** dentro do processo (com prazo regulatório, responsável e resposta), **sem mudar a situação para "indeferido"**.
+- O **dossiê** e as evidências ficam no [GED](fluxo-12c-ged-arquivos-e-integridade.md), **ligados** ao processo (a apostila diz que **não há vínculo automático** hoje).
+- **Mudança de fabricante ou de insumo** que afeta o registro **abre a avaliação regulatória** na mudança (ficha 13c).

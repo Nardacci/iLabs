@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Apostilas viram propostas nas fichas do iLabs (GED, 13a a 13e)
+
+- **Decisão do responsável:** o portal existe para construir o iLabs e entender módulos, fluxos e regras; **não** se atualizam as páginas defasadas da versão Nova por causa das apostilas.
+- **Feito (tudo em `docs/roadmap/`, só documentação):** nova ficha **12c, GED** (arquivos com tipo, modelo, SHA-256, versão, retirada sem quebrar vínculo, vínculo explícito com outros módulos); seção 7 em **13a** (matriz de competências, presença não é competência), **13b** (quatro medidas, matriz de risco configurável, fatos e hipóteses, 5W2H), **13c** (natureza da mudança, DQ/IQ/OQ/PQ, liberação por condições), **13d** (seis classificações, gravidade, percentual não substitui julgamento) e **13e** (vocabulário regulatório, prazo interno x regulatório, exigência técnica). Seção 8 no confronto registra isso.
+- **Atenção:** tudo é **proposta a validar**, vinda de material **informativo**; o que depende da empresa ficou como parâmetro com padrão proposto. A apostila do Controle de Documentos é imagem (sem texto): li as páginas 3 a 10 como imagem; as rodadas que ela cita (CD-R03A/B) não estão no repositório. **Banco não mudou**; GED, matriz de competências e matriz de risco seriam migrações novas, só depois da decisão do responsável.
+- **Para quem continuar:** validar os padrões da seção 3 da ficha 12c e as propostas das seções 7; depois, se o responsável aprovar, desenhar as tabelas (GED, competências, risco) numa migração própria.
+
 ## 2026-12-08 · Claude · Confronto das apostilas de GQ e Controle de Documentos com o portal
 
 - **Pedido do responsável:** ver se as apostilas dos módulos ajudam e confrontá-las com o portal. Esclareceu que são **informativas**, para entender as funcionalidades; não são regra nem resultado de teste. Pediu "CQ e GQ", mas os arquivos são **GQ (30 páginas) e Controle de Documentos (13 páginas)**; não há apostila do CQ.

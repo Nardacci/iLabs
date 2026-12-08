@@ -281,6 +281,13 @@ const PAGINAS_SEM_ORDEM = [
     'Controle de Documentos',
     'fluxo-12b-copias-externo-legado.md',
   ),
+  f(
+    'fluxo12c',
+    '12c',
+    'GED: arquivos e integridade',
+    'Controle de Documentos',
+    'fluxo-12c-ged-arquivos-e-integridade.md',
+  ),
   f('fluxo14a', '14a', 'Preparação', 'Produção', 'fluxo-14a-preparacao.md'),
   f(
     'fluxo14b',

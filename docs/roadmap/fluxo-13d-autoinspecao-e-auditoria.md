@@ -79,3 +79,18 @@ Roteiro e perguntas · autoinspeção ou auditoria cadastrada · programação �
 5. **Reabertura:** quem pode reabrir uma avaliação, até quando e com qual justificativa?
 6. **Desvio da auditoria:** todo "não conforme" abre desvio, ou só os **críticos e maiores**?
 7. **Frequência:** quem **acompanha o programa anual**? O sistema deve avisar a autoinspeção a vencer?
+
+## 7. O que a apostila de GQ acrescenta (08/12/2026, informativo)
+Fonte: apostila de Garantia da Qualidade, aula 7. É material de ensino da versão Nova, **não é regra nem resultado de teste**; vira requisito do iLabs só depois da validação do responsável.
+
+- **Tipos de auditoria:** autoinspeção, de **primeira parte** (interna), de **segunda parte** (em fornecedor) e de **terceira parte** (certificadora), além da **inspeção sanitária**, que é da autoridade e não da empresa.
+- **Evidência objetiva e critério:** a constatação **descreve fato, abrangência e requisito**, não opinião sobre pessoas (exemplo: "três materiais sem etiqueta na área de recebimento, contrariando o item 4.2 do POP aplicável").
+- **Seis classificações** do resultado de cada item: **conforme, não conforme, não aplicável, não avaliado, observação e oportunidade de melhoria**. A regra importante: **"não aplicável" não pode esconder falta de evidência**; se ter o registro é requisito, a falta dele pode ser **uma não conformidade própria**. "Não avaliado" (por exemplo, certificado indisponível na hora) fica **sujeito a investigação**.
+- **Gravidade** da constatação (**menor, maior ou crítica**) depende de risco e contexto. **O percentual de conformidade não substitui o julgamento:** 99% com uma crítica pode exigir ação mais urgente que 95% com cinco menores.
+
+**Proposta para o iLabs (a validar):**
+- O resultado de cada pergunta é **um dos seis acima**; "não aplicável" e "não avaliado" **exigem justificativa**, e "não avaliado" **gera pendência com prazo**.
+- A **gravidade** (menor, maior, crítica) é registrada **por constatação**, com a **mesma escala de risco** da [ficha 13b](fluxo-13b-desvios-e-capa.md). **Uma constatação crítica não fecha a auditoria sem plano**, qualquer que seja o percentual.
+- O **percentual de conformidade** aparece sempre ao lado de **quantas constatações críticas e maiores** existem.
+- Constatação **não conforme** de gravidade acima do limite **abre desvio** (a pergunta 8 desta ficha, que no legado não acontecia: `DV-GQ-099`). Padrão proposto: **abre automaticamente a partir de "maior"**.
+- A **evidência** de cada constatação vai para o [GED](fluxo-12c-ged-arquivos-e-integridade.md), ligada à auditoria.
