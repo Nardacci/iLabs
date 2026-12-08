@@ -167,6 +167,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'cadastro-unico-de-material.md',
   },
   {
+    id: 'apostilas',
+    codigo: '',
+    titulo: 'Confronto das apostilas de GQ e Controle de Documentos',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'confronto-apostilas-gq-e-documentos.md',
+  },
+  {
     id: 'ordem',
     codigo: '',
     titulo: 'Ordem de cadastro',
