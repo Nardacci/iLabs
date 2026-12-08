@@ -46,3 +46,30 @@ O padrão em três faixas continua de pé (empresa, relatório, emissão no roda
 2. O que explica a diferença de valor no Mapa (custo médio, reavaliação, ajuste)? **No iLabs:** valor guardado **a cada movimentação**, com o critério de custo escolhido pela empresa (padrão: custo médio).
 3. Os rótulos "estoque1" a "estoque6" da última página têm algum uso (assinaturas por almoxarifado?)? Sem resposta, o iLabs **não os reproduz**.
 4. Há outros relatórios a analisar antes de fechar o modelo?
+
+## 5. Terceiro relatório (RC08) e decisão sobre a faixa da empresa (08/12/2026)
+
+**Decisão do responsável:** a faixa com os dados da empresa (razão social, CNPJ, AFE, licença, autorização especial, responsável técnico) **não entra por enquanto**. Fica **logo, relatório e emissão**. A faixa da empresa vira **opção por tipo de relatório**, desligada, para só ser ligada se a norma ou o cliente exigir (a exigência da RM03 e da RM14 ainda está "a confirmar" na planilha de telas).
+
+**RC08, Relatório de movimentação de material** (retrato, 1 página, dados fictícios):
+- **É o único dos três que mostra quem emitiu e a data e hora da emissão.** Tem "Página 1 de 1". Não tem logo.
+- **Não mostra o período.** Só há a data de emissão. Sem período, a folha não diz de quando a quando vale.
+- **Saldo anterior zerado em todas as linhas** e "saldo atual" igual ao lançamento: a coluna de saldo por tipo de movimentação não tem significado. Os totais por conta fecham (entradas − saídas).
+- **As duas contas contábeis do exemplo têm o mesmo nome** ("Estoque de produtos acabados"), embora no Mapa o grupo 801 seja matéria-prima. Provável rótulo errado ou dado de teste; conferir.
+- **Códigos de movimentação sem padrão** ("1", "11", "7", "8", "00001") e fora de ordem.
+- **Não diz a unidade** dos valores (moeda) nem o critério de custo.
+
+**RM03, de novo:** o título diz "mensal", mas o período do exemplo foi de 01/01 a 08/12 (11 meses). Só cobre **venda a comprador**. Assinaturas em branco, o que está certo (o `DV-EST-N-174` registra que RC07 e RM14 imprimiam **nomes fixos de pessoas** como signatários: **assinatura nunca vem fixa no relatório**).
+
+**Como os três entram nos relatórios consolidados já decididos** (planilha de telas, onda 7):
+- **RC08 e Mapa de movimentação de material** vão para o **relatório de movimentação** (um só, com filtros). Os dois mostram os mesmos fatos de formas diferentes: o Mapa **por material** (quantidade e valor, com saldo anterior, aquisição, consumo, saldo atual) e o RC08 **por tipo de movimentação e conta contábil** (valor). No iLabs viram **duas visões do mesmo relatório**, que **só sai se fechar**.
+- **RM03** continua **pendente** (confirmar a exigência regulatória e se depende da venda).
+
+**O que pode estar faltando** (a lista do menu tem 17 relatórios, só do Estoque). **Propostas, a validar:**
+1. **Material a vencer e vencido** (por lote, com dias para vencer): o legado só tinha "reposição de itens a vencer" **de Kits**, que foi removido; o Mapa mostra um item "vencido" **sem marcar**.
+2. **Divergências de inventário e ajustes** (quem contou, quem ajustou, justificativa): o inventário do mês existe, mas não há relatório dos **ajustes**.
+3. **Rastreabilidade de lote** (do material recebido ao produto acabado e ao cliente): é o módulo de Rastreabilidade, ainda sem relatório.
+4. **Trilha de auditoria** (quem fez o quê, quando, com justificativa), por cadastro, registro e período: exigência de dados confiáveis do Guia 33, não aparece no menu.
+5. **Saldo por situação** (quarentena, aprovado, reprovado, vencido): previsto no "relatório da situação do estoque", mas **precisa ser coluna obrigatória**, o que o Mapa não tem.
+6. **Pendências da qualidade** (desvios abertos e prazos de CAPA, mudanças pendentes, documentos a vencer, treinamentos vencidos): são relatórios dos módulos GQ e Controle de Documentos, **fora deste menu**.
+7. **Exceções** (saldo que não fecha, estoque com custo zero, movimentação sem lote): relatório de **controle do próprio dado**, para não depender de alguém notar.

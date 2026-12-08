@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Análise de relatórios e modelo do Mapa de movimentação (PDF)
+
+- **Pedido do responsável:** analisar RM03, RC08 e o Mapa, ver se falta algum relatório e fazer o modelo do Mapa. **Decisão:** a faixa com dados da empresa **não entra por enquanto** (opção por tipo de relatório, desligada); o cabeçalho fica com **logo, identificação do relatório e emissão**.
+- **Feito (`docs/roadmap/modelos-de-relatorio/`):** `analise-dos-relatorios.md` (RM03, Mapa, RC08, 7 propostas de relatórios que podem faltar); `mapa-movimentacao-modelo.pdf` (fonte `.html`): período e "posição em" com aviso de período aberto, colunas de **ajustes**, totais que **não somam unidades diferentes**, **conferência que fecha**, saldo **por situação** (disponível, quarentena, reprovado, vencido), tabela de **exceções** e nota do modelo; `rm03-modelo.pdf` atualizado (sem a faixa da empresa, assinaturas em branco). `gerar.cjs` regenera os PDFs (precisa do Playwright).
+- **Atenção:** tudo é proposta a validar, com dados fictícios. A visão "por tipo de movimentação e conta contábil" (RC08) ainda **não tem modelo**. Quais das 7 propostas de relatório entram, o critério de custo (padrão proposto: custo médio) e o uso dos rótulos "estoque1" a "estoque6" do relatório antigo seguem **sem resposta**. Banco não mudou.
+
 ## 2026-12-08 · Claude · Modelo RM03: espaço para o logo da empresa
 
 - **Pedido do responsável:** faltava um espaço para o logo. Incluído no canto superior esquerdo da faixa da empresa (até 30 × 18 mm); a página de nota informa que o logo vem do cadastro da empresa (imagem conferida pelo banco), é **opcional** e a troca fica no histórico. Arquivos: `docs/roadmap/modelos-de-relatorio/rm03-modelo.pdf` e `.html`.
