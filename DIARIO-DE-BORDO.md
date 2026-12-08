@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Cabeçalho e rodapé parametrizados dos relatórios
+
+- **Pedido do responsável:** os cabeçalhos estavam cada um de um jeito; padronizar com parâmetros (título, período etc. mudam por relatório).
+- **Feito (`docs/roadmap/modelos-de-relatorio/`):** `padrao-cabecalho-rodape.pdf` e `.md` (quatro origens da informação: sistema, definição do relatório, cadastro da empresa, escolha na emissão; modos de referência; regras de banco propostas); `cabecalho.cjs` e `definicoes/*.json` (uma definição por relatório); os PDFs do Mapa e da RM03 passam a ser **gerados** do padrão; `gerar.cjs` regenera tudo.
+- **Atenção:** proposta a validar; **o banco não mudou** (cadastro de relatórios com versão e registro de emissão seriam migração nova, só depois da decisão). Definições do RC08 e do Relatório de endereços são exemplos, sem modelo de corpo.
+
 ## 2026-12-08 · Claude · Análise de relatórios e modelo do Mapa de movimentação (PDF)
 
 - **Pedido do responsável:** analisar RM03, RC08 e o Mapa, ver se falta algum relatório e fazer o modelo do Mapa. **Decisão:** a faixa com dados da empresa **não entra por enquanto** (opção por tipo de relatório, desligada); o cabeçalho fica com **logo, identificação do relatório e emissão**.

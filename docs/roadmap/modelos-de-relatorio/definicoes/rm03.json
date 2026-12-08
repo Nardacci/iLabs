@@ -1,0 +1,14 @@
+{
+  "codigo": "RM03",
+  "versao_layout": "1.0",
+  "titulo_superior": "AUTORIDADE SANITÁRIA",
+  "titulo": "RM03 · RELAÇÃO MENSAL DE MOVIMENTAÇÃO DE MEDICAMENTOS SUJEITOS A CONTROLE ESPECIAL (RMV)",
+  "subtitulo": null,
+  "selo": "INDÚSTRIA / DISTRIBUIDORA",
+  "tipo": "Oficial",
+  "origem": "Formulário oficial da autoridade sanitária",
+  "classificacao": "Interna",
+  "referencia": { "modo": "periodo", "periodo": "01/11/2026 a 30/11/2026", "tipo_periodo": "Mês fechado", "aberto": false },
+  "filtros": "Todos os produtos controlados",
+  "assinaturas": ["Responsável técnico", "Representante legal"]
+}

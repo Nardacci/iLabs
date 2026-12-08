@@ -32,20 +32,34 @@ tr{page-break-inside:avoid}
 .nota p{margin:2px 0 8px;font-size:9pt}
 .nota table td,.nota table th{font-size:8.5pt;text-align:left}
 .nota table{table-layout:auto}
-</style></head><body>
+</style>
+<!--CHCSS--><style>
+.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:30mm 1fr 2.4fr 1.3fr;font-family:Arial,Helvetica,sans-serif;color:#111}
+.ch-cel{padding:3px 6px;border-right:1px solid #bbb}.ch-cel:last-child{border-right:0}
+.ch-rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em;margin-top:3px}
+.ch-rot:first-child{margin-top:0}
+.ch-val{font-weight:bold;font-size:9pt;display:block}.ch-val.n{font-weight:normal}
+.ch-logo{display:flex;align-items:center;justify-content:center;padding:4px}
+.ch-caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
+.ch-caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.ch-tit{text-align:center;padding:6px 4px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ch-sup{font-weight:bold;font-size:10pt;letter-spacing:.06em}
+.ch-nome{font-weight:bold;font-size:11.5pt;margin:2px 0}
+.ch-sub{font-size:8pt;color:#444;margin-top:2px}
+.ch-selo{display:inline-block;border:1px solid #333;padding:2px 28px;font-weight:bold;margin-top:4px;font-size:8.5pt}
+.ch-aviso{background:#fff4d6;border:1px solid #d9a400;padding:2px 6px;font-size:7.5pt;margin-top:4px;display:inline-block}
+.ch-assin{display:flex;gap:40px;margin-top:22px;font-family:Arial,Helvetica,sans-serif}
+.ch-assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
+</style><!--/CHCSS-->
+</head><body>
 <div class="marca">MODELO</div>
 
-<!-- FAIXA 2: relatório -->
-<div class="faixa grade" style="grid-template-columns:30mm 1fr 2.4fr 1.1fr">
-  <div class="cel logo"><div class="caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
-  <div class="cel" style="border-bottom:0"><span class="rot">Código do relatório</span><span class="val">RM03 · layout v1.0</span><span class="rot" style="margin-top:4px">Origem</span><span class="val" style="font-weight:normal">Formulário oficial da autoridade sanitária</span></div>
-  <div class="cel titulo" style="border-bottom:0">
-    <div class="auto">AUTORIDADE SANITÁRIA</div>
-    <div class="nome">RM03 · RELAÇÃO MENSAL DE MOVIMENTAÇÃO DE MEDICAMENTOS<br>SUJEITOS A CONTROLE ESPECIAL (RMV)</div>
-    <div class="tipo">INDÚSTRIA / DISTRIBUIDORA</div>
-  </div>
-  <div class="cel" style="border-bottom:0"><span class="rot">Período</span><span class="val exemplo">01/11/2026 a 30/11/2026</span><span class="rot" style="margin-top:4px">Tipo de período</span><span class="val exemplo" style="font-weight:normal">Mês fechado</span><span class="rot" style="margin-top:4px">Filtros</span><span class="val exemplo" style="font-weight:normal">Todos os produtos controlados</span></div>
-</div>
+<!--CH--><div class="ch">
+  <div class="ch-cel ch-logo"><div class="ch-caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
+  <div class="ch-cel"><span class="ch-rot">Código do relatório</span><span class="ch-val">RM03 · layout v1.0</span><span class="ch-rot">Tipo</span><span class="ch-val n">Oficial</span><span class="ch-rot">Origem</span><span class="ch-val n">Formulário oficial da autoridade sanitária</span></div>
+  <div class="ch-cel ch-tit"><div class="ch-sup">AUTORIDADE SANITÁRIA</div><div class="ch-nome">RM03 · RELAÇÃO MENSAL DE MOVIMENTAÇÃO DE MEDICAMENTOS SUJEITOS A CONTROLE ESPECIAL (RMV)</div><div class="ch-selo">INDÚSTRIA / DISTRIBUIDORA</div></div>
+  <div class="ch-cel"><span class="ch-rot">Período</span><span class="ch-val">01/11/2026 a 30/11/2026</span><span class="ch-rot">Tipo de período</span><span class="ch-val n">Mês fechado</span><span class="ch-rot">Filtros</span><span class="ch-val n">Todos os produtos controlados</span></div>
+</div><!--/CH-->
 
 <table>
 <colgroup><col style="width:7%"><col style="width:10%"><col style="width:12%"><col style="width:8%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:6%"><col style="width:7%"><col style="width:17%"><col style="width:8%"><col style="width:3%"></colgroup>
@@ -59,7 +73,7 @@ tr{page-break-inside:avoid}
 <tr style="font-weight:bold;background:#f3f3f3"><td colspan="4" style="text-align:right">Total do período · por medicamento (Exemplo A: 20,0000 · Exemplo B: 5,0000)</td><td class="n">25,0000</td><td colspan="7"></td></tr>
 </tbody></table>
 
-<div class="assin"><div>Responsável técnico</div><div>Representante legal</div></div>
+<!--AS--><div class="ch-assin"><div>Responsável técnico</div><div>Representante legal</div></div><!--/AS-->
 
 <!-- NOTA DO MODELO -->
 <div class="nota">

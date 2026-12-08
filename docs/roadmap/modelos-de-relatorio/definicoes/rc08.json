@@ -1,0 +1,14 @@
+{
+  "codigo": "MOV-02",
+  "versao_layout": "1.0",
+  "titulo_superior": null,
+  "titulo": "RELATÓRIO DE MOVIMENTAÇÃO DE MATERIAL",
+  "subtitulo": "Visão por tipo de movimentação e conta contábil · valores em R$",
+  "selo": null,
+  "tipo": "Gerencial",
+  "origem": null,
+  "classificacao": "Interna",
+  "referencia": { "modo": "periodo", "periodo": "01/12/2026 a 08/12/2026", "tipo_periodo": "Período em aberto", "aberto": true },
+  "filtros": "Todas as contas contábeis",
+  "assinaturas": []
+}

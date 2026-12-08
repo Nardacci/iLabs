@@ -1,0 +1,14 @@
+{
+  "codigo": "MOV-01",
+  "versao_layout": "1.0",
+  "titulo_superior": null,
+  "titulo": "MAPA DE MOVIMENTAÇÃO DE MATERIAL",
+  "subtitulo": "Visão por material · valores em R$ · critério de custo: custo médio",
+  "selo": null,
+  "tipo": "Gerencial",
+  "origem": null,
+  "classificacao": "Interna",
+  "referencia": { "modo": "periodo_e_posicao", "periodo": "01/12/2026 a 08/12/2026", "tipo_periodo": "Período em aberto", "aberto": true, "posicao": "08/12/2026 14:32" },
+  "filtros": "Todos os grupos · todas as situações",
+  "assinaturas": ["Responsável pelo estoque", "Garantia da Qualidade"]
+}
