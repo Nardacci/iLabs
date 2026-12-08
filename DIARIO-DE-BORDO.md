@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Confronto das apostilas de GQ e Controle de Documentos com o portal
+
+- **Pedido do responsável:** ver se as apostilas dos módulos ajudam e confrontá-las com o portal. Esclareceu que são **informativas**, para entender as funcionalidades; não são regra nem resultado de teste. Pediu "CQ e GQ", mas os arquivos são **GQ (30 páginas) e Controle de Documentos (13 páginas)**; não há apostila do CQ.
+- **Entregue:** `docs/roadmap/confronto-apostilas-gq-e-documentos.md` (site: `/estudo/roadmap/apostilas`): o que são as apostilas (descrevem a versão Nova), o que bate com o portal, o que no portal está defasado, o que as apostilas ensinam e o portal ainda não tem (GED, 5 Porquês, Ishikawa, 5W2H, PDCA, matriz de risco, classificação das constatações, matriz de competências, vocabulário regulatório, estudo de caso integrado), observações de teste das apostilas ainda sem registro no portal e sugestões.
+- **Achados sobre o próprio portal:** as páginas de menu de Desvios e de Mudanças (30/11) e o resumo do Controle de Documentos novo estão **defasadas** em relação ao diário de 02/12 (GQ com 39 telas reais; Controle de Documentos com 13 reais); há duas pastas de manuais de Desvios (`controle-de-desvio` e `controle-de-desvios`); a numeração GQ-01 a GQ-40 da apostila só coincide com a do portal nas telas 12 a 25.
+- **Atenção:** comparei **textos**; nada foi testado. As apostilas citam rodadas (CD-R03A/B, CD-R04A, GQ-R02A/B/C) que **não estão no repositório do portal**, então as observações de teste delas não puderam ser conferidas. Uma busca ampla ("0 meses") deu um falso acerto e foi corrigida antes de publicar. Nada no portal do legado foi alterado.
+- **Para quem continuar:** o responsável decide o que adotar (atualizar as páginas defasadas do portal; quais conceitos entram nas fichas 13b a 13e e numa ficha nova de GED; pedir os resultados das rodadas citadas).
+
 ## 2026-12-04 (5) · Claude · Roteiro de telas e fichas atualizados para o Material único
 
 - **Pedido do responsável:** "ok" ao item "atualizar o roteiro de telas e as fichas que citam Item, Produto e Insumo". Alcance do iLabs: **todos os módulos** (confirmado pelo responsável em 04/12).
