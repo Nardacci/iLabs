@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-08 · Claude · Modelo de relatório (PDF) com cabeçalho padrão, a partir da RM03
+
+- **Pedido do responsável:** organizar o layout dos relatórios, começando pela RM03 (relação mensal de medicamentos de controle especial), e pensar no cabeçalho de todos.
+- **Feito:** `docs/roadmap/modelos-de-relatorio/rm03-modelo.pdf` (fonte `rm03-modelo.html`): três faixas (empresa, relatório, emissão no rodapé), tabela que cabe na página, assinaturas e uma página "Nota do modelo" com a origem de cada campo e o que acontece se faltar. **Todos os valores são fictícios** (em laranja).
+- **Regras propostas (a validar):** o relatório só sai se o cadastro da empresa tiver razão social, CNPJ, AFE, licença, autorização especial e responsável técnico, sem vencimento; cada emissão fica registrada (quem, quando, filtros, versão) e o número vai no rodapé; período explícito, com aviso se não for mês fechado; formulário oficial mantém título, campos e colunas, e só acrescenta faixa de empresa e rodapé (**a confirmar** se a autoridade permite).
+- **Atenção:** o rodapé do PDF numera também a página de nota ("1 de 2"); no relatório real só haverá a página do relatório. Não há mudança no banco; o cadastro de documentos da empresa (AFE, licença, AE com validade) e o registro de emissão seriam migração nova, depois da decisão.
+
 ## 2026-12-08 · Claude · Apostilas viram propostas nas fichas do iLabs (GED, 13a a 13e)
 
 - **Decisão do responsável:** o portal existe para construir o iLabs e entender módulos, fluxos e regras; **não** se atualizam as páginas defasadas da versão Nova por causa das apostilas.

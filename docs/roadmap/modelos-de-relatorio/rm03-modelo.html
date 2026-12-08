@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>RM03 · Modelo de relatório com cabeçalho padrão</title>
+<style>
+@page { size: A4 landscape; margin: 10mm 10mm 16mm 10mm; }
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#111;margin:0}
+.faixa{border:1px solid #333;margin-bottom:4px}
+.grade{display:grid;gap:0}
+.cel{padding:3px 6px;border-right:1px solid #bbb;border-bottom:1px solid #bbb}
+.cel:last-child{border-right:0}
+.rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em}
+.val{font-weight:bold;font-size:9pt}
+.exemplo{color:#8a5a00}
+.titulo{text-align:center;padding:6px 0 4px}
+.titulo .auto{font-weight:bold;font-size:10pt;letter-spacing:.06em}
+.titulo .nome{font-weight:bold;font-size:11pt;margin:2px 0}
+.tipo{display:inline-block;border:1px solid #333;padding:2px 28px;font-weight:bold;margin-top:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:6px}
+thead{display:table-header-group}
+th{background:#e9e9e9;border:1px solid #333;font-size:7pt;padding:3px 3px;text-align:center}
+td{border:1px solid #999;padding:3px 3px;font-size:7.5pt;vertical-align:top;word-wrap:break-word}
+td.n{text-align:right}
+tr{page-break-inside:avoid}
+.assin{display:flex;gap:40px;margin-top:26px}
+.assin div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px;font-size:7.5pt}
+.marca{position:fixed;top:40%;left:12%;font-size:70pt;color:rgba(200,0,0,.08);transform:rotate(-20deg);font-weight:bold;pointer-events:none}
+.nota{page-break-before:always}
+.nota h2{font-size:13pt;margin:0 0 4px}
+.nota p{margin:2px 0 8px;font-size:9pt}
+.nota table td,.nota table th{font-size:8.5pt;text-align:left}
+.nota table{table-layout:auto}
+</style></head><body>
+<div class="marca">MODELO</div>
+
+<!-- FAIXA 1: empresa (vem do cadastro) -->
+<div class="faixa grade" style="grid-template-columns:2.2fr 1.3fr 1fr 1fr 1fr">
+  <div class="cel"><span class="rot">Razão social</span><span class="val exemplo">Laboratório Exemplo Farmacêutico Ltda.</span></div>
+  <div class="cel"><span class="rot">CNPJ</span><span class="val exemplo">00.000.000/0001-00</span></div>
+  <div class="cel"><span class="rot">Aut. de funcionamento (AFE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
+  <div class="cel"><span class="rot">Licença sanitária · validade</span><span class="val exemplo">000000000-0 · 31/05/2027</span></div>
+  <div class="cel"><span class="rot">Autorização especial (AE) · validade</span><span class="val exemplo">0.00000-0 · 31/12/2027</span></div>
+  <div class="cel" style="grid-column:1 / span 2"><span class="rot">Endereço do estabelecimento</span><span class="val exemplo">Rua Exemplo, 100 · Bairro Modelo · Cidade Modelo · UF · 00000-000</span></div>
+  <div class="cel"><span class="rot">Telefone</span><span class="val exemplo">(00) 0000-0000</span></div>
+  <div class="cel" style="grid-column:4 / span 2"><span class="rot">Responsável técnico · conselho e nº</span><span class="val exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div>
+</div>
+
+<!-- FAIXA 2: relatório -->
+<div class="faixa grade" style="grid-template-columns:1fr 2.4fr 1.1fr">
+  <div class="cel" style="border-bottom:0"><span class="rot">Código do relatório</span><span class="val">RM03 · layout v1.0</span><span class="rot" style="margin-top:4px">Origem</span><span class="val" style="font-weight:normal">Formulário oficial da autoridade sanitária</span></div>
+  <div class="cel titulo" style="border-bottom:0">
+    <div class="auto">AUTORIDADE SANITÁRIA</div>
+    <div class="nome">RM03 · RELAÇÃO MENSAL DE MOVIMENTAÇÃO DE MEDICAMENTOS<br>SUJEITOS A CONTROLE ESPECIAL (RMV)</div>
+    <div class="tipo">INDÚSTRIA / DISTRIBUIDORA</div>
+  </div>
+  <div class="cel" style="border-bottom:0"><span class="rot">Período</span><span class="val exemplo">01/11/2026 a 30/11/2026</span><span class="rot" style="margin-top:4px">Tipo de período</span><span class="val exemplo" style="font-weight:normal">Mês fechado</span><span class="rot" style="margin-top:4px">Filtros</span><span class="val exemplo" style="font-weight:normal">Todos os produtos controlados</span></div>
+</div>
+
+<table>
+<colgroup><col style="width:7%"><col style="width:10%"><col style="width:12%"><col style="width:8%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:6%"><col style="width:7%"><col style="width:17%"><col style="width:8%"><col style="width:3%"></colgroup>
+<thead><tr>
+<th>Nº do código<br>da DCB</th><th>Nome<br>genérico</th><th>Nome do<br>medicamento</th><th>Apresentação<br>concentração</th><th>Quantidade<br>vendida</th><th>Nº do lote do<br>medicamento</th><th>Nota fiscal<br>fatura</th><th>Data</th><th>Data e nº<br>do visto</th><th>Comprador<br>endereço completo</th><th>CNPJ</th><th>UF</th>
+</tr></thead>
+<tbody class="exemplo">
+<tr><td>0000</td><td>Substância Exemplo A</td><td>Medicamento Exemplo A 10 mg</td><td>Caixa com 30 comprimidos</td><td class="n">12,0000</td><td>LT26A001</td><td>NF 000101</td><td>09/11/2026</td><td></td><td>Distribuidora Modelo Ltda. · Rua Teste, 10 · Cidade Modelo · UF · 00000-000</td><td>00.000.000/0002-81</td><td>UF</td></tr>
+<tr><td>0000</td><td>Substância Exemplo B</td><td>Medicamento Exemplo B 5 mg</td><td>Caixa com 20 cápsulas</td><td class="n">5,0000</td><td>LT26B002</td><td>NF 000102</td><td>12/11/2026</td><td></td><td>Farmácia Modelo S.A. · Av. Teste, 200 · Cidade Modelo · UF · 00000-000</td><td>00.000.000/0003-62</td><td>UF</td></tr>
+<tr><td>0000</td><td>Substância Exemplo A</td><td>Medicamento Exemplo A 10 mg</td><td>Caixa com 30 comprimidos</td><td class="n">8,0000</td><td>LT26A001</td><td>NF 000103</td><td>20/11/2026</td><td></td><td>Hospital Modelo · Rua Teste, 300 · Cidade Modelo · UF · 00000-000</td><td>00.000.000/0004-43</td><td>UF</td></tr>
+<tr style="font-weight:bold;background:#f3f3f3"><td colspan="4" style="text-align:right">Total do período · por medicamento (Exemplo A: 20,0000 · Exemplo B: 5,0000)</td><td class="n">25,0000</td><td colspan="7"></td></tr>
+</tbody></table>
+
+<div class="assin"><div>Responsável técnico<br><span class="exemplo">Nome Exemplo da Silva · CRF-UF 00000</span></div><div>Representante legal<br><span class="exemplo">Nome Exemplo de Souza</span></div></div>
+
+<!-- NOTA DO MODELO -->
+<div class="nota">
+<h2>Nota do modelo (esta página não faz parte do relatório)</h2>
+<p>Todos os valores em <span class="exemplo"><b>laranja</b></span> são fictícios. Ao emitir, o sistema troca cada um pelo dado do cadastro ou da movimentação. O rodapé de cada página (número da emissão, data e hora, quem emitiu, página x de y, classificação) é gerado em toda emissão.</p>
+<table>
+<tr><th>Campo</th><th>De onde vem</th><th>Se faltar ou estiver vencido</th></tr>
+<tr><td>Razão social, CNPJ, endereço, telefone</td><td>Cadastro da empresa</td><td>O relatório não sai</td></tr>
+<tr><td>AFE, licença sanitária, autorização especial (número e validade)</td><td>Cadastro da empresa (um registro por documento, com validade)</td><td>Relatório regulatório não sai com documento em branco ou vencido; o sistema diz qual</td></tr>
+<tr><td>Responsável técnico e representante legal</td><td>Cadastro de profissional e função (com conselho e número)</td><td>O relatório não sai</td></tr>
+<tr><td>Código, nome, origem e versão do layout</td><td>Cadastro de relatórios (fixo por versão)</td><td>Não se aplica</td></tr>
+<tr><td>Período, tipo de período e filtros</td><td>Escolhidos na emissão; o banco escreve por extenso</td><td>Período que não é mês fechado sai com aviso no cabeçalho</td></tr>
+<tr><td>Linhas da tabela</td><td>Movimentação de venda de produtos controlados (Material do tipo medicamento com controle especial), lote e cliente</td><td>Linha sem lote, nota fiscal ou comprador completo é listada como pendência, não some</td></tr>
+<tr><td>Rodapé: nº da emissão, data e hora, emitido por, página x de y, classificação</td><td>Registro de emissão no banco (trilha que não se apaga); hora do servidor</td><td>Sem registro de emissão não há relatório</td></tr>
+<tr><td>Assinaturas</td><td>Campos para assinar a folha impressa; nomes vêm do cadastro</td><td>Não se aplica</td></tr>
+</table>
+<p style="margin-top:10px"><b>A confirmar na implantação:</b> se o formulário oficial permite acrescentar a faixa de empresa e o rodapé de emissão; padrão proposto: acrescentar sem alterar título, campos e colunas do modelo oficial.</p>
+</div>
+</body></html>
