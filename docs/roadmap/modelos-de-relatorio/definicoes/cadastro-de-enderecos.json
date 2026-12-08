@@ -1,0 +1,14 @@
+{
+  "codigo": "EST-05",
+  "versao_layout": "1.0",
+  "titulo_superior": null,
+  "titulo": "RELATÓRIO DE ENDEREÇOS",
+  "subtitulo": "Situação atual dos endereços do almoxarifado",
+  "selo": null,
+  "tipo": "Operacional",
+  "origem": null,
+  "classificacao": "Interna",
+  "referencia": { "modo": "posicao", "posicao": "08/12/2026 14:32" },
+  "filtros": "Todos os almoxarifados",
+  "assinaturas": []
+}
