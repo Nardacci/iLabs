@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Tela do formulário C: aceite de versão
+
+- **Feito:** `app/src/app/aceite-de-versao/` (rota `/aceite-de-versao`, grupo de menu "Avaliação do sistema", função `avaliacao.aceite_versao`): formulário C (versão, li o que mudou, testes repetidos, regressão, defeito que impede o uso, decisão e restrição) e a lista das decisões com a situação da assinatura. A tela só coleta e mostra; o banco recusa aceitar com defeito que impede o uso, sem ter lido o que mudou ou sem sucesso nos testes.
+- **Assinatura sem duplicar regra:** o botão "Assinar" leva à tela de Assinatura eletrônica já com tabela, registro e significado `aprovador` preenchidos (a tela de assinatura passou a receber esses três valores pelo endereço). Senha de novo, segundo fator e "quem registrou não assina" continuam sendo conferidos pelo banco (`assinar_registro`).
+- **Testes:** 330 da aplicação passando (8 novos: 7 do aceite e 1 do preenchimento da assinatura); lint, formatação, tipos e build ok.
+- **Atenção:** `painel_avaliacoes()` ainda conta toda decisão registrada, assinada ou não. O documento dos formulários diz que o aceite só vale com a assinatura de outra pessoa; para o painel contar só as assinadas é preciso uma migração nova (26), que NÃO foi escrita nem aplicada: depende de decisão e autorização do responsável. A tela ainda não foi vista no navegador contra o banco real. Faltam as telas dos formulários A e D.
+
 ## 2026-12-09 · Claude · Migração 25 aplicada no Supabase e tela do formulário B
 
 - **Autorizado pelo responsável (09/12/2026):** aplicar a migração 25 e seguir para a tela B. A migração só foi aplicada depois de passar nos testes do banco e nas 8 verificações do PR #135.

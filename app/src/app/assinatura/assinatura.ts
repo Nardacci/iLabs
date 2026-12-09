@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BancoService, ErroDoBanco, type LinhaDe } from '../compartilhado/dados/banco';
 import { mensagemDeErro } from '../compartilhado/dados/mensagem';
@@ -149,11 +149,21 @@ export class Assinatura implements OnInit {
     }),
   });
 
+  /** Quem chega de outra tela (por exemplo, o aceite de versão) traz o registro no endereço; só preenche, o banco confere. */
+  readonly tabela = input<string>();
+  readonly registro = input<string>();
+  readonly significado = input<string>();
+
   ngOnInit(): void {
     void this.aoIniciar();
   }
 
   private async aoIniciar(): Promise<void> {
+    this.form.patchValue({
+      tabela: this.tabela() ?? '',
+      registro: this.registro() ?? '',
+      significado: this.significado() ?? '',
+    });
     await this.listar();
   }
 

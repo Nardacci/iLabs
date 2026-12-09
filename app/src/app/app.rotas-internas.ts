@@ -199,5 +199,16 @@ export const rotasInternas: Routes = [
     }),
     loadComponent: () => import('./avaliar-funcao/avaliar-funcao').then((m) => m.AvaliarFuncao),
   },
+  {
+    path: 'aceite-de-versao',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Aceite de versão',
+      funcao: 'avaliacao.aceite_versao',
+      menu: { grupo: 'Avaliação do sistema' },
+    }),
+    loadComponent: () =>
+      import('./aceite-de-versao/aceite-de-versao').then((m) => m.AceiteDeVersao),
+  },
   // <novas-telas> (o gerador `npm run nova-tela` acrescenta acima desta linha)
 ];
