@@ -133,6 +133,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'o-que-a-norma-diz.md',
   },
   {
+    id: 'formulariosavaliacao',
+    codigo: '',
+    titulo: 'Formulários de avaliação do cliente e medição',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'formularios-de-avaliacao-do-cliente.md',
+  },
+  {
     id: 'validacaocliente',
     codigo: '',
     titulo: 'Ferramentas de validação para o cliente',
