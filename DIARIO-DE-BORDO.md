@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Fase 0: documentos do pacote de validação (Acesso e assinatura)
+
+- **Feito:** `docs/roadmap/pacote-validacao/gerar_documentos.py` gera três documentos (Markdown e Word): plano de validação, especificação dos requisitos e relatório de testes do Acesso e assinatura (10 requisitos, 89 verificações). Os três entram no portal, em "Para começar".
+- **No portal:** `/estudo/roadmap/valplano`, `/valespec` e `/valrelat`. A planilha em Excel não abre no portal (fica no repositório, em `pacote-validacao/`).
+- **Atenção:** campos entre colchetes são da empresa; nada assinado; execuções do cliente: 0; limites e erros ainda sem classificação; o banco de teste em memória não é o do serviço real.
+
 ## 2026-12-09 · Claude · Fase 0 do pacote de validação (Acesso e assinatura)
 
 - **Feito:** `docs/roadmap/pacote-validacao/gerar_pacote.py` lê os requisitos RF-ACE-001 a 010 e os testes etiquetados e gera `pacote-acesso-e-assinatura.xlsx` (Requisitos, Testes, Rastreabilidade, Execuções, Riscos, Fornecedor, Versões, Incidentes, Painel com fórmulas).
