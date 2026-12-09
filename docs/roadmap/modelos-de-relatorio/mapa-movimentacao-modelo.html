@@ -43,14 +43,12 @@ h3{font-size:9pt;margin:8px 0 3px}
 .nota td,.nota th{font-size:8.5pt;text-align:left}
 </style>
 <!--CHCSS--><style>
-.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:30mm 1fr 2.4fr 1.3fr;font-family:Arial,Helvetica,sans-serif;color:#111}
+.ch{border:1px solid #333;margin-bottom:5px;display:grid;grid-template-columns:58mm 1fr 58mm;font-family:Arial,Helvetica,sans-serif;color:#111}
 .ch-cel{padding:3px 6px;border-right:1px solid #bbb}.ch-cel:last-child{border-right:0}
 .ch-rot{display:block;font-size:6.5pt;color:#555;text-transform:uppercase;letter-spacing:.03em;margin-top:3px}
 .ch-rot:first-child{margin-top:0}
 .ch-val{font-weight:bold;font-size:9pt;display:block}.ch-val.n{font-weight:normal}
-.ch-logo{display:flex;align-items:center;justify-content:center;padding:4px}
-.ch-caixa-logo{width:100%;height:100%;min-height:15mm;border:1px dashed #888;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:11pt;color:#888;text-align:center}
-.ch-caixa-logo span{font-weight:normal;font-size:6.5pt;margin-top:2px}
+.ch-logo{display:flex;align-items:center;justify-content:flex-start;padding:4px 8px}
 .ch-tit{text-align:center;padding:6px 4px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .ch-sup{font-weight:bold;font-size:10pt;letter-spacing:.06em}
 .ch-nome{font-weight:bold;font-size:11.5pt;margin:2px 0}
@@ -64,10 +62,9 @@ h3{font-size:9pt;margin:8px 0 3px}
 <div class="marca">MODELO</div>
 
 <!--CH--><div class="ch">
-  <div class="ch-cel ch-logo"><div class="ch-caixa-logo">LOGO<br><span>da empresa<br>até 30 × 18 mm</span></div></div>
-  <div class="ch-cel"><span class="ch-rot">Código do relatório</span><span class="ch-val">MOV-01 · layout v1.0</span><span class="ch-rot">Tipo</span><span class="ch-val n">Gerencial</span></div>
+  <div class="ch-cel ch-logo"><svg viewBox="0 0 851 162" style="width:46mm;height:auto;display:block" role="img" aria-label="iLabPharma"><defs><linearGradient id="chl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8015"/><stop offset=".55" stop-color="#d9dde5"/><stop offset="1" stop-color="#ff8015"/></linearGradient></defs><g font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="-7"><text x="0" y="125" font-size="154" fill="url(#chl)">i</text><text x="43" y="125" font-size="154" fill="#ff8015" textLength="340" lengthAdjust="spacingAndGlyphs">Lab</text><text x="398" y="125" font-size="154" fill="#1f2937" textLength="440" lengthAdjust="spacingAndGlyphs">Pharma</text></g></svg></div>
   <div class="ch-cel ch-tit"><div class="ch-nome">MAPA DE MOVIMENTAÇÃO DE MATERIAL</div><div class="ch-sub">Visão por material · valores em R$ · critério de custo: custo médio</div></div>
-  <div class="ch-cel"><span class="ch-rot">Período</span><span class="ch-val">01/12/2026 a 08/12/2026</span><span class="ch-rot">Tipo de período</span><span class="ch-val n">Período em aberto</span><span class="ch-rot">Posição em</span><span class="ch-val">08/12/2026 14:32</span><span class="ch-rot">Filtros</span><span class="ch-val n">Todos os grupos · todas as situações</span><span class="ch-aviso">Período em aberto: vale até a hora de emissão</span></div>
+  <div class="ch-cel"><span class="ch-rot">Período</span><span class="ch-val">01/12/2026 a 08/12/2026</span><span class="ch-rot">Tipo de período</span><span class="ch-val n">Período em aberto</span><span class="ch-rot">Posição em</span><span class="ch-val">08/12/2026 14:32</span></div>
 </div><!--/CH-->
 
 <table class="exemplo-tab">
@@ -95,29 +92,6 @@ h3{font-size:9pt;margin:8px 0 3px}
 <tr class="geral"><td colspan="2">TOTAL GERAL (só valor)</td><td class="n">—</td><td class="n">9.200,00</td><td class="n">—</td><td class="n">19.000,00</td><td class="n">—</td><td class="n">13.338,33</td><td class="n">—</td><td class="n">−10,00</td><td class="n">—</td><td class="n">14.851,67</td></tr>
 </tbody></table>
 
-<div class="conf">✔ <b>Conferência:</b> saldo anterior + entradas − saídas ± ajustes = saldo atual, <b>em quantidade e em valor, em todos os itens e nos totais</b> <span class="exemplo">(9.200,00 + 19.000,00 − 13.338,33 − 10,00 = 14.851,67)</span>.</div>
-
-<div class="dois">
-<div>
-<h3>Saldo atual por situação (valor R$)</h3>
-<table class="exemplo-tab"><thead><tr><th>Grupo</th><th>Disponível</th><th>Em quarentena</th><th>Reprovado</th><th>Vencido</th><th>Total</th></tr></thead>
-<tbody class="exemplo">
-<tr><td>1001 · Matéria-prima</td><td class="n">2.310,00</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">2.510,00</td></tr>
-<tr><td>1002 · Material de embalagem</td><td class="n">5.616,67</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">6.116,67</td></tr>
-<tr><td>1003 · Produto acabado</td><td class="n">6.225,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">0,00</td><td class="n">6.225,00</td></tr>
-<tr class="total"><td>Total</td><td class="n">14.151,67</td><td class="n">200,00</td><td class="n">0,00</td><td class="n">500,00</td><td class="n">14.851,67</td></tr>
-</tbody></table>
-</div>
-<div>
-<h3>Exceções deste relatório</h3>
-<table class="exemplo-tab"><thead><tr><th>Exceção</th><th>Onde</th><th>Qtd.</th></tr></thead>
-<tbody class="exemplo">
-<tr><td>Entrada ou saldo sem custo</td><td>MP0003</td><td class="n">1</td></tr>
-<tr><td>Lote vencido em estoque</td><td>EM0001 · R$ 500,00</td><td class="n">1</td></tr>
-<tr><td>Ajuste de inventário no período</td><td>MP0002 · −0,500 KG</td><td class="n">1</td></tr>
-<tr><td>Movimentação sem lote</td><td>—</td><td class="n">0</td></tr>
-</tbody></table>
-</div></div>
 <!--AS--><div class="ch-assin"><div>Responsável pelo estoque</div><div>Garantia da Qualidade</div></div><!--/AS-->
 
 <div class="nota">
@@ -125,13 +99,12 @@ h3{font-size:9pt;margin:8px 0 3px}
 <p>Valores em <span class="exemplo"><b>laranja</b></span> são fictícios. Os números do exemplo fecham em quantidade e em valor. O código "MOV-01" é ilustrativo.</p>
 <table>
 <tr><th>Elemento</th><th>De onde vem</th><th>Regra</th></tr>
-<tr><td>Período e "posição em"</td><td>Escolhidos na emissão; a posição é a hora do servidor</td><td>Período que não é mês fechado sai com o <b>aviso amarelo</b>; o saldo diz até quando vale</td></tr>
+<tr><td>Período e "posição em"</td><td>Escolhidos na emissão; a posição é a hora do servidor</td><td>O tipo do período (mês fechado, em aberto ou livre) é escrito pelo sistema</td></tr>
 <tr><td>Critério de custo e moeda</td><td>Parâmetro da empresa (padrão proposto: custo médio, R$)</td><td>O valor da saída é calculado <b>no momento da movimentação</b> e guardado; o relatório só soma</td></tr>
 <tr><td>Saldo anterior, entradas, saídas, ajustes</td><td>Movimentações do Estoque (recebimento, produção, devolução, saída, atendimento, ajuste de inventário, perda, descarte)</td><td>As colunas <b>Ajustes</b> mostram o que no relatório antigo ficava sem coluna</td></tr>
-<tr><td>Conferência</td><td>Calculada pelo banco antes de emitir</td><td>Se não fechar, <b>o relatório não sai</b> e diz em qual material; se fechar com ajuste, o ajuste aparece na coluna</td></tr>
+<tr><td>Conferência</td><td>Calculada pelo banco antes de emitir</td><td>Se saldo anterior + entradas − saídas ± ajustes não fechar, <b>o relatório não sai</b> e diz em qual material</td></tr>
 <tr><td>Totais de grupo e geral</td><td>Banco</td><td><b>Quantidade só é somada quando a unidade é a mesma</b>; com unidades diferentes mostra "—" e soma só o valor</td></tr>
-<tr><td>Marcas "⚠ sem custo" e "⚠ lote vencido"</td><td>Custo e validade do lote</td><td>Marcam, <b>não bloqueiam</b>, e entram na tabela de exceções</td></tr>
-<tr><td>Saldo por situação</td><td>Situação do lote (disponível, quarentena, reprovado, vencido)</td><td>A soma das situações <b>é igual</b> ao saldo atual do grupo</td></tr>
+<tr><td>Marcas "⚠ sem custo" e "⚠ lote vencido"</td><td>Custo e validade do lote</td><td>Marcam o item e <b>não bloqueiam</b></td></tr>
 <tr><td>Nome do grupo em quebra de página</td><td>Banco</td><td>Quando o grupo continua na página seguinte, a linha do grupo é repetida com "(continuação)" e o cabeçalho da tabela também</td></tr>
 <tr><td>Valores com 2 casas, quantidades com 3 (fracionáveis) ou 0 (unidades)</td><td>Cadastro do material (unidade e casas decimais)</td><td>Não se mistura</td></tr>
 <tr><td>Assinaturas</td><td>Linhas em branco</td><td>Assinatura nunca vem fixa (DV-EST-N-174)</td></tr>

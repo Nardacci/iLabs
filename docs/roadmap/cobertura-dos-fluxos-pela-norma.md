@@ -90,3 +90,5 @@ A prioridade é **proposta minha**. **Alta** quer dizer que a norma liga a decis
 1. **Quais fluxos novos viram ficha agora?** Todas as de prioridade Alta (N1 a N6, P1 e P2)? Alguma que você tire ou acrescente?
 2. **Onde os robôs vão testar?** No ambiente de teste do sistema atual (LabMedSys) e/ou da versão nova, que só abre pela VPN? Ou no iLabs, que ainda não tem esses fluxos construídos? Isso muda o que "executar exatamente os fluxos" significa: no sistema atual, etapas como "aprovação prévia" **não existem** e seriam registradas assim.
 3. **Quantos fluxos por rodada** os robôs devem executar, e se os testes começam por um módulo (por exemplo, a Garantia da Qualidade).
+
+> **Atualização de 09/12/2026:** este levantamento cobre só a RDC 658/2022. Os requisitos específicos de **sistemas computadorizados** estão na [IN 134/2022](in-134-2022-sistemas-computadorizados.md), com o artigo por artigo contra o iLabs.

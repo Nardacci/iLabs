@@ -2,6 +2,19 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · IN 134/2022 (sistemas computadorizados) contra o iLabs
+
+- **Pedido do responsável:** ver se já tínhamos a IN 134/2022 e, depois, enviou o PDF. **Não tínhamos** em nenhum arquivo do projeto nem do legado. O Art. 7º que ele colou é dela.
+- **Feito:** `docs/roadmap/in-134-2022-sistemas-computadorizados.md` (site: `/estudo/roadmap/in134`): os 48 artigos lidos (PDF em imagem) e comparados com o iLabs em 30 grupos: **2 Atende, 17 Em parte, 9 Falta, 2 Informativo**; prioridades e o que muda no que já fizemos. Aviso de atualização no fim de `cobertura-dos-fluxos-pela-norma.md`.
+- **Principais lacunas (não achei nada documentado):** backup e restauração (arts. 30 e 45), avaliação de risco e pacote de validação (8, 9, 15 a 17), fornecedores e nuvem (11 a 14), incidentes do sistema (40), avaliação periódica (35), contingência (44), inventário (18), marca de dado alterado na impressão (32), delegação para liberar lote (43).
+- **Atenção:** é comparação de **textos e desenho do banco**; nada foi testado contra a norma, e "Falta" quer dizer "não achei". A comparação com o Guia 33 não foi feita. O banco não mudou. O site da norma não abre a partir desta sessão; usei o PDF enviado.
+
+## 2026-12-08 · Claude · Ajustes do responsável no cabeçalho e no Mapa de movimentação
+
+- **Pedido do responsável (sobre o PDF do Mapa):** colocar a marca do logo; remover a célula com código e tipo ao lado do logo; centralizar o título; e retirar o que estava riscado de vermelho (filtros e aviso de período em aberto no cabeçalho, faixa de conferência, tabelas de saldo por situação e de exceções).
+- **Feito:** cabeçalho padrão agora com três células simétricas (logo, título centralizado, referência); marca iLabPharma como logo de exemplo; código e versão só no rodapé; filtros registrados na emissão mas não impressos; Mapa sem conferência, saldo por situação e exceções (a conferência continua sendo feita pelo banco antes de emitir, sem aparecer impressa). Todos os PDFs de `docs/roadmap/modelos-de-relatorio/` foram regenerados e a especificação foi atualizada.
+- **Atenção:** li o risco vermelho sobre os títulos das duas tabelas finais como "remover as duas"; se a intenção era só mexer nelas, é fácil restaurar. O saldo por situação (quarentena, reprovado, vencido) fica então **sem lugar no Mapa**: precisa de outro relatório (a proposta 5 da análise).
+
 ## 2026-12-08 · Claude · Cabeçalho e rodapé parametrizados dos relatórios
 
 - **Pedido do responsável:** os cabeçalhos estavam cada um de um jeito; padronizar com parâmetros (título, período etc. mudam por relatório).

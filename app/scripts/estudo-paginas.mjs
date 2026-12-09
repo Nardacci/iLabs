@@ -133,6 +133,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'o-que-a-norma-diz.md',
   },
   {
+    id: 'in134',
+    codigo: '',
+    titulo: 'IN 134/2022: sistemas computadorizados',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'in-134-2022-sistemas-computadorizados.md',
+  },
+  {
     id: 'gqmodulos',
     codigo: '',
     titulo: 'A Garantia da Qualidade e os outros módulos',
