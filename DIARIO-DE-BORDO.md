@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Refoco: formulários de avaliação do cliente e medição
+
+- **Pedido do responsável:** o estudo anterior misturou assuntos. O que ele quer: (1) contexto da IN, (2) formulários para o cliente avaliar o sistema, (3) meio de mensurar essas avaliações, inclusive "o cliente". Consultar a IN é uma coisa; usá-la para melhorar o sistema é outra.
+- **Feito:** `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (portal: `/estudo/roadmap/formulariosavaliacao`): quatro formulários (A fornecedor, B função, C aceite de versão, D avaliação periódica) com perguntas ligadas aos artigos, nove contas com faixas propostas, tabela do resultado à ação e a visão por cliente e entre clientes (agregada, mínimo de clientes).
+- **Atenção:** perguntas, faixas e prazos são propostas; o estudo anterior e o pacote do Acesso seguem como parte técnica (art. 23). Nada construído; banco não mudou.
+
 ## 2026-12-09 · Claude · Fase 0: documentos do pacote de validação (Acesso e assinatura)
 
 - **Feito:** `docs/roadmap/pacote-validacao/gerar_documentos.py` gera três documentos (Markdown e Word): plano de validação, especificação dos requisitos e relatório de testes do Acesso e assinatura (10 requisitos, 89 verificações). Os três entram no portal, em "Para começar".
