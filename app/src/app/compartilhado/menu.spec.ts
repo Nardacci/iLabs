@@ -28,6 +28,7 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
       'Cadastros Corporativos',
       'Cadastros Farmacêuticos',
       'Tabelas Compartilhadas',
+      'Avaliação do sistema',
       'Central de Notificações',
       'Configuração da Plataforma',
     ]);
