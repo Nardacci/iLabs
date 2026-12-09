@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Fase 0 do pacote de validação (Acesso e assinatura)
+
+- **Feito:** `docs/roadmap/pacote-validacao/gerar_pacote.py` lê os requisitos RF-ACE-001 a 010 e os testes etiquetados e gera `pacote-acesso-e-assinatura.xlsx` (Requisitos, Testes, Rastreabilidade, Execuções, Riscos, Fornecedor, Versões, Incidentes, Painel com fórmulas).
+- **Conferido:** 10 requisitos e 89 verificações ligadas a eles (3, 3, 4, 9, 16, 16, 6, 9, 10, 13). Corrige a nota anterior: as 46 restantes dos 135 testes não têm requisito etiquetado.
+- **Atenção:** a coluna "Tipo" dos testes (limite, erro, caminho normal) está "a classificar", sem palpite; a execução assinada pelo cliente só existirá com as telas. Faltam os documentos Word da fase 0.
+
 ## 2026-12-09 · Claude · Estudo: ferramentas de validação para o cliente
 
 - **Pedido do responsável:** escrever o estudo de ferramentas para os clientes avaliarem o software (arts. 20 a 23 da IN 134/2022), em documento, planilha ou telas do portal, **com ferramentas para medir** as avaliações.
