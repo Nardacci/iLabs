@@ -6,6 +6,48 @@ export type Json = string | number | boolean | null | { [chave: string]: Json | 
 export type Database = {
   ilab: {
     Tables: {
+      aceites_versao: {
+        Row: {
+          id: string
+          empresa_id: string
+          versao: string
+          li_o_que_mudou: boolean
+          testes_repetidos: string
+          regressao: boolean
+          defeito_impede_uso_aberto: boolean
+          decisao: string
+          restricao: string | null
+          criado_em: string
+          criado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          versao: string
+          li_o_que_mudou: boolean
+          testes_repetidos: string
+          regressao: boolean
+          defeito_impede_uso_aberto: boolean
+          decisao: string
+          restricao?: string | null
+          criado_em?: string
+          criado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          versao?: string
+          li_o_que_mudou?: boolean
+          testes_repetidos?: string
+          regressao?: boolean
+          defeito_impede_uso_aberto?: boolean
+          decisao?: string
+          restricao?: string | null
+          criado_em?: string
+          criado_por?: string | null
+        }
+        Relationships: []
+      }
       acessos: {
         Row: {
           id: number
@@ -159,6 +201,183 @@ export type Database = {
           antes?: Json | null
           depois?: Json | null
           motivo?: string | null
+        }
+        Relationships: []
+      }
+      avaliacoes_fornecedor: {
+        Row: {
+          id: string
+          empresa_id: string
+          fornecedor: string
+          situacao: string
+          concluida_em: string | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          fornecedor: string
+          situacao?: string
+          concluida_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          fornecedor?: string
+          situacao?: string
+          concluida_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      avaliacoes_fornecedor_itens: {
+        Row: {
+          id: string
+          empresa_id: string
+          avaliacao_id: string
+          pergunta: string
+          resposta_fornecedor: string | null
+          evidencia: string | null
+          avaliacao: string | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          avaliacao_id: string
+          pergunta: string
+          resposta_fornecedor?: string | null
+          evidencia?: string | null
+          avaliacao?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          avaliacao_id?: string
+          pergunta?: string
+          resposta_fornecedor?: string | null
+          evidencia?: string | null
+          avaliacao?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      avaliacoes_funcao: {
+        Row: {
+          id: string
+          empresa_id: string
+          modulo: string
+          tela: string
+          tarefa: string
+          resultado: string
+          mensagens_nota: number
+          faltou: string | null
+          nota_geral: number
+          tipo: string | null
+          gravidade: string | null
+          acao_aberta: string | null
+          criado_em: string
+          criado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          modulo: string
+          tela: string
+          tarefa: string
+          resultado: string
+          mensagens_nota: number
+          faltou?: string | null
+          nota_geral: number
+          tipo?: string | null
+          gravidade?: string | null
+          acao_aberta?: string | null
+          criado_em?: string
+          criado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          modulo?: string
+          tela?: string
+          tarefa?: string
+          resultado?: string
+          mensagens_nota?: number
+          faltou?: string | null
+          nota_geral?: number
+          tipo?: string | null
+          gravidade?: string | null
+          acao_aberta?: string | null
+          criado_em?: string
+          criado_por?: string | null
+        }
+        Relationships: []
+      }
+      avaliacoes_periodicas: {
+        Row: {
+          id: string
+          empresa_id: string
+          periodo: string
+          adequado: string
+          incidentes_no_periodo: number
+          incidentes_resolvidos: number
+          mudanca_nao_acompanhada: string | null
+          satisfacao: number
+          recomendacao: number
+          revalidar: boolean
+          revalidar_quais: string | null
+          criado_em: string
+          criado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          periodo: string
+          adequado: string
+          incidentes_no_periodo: number
+          incidentes_resolvidos: number
+          mudanca_nao_acompanhada?: string | null
+          satisfacao: number
+          recomendacao: number
+          revalidar: boolean
+          revalidar_quais?: string | null
+          criado_em?: string
+          criado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          periodo?: string
+          adequado?: string
+          incidentes_no_periodo?: number
+          incidentes_resolvidos?: number
+          mudanca_nao_acompanhada?: string | null
+          satisfacao?: number
+          recomendacao?: number
+          revalidar?: boolean
+          revalidar_quais?: string | null
+          criado_em?: string
+          criado_por?: string | null
         }
         Relationships: []
       }
@@ -2060,6 +2279,7 @@ export type Database = {
       minhas_permissoes: { Args: never; Returns: { funcao_chave: string | null; consultar: boolean | null; incluir: boolean | null; alterar: boolean | null; excluir: boolean | null; imprimir: boolean | null; consultar_historico: boolean | null }[] }
       mudar_situacao: { Args: { p_tabela: string; p_id: string; p_situacao: string; p_motivo: string }; Returns: undefined }
       mudar_situacao_cadastro: { Args: { p_tabela: string; p_id: string; p_ativo: boolean; p_motivo: string }; Returns: undefined }
+      painel_avaliacoes: { Args: never; Returns: { indicador: string | null; valor: number | null }[] }
       proximo_passo: { Args: never; Returns: { proximo: string | null; nome: string | null; situacao_empresa: string | null; dias_restantes: number | null }[] }
       reativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       registrar_acesso: { Args: { p_email: string; p_evento: string; p_resultado: string; p_ip?: string; p_navegador?: string; p_detalhe?: string }; Returns: number }

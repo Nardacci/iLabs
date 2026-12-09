@@ -104,8 +104,8 @@ export async function rodar({ db, registrar, como, tenta, dono, n, A, B, X, eA, 
            or has_table_privilege('authenticated', c.oid, 'DELETE') or has_table_privilege('authenticated', c.oid, 'TRUNCATE')
            or has_any_column_privilege('authenticated', c.oid, 'UPDATE') or has_any_column_privilege('authenticated', c.oid, 'INSERT'))
     order by 1`)).map((x) => x.t);
-  registrar('só 17 tabelas aceitam gravação pela API (cadastros, perfis, profissionais, estrutura, material e o nome do usuário)',
-    JSON.stringify(gravaveis) === JSON.stringify(['almoxarifados', 'centros_custo', 'classificacoes_material', 'enderecos_almoxarifado', 'estrutura_organizacional', 'funcoes_profissionais', 'grupos_usuarios', 'materiais', 'materiais_embalagem', 'materiais_fornecedores', 'materiais_insumo', 'materiais_medicamento', 'perfis', 'pessoas_juridicas', 'profissionais', 'unidades_medida', 'usuarios']), gravaveis.join(','));
+  registrar('só 22 tabelas aceitam gravação pela API (cadastros, perfis, profissionais, estrutura, material, o nome do usuário e as avaliações do cliente)',
+    JSON.stringify(gravaveis) === JSON.stringify(['aceites_versao', 'almoxarifados', 'avaliacoes_fornecedor', 'avaliacoes_fornecedor_itens', 'avaliacoes_funcao', 'avaliacoes_periodicas', 'centros_custo', 'classificacoes_material', 'enderecos_almoxarifado', 'estrutura_organizacional', 'funcoes_profissionais', 'grupos_usuarios', 'materiais', 'materiais_embalagem', 'materiais_fornecedores', 'materiais_insumo', 'materiais_medicamento', 'perfis', 'pessoas_juridicas', 'profissionais', 'unidades_medida', 'usuarios']), gravaveis.join(','));
   registrar('toda política de gravação confere função e ação (pode)',
     await n(`select count(*)::int n from pg_policies where schemaname = 'ilab' and cmd in ('INSERT','UPDATE','DELETE','ALL')
              and (coalesce(qual,'') || coalesce(with_check,'')) !~ 'pode'`) === 0);
