@@ -109,7 +109,7 @@ Cada indicador tem **fórmula** e **meta proposta**; a empresa ajusta as metas, 
 **Feedback do usuário:** em cada tela, um botão "avaliar esta função" com **nota**, **comentário** e **classificação** (defeito, melhoria ou dúvida). Defeito vira **incidente**; melhoria vira **requisito candidato**, para nós e para o cliente decidirem. O comentário nunca é apagado (trilha).
 
 ## 8. O que já existe e dá para reaproveitar
-- **Etiquetas de requisito nos testes:** `testes_login_seguranca.mjs` tem os blocos **RF-ACE-001 a RF-ACE-010**, com **135 verificações** no arquivo (a contagem automática atribui 132 a esses blocos; o bloco da RF-ACE-010 pode estar incluindo verificações seguintes até o próximo título: **a conferir**). Um script pode **extrair** requisito → teste e gerar a primeira rastreabilidade.
+- **Etiquetas de requisito nos testes:** `testes_login_seguranca.mjs` tem os blocos **RF-ACE-001 a RF-ACE-010**. Conferido em 09/12/2026: **89 das 135 verificações** do arquivo ficam nesses blocos (3, 3, 4, 9, 16, 16, 6, 9, 10 e 13); as outras 46 tratam de temas sem requisito etiquetado (perfis, senha, política, imutabilidade). A fase 0 já foi gerada por script (seção 9).
 - **O Material (migração 24)** tem **91 verificações**, mas **sem etiqueta de requisito**: precisa ser etiquetado.
 - **Assinatura eletrônica, trilha de auditoria imutável, separação de funções, sem exclusão física:** servem de base direta às regras 1, 2 e 9 da seção 6.3.
 - **Padrão de cabeçalho e rodapé dos relatórios:** serve ao relatório de testes e ao de validação.
@@ -118,7 +118,7 @@ Cada indicador tem **fórmula** e **meta proposta**; a empresa ajusta as metas, 
 ## 9. Etapas propostas (sem datas)
 | Fase | Entrega |
 |---|---|
-| **0 · Pacote estático** | Planilha e documentos preenchidos por nós (Requisitos, Testes, Rastreabilidade, modelos), gerados por script a partir das etiquetas dos testes |
+| **0 · Pacote estático** | **Planilha do Acesso e assinatura gerada em 09/12/2026** (`pacote-validacao/pacote-acesso-e-assinatura.xlsx`, por `gerar_pacote.py`): 10 requisitos, 89 verificações ligadas a eles, abas de execução, riscos, fornecedor, versões, incidentes e painel. Faltam os documentos Word |
 | **1 · Núcleo no portal** | Telas de requisitos, roteiros, execução com assinatura e rastreabilidade, e o banco das regras 1 a 9 |
 | **2 · Risco, fornecedor e versões** | Telas 5 a 7 e relatórios formais |
 | **3 · Medição e feedback** | Painel, indicadores e o botão "avaliar esta função" |
