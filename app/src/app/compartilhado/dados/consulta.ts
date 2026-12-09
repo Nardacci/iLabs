@@ -9,6 +9,8 @@ export interface PedidoDeLista {
   pagina: number;
   tamanho: number;
   ordenarPor: string;
+  /** Do mais novo para o mais antigo (padrão: crescente). */
+  decrescente?: boolean;
   /** Só estas situações (ativo, inativo, excluido). Sem isto, vêm todas. */
   situacoes?: readonly string[];
   /** Só os registros em que cada coluna é igual ao valor (por exemplo, { fonte_id: '…' }). */
@@ -47,7 +49,7 @@ export class ConsultaService {
     let consulta = this.banco.cliente
       .from(p.tabela)
       .select('*', { count: 'exact' })
-      .order(p.ordenarPor)
+      .order(p.ordenarPor, { ascending: !p.decrescente })
       .range(de, de + p.tamanho - 1);
     if (p.situacoes && p.situacoes.length > 0) {
       consulta = consulta.in('situacao' as never, [...p.situacoes] as never);

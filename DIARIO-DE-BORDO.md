@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Migração 25 aplicada no Supabase e tela do formulário B
+
+- **Autorizado pelo responsável (09/12/2026):** aplicar a migração 25 e seguir para a tela B. A migração só foi aplicada depois de passar nos testes do banco e nas 8 verificações do PR #135.
+- **Aplicada no Supabase (`avaliacao_do_cliente`):** conferido no banco real: as 5 tabelas existem, RLS ligada, gatilhos criados, sem permissão de excluir para `authenticated`. Avisos de segurança do Supabase: nenhum das tabelas novas (os dois que aparecem, `sessoes_atividade` sem política e proteção contra senha vazada desligada, já existiam). O cabeçalho do arquivo da migração ainda diz "NÃO APLICADA": não foi editado porque migração aplicada não se edita; vale este registro.
+- **Tela feita:** `app/src/app/avaliar-funcao/` (rota `/avaliar-funcao`, grupo de menu novo "Avaliação do sistema", função `avaliacao.funcoes`): formulário B (sete perguntas), resumo da empresa vindo de `painel_avaliacoes()` e lista das últimas 20 avaliações. A tela só coleta e mostra; o banco recusa valor fora da escala, defeito sem gravidade e qualquer alteração. Pequeno acréscimo em `ConsultaService.listar` (opção `decrescente`).
+- **Testes:** 322 da aplicação passando (6 novos: abertura e acessibilidade, sem permissão, aviso de campo vazio, envio com os números certos, gravidade só para defeito, recusa do banco); lint, formatação, tipos e build ok.
+- **Atenção:** a tela ainda não foi vista no navegador contra o banco real (só testes com banco de mentira e build). O aceite de versão ainda grava quem registrou, sem a assinatura eletrônica. Faltam as telas dos formulários A, C e D.
+
 ## 2026-12-09 · Claude · Banco da avaliação do cliente (migração 25, NÃO aplicada)
 
 - **Feito:** `banco/migracoes/20261209090000_avaliacao_do_cliente.sql` com as tabelas dos formulários A a D, as regras no banco e `ilab.painel_avaliacoes()` (as contas do painel). Testes novos em `banco/testes/testes_avaliacao_do_cliente.mjs`: o conjunto do banco roda **1.159 verificações, 0 falhas** (cerca de 47 são as novas). Atualizado o teste-guarda que lista as tabelas graváveis (17 para 22) e o `banco/modelo-de-dados.md`.

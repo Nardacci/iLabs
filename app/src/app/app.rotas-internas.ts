@@ -189,5 +189,15 @@ export const rotasInternas: Routes = [
     data: dados({ titulo: 'Na prática' }),
     loadComponent: () => import('./estudo/estudo-pratica').then((m) => m.EstudoPratica),
   },
+  {
+    path: 'avaliar-funcao',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Avaliar uma função',
+      funcao: 'avaliacao.funcoes',
+      menu: { grupo: 'Avaliação do sistema' },
+    }),
+    loadComponent: () => import('./avaliar-funcao/avaliar-funcao').then((m) => m.AvaliarFuncao),
+  },
   // <novas-telas> (o gerador `npm run nova-tela` acrescenta acima desta linha)
 ];
