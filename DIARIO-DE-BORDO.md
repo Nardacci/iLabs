@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Estudo: ferramentas de validação para o cliente
+
+- **Pedido do responsável:** escrever o estudo de ferramentas para os clientes avaliarem o software (arts. 20 a 23 da IN 134/2022), em documento, planilha ou telas do portal, **com ferramentas para medir** as avaliações.
+- **Feito:** `docs/roadmap/ferramentas-de-validacao-para-o-cliente.md` (site: `/estudo/roadmap/validacaocliente`): quem faz o quê (nós x cliente), três canais com **fonte única no portal**, abas da planilha, documentos, telas e regras de banco propostas, **10 indicadores com fórmula e meta proposta**, feedback do usuário por tela, fases (0 a 4) e 7 decisões para o responsável.
+- **Achado útil:** `banco/testes/testes_login_seguranca.mjs` já etiqueta os testes por RF-ACE-001 a 010 (135 verificações no arquivo; a atribuição por bloco é aproximada, a conferir). Daí sai a primeira rastreabilidade por script.
+- **Atenção:** nomes de tabelas e telas são provisórios; metas são padrões propostos; nada foi construído nem testado; banco não mudou. A ferramenta organiza a validação; **quem declara o sistema apto é a empresa**.
+
 ## 2026-12-09 · Claude · IN 134/2022 (sistemas computadorizados) contra o iLabs
 
 - **Pedido do responsável:** ver se já tínhamos a IN 134/2022 e, depois, enviou o PDF. **Não tínhamos** em nenhum arquivo do projeto nem do legado. O Art. 7º que ele colou é dela.
