@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Planilha dos formulários de avaliação do cliente
+
+- **Feito:** `docs/roadmap/pacote-validacao/gerar_planilha_formularios.py` gera `planilha-formularios-de-avaliacao.xlsx` a partir do documento dos formulários: abas A Fornecedor (12 perguntas, pontos por fórmula), B Funções, C Aceite, D Periódica e Painel (11 indicadores, faixas propostas).
+- **Conferido:** no LibreOffice, com respostas de exemplo (fornecedor 62,5%, nota média 3, NPS 0): as contas fecham. A planilha entregue está vazia, sem os exemplos.
+- **Atenção:** perguntas e faixas são propostas; nada assinado; o portal não abre planilhas (fica no repositório). Telas continuam sendo a fase seguinte.
+
 ## 2026-12-09 · Claude · Refoco: formulários de avaliação do cliente e medição
 
 - **Pedido do responsável:** o estudo anterior misturou assuntos. O que ele quer: (1) contexto da IN, (2) formulários para o cliente avaliar o sistema, (3) meio de mensurar essas avaliações, inclusive "o cliente". Consultar a IN é uma coisa; usá-la para melhorar o sistema é outra.

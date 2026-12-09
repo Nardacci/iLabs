@@ -108,7 +108,7 @@ Escala das respostas, igual em todos: **Atende**, **Atende em parte**, **Não at
 | Canal | Para quê |
 |---|---|
 | **Telas no portal** (cadastro, consulta, alteração) | Formulários A a D preenchidos no sistema, com assinatura nos A e C; painel com as contas da seção 3.1 |
-| **Planilha** | Versão para quem ainda não tem as telas: uma aba por formulário e uma de painel, com as contas por fórmula |
+| **Planilha** | **Já gerada em 09/12/2026** (`pacote-validacao/planilha-formularios-de-avaliacao.xlsx`, por `gerar_planilha_formularios.py`, a partir deste documento): uma aba por formulário (A a D) com listas de resposta e uma aba **Painel** com as contas da seção 3.1 por fórmula. Conferida com respostas de exemplo: as contas fecham. Fica no repositório; o portal não abre planilhas |
 | **Documento** | Relatório da avaliação do fornecedor e relatório de aceite da versão, com o [cabeçalho padrão](modelos-de-relatorio/padrao-cabecalho-rodape.md) |
 
 **Regras de banco propostas:** a resposta enviada não se altera (corrige-se com nova resposta); o aceite de versão exige assinatura eletrônica de quem não executou os testes; a versão do sistema é gravada pelo servidor; nenhuma exclusão; a visão entre clientes só existe agregada.
