@@ -135,3 +135,16 @@ erDiagram
 
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
+
+## Migração 25: avaliação do iLabs pelo cliente (não aplicada)
+
+Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arquivo: `banco/migracoes/20261209090000_avaliacao_do_cliente.sql`; testes em `banco/testes/testes_avaliacao_do_cliente.mjs`.
+
+| Tabela | Formulário | Para que serve |
+|---|---|---|
+| `avaliacoes_fornecedor` e `avaliacoes_fornecedor_itens` | A | Avaliação do fornecedor com as 12 perguntas (A1 a A12); só conclui com todas avaliadas; concluída, não muda |
+| `avaliacoes_funcao` | B | Uma avaliação por uso de uma tela: tarefa, resultado, notas, tipo (defeito, melhoria, dúvida) e gravidade; não se altera |
+| `aceites_versao` | C | Decisão sobre uma versão nova; não aceita se há defeito que impede o uso, se os testes não foram repetidos com sucesso ou se a pessoa não leu o que mudou; não se altera |
+| `avaliacoes_periodicas` | D | Avaliação do art. 35: adequação, incidentes, satisfação, recomendação (0 a 10), revalidação; não se altera |
+
+`ilab.painel_avaliacoes()` calcula as contas do painel (pontuação do fornecedor, nota e taxas das funções, aceite sem regressão, satisfação e NPS) só sobre a empresa de quem chama. Tudo por empresa (RLS), com trilha de auditoria e sem exclusão física. Quatro funções novas no catálogo ("Avaliação do sistema"), dadas ao perfil Administrador.

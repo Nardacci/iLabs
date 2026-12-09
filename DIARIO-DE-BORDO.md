@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-09 · Claude · Banco da avaliação do cliente (migração 25, NÃO aplicada)
+
+- **Feito:** `banco/migracoes/20261209090000_avaliacao_do_cliente.sql` com as tabelas dos formulários A a D, as regras no banco e `ilab.painel_avaliacoes()` (as contas do painel). Testes novos em `banco/testes/testes_avaliacao_do_cliente.mjs`: o conjunto do banco passou de 1.088 para **1.159 testes, 0 falhas**. Atualizado o teste-guarda que lista as tabelas graváveis (17 para 22) e o `banco/modelo-de-dados.md`.
+- **Regras conferidas pelos testes:** avaliação do fornecedor só conclui com 12 avaliadas e depois não muda; defeito exige gravidade; versão não é aceita com defeito que impede o uso, sem ler o que mudou ou sem sucesso nos testes; formulários B, C e D não se alteram nem se excluem; a empresa B não vê nada da A.
+- **Atenção:** **não aplicada no Supabase** (depende da autorização do responsável). Falta a tela (Angular) e a assinatura eletrônica no aceite (hoje grava quem registrou). Perguntas e faixas seguem como proposta.
+
 ## 2026-12-09 · Claude · Planilha dos formulários de avaliação do cliente
 
 - **Feito:** `docs/roadmap/pacote-validacao/gerar_planilha_formularios.py` gera `planilha-formularios-de-avaliacao.xlsx` a partir do documento dos formulários: abas A Fornecedor (12 perguntas, pontos por fórmula), B Funções, C Aceite, D Periódica e Painel (11 indicadores, faixas propostas).
