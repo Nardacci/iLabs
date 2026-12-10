@@ -1,0 +1,14 @@
+{
+  "codigo": "SEG-01",
+  "versao_layout": "1.0",
+  "titulo_superior": null,
+  "titulo": "RELATÓRIO DE TRILHA DE AUDITORIA (LOG)",
+  "subtitulo": "Quem fez o quê, quando e por quê · uma linha por campo alterado",
+  "selo": null,
+  "tipo": "Regulatório",
+  "origem": null,
+  "classificacao": "Confidencial",
+  "referencia": { "modo": "periodo", "periodo": "01/12/2026 a 09/12/2026", "tipo_periodo": "Período em aberto", "aberto": true },
+  "filtros": "Todas as telas · todos os usuários · todas as ações",
+  "assinaturas": ["Responsável pelo sistema", "Garantia da Qualidade"]
+}
