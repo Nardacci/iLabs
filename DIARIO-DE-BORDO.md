@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-10 · Claude · Relatório de log: informações excluídas
+
+- **Pedido do responsável:** acrescentar ao relatório de log as informações excluídas (referência: a tela "Log Alteração - Profissional" do legado, com alteração, valor antigo, valor novo, data, hora, usuário e justificativa).
+- **Interpretação (a confirmar):** "excluídas" = (1) registros excluídos e (2) valores apagados de um campo. Feito: ação **Exclusão** (lógica: o registro sai das listas, nada se apaga do banco); campo esvaziado mostrado como **(removido)** com o valor anterior visível; quadro **"Registros excluídos no período: conteúdo guardado"** com o conteúdo do registro no momento da exclusão (vem do campo `antes` da trilha). Dados fictícios fecham: 10 registros do log, 12 campos alterados, sequência sem lacunas.
+- **Atenção:** se "excluídas" quis dizer outra coisa (por exemplo, o que a tela do legado omite), ajustar. Nada foi construído no sistema; é o modelo.
+
 ## 2026-12-10 · Claude · Modelo do relatório de log (trilha de auditoria)
 
 - **Pedido do responsável:** criar um relatório de log e gerar um template antes de continuar com as telas.
