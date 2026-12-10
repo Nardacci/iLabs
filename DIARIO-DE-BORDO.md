@@ -2,6 +2,25 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-10 · Claude · Relatório de log: grupos por módulo e tela
+
+- **Pedido do responsável:** "colocar grupos no relatório. Grupos 1. Módulos 2. Telas. Apenas isso".
+- **Feito:** em `docs/roadmap/modelos-de-relatorio/gerar-trilha.cjs`, as linhas do log e o quadro de registros excluídos passam a vir agrupadas por **módulo** (Principal, Estoque) e, dentro dele, por **tela**, cada grupo com a contagem de registros do log. A coluna Tela saiu da tabela (agora é o cabeçalho do grupo). Acrescentado um evento de Estoque (Endereço de almoxarifado) para mostrar dois módulos. Os dois PDFs foram regenerados (2 páginas).
+- **Atenção:** a ligação tela → módulo está fixa no gerador de modelo (`MODULO_DA_TELA`); no sistema real virá do cadastro de telas. Nada mais foi mudado.
+
+## 2026-12-10 · Claude · Relatório de log: informações excluídas
+
+- **Pedido do responsável:** acrescentar ao relatório de log as informações excluídas (referência: a tela "Log Alteração - Profissional" do legado, com alteração, valor antigo, valor novo, data, hora, usuário e justificativa).
+- **Interpretação (a confirmar):** "excluídas" = (1) registros excluídos e (2) valores apagados de um campo. Feito: ação **Exclusão** (lógica: o registro sai das listas, nada se apaga do banco); campo esvaziado mostrado como **(removido)** com o valor anterior visível; quadro **"Registros excluídos no período: conteúdo guardado"** com o conteúdo do registro no momento da exclusão (vem do campo `antes` da trilha). Dados fictícios fecham: 10 registros do log, 12 campos alterados, sequência sem lacunas.
+- **Atenção:** se "excluídas" quis dizer outra coisa (por exemplo, o que a tela do legado omite), ajustar. Nada foi construído no sistema; é o modelo.
+
+## 2026-12-10 · Claude · Modelo do relatório de log (trilha de auditoria)
+
+- **Pedido do responsável:** criar um relatório de log e gerar um template antes de continuar com as telas.
+- **Feito:** em `docs/roadmap/modelos-de-relatorio/`: definição `definicoes/trilha-auditoria.json` (SEG-01), gerador `gerar-trilha.cjs` (separado do `gerar.cjs` para não alterar os outros PDFs) e dois PDFs com dados fictícios: `trilha-auditoria-modelo.pdf` (com a página "como ler e de onde vem cada coluna") e `trilha-auditoria-relatorio.pdf` (só o relatório). Usa o cabeçalho e o rodapé padrão.
+- **Conteúdo:** uma linha por campo alterado (nº do log, data e hora do servidor, usuário, ação, tela, registro, campo, valor anterior, valor novo, motivo), resumo por ação e por usuário e a conferência de que a numeração do log não tem lacunas.
+- **Atenção:** entendi "log" como a trilha de auditoria (alterações). Variações previstas no mesmo layout, não feitas: registro de acessos (entradas, falhas, bloqueios) e assinaturas eletrônicas. Classificação "Confidencial", assinaturas do rodapé e filtros a validar. Nada foi construído no sistema; é só o modelo.
+
 ## 2026-12-09 · Claude · Tela do formulário C: aceite de versão
 
 - **Feito:** `app/src/app/aceite-de-versao/` (rota `/aceite-de-versao`, grupo de menu "Avaliação do sistema", função `avaliacao.aceite_versao`): formulário C (versão, li o que mudou, testes repetidos, regressão, defeito que impede o uso, decisão e restrição) e a lista das decisões com a situação da assinatura. A tela só coleta e mostra; o banco recusa aceitar com defeito que impede o uso, sem ter lido o que mudou ou sem sucesso nos testes.
