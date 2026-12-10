@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-10 · Claude · Relatório de log: grupos por módulo e tela
+
+- **Pedido do responsável:** "colocar grupos no relatório. Grupos 1. Módulos 2. Telas. Apenas isso".
+- **Feito:** em `docs/roadmap/modelos-de-relatorio/gerar-trilha.cjs`, as linhas do log e o quadro de registros excluídos passam a vir agrupadas por **módulo** (Principal, Estoque) e, dentro dele, por **tela**, cada grupo com a contagem de registros do log. A coluna Tela saiu da tabela (agora é o cabeçalho do grupo). Acrescentado um evento de Estoque (Endereço de almoxarifado) para mostrar dois módulos. Os dois PDFs foram regenerados (2 páginas).
+- **Atenção:** a ligação tela → módulo está fixa no gerador de modelo (`MODULO_DA_TELA`); no sistema real virá do cadastro de telas. Nada mais foi mudado.
+
 ## 2026-12-10 · Claude · Relatório de log: informações excluídas
 
 - **Pedido do responsável:** acrescentar ao relatório de log as informações excluídas (referência: a tela "Log Alteração - Profissional" do legado, com alteração, valor antigo, valor novo, data, hora, usuário e justificativa).
