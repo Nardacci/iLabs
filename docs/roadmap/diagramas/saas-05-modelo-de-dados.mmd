@@ -1,0 +1,51 @@
+erDiagram
+  EMPRESAS ||--o{ FILIAIS : "tem (matriz é uma delas)"
+  EMPRESAS ||--o{ USUARIOS : "tem"
+  USUARIOS }o--o{ FILIAIS : "acessa (usuario_filiais)"
+  EMPRESAS ||--|| POLITICA_SEGURANCA : "tem"
+  EMPRESAS ||--o{ CONVITES : "emite"
+  CONVITES }o--o{ FILIAIS : "para (convite_filiais)"
+  EMPRESAS ||--o{ ACEITES_TERMOS : "registra"
+  TERMOS_VERSOES ||--o{ ACEITES_TERMOS : "versão aceita"
+  USUARIOS ||--o{ ACEITES_TERMOS : "aceita"
+  FILIAIS ||--o{ REGISTROS_OPERACIONAIS : "filial_id em cada registro"
+  EMPRESAS {
+    uuid id PK
+    text cnpj_raiz UK "8 dígitos, nunca muda"
+    text razao_social
+    text nome_fantasia
+    text situacao_acesso "teste, carencia, suspensa, ativa"
+    bool cnpj_verificado
+    timestamptz teste_ate
+    timestamptz ativada_em "antes disso é dado de teste"
+  }
+  FILIAIS {
+    uuid id PK
+    uuid empresa_id FK
+    text codigo "gerado, único na empresa"
+    bool matriz "uma só por empresa"
+    text tipo "fabril, administrativa, distribuicao"
+    text cnpj UK "14 dígitos, mesmo raiz"
+    text afe
+    text responsavel_tecnico_nome
+    text responsavel_tecnico_crf
+    text fuso
+    bool ativo
+  }
+  TERMOS_VERSOES {
+    text tipo "uso ou lgpd"
+    text versao
+    text hash_do_texto
+    timestamptz vigente_desde
+  }
+  ACEITES_TERMOS {
+    uuid empresa_id
+    uuid usuario_id
+    text tipo
+    text versao
+    timestamptz aceito_em "imutável"
+  }
+  REGISTROS_OPERACIONAIS {
+    uuid empresa_id
+    uuid filial_id "chave composta: filial da mesma empresa"
+  }

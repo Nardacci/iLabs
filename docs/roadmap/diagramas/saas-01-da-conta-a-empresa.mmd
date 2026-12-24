@@ -1,0 +1,23 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  classDef novo fill:#e6f0fb,stroke:#1f5fae,stroke-width:2px,color:#17191c
+  subgraph C["1 · Conta"]
+    direction LR
+    A1["Cadastro da conta<br/>nome, e-mail, senha"]:::passo --> A2["Confirmação do e-mail<br/>obrigatória"]:::trava --> A3["Entrar<br/>o banco vê que não há empresa"]:::passo
+  end
+  subgraph W["2 · Assistente de cadastro da empresa (rascunho guardado a cada passo)"]
+    direction LR
+    W1["Você<br/>cargo e telefone"]:::passo --> W2["Empresa<br/>razão social, nome fantasia,<br/>CNPJ da matriz, e-mail, telefone"]:::passo --> W3["Matriz<br/>CEP, endereço, tipo, AFE,<br/>responsável técnico e CRF"]:::novo --> W4["Combinados<br/>termos de uso e LGPD<br/>declaração de poderes"]:::novo --> W5["Revisão e criar"]:::passo
+  end
+  subgraph B["3 · O banco decide (tudo ou nada)"]
+    direction TB
+    D{"CNPJ válido, final 0001,<br/>raiz livre, CRF válido,<br/>termos na versão vigente?"}:::trava
+    D -- sim --> OK(["Cria: empresa em TESTE (não verificada),<br/>matriz, administrador, perfis,<br/>política, unidades e aceites"]):::fim
+    D -- "dado inválido ou termo mudou" --> E1(["Recusa com o motivo, volta ao passo certo,<br/>rascunho mantido"]):::bloqueio
+    D -- "CNPJ já em uso" --> E2(["Mensagem genérica:<br/>peça convite ou abra contestação"]):::bloqueio
+  end
+  C --> W --> B
+  OK --> P["Primeiros passos<br/>aprovador, equipe, filiais, cadastros de base"]:::passo

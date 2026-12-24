@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-24 · Claude · Conceito SaaS: fluxos desenhados (primeira etapa: login, empresa, assistente)
+
+- **Pedido do responsável:** pensar o conceito SaaS antes de escrever as HU; começar pelo login, cadastro da empresa e assistente, em etapas; depois, desenhar o modelo em fluxos e estressá-lo.
+- **Decisões do responsável (23 e 24/12/2026):** empresa com filiais, só dois níveis, cadastro das filiais dentro da tela Empresa (tabela própria ligada à empresa); usuário em uma só empresa; teste livre e o cliente faz os próprios cadastros; assistente cadastra só a matriz; aceite de termos de uso e LGPD no assistente (versão guardada com hash); código da filial gerado pelo sistema; alterar dados da matriz é do administrador, com motivo; filial escrita em cada registro, com o banco conferindo o vínculo do usuário; termo novo = aviso sem bloqueio; convite com filiais (padrão matriz); dados de teste definidos por data (`ativada_em`).
+- **Conferido no banco real (só leitura):** login, convite, `criar_minha_empresa`, política de segurança, acessos e assinaturas existem e estão aplicados; 1 empresa, 1 usuário e 1 perfil de teste. Não existe tabela de filiais. Os cabeçalhos de algumas migrações antigas ainda dizem "NÃO APLICADA" e o histórico do Supabase não as traz pelo nome; os objetos existem.
+- **Entregue:** seis fluxos em imagem, `docs/roadmap/diagramas/saas-01` a `saas-06` (.mmd e .png): da conta à empresa, entrar, filial e convite, ciclo da empresa, modelo de dados e ações manuais da plataforma. **São proposta**: seis pontos do teste de estresse ainda aguardam resposta (verificação de posse do CNPJ, último administrador e recuperação da 2ª etapa, tipo de filial e matriz com final 0001, dado de teste travado ao ativar, suspensa que consulta e exporta, convite recusado com mensagem genérica).
+- **Atenção:** nada foi construído nem aplicado; é desenho. Próximo passo combinado: detalhar cada fluxo com todos os caminhos de erro e só depois escrever as HU (épicos A e B primeiro).
+
 ## 2026-12-10 · Claude · Relatório de log: grupos por módulo e tela
 
 - **Pedido do responsável:** "colocar grupos no relatório. Grupos 1. Módulos 2. Telas. Apenas isso".

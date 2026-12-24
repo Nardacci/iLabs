@@ -1,0 +1,17 @@
+flowchart TB
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef novo fill:#e6f0fb,stroke:#1f5fae,stroke-width:2px,color:#17191c
+  N(["Wizard concluído"]):::passo --> T1["TESTE<br/>não verificada<br/>pode usar e cadastrar<br/>não pode ativar"]:::trava
+  T1 -- "prova de posse do CNPJ<br/>(ação da plataforma, registrada)" --> T2["TESTE<br/>verificada"]:::novo
+  T2 -- "ativar: AFE em ao menos<br/>uma filial fabril e RT" --> A["ATIVA<br/>dados do teste TRAVADOS:<br/>visíveis, não usáveis<br/>numeração recomeça"]:::fim
+  T1 -- "prazo do teste" --> C["CARÊNCIA<br/>só leitura"]:::trava
+  T2 -- "prazo do teste" --> C
+  C -- "regulariza" --> A
+  C -- "prazo da carência" --> S["SUSPENSA<br/>não opera;<br/>administrador consulta e exporta"]:::bloqueio
+  A -- "falta de pagamento" --> S
+  S -- "regulariza" --> A
+  S -- "encerramento do contrato" --> E["ENCERRADA<br/>guarda dos registros<br/>pelo prazo da norma"]:::passo
+  A -- "encerramento do contrato" --> E
