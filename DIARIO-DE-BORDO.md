@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-24 · Claude · Padrão, modelo e primeiro documento de análise de requisitos (fluxo 1)
+
+- **Pedido do responsável:** criar a análise de requisitos só do fluxo 1 (da conta à empresa), definindo antes o padrão e o modelo, para repetir nos outros fluxos.
+- **Entregue:** `docs/roadmap/padrao-de-analise-de-requisitos.md` (partes do documento, códigos `RF/RN/RNF/CT/D` com sigla de área, regras de escrita, vocabulário de colunas, lista "pronto para virar HU"); `modelo-de-analise-de-requisitos.md` (em branco); `requisitos-01-da-conta-a-empresa.md` (AR-EMP-01: 20 RF, 17 RN, 9 RNF, 19 mensagens, 14 cenários de estresse, 33 casos de teste, 9 decisões). Word em `docs/roadmap/requisitos-word/` (deitado, tabelas com grade; `formatar_word.py` faz o acabamento). Três páginas novas no portal (grupo "Para começar"), 65 no total; as seis imagens `saas-*` também foram para `app/public/estudo/`.
+- **Conferido no código e no banco (só leitura):** `criar_minha_empresa` e `criar_empresa` existem; o assistente hoje tem 4 passos; achados que viraram requisito corrigido: caixa "aceito" do cadastro da conta só na tela e não gravada; cargo, telefone e cidade obrigatórios só na tela; regras da senha só na tela (painel do Supabase nunca conferido); CNPJ único mas o raiz não; mensagem de CNPJ em uso confirma que a empresa é cliente.
+- **Atenção:** tudo que depende das decisões D-EMP-01 a 03 (CNPJ não verificado, final 0001, tipo da filial) está como **Proposto**. Nada foi construído nem aplicado. As HU só devem ser escritas depois da revisão do responsável. A numeração de `RF-ACE` continua de 011 (já existem 001 a 010).
+- **Verificação:** 330 testes da aplicação, lint, formatação, tipos e build passam.
+
 ## 2026-12-24 · Claude · Conceito SaaS: fluxos desenhados (primeira etapa: login, empresa, assistente)
 
 - **Pedido do responsável:** pensar o conceito SaaS antes de escrever as HU; começar pelo login, cadastro da empresa e assistente, em etapas; depois, desenhar o modelo em fluxos e estressá-lo.
