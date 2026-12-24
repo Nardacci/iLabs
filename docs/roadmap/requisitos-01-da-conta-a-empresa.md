@@ -6,9 +6,11 @@
 >
 > **Por que importa:** é a porta de entrada de todo cliente. A IN 134/2022 (art. 20) pede requisitos rastreáveis; o legado "não validava o CNPJ nem impedia empresa duplicada"; e a decisão do responsável (23/12/2026) é que o cliente faz o próprio cadastro, em teste livre, o que torna cada regra deste fluxo uma defesa contra erro e abuso.
 
-> **Rascunho de 24/12/2026, primeiro documento feito pelo [Padrão de análise de requisitos](padrao-de-analise-de-requisitos.md).** O que vem do código ou do banco real (conferido hoje, só leitura) está como **Existe** ou **Parcial**, com o arquivo. O que é recomendação minha está como **Proposto** e **precisa da sua confirmação** (parte 14). Nada foi construído nem aplicado. Palavras que não conhece estão no [Glossário](glossario.md).
+> **Rascunho de 24/12/2026, primeiro documento feito pelo [Padrão de análise de requisitos](padrao-de-analise-de-requisitos.md).** O que vem do código ou do banco real (conferido hoje, só leitura) está como **Existe** ou **Parcial**, com o arquivo. O que é recomendação minha está como **Proposto** e **precisa da sua confirmação** (seção "Conclusão da análise"). Nada foi construído nem aplicado. Palavras que não conhece estão no [Glossário](glossario.md).
 
-## 0. Ficha
+*Este documento segue o [Padrão de análise de requisitos](padrao-de-analise-de-requisitos.md), que adota o modelo de documento de análise da equipe (capa, histórico, acrônimos, seções numeradas, rodapé). O Word é gerado deste texto.*
+
+## Ficha do documento
 
 | Campo | Valor |
 |---|---|
@@ -27,7 +29,17 @@
 |---|---|---|---|
 | 0.1 | 24/12/2026 | Claude | Primeira versão |
 
-## 1. Escopo
+## 1. Acrônimos e abreviações
+
+No Word, esta seção é a tabela de siglas do modelo da equipe, preenchida sozinha com as siglas que aparecem no texto. Para os termos de uso corrente, veja o [Glossário](glossario.md).
+
+## 2. Visão geral
+
+O fluxo **da conta à empresa** é a porta de entrada de todo cliente do iLabs. É o caminho que leva uma pessoa, sozinha, de "ainda não tenho nada no sistema" a "tenho uma empresa de teste, com a matriz cadastrada, e sou a administradora". Ele existe porque o iLabs é oferecido como serviço (SaaS): vários clientes, cada um isolado dos outros, cada um criando o próprio ambiente.
+
+Este documento descreve o fluxo, o que o sistema deve fazer em cada passo, as regras que o banco impõe, as mensagens, o que fica registrado, o que pode dar errado e como se prova que funciona. Ele não escreve as histórias de usuário: serve de base para elas.
+
+### Escopo
 
 ![Fluxo 1: da conta à empresa](diagramas/saas-01-da-conta-a-empresa.png)
 
@@ -41,7 +53,7 @@
 | Entrega da pessoa na lista de primeiros passos | A lista de primeiros passos em si (a função que a marca sozinha) → documento próprio, depois |
 | Teste livre (empresa nasce em teste) | Planos, módulos contratados e cobrança → etapa comercial |
 
-## 2. Atores
+### Atores
 
 | Ator | Quem é | O que faz neste fluxo |
 |---|---|---|
@@ -52,7 +64,7 @@
 | Serviço de CEP | Consulta externa (a função `buscar-cep` do iLabs usa a base própria e, se faltar, a BrasilAPI; só o CEP sai na chamada) | Devolve o endereço |
 | Plataforma | Nossa equipe | Não age neste fluxo; entra na contestação de CNPJ (AR-PLA-06) |
 
-## 3. Antes e depois
+### Antes e depois
 
 | | Condição |
 |---|---|
@@ -60,9 +72,26 @@
 | **Depois (deu certo)** | Existe uma empresa em **teste** (prazo = `dias_teste`), **não verificada**, com a matriz cadastrada; a pessoa é administradora vinculada à matriz; existem os perfis padrão, a política de segurança e as unidades padrão; os aceites dos termos estão gravados com versão, quem e quando; tudo consta na auditoria. |
 | **Se falhar** | **Nada** foi criado: nem empresa, nem matriz, nem perfil, nem aceite. O que a pessoa digitou continua no rascunho. |
 
-## 4. Fluxo principal e alternativos
+## 3. Resumo
 
-**Fluxo principal**
+O fluxo tem **três momentos**: a **conta** (nome, e-mail e senha, com confirmação do e-mail), o **assistente de cadastro da empresa** (cinco passos: Você, Empresa, Matriz, Combinados e Revisão) e a **criação**, feita pelo banco de uma vez só, que entrega a empresa em teste, a matriz, a pessoa como administradora, os perfis padrão, a política de segurança, as unidades de medida padrão e os aceites dos termos.
+
+Pelas decisões do responsável de 23/12/2026, o cliente faz o próprio cadastro, o teste é livre e o assistente cadastra **só a matriz**; as outras filiais são cadastradas depois, dentro da tela Empresa.
+
+**Situação de hoje, requisito por requisito (20 requisitos funcionais):**
+
+- **9 já existem** e foram conferidos no código ou no banco real;
+- **6 existem em parte** (por exemplo, o assistente tem 4 passos e passa a ter 5);
+- **4 são novos** (matriz como filial, tipo do estabelecimento, aceite dos termos gravado, reenvio da confirmação);
+- **1 depende de conferência no teste** (a trilha de auditoria da criação).
+
+Regras que hoje só existem na tela (obrigatoriedade de cargo, telefone e cidade; as regras da senha; a caixa "aceito") passam a ser conferidas **no banco**, conforme a regra permanente do projeto: regra de negócio nunca fica só no front.
+
+O que vem do código ou do banco está dito como fato, com o arquivo. O que é recomendação está como **Proposto** e só vale depois de confirmado pelo responsável.
+
+## 4. Fluxo da conta à empresa
+
+### Fluxo principal
 
 | Passo | Ator | O que acontece |
 |---|---|---|
@@ -78,7 +107,7 @@
 | P10 | Sistema | Confere todas as regras e cria tudo de uma vez. |
 | P11 | Titular | Vê a lista de primeiros passos. |
 
-**Fluxos alternativos e de exceção**
+### Fluxos alternativos e de exceção
 
 | Código | No passo | Condição | O que o sistema faz | Requisito | Mensagem |
 |---|---|---|---|---|---|
@@ -101,7 +130,122 @@
 | A17 | P10 | Cargo, telefone ou cidade em branco (hoje só a tela cobra) | O banco recusa | RN-EMP-009 | M-14 |
 | A18 | P10 | Excesso de tentativas de criar empresa pelo mesmo endereço de rede | Recusa temporária | RN-EMP-014 | M-15 |
 
-## 5. Requisitos funcionais
+## 5. Telas e campos do assistente
+
+*Cada tela segue o formato do modelo da equipe: objetivo, campos e botões. A coluna "Observação" diz onde a regra mora e de onde vem o dado.*
+
+### Cadastro da conta ("Deseja se cadastrar?")
+
+**Objetivo**
+
+Criar a conta de acesso (nome, e-mail e senha) e disparar a confirmação do e-mail. Ainda não existe empresa.
+
+**Campos**
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| Nome completo | Nome da pessoa | Texto | Sim | Mínimo de 5 caracteres; fica na conta (Supabase Auth) |
+| E-mail | Endereço de acesso | Texto | Sim | Formato de e-mail; será o e-mail do administrador (RN-EMP-012) |
+| Senha | Senha de acesso | Texto | Sim | RN-EMP-016; nunca gravada em tabela do iLabs |
+| Aceito (hoje) | Caixa de aceite que existe só na tela | Marca | Sim (hoje) | **Não é gravada.** Proposta D-EMP-05: sai daqui e o aceite passa a ser gravado no passo Combinados |
+
+**Botões**
+
+| Nome | Função |
+|---|---|
+| Cadastrar | Cria a conta e envia o link de confirmação (mensagem M-01, igual para e-mail novo e existente) |
+| Entrar | Leva à tela de entrada, para quem já tem conta |
+
+### Passo 1: Você
+
+**Objetivo**
+
+Registrar quem é a pessoa que está criando a empresa (ela será a administradora).
+
+**Campos**
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| Cargo | Função da pessoa na empresa | Texto | Sim | RN-EMP-009; guardado no usuário |
+| Telefone com DDD | Contato da administradora | Texto | Sim | RN-EMP-009; formato de telefone |
+
+### Passo 2: Empresa
+
+**Objetivo**
+
+Identificar a empresa pelo CNPJ da **matriz**.
+
+**Campos**
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| Razão social | Nome legal da empresa | Texto | Sim | Mínimo de 3 caracteres (RN-EMP-004) |
+| Nome fantasia | Nome comercial | Texto | Não | — |
+| CNPJ da matriz | Cadastro nacional da pessoa jurídica | Alfanumérico | Sim | RN-EMP-001 a 003; o banco guarda também o raiz (8 primeiros dígitos). Preparar para o CNPJ alfanumérico |
+| Telefone da empresa | Contato | Texto | Não | RN-EMP-017 |
+| E-mail da empresa | Contato | Texto | Não | RN-EMP-017 |
+
+### Passo 3: Matriz
+
+**Objetivo**
+
+Cadastrar o estabelecimento matriz: endereço, tipo, autorização da ANVISA e responsável técnico. É a primeira filial da empresa.
+
+**Campos**
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| CEP | Código postal | Texto | Não | Preenche o endereço sozinho; se a consulta falhar, digita-se à mão (RF-EMP-009) |
+| Logradouro | Rua ou avenida | Texto | Não | — |
+| Número | Número do endereço | Texto | Não | — |
+| Complemento | Complemento do endereço | Texto | Não | — |
+| Cidade | Município | Texto | Sim | RN-EMP-009 |
+| UF | Unidade federativa | Seleção | Sim | RN-EMP-005 (27 opções) |
+| Tipo do estabelecimento | Fabril, administrativa ou distribuição | Seleção | Sim | Proposto (RF-EMP-010) |
+| AFE da ANVISA | Autorização de funcionamento | Texto | Não (no teste) | RN-EMP-008 |
+| Responsável técnico | Nome completo | Texto | Sim | RN-EMP-006 |
+| CRF do responsável técnico | Registro no conselho (UF e número) | Texto | Sim | RN-EMP-007; exemplo: SP 12345 |
+| Fuso horário | Fuso da matriz | Seleção | Sim | Sugerido pela UF; a pessoa confirma (D-EMP-09) |
+
+### Passo 4: Combinados
+
+**Objetivo**
+
+Registrar que quem cria a empresa leu e aceitou os termos e tem poderes para representá-la.
+
+**Campos**
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| Termos de uso | Aceite da versão vigente | Marca | Sim | Grava versão, quem e quando (RF-EMP-017, RN-EMP-010) |
+| Tratamento de dados (LGPD) | Aceite da versão vigente | Marca | Sim | Idem |
+| Declaração de poderes | "Tenho poderes para representar a empresa" | Marca | Sim | RN-EMP-011 |
+
+### Passo 5: Revisão
+
+**Objetivo**
+
+Mostrar tudo o que foi digitado, permitir corrigir qualquer passo e criar a empresa.
+
+**Botões**
+
+| Nome | Função |
+|---|---|
+| Voltar | Volta ao passo anterior, mantendo os dados |
+| Corrigir (em cada bloco) | Leva direto ao passo daquele bloco |
+| Criar empresa | Envia tudo ao banco, que cria tudo ou nada (RF-EMP-012) |
+
+### Criado pelo sistema
+
+| Nome | Descrição | Tipo | Obrigatório | Observação |
+|---|---|---|---|---|
+| Código da matriz | Primeiro código de filial | Texto | Automático | 01; gerado, único na empresa |
+| Situação da empresa | Teste, com prazo | Seleção | Automático | Prazo = parâmetro `dias_teste` (RN-EMP-015) |
+| Verificação do CNPJ | Não verificada | Sim/Não | Automático | Proposto (D-EMP-01) |
+| Vínculo | Administrador ligado à matriz | — | Automático | RF-EMP-015 |
+| Perfis, política de segurança e unidades | Padrões da empresa nova | — | Automático | RF-EMP-016 |
+
+## 6. Requisitos funcionais
 
 | Código | Requisito | Prioridade | Origem | Hoje | Decisão | Onde mora |
 |---|---|---|---|---|---|---|
@@ -131,7 +275,7 @@
 - `ilab_interno.criar_empresa` (empresa, política, usuário, perfil Administrador, funções do perfil, vínculo e unidades): `banco/migracoes/20261105090000_login_seguranca.sql:852`.
 - O perfil Administrador criado hoje tem "acesso total, exceto assinar aprovações". Numa empresa nova nenhuma pessoa consegue aprovar até existir outro perfil com essa função; isso é tratado nos primeiros passos (RF-EMP-019).
 
-## 6. Regras de negócio
+## 7. Regras de negócio
 
 | Código | Regra | Limite ou valor | Mensagem | Onde mora | Decisão |
 |---|---|---|---|---|---|
@@ -153,7 +297,19 @@
 | RN-EMP-016 | A senha tem no mínimo 12 caracteres, não pode ser comum nem conter o e-mail. | 12 a 128 | M-02 | servidor | Decidido (regra existe só na tela) |
 | RN-EMP-017 | O nome fantasia é opcional; telefone e e-mail da empresa são opcionais mas, se informados, têm formato válido. | formato | M-19 | banco | Proposto |
 
-## 7. Requisitos não funcionais
+## 8. Governança e segurança
+
+Este fluxo é a porta por onde entra todo o resto do sistema. Por isso a identificação de quem cria a empresa, a proteção contra cadastro indevido e a prova do que foi aceito são tratadas como requisitos de governança, e não só de tela.
+
+**Objetivos**
+
+- impedir que alguém contorne as regras chamando o banco direto (toda regra mora no banco);
+- não revelar, em nenhuma mensagem, se um e-mail ou uma empresa já existe, além do mínimo necessário;
+- deixar o aceite dos termos como registro imutável;
+- limitar o cadastro em massa;
+- pedir só os dados pessoais necessários.
+
+### Requisitos não funcionais
 
 | Código | Requisito | Como se mede | Origem | Decisão |
 |---|---|---|---|---|
@@ -167,35 +323,7 @@
 | RNF-EMP-008 | Todos os textos em português do Brasil, em linguagem clara, sem jargão. | Revisão do responsável | CLAUDE.md do projeto | Decidido |
 | RNF-EMP-009 | Os dados pessoais pedidos devem ser só os necessários (nome, e-mail, cargo, telefone). | Revisão dos campos (parte 8) | LGPD | Proposto |
 
-## 8. Dados
-
-| Bloco | Campo | Tipo | Obrigatório | Validação | Quem preenche | Onde fica |
-|---|---|---|---|---|---|---|
-| Conta | Nome completo | texto | sim | mínimo 5 caracteres | Visitante | conta (Supabase Auth) |
-| Conta | E-mail | texto | sim | formato de e-mail | Visitante | conta |
-| Conta | Senha | texto | sim | RN-EMP-016 | Visitante | conta (nunca em tabela do iLabs) |
-| Você | Cargo | texto | sim | não vazio (RN-EMP-009) | Titular | usuário |
-| Você | Telefone com DDD | texto | sim | não vazio, formato de telefone | Titular | usuário |
-| Empresa | Razão social | texto | sim | ≥ 3 caracteres | Titular | empresa |
-| Empresa | Nome fantasia | texto | não | — | Titular | empresa |
-| Empresa | CNPJ da matriz | texto | sim | RN-EMP-001 a 003 | Titular | matriz (e o raiz na empresa) |
-| Empresa | Telefone da empresa | texto | não | formato de telefone | Titular | empresa |
-| Empresa | E-mail da empresa | texto | não | formato de e-mail | Titular | empresa |
-| Matriz | CEP | texto | não | 8 dígitos; preenche o endereço | Titular | matriz |
-| Matriz | Logradouro, número, complemento | texto | não | — | Titular | matriz |
-| Matriz | Cidade | texto | sim | não vazio (RN-EMP-009) | Titular | matriz |
-| Matriz | UF | lista | sim | RN-EMP-005 | Titular | matriz |
-| Matriz | Tipo do estabelecimento | lista | sim | fabril, administrativa, distribuição | Titular | matriz |
-| Matriz | AFE da ANVISA | texto | não (no teste) | — | Titular | matriz |
-| Matriz | Responsável técnico (nome) | texto | sim | RN-EMP-006 | Titular | matriz |
-| Matriz | CRF do responsável técnico | texto | sim | RN-EMP-007 | Titular | matriz |
-| Matriz | Fuso horário | lista | sim | sugerido pela UF, a pessoa confirma | Sistema e titular | matriz |
-| Combinados | Aceite dos termos de uso | marca | sim | versão vigente | Titular | aceites |
-| Combinados | Aceite do tratamento de dados (LGPD) | marca | sim | versão vigente | Titular | aceites |
-| Combinados | Declaração de poderes de representação | marca | sim | — | Titular | aceites |
-| Criado pelo sistema | Código da matriz (01), situação (teste), prazo do teste, não verificada, vínculo do administrador | — | — | — | Sistema | empresa, matriz, usuário |
-
-## 9. Mensagens
+## 9. Mensagens do sistema
 
 | Código | Quando aparece | Texto exato | Revela algo que não deveria? |
 |---|---|---|---|
@@ -219,7 +347,9 @@
 | M-18 | Conta já tem empresa | "Esta conta já pertence a uma empresa." | Não (texto atual) |
 | M-19 | Telefone ou e-mail da empresa fora do formato | "Confira o [telefone ou e-mail] da empresa." | Não (proposta) |
 
-## 10. Auditoria
+## 10. Rastreabilidade e auditoria
+
+### Auditoria
 
 | Evento | O que se registra | Quem vê | Pode ser apagado? |
 |---|---|---|---|
@@ -230,7 +360,58 @@
 | Tentativa de criar empresa recusada por CNPJ em uso | Conta, quando, motivo (sem revelar de quem é o CNPJ) | Plataforma | Não |
 | Excesso de tentativas | Endereço de rede, quando | Plataforma | Não |
 
-## 11. Estresse: cenários que tentam quebrar o fluxo
+### Rastreabilidade
+
+| Requisito | Origem | Teste | HU |
+|---|---|---|---|
+| RF-EMP-001 | `seguranca-e-acesso.md` 3.1 | CT-EMP-001 | (depois) |
+| RF-EMP-002 | SEG-PRI-11, 12 | CT-EMP-004 | (depois) |
+| RF-EMP-003 | SEG-PRI-07 | CT-EMP-002, 003 | (depois) |
+| RF-EMP-004 | `antes-de-lancar.md` | CT-EMP-005 | (depois) |
+| RF-EMP-005 | Novo | CT-EMP-031 | (depois) |
+| RF-EMP-006 | migração 8 | CT-EMP-006, 007 | (depois) |
+| RF-EMP-007 | Decisão 23/12 | CT-EMP-021 | (depois) |
+| RF-EMP-008 | `RascunhoService` | CT-EMP-019 | (depois) |
+| RF-EMP-009 | `buscar-cep` | CT-EMP-020 | (depois) |
+| RF-EMP-010 | Estresse E7 | CT-EMP-025 | (depois) |
+| RF-EMP-011 | Existente | CT-EMP-021 | (depois) |
+| RF-EMP-012 | `criar_minha_empresa` | CT-EMP-015, 016 | (depois) |
+| RF-EMP-013 | Decisão 23/12 | CT-EMP-022 | (depois) |
+| RF-EMP-014 | Decisão 23/12 | CT-EMP-015 | (depois) |
+| RF-EMP-015 | `criar_empresa` | CT-EMP-015 | (depois) |
+| RF-EMP-016 | `criar_empresa` | CT-EMP-015 | (depois) |
+| RF-EMP-017 | Decisão 23/12, LGPD | CT-EMP-014, 015 | (depois) |
+| RF-EMP-018 | RDC 658/2022 art. 125 | CT-EMP-023 | (depois) |
+| RF-EMP-019 | Decisão 23/12 | CT-EMP-027 | (depois) |
+| RF-EMP-020 | Experiência | CT-EMP-019 | (depois) |
+| RN-EMP-001 a 017 | ver parte 6 | CT-EMP-008 a 014, 017, 022, 024, 025, 029, 030 | (depois) |
+| RNF-EMP-001 a 009 | ver parte 7 | CT-EMP-003, 016, 018, 019, 023, 026, 032, 033 | (depois) |
+
+## 11. Riscos operacionais
+
+Cadastro de empresa é o ponto em que um erro ou um abuso custa mais caro: um CNPJ digitado errado, uma empresa criada pela metade ou um cadastro em massa afetam todo o resto. A tabela abaixo reúne os cenários testados no papel e o requisito que trata cada um.
+
+**Cadastro de CNPJ alheio**
+
+Pode ocasionar:
+
+- a empresa verdadeira ficar impedida de se cadastrar;
+- confirmação indevida de quem é cliente;
+- disputa que só a plataforma resolve.
+
+**Empresa criada pela metade**
+
+Pode ocasionar:
+
+- matriz sem administrador, ou perfil sem política;
+- ambiente que parece funcionar e falha na primeira liberação.
+
+**Regra só na tela**
+
+Pode ocasionar:
+
+- dados sem cargo, sem telefone ou sem cidade gravados por chamada direta;
+- aceite dos termos sem registro.
 
 | # | Cenário | O que poderia dar errado | Requisito que trata | Decisão aberta? |
 |---|---|---|---|---|
@@ -289,34 +470,13 @@
 | CT-EMP-032 | RNF-EMP-006 | limite | Dados válidos | Cria e mede o tempo | Responde em até 5 segundos | banco |
 | CT-EMP-033 | RNF-EMP-008, 009 | normal | Todas as telas e mensagens do fluxo | Revisão do responsável | Português claro, sem jargão; só os dados da parte 8 são pedidos | revisão |
 
-## 13. Rastreabilidade
+## 13. Conclusão da análise
 
-| Requisito | Origem | Teste | HU |
-|---|---|---|---|
-| RF-EMP-001 | `seguranca-e-acesso.md` 3.1 | CT-EMP-001 | (depois) |
-| RF-EMP-002 | SEG-PRI-11, 12 | CT-EMP-004 | (depois) |
-| RF-EMP-003 | SEG-PRI-07 | CT-EMP-002, 003 | (depois) |
-| RF-EMP-004 | `antes-de-lancar.md` | CT-EMP-005 | (depois) |
-| RF-EMP-005 | Novo | CT-EMP-031 | (depois) |
-| RF-EMP-006 | migração 8 | CT-EMP-006, 007 | (depois) |
-| RF-EMP-007 | Decisão 23/12 | CT-EMP-021 | (depois) |
-| RF-EMP-008 | `RascunhoService` | CT-EMP-019 | (depois) |
-| RF-EMP-009 | `buscar-cep` | CT-EMP-020 | (depois) |
-| RF-EMP-010 | Estresse E7 | CT-EMP-025 | (depois) |
-| RF-EMP-011 | Existente | CT-EMP-021 | (depois) |
-| RF-EMP-012 | `criar_minha_empresa` | CT-EMP-015, 016 | (depois) |
-| RF-EMP-013 | Decisão 23/12 | CT-EMP-022 | (depois) |
-| RF-EMP-014 | Decisão 23/12 | CT-EMP-015 | (depois) |
-| RF-EMP-015 | `criar_empresa` | CT-EMP-015 | (depois) |
-| RF-EMP-016 | `criar_empresa` | CT-EMP-015 | (depois) |
-| RF-EMP-017 | Decisão 23/12, LGPD | CT-EMP-014, 015 | (depois) |
-| RF-EMP-018 | RDC 658/2022 art. 125 | CT-EMP-023 | (depois) |
-| RF-EMP-019 | Decisão 23/12 | CT-EMP-027 | (depois) |
-| RF-EMP-020 | Experiência | CT-EMP-019 | (depois) |
-| RN-EMP-001 a 017 | ver parte 6 | CT-EMP-008 a 014, 017, 022, 024, 025, 029, 030 | (depois) |
-| RNF-EMP-001 a 009 | ver parte 7 | CT-EMP-003, 016, 018, 019, 023, 026, 032, 033 | (depois) |
+O fluxo da conta à empresa tem uma base boa: a criação em bloco, a validação do CNPJ e do CRF, a proteção contra revelar se um e-mail existe e o isolamento entre empresas já existem e foram conferidos no código e no banco real. O que falta é, principalmente, adaptar o fluxo ao modelo SaaS decidido (matriz como filial, aceite dos termos gravado, teste livre com verificação posterior) e **fechar no banco** as regras que hoje só existem na tela.
 
-## 14. Decisões e pendências
+Os pontos que ainda dependem do responsável estão na tabela abaixo. Três deles (CNPJ não verificado até provar posse, CNPJ da matriz terminando em 0001 e tipo do estabelecimento) alteram outros fluxos e devem ser respondidos antes de escrever as histórias de usuário.
+
+### Decisões e pendências
 
 | Código | Pergunta | Recomendação | Resposta do responsável | Data |
 |---|---|---|---|---|
@@ -330,7 +490,7 @@
 | D-EMP-08 | Valor final dos dias de teste (hoje 365, provisório) | Decidir antes do lançamento (a proposta antiga era 15) | Aguardando | |
 | D-EMP-09 | Fuso da filial: sugerido pela UF e confirmado pela pessoa? | Sim | Aguardando | |
 
-## 15. Pronto para virar HU?
+### Pronto para virar HU?
 
 - [x] Todo requisito tem origem, prioridade, "Hoje", "Decisão" e "Onde mora".
 - [x] Todo requisito tem ao menos um caso de teste (33 casos).
@@ -339,7 +499,25 @@
 - [ ] Nenhum requisito Essencial está "Pendente" (nenhum está; mas RF-EMP-013, RN-EMP-002 e RF-EMP-010 dependem das decisões D-EMP-01 a 03).
 - [ ] O responsável revisou.
 
-**Achados desta análise** (viram requisitos corrigidos, não ficam só como observação):
+## 14. Pontos de atenção
+
+### O que a norma espera deste fluxo
+
+*Referências conforme a tabela "O que a ANVISA espera de um sistema GMP" do documento de análise da equipe e conforme o repositório; conferir os capítulos antes de citar fora do projeto.*
+
+| Tema | Referência | Onde está neste documento |
+|---|---|---|
+| Requisitos rastreáveis em todo o ciclo de vida | IN 134/2022, art. 20 | Rastreabilidade e auditoria |
+| Controle de acesso e responsabilidade individual | Guia 33/2020, cap. 11.12 e 11.13 | RF-EMP-015, RN-EMP-013 |
+| Segurança do sistema | Guia 33/2020, cap. 11.12 | RF-EMP-002, 004; RNF-EMP-001, 002 |
+| Trilha de auditoria | RDC 658/2022, art. 125; Guia 33/2020 (integridade de dados) | RF-EMP-018; RNF-EMP-003 |
+| Integridade dos registros (aceites imutáveis) | Guia 33/2020 (integridade de dados) | RF-EMP-017 |
+| Proteção de dados pessoais | LGPD (Lei 13.709/2018) | RNF-EMP-005, 009 |
+
+### Achados desta análise
+
+*Viram requisitos corrigidos, não ficam só como observação.*
+
 - A caixa "aceito" do cadastro da conta só existe na tela e não grava nada (RF-EMP-017, D-EMP-05).
 - Cargo, telefone e cidade são obrigatórios só na tela (RN-EMP-009).
 - As regras da senha (12 caracteres, não comum, não conter o e-mail) existem só na tela; a configuração do painel do Supabase nunca foi conferida (RF-EMP-002, RN-EMP-016).

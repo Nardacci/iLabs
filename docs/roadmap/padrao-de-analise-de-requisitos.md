@@ -1,5 +1,7 @@
 # Padrão de análise de requisitos
 
+> **Atualização de 24/12/2026: o modelo visual é o documento de análise da equipe** (`LabMedSys - Módulo Principal`: capa, histórico de revisão e envolvidos, acrônimos, seções numeradas em caixa cinza, tabelas "Campos" com Nome, Descrição, Tipo e Obrigatório, rodapé). Os documentos de análise do iLabs seguem a **ordem das seções desse modelo** (Acrônimos, Visão geral, Resumo, Fluxo, Telas e campos, Requisitos funcionais, Regras de negócio, Governança e segurança, Mensagens, Rastreabilidade e auditoria, Riscos operacionais, Casos de teste, Conclusão da análise, Pontos de atenção) e **acrescentam** o que o modelo não tem: códigos `RF/RN/RNF/CT/D`, cenários de estresse, decisões e "pronto para virar HU". O Word sai do modelo da equipe por `requisitos-word/preparar_fonte.py` mais o gerador do repositório do legado.
+
 > **Em uma frase:** o jeito único de escrever a análise de requisitos de cada fluxo do iLabs, para que todo documento tenha as mesmas partes, os mesmos códigos e o mesmo critério de "pronto para virar HU".
 >
 > **Exemplo do dia a dia (ilustrativo):** em vez de "o sistema deve validar o CNPJ", o documento diz **quem** informa, **o que** é conferido, **onde** a conferência mora (no banco), **qual mensagem** aparece e **qual teste** prova que funciona. Quem escreve a HU copia isso sem inventar nada.

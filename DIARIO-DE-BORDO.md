@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 24/12/2026 (noite) · Análise de requisitos no modelo Word da equipe
+- O responsável enviou o documento de análise do Módulo Principal como modelo. Reorganizei o AR-EMP-01 na ordem das seções dele (acrônimos, visão geral, resumo, fluxo, telas e campos, RF, RN, governança, mensagens, rastreabilidade, riscos, testes, conclusão, pontos de atenção), mantendo o que é nosso (códigos, estresse, decisões, pronto para HU).
+- Word gerado a partir do próprio arquivo-modelo (capa, histórico, acrônimos, rodapé): `docs/roadmap/requisitos-word/requisitos-01-da-conta-a-empresa.docx` (26 páginas, fluxograma incluído). Script de preparo: `requisitos-word/preparar_fonte.py`; usa o gerador `gerar_docx.py` do repositório do legado.
+- Falta: o responsável revisar e responder D-EMP-01 a 03; depois repetir para os fluxos 2 a 6. Nada aplicado no banco.
+
 ## 2026-12-24 · Claude · Padrão, modelo e primeiro documento de análise de requisitos (fluxo 1)
 
 - **Pedido do responsável:** criar a análise de requisitos só do fluxo 1 (da conta à empresa), definindo antes o padrão e o modelo, para repetir nos outros fluxos.
