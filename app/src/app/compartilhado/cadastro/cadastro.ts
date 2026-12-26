@@ -139,7 +139,7 @@ const TAMANHO_DA_PAGINA = 10;
                   (change)="mudarFiltro(nome, $event)"
                 >
                   <option value="">Todos</option>
-                  @for (o of opcoesDeReferencia()[nome] ?? []; track o.valor) {
+                  @for (o of opcoesDoFiltro(nome); track o.valor) {
                     <option [value]="o.valor">{{ o.rotulo }}</option>
                   }
                 </select>
@@ -899,6 +899,11 @@ export class Cadastro {
     if (c.referencia) {
       return this.opcoesDeReferencia()[c.nome]?.find((o) => o.valor === valor)?.rotulo ?? '—';
     }
+    if (Array.isArray(valor)) {
+      return valor
+        .map((v) => c.opcoes?.find((o) => o.valor === v)?.rotulo ?? this.texto(v))
+        .join(', ');
+    }
     if (c.opcoes) return c.opcoes.find((o) => o.valor === valor)?.rotulo ?? this.texto(valor);
     if (c.formato === 'cpf' && typeof valor === 'string') {
       return valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
@@ -1007,8 +1012,17 @@ export class Cadastro {
       : valor.trim();
   }
 
+  /** Um filtro extra pode vir de outro cadastro (referência) ou de uma lista fixa de opções. */
   protected campoDoFiltro(nome: string): CampoDeCadastro | undefined {
-    return this.cadastro().campos.find((c) => c.nome === nome && c.referencia);
+    return this.cadastro().campos.find(
+      (c) => c.nome === nome && (c.referencia !== undefined || c.opcoes !== undefined),
+    );
+  }
+
+  protected opcoesDoFiltro(nome: string): readonly { valor: string; rotulo: string }[] {
+    const campo = this.campoDoFiltro(nome);
+    if (campo?.referencia) return this.opcoesDeReferencia()[nome] ?? [];
+    return campo?.opcoes ?? [];
   }
 
   protected mudarFiltro(nome: string, evento: Event): void {

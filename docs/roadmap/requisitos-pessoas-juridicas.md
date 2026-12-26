@@ -18,7 +18,7 @@
 | Data | 26/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho |
+| Situação | Aprovado (D-PJ-01 a 06, 26/12/2026); migração 27 e tela feitas, aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 26/12/2026: "pode sim" (começar a Onda 1 por Pessoas jurídicas, análise primeiro) |
 
 **Histórico de revisões**

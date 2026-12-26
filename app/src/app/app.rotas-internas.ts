@@ -6,6 +6,7 @@ import { centrosCusto } from './cadastros/centros-custo';
 import { estruturaOrganizacional } from './cadastros/estrutura-organizacional';
 import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
+import { pessoasJuridicas } from './cadastros/pessoas-juridicas';
 import { profissionais } from './cadastros/profissionais';
 import { unidadesMedida } from './cadastros/unidades-medida';
 
@@ -32,6 +33,19 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: unidadesMedida,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/pessoas-juridicas',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Pessoas jurídicas',
+        funcao: 'cadastros.pessoas_juridicas',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: pessoasJuridicas,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },

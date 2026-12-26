@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-26 (tarde) · Claude · Pessoas jurídicas: migração 27 e tela (não aplicada no Supabase)
+
+- **Pedido do responsável:** aprovou D-PJ-01 a 06 ("Aprovo todas") e a construção.
+- **Banco (`banco/migracoes/20261226090000_pessoas_juridicas_completo.sql`, migração 27, NÃO APLICADA):** CNPJ alfanumérico com dígitos conferidos, código `PJ-000001` por empresa, inscrições e site, endereços e contatos em tabelas próprias, papel em uso não se retira, função `salvar_pessoa_juridica` (grava tudo de uma vez, motivo na alteração), `usos_pessoa_juridica` e `exportar_pessoas_juridicas`. Testes novos em `banco/testes/testes_pessoas_juridicas.mjs`; suíte do banco: **1235 passaram, 0 falharam**.
+- **Tela:** menu "Tabelas Compartilhadas > Pessoas jurídicas" (`app/src/app/cadastros/pessoas-juridicas.ts` e `pessoa-juridica/formulario-pessoa-juridica.ts`). Formulário com Dados (papéis), Endereços (CEP preenche sozinho) e Contatos; alteração pede resumo e motivo; a recusa do banco aparece no alto. A lista mostra os papéis, filtra por papel e acha o CNPJ com ou sem pontuação (ajustes em `consulta.ts` e `cadastro.ts`, valem para os outros cadastros).
+- **Verificado:** tipos em dia, lint, formatação, 339 testes do app (9 novos, com acessibilidade) e build. **Não visto no navegador** e **nada aplicado no Supabase**: a tela só funciona depois que o responsável autorizar a migração 27.
+
 ## 2026-12-26 · Claude · Onda 1: análise da tela Pessoas jurídicas (AR-PJ-01)
 
 - **Pedido do responsável:** seguir com as telas restantes; aprovou começar a Onda 1 por Pessoas jurídicas, análise primeiro.

@@ -136,6 +136,17 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 27: pessoas jurídicas completo (não aplicada)
+
+| Tabela | O que guarda |
+|---|---|
+| `pessoas_juridicas` (ampliada) | Ganha `codigo` (PJ-000001, por empresa, imutável), `inscricao_estadual`, `inscricao_municipal` e `site`. O CNPJ aceita letras e números (14 caracteres, dígitos verificadores conferidos). Pelo menos um papel; papel em uso por material ativo não se retira. |
+| `pessoa_juridica_enderecos` | Matriz, filial, entrega ou cobrança (uma matriz ativa por pessoa). Retirar = inativar, com motivo. |
+| `pessoa_juridica_contatos` | Nome, função, e-mail e telefone (e-mail ou telefone obrigatório). Fornecedor e transportadora ativos exigem um contato. |
+| `ilab_interno.sequencias` | Contador por empresa e nome (hoje, o código das pessoas jurídicas). |
+
+Gravação pela função `ilab.salvar_pessoa_juridica` (uma transação só); leitura direta por RLS.
+
 ## Migração 25: avaliação do iLabs pelo cliente (não aplicada)
 
 Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arquivo: `banco/migracoes/20261209090000_avaliacao_do_cliente.sql`; testes em `banco/testes/testes_avaliacao_do_cliente.mjs`.
