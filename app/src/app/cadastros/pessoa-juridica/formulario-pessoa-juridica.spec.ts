@@ -204,7 +204,7 @@ describe('formulário da Pessoa jurídica', () => {
     clicar(el, 'Salvar');
     await esperar(f);
     expect(document.body.textContent).toContain('Razão social mudou');
-    const janela = document.querySelector('il-janela')!;
+    const janela = document.querySelector<HTMLElement>('il-janela')!;
     clicar(janela, 'Confirmar e salvar');
     await esperar(f);
     expect(janela.textContent).toContain('pelo menos 5 caracteres');
@@ -235,7 +235,7 @@ describe('formulário da Pessoa jurídica', () => {
     await esperar(f);
     clicar(el, 'Salvar');
     await esperar(f);
-    const janela = document.querySelector('il-janela')!;
+    const janela = document.querySelector<HTMLElement>('il-janela')!;
     expect(janela.textContent).toContain('mudaram');
     const motivo = janela.querySelector('textarea')!;
     motivo.value = 'Retirou os itens';
