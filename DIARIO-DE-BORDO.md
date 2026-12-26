@@ -2,7 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
-## 2026-12-26 (tarde) · Claude · Pessoas jurídicas: migração 27 e tela (não aplicada no Supabase)
+## 2026-12-26 (noite) · Claude · Migração 27 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `pessoas_juridicas_completo`). Conferido no banco: as duas tabelas novas e as três funções existem, nenhuma pessoa jurídica ficou sem código (o cadastro estava vazio) e o CNPJ numérico continua sendo aceito.
+- **Falta:** ver a tela no navegador com login real e testar uma inclusão de ponta a ponta.
+
+## 2026-12-26 (tarde) · Claude · Pessoas jurídicas: migração 27 e tela
 
 - **Pedido do responsável:** aprovou D-PJ-01 a 06 ("Aprovo todas") e a construção.
 - **Banco (`banco/migracoes/20261226090000_pessoas_juridicas_completo.sql`, migração 27, NÃO APLICADA):** CNPJ alfanumérico com dígitos conferidos, código `PJ-000001` por empresa, inscrições e site, endereços e contatos em tabelas próprias, papel em uso não se retira, função `salvar_pessoa_juridica` (grava tudo de uma vez, motivo na alteração), `usos_pessoa_juridica` e `exportar_pessoas_juridicas`. Testes novos em `banco/testes/testes_pessoas_juridicas.mjs`; suíte do banco: **1235 passaram, 0 falharam**.

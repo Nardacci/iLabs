@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 27: Pessoas jurídicas completo (código gerado, CNPJ alfanumérico, endereços, contatos).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md). Testes: banco/testes/testes_pessoas_juridicas.mjs.
+-- APLICADA no Supabase em 26/12/2026, com autorização do responsável (nome da migração lá: pessoas_juridicas_completo). Testes: banco/testes/testes_pessoas_juridicas.mjs.
 -- (A migração 26, contar só os aceites assinados no painel de avaliações, continua reservada e não escrita.)
 --
 -- Origem: docs/roadmap/requisitos-pessoas-juridicas.md (AR-PJ-01, 26/12/2026) e as decisões D-PJ-01 a 06, aprovadas pelo
