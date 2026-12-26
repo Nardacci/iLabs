@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-26 · Claude · Onda 1: análise da tela Pessoas jurídicas (AR-PJ-01)
+
+- **Pedido do responsável:** seguir com as telas restantes; aprovou começar a Onda 1 por Pessoas jurídicas, análise primeiro.
+- **Entregue:** `docs/roadmap/requisitos-pessoas-juridicas.md` (14 RF, 12 RN, 6 RNF, 11 mensagens, 10 cenários de estresse, 16 casos de teste, 6 decisões D-PJ-01 a 06) e o Word `docs/roadmap/requisitos-word/requisitos-pessoas-juridicas.docx`; página nova no portal (Para começar).
+- **Achados no banco:** só aceita CNPJ com 14 números (o CNPJ alfanumérico seria recusado); dígitos verificadores só são conferidos no cadastro da empresa; a tabela não tem código, contatos, endereços, inscrições nem site; retirar um papel não confere uso.
+- **Atenção:** nada foi construído nem aplicado. A tela e a migração (código gerado, endereços, contatos, CNPJ alfanumérico) esperam as respostas D-PJ-01 a 04.
+
 ## 24/12/2026 (noite) · Análise de requisitos no modelo Word da equipe
 - O responsável enviou o documento de análise do Módulo Principal como modelo. Reorganizei o AR-EMP-01 na ordem das seções dele (acrônimos, visão geral, resumo, fluxo, telas e campos, RF, RN, governança, mensagens, rastreabilidade, riscos, testes, conclusão, pontos de atenção), mantendo o que é nosso (códigos, estresse, decisões, pronto para HU).
 - Word gerado a partir do próprio arquivo-modelo (capa, histórico, acrônimos, rodapé): `docs/roadmap/requisitos-word/requisitos-01-da-conta-a-empresa.docx` (26 páginas, fluxograma incluído). Script de preparo: `requisitos-word/preparar_fonte.py`; usa o gerador `gerar_docx.py` do repositório do legado.

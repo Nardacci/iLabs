@@ -157,6 +157,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-01-da-conta-a-empresa.md',
   },
   {
+    id: 'reqpj',
+    codigo: 'AR-PJ-01',
+    titulo: 'Requisitos da tela Pessoas jurídicas',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-pessoas-juridicas.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
