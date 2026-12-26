@@ -1733,6 +1733,126 @@ export type Database = {
         }
         Relationships: []
       }
+      pessoa_juridica_contatos: {
+        Row: {
+          id: string
+          empresa_id: string
+          pessoa_juridica_id: string
+          nome: string
+          funcao: string | null
+          email: string | null
+          telefone: string | null
+          ativo: boolean
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+          retirado_em: string | null
+          retirado_por: string | null
+          motivo_retirada: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          pessoa_juridica_id: string
+          nome: string
+          funcao?: string | null
+          email?: string | null
+          telefone?: string | null
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          retirado_em?: string | null
+          retirado_por?: string | null
+          motivo_retirada?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          pessoa_juridica_id?: string
+          nome?: string
+          funcao?: string | null
+          email?: string | null
+          telefone?: string | null
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          retirado_em?: string | null
+          retirado_por?: string | null
+          motivo_retirada?: string | null
+        }
+        Relationships: []
+      }
+      pessoa_juridica_enderecos: {
+        Row: {
+          id: string
+          empresa_id: string
+          pessoa_juridica_id: string
+          tipo: string
+          cep: string
+          logradouro: string
+          numero: string
+          complemento: string | null
+          bairro: string
+          municipio: string
+          uf: string
+          ativo: boolean
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+          retirado_em: string | null
+          retirado_por: string | null
+          motivo_retirada: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          pessoa_juridica_id: string
+          tipo: string
+          cep: string
+          logradouro: string
+          numero: string
+          complemento?: string | null
+          bairro: string
+          municipio: string
+          uf: string
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          retirado_em?: string | null
+          retirado_por?: string | null
+          motivo_retirada?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          pessoa_juridica_id?: string
+          tipo?: string
+          cep?: string
+          logradouro?: string
+          numero?: string
+          complemento?: string | null
+          bairro?: string
+          municipio?: string
+          uf?: string
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          retirado_em?: string | null
+          retirado_por?: string | null
+          motivo_retirada?: string | null
+        }
+        Relationships: []
+      }
       pessoas_juridicas: {
         Row: {
           id: string
@@ -1747,6 +1867,10 @@ export type Database = {
           atualizado_por: string | null
           situacao: string
           ativo: boolean | null
+          codigo: string
+          inscricao_estadual: string | null
+          inscricao_municipal: string | null
+          site: string | null
         }
         Insert: {
           id?: string
@@ -1761,6 +1885,10 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          codigo: string
+          inscricao_estadual?: string | null
+          inscricao_municipal?: string | null
+          site?: string | null
         }
         Update: {
           id?: string
@@ -1775,6 +1903,10 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          codigo?: string
+          inscricao_estadual?: string | null
+          inscricao_municipal?: string | null
+          site?: string | null
         }
         Relationships: []
       }
@@ -2249,6 +2381,7 @@ export type Database = {
       desbloquear_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
       exigir_troca_de_senha: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
+      exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       inativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       kb_arquivo_ja_existe: { Args: { p_checksum: string }; Returns: { documento_id: string | null; titulo: string | null; numero: number | null }[] }
@@ -2287,10 +2420,12 @@ export type Database = {
       registrar_impressao: { Args: { p_tabela: string; p_filtros: Json; p_linhas: number }; Returns: undefined }
       registrar_troca_de_senha: { Args: { p_usuario_id: string; p_ip?: string; p_navegador?: string }; Returns: undefined }
       registros_a_vencer: { Args: { p_dias?: number }; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
+      salvar_pessoa_juridica: { Args: { p_id: string; p_dados: Json; p_enderecos: Json; p_contatos: Json; p_motivo: string }; Returns: string }
       salvar_profissional: { Args: { p_id: string; p_dados: Json; p_ocupacoes: string[]; p_funcoes: string[]; p_principal: string; p_motivo: string }; Returns: string }
       trocar_perfil_usuario: { Args: { p_usuario_id: string; p_perfil_ids: string[]; p_motivo: string }; Returns: undefined }
       usos_cadastro: { Args: { p_tabela: string; p_id: string }; Returns: number }
       usos_cadastros: { Args: { p_tabela: string; p_ids: string[] }; Returns: { registro_id: string | null; usos: number | null }[] }
+      usos_pessoa_juridica: { Args: { p_id: string }; Returns: number }
       vinculos_do_usuario: { Args: { p_usuario_id: string }; Returns: { perfil_id: string | null; nome: string | null; perfil_ativo: boolean | null }[] }
     }
     Enums: { [_ in never]: never }

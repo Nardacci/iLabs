@@ -240,7 +240,7 @@ export async function rodar({ db, registrar, como, tenta, dono, n, A, B, X, eA, 
   await como(DUAL);
   t = await tenta(`insert into ilab.enderecos_almoxarifado (almoxarifado_id, codigo) values ('${ALM}','E-CONTROLE')`);
   registrar('controle: quem tem a função grava o mesmo endereço que a consulta não grava', !t.erro, t.erro);
-  t = await tenta(`insert into ilab.pessoas_juridicas (cnpj, razao_social) values ('45723174000110','Controle Ltda')`);
+  t = await tenta(`insert into ilab.pessoas_juridicas (cnpj, razao_social, tipos) values ('45723174000110','Controle Ltda','{cliente}')`);
   registrar('controle: quem tem a função grava a pessoa jurídica', !t.erro, t.erro);
 
   console.log('RF-ACE-008: inativar encerra as sessões');
