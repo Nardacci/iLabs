@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-27 · Claude · Onda 1: análise de Condições de armazenagem e Conversão de unidades (AR-CS-01)
+
+- **Pedido do responsável:** "Pode seguir" para os próximos cadastros simples da Onda 1.
+- **Entregue:** `docs/roadmap/requisitos-condicoes-e-conversoes.md` (14 RF, 8 RN, 5 RNF, 8 mensagens, 8 cenários de estresse, 16 casos de teste, 6 decisões D-CS-01 a 06), publicado no portal "Para começar".
+- **Achados:** o Material guarda a condição como texto livre de 120 caracteres; não existe tabela de conversão de unidade.
+- **Atenção:** nada foi construído nem aplicado. A migração e as telas esperam as respostas D-CS-01 a 06.
+
 ## 2026-12-26 (noite) · Claude · Migração 27 aplicada no Supabase
 
 - **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `pessoas_juridicas_completo`). Conferido no banco: as duas tabelas novas e as três funções existem, nenhuma pessoa jurídica ficou sem código (o cadastro estava vazio) e o CNPJ numérico continua sendo aceito.

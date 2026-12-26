@@ -165,6 +165,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-pessoas-juridicas.md',
   },
   {
+    id: 'reqcs',
+    codigo: 'AR-CS-01',
+    titulo: 'Requisitos das telas Condições de armazenagem e Conversão de unidades',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-condicoes-e-conversoes.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
