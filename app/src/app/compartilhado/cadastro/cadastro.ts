@@ -415,6 +415,7 @@ const TAMANHO_DA_PAGINA = 10;
                   [class.largo]="c.tipo === 'textolongo'"
                   [rotulo]="c.rotulo"
                   [tipo]="tipoDoCampo(c)"
+                  [modo]="c.tipo === 'numero' ? 'decimal' : undefined"
                   [opcoes]="opcoesDoCampo(c)"
                   [dica]="c.dica"
                   [maximo]="c.max"
@@ -904,7 +905,9 @@ export class Cadastro {
         .map((v) => c.opcoes?.find((o) => o.valor === v)?.rotulo ?? this.texto(v))
         .join(', ');
     }
-    if (c.opcoes) return c.opcoes.find((o) => o.valor === valor)?.rotulo ?? this.texto(valor);
+    if (c.opcoes) {
+      return c.opcoes.find((o) => o.valor === this.texto(valor))?.rotulo ?? this.texto(valor);
+    }
     if (c.formato === 'cpf' && typeof valor === 'string') {
       return valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
     }
@@ -1009,7 +1012,9 @@ export class Cadastro {
   private normalizar(c: CampoDeCadastro, valor: string): string {
     return c.formato === 'cpf' || c.formato === 'cpf-mascarado'
       ? valor.replace(/\D/g, '')
-      : valor.trim();
+      : c.tipo === 'numero'
+        ? valor.trim().replace(',', '.')
+        : valor.trim();
   }
 
   /** Um filtro extra pode vir de outro cadastro (referência) ou de uma lista fixa de opções. */
@@ -1175,10 +1180,13 @@ export class Cadastro {
         ...(c.max ? [Validators.maxLength(c.max)] : []),
         ...(c.tipo === 'email' ? [Validators.email] : []),
       ];
-      controles[c.nome] = new FormControl(linha ? this.texto(linha[c.nome]).replace('—', '') : '', {
-        nonNullable: true,
-        validators: validadores,
-      });
+      controles[c.nome] = new FormControl(
+        linha ? this.texto(linha[c.nome]).replace('—', '') : (c.padrao ?? ''),
+        {
+          nonNullable: true,
+          validators: validadores,
+        },
+      );
     }
     this.formulario = new FormRecord(controles);
     this.motivo.reset('');

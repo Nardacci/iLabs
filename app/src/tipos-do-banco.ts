@@ -495,6 +495,108 @@ export type Database = {
         }
         Relationships: []
       }
+      condicoes_armazenagem: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          temperatura_min: number | null
+          temperatura_max: number | null
+          umidade_max: number | null
+          proteger_luz: boolean
+          observacoes: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          temperatura_min?: number | null
+          temperatura_max?: number | null
+          umidade_max?: number | null
+          proteger_luz?: boolean
+          observacoes?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          temperatura_min?: number | null
+          temperatura_max?: number | null
+          umidade_max?: number | null
+          proteger_luz?: boolean
+          observacoes?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      conversoes_unidade: {
+        Row: {
+          id: string
+          empresa_id: string
+          unidade_origem_id: string
+          unidade_destino_id: string
+          material_id: string | null
+          fator: number
+          observacoes: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          unidade_origem_id: string
+          unidade_destino_id: string
+          material_id?: string | null
+          fator: number
+          observacoes?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          unidade_origem_id?: string
+          unidade_destino_id?: string
+          material_id?: string | null
+          fator?: number
+          observacoes?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       convites: {
         Row: {
           id: string
@@ -1271,13 +1373,13 @@ export type Database = {
           controle_policia_federal: boolean
           controle_exercito: boolean
           substancia_controlada: boolean
-          condicao_armazenagem: string | null
           refrigerado: boolean
           estoque_minimo: number | null
           estoque_maximo: number | null
           almoxarifado_padrao_id: string | null
           exige_fornecedor_aprovado: boolean
           exige_fabricante: boolean
+          condicao_armazenagem_id: string | null
         }
         Insert: {
           id?: string
@@ -1308,13 +1410,13 @@ export type Database = {
           controle_policia_federal?: boolean
           controle_exercito?: boolean
           substancia_controlada?: boolean
-          condicao_armazenagem?: string | null
           refrigerado?: boolean
           estoque_minimo?: number | null
           estoque_maximo?: number | null
           almoxarifado_padrao_id?: string | null
           exige_fornecedor_aprovado?: boolean
           exige_fabricante?: boolean
+          condicao_armazenagem_id?: string | null
         }
         Update: {
           id?: string
@@ -1345,13 +1447,13 @@ export type Database = {
           controle_policia_federal?: boolean
           controle_exercito?: boolean
           substancia_controlada?: boolean
-          condicao_armazenagem?: string | null
           refrigerado?: boolean
           estoque_minimo?: number | null
           estoque_maximo?: number | null
           almoxarifado_padrao_id?: string | null
           exige_fornecedor_aprovado?: boolean
           exige_fabricante?: boolean
+          condicao_armazenagem_id?: string | null
         }
         Relationships: []
       }
@@ -2373,6 +2475,7 @@ export type Database = {
       buscar_cep: { Args: { p_cep: string }; Returns: { logradouro: string | null; complemento: string | null; uf: string | null; municipio_id: number | null; municipio: string | null; bairro: string | null }[] }
       cancelar_convite: { Args: { p_convite_id: string; p_motivo: string }; Returns: undefined }
       consultar_convite: { Args: { p_token: string }; Returns: { situacao: string | null; empresa_nome: string | null }[] }
+      converter_quantidade: { Args: { p_quantidade: number; p_origem: string; p_destino: string; p_material?: string }; Returns: number }
       criar_conta_usuario: { Args: { p_profissional_id: string; p_email: string; p_perfil_ids: string[]; p_valida_de?: string; p_valida_ate?: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
       criar_convite: { Args: { p_email: string; p_nome: string; p_perfil_id: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
       criar_minha_empresa: { Args: { p_responsavel_cargo: string; p_responsavel_telefone: string; p_razao_social: string; p_nome_fantasia: string; p_cnpj: string; p_telefone: string; p_email_contato: string; p_cep: string; p_logradouro: string; p_numero: string; p_complemento: string; p_cidade: string; p_uf: string; p_afe: string; p_responsavel_tecnico_nome: string; p_responsavel_tecnico_crf: string }; Returns: string }
@@ -2381,6 +2484,8 @@ export type Database = {
       desbloquear_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
       exigir_troca_de_senha: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
+      exportar_condicoes_armazenagem: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; temperatura_min: string | null; temperatura_max: string | null; umidade_max: string | null; proteger_luz: string | null; situacao: string | null }[] }
+      exportar_conversoes_unidade: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { unidade_origem: string | null; unidade_destino: string | null; fator: string | null; material: string | null; situacao: string | null }[] }
       exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       inativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }

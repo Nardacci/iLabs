@@ -75,7 +75,8 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   t = await mat('MU-012', 'Com classificação', 'excipiente', { classificacao_id: `'${c3.id}'` });
   registrar('material com classificação da própria empresa grava', !t.erro, t.erro);
   const almox = (await q(`select id from ilab.almoxarifados limit 1`))[0]?.id;
-  t = await alterar('materiais', m1.id, { controle_anvisa: true, controle_policia_federal: true, substancia_controlada: true, refrigerado: true, condicao_armazenagem: 'Entre 2 e 8 °C' }, 'Antibiótico controlado, guardado refrigerado');
+  const condRef = await novo(`insert into ilab.condicoes_armazenagem (nome, temperatura_min, temperatura_max) values ('Entre 2 e 8 °C', 2, 8)`);
+  t = await alterar('materiais', m1.id, { controle_anvisa: true, controle_policia_federal: true, substancia_controlada: true, refrigerado: true, condicao_armazenagem_id: condRef.id }, 'Antibiótico controlado, guardado refrigerado');
   registrar('altera os controles regulatórios e a armazenagem pela função, com motivo', !t.erro, t.erro);
   t = await tenta(`update ilab.materiais set controle_anvisa = false where id = '${m1.id}'`);
   registrar('alterar direto pela API é recusado', !!t.erro && /só vale pela função de alteração/.test(t.erro), t.erro);

@@ -18,7 +18,7 @@
 | Data | 26/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-CS-01 a 06 |
+| Situação | Aprovado (D-CS-01 a 06, 27/12/2026); migração 28 e telas feitas, aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 26/12/2026: "Pode seguir" (próximos da Onda 1) |
 
 **Histórico de revisões**
@@ -92,7 +92,7 @@ Situação de hoje, requisito por requisito (14 requisitos funcionais): **4 já 
 | Campo | Obrigatório | Regra |
 |---|---|---|
 | Código | gerado | `CA-0001`, sequencial por empresa, não muda |
-| Nome | sim | Até 80 caracteres, único por empresa |
+| Nome | sim | Até 120 caracteres, único por empresa (sem diferenciar maiúsculas) |
 | Temperatura mínima (°C) | não | De −80 a 60 |
 | Temperatura máxima (°C) | não | De −80 a 60; não menor que a mínima |
 | Umidade relativa máxima (%) | não | De 0 a 100 |
@@ -138,7 +138,7 @@ Situação de hoje, requisito por requisito (14 requisitos funcionais): **4 já 
 | RN-CS-002 | Temperatura mínima não maior que a máxima |
 | RN-CS-003 | Uma conversão ativa por par (origem, destino, material). A inversa é calculada, não cadastrada (cadastrar a inversa de uma existente é recusado) |
 | RN-CS-004 | Conversão geral exige a mesma grandeza nas duas unidades |
-| RN-CS-005 | A conversão arredonda o resultado em 6 casas, para cima só na última casa significativa (regra do banco, igual para todos os módulos) |
+| RN-CS-005 | A conversão arredonda o resultado em 6 casas decimais (regra do banco, igual para todos os módulos) |
 | RN-CS-006 | Sem conversão cadastrada, o banco **recusa** a conta; nunca assume fator 1 |
 | RN-CS-007 | Condição ou conversão em uso não se exclui; inativa-se com motivo |
 | RN-CS-008 | Alterar fator ou faixa exige motivo, e a alteração fica no histórico |

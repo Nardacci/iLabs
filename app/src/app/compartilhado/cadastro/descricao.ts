@@ -7,13 +7,15 @@ export interface CampoDeCadastro {
   /** Nome da coluna no banco. */
   nome: string;
   rotulo: string;
-  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data';
+  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data' | 'numero';
   obrigatorio?: boolean;
   min?: number;
   max?: number;
   /** Para `tipo: 'lista'`: as opções de apoio. */
   opcoes?: readonly OpcaoDeLista[];
   dica?: string;
+  /** Valor que a inclusão já traz preenchido (por exemplo, "false" num sim/não). */
+  padrao?: string;
   /** Aparece como coluna da lista (padrão: sim). */
   naLista?: boolean;
   /**

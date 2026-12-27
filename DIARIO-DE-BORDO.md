@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-27 (tarde) · Claude · Condições de armazenagem e Conversão de unidades: migração 28 e telas (não aplicada)
+
+- **Pedido do responsável:** aprovou D-CS-01 a 06 ("Aprovo todas").
+- **Banco (`banco/migracoes/20261227090000_condicoes_e_conversoes.sql`, migração 28, NÃO APLICADA):** cadastro `condicoes_armazenagem` (código CA-0001 gerado, faixa de temperatura, umidade, luz); o Material passa a escolher da lista (`condicao_armazenagem_id`; os textos que já existiam viram condições e a coluna de texto sai); `conversoes_unidade` (geral ou por material, fator de 0,000001 a 1.000.000, inversa calculada); `ilab.converter_quantidade` (recusa se não houver conversão; nunca fator 1); exportação das duas listas. Testes em `banco/testes/testes_condicoes_e_conversoes.mjs`; suíte do banco: **1287 passaram, 0 falharam**.
+- **Telas:** "Tabelas Compartilhadas > Condições de armazenagem" e "Conversão de unidades", pelo cadastro genérico, que ganhou campo numérico (aceita vírgula) e valor inicial. 3 testes novos de tela (342 no total).
+- **Verificado:** tipos, lint, formatação, testes do app, build. **Não visto no navegador** e **nada aplicado no Supabase**.
+- **Atenção:** a migração dos textos antigos do Material não foi testada com dados reais (os testes partem de banco vazio). No Supabase real não há materiais ainda, então o risco é baixo.
+
 ## 2026-12-27 · Claude · Onda 1: análise de Condições de armazenagem e Conversão de unidades (AR-CS-01)
 
 - **Pedido do responsável:** "Pode seguir" para os próximos cadastros simples da Onda 1.

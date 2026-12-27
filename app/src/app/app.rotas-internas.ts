@@ -6,6 +6,8 @@ import { centrosCusto } from './cadastros/centros-custo';
 import { estruturaOrganizacional } from './cadastros/estrutura-organizacional';
 import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
+import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
+import { conversoesUnidade } from './cadastros/conversoes-unidade';
 import { pessoasJuridicas } from './cadastros/pessoas-juridicas';
 import { profissionais } from './cadastros/profissionais';
 import { unidadesMedida } from './cadastros/unidades-medida';
@@ -33,6 +35,32 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: unidadesMedida,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/condicoes-armazenagem',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Condições de armazenagem',
+        funcao: 'cadastros.condicoes_armazenagem',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: condicoesArmazenagem,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/conversoes-unidade',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Conversão de unidades',
+        funcao: 'cadastros.conversoes_unidade',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: conversoesUnidade,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
