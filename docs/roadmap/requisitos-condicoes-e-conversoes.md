@@ -18,7 +18,7 @@
 | Data | 26/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado (D-CS-01 a 06, 27/12/2026); migração 28 e telas feitas, aguardam aplicação no Supabase |
+| Situação | Aprovado (D-CS-01 a 06, 27/12/2026); migração 28 aplicada e telas feitas |
 | Origem do pedido | Responsável, 26/12/2026: "Pode seguir" (próximos da Onda 1) |
 
 **Histórico de revisões**

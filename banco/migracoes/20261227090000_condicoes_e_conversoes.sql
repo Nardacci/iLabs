@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 28: Condições de armazenagem e Conversão de unidades.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md). Testes: banco/testes/testes_condicoes_e_conversoes.mjs.
+-- APLICADA no Supabase em 27/12/2026, com autorização do responsável (nome da migração lá: condicoes_e_conversoes). Testes: banco/testes/testes_condicoes_e_conversoes.mjs.
 --
 -- Origem: docs/roadmap/requisitos-condicoes-e-conversoes.md (AR-CS-01, 26/12/2026) e as decisões D-CS-01 a 06, aprovadas
 -- pelo responsável em 27/12/2026. Antes: o Material guardava a condição como texto livre e não havia conversão de unidade.

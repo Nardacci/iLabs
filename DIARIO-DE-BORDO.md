@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-27 (noite) · Claude · Migração 28 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `condicoes_e_conversoes`). Conferido no banco: as duas tabelas, as três funções e as duas funções do catálogo existem; a coluna de texto do Material saiu e a nova (`condicao_armazenagem_id`) entrou. Não havia materiais, então nada precisou ser migrado.
+- **Falta:** ver as duas telas no navegador e cadastrar uma condição e uma conversão de ponta a ponta.
+
 ## 2026-12-27 (tarde) · Claude · Condições de armazenagem e Conversão de unidades: migração 28 e telas (não aplicada)
 
 - **Pedido do responsável:** aprovou D-CS-01 a 06 ("Aprovo todas").
