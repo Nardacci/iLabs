@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-30 (1) · Claude · Análise AR-REC-01 (Recebimento com inspeção do veículo, rascunho)
+
+- **Feito:** a migração 34 foi aplicada e conferida (ver entrada abaixo). Escrevi `docs/roadmap/requisitos-recebimento-e-inspecao-do-veiculo.md` (AR-REC-01 v0.1): escopo, fluxo, requisitos RF-REC-001 a 014, regras RN-REC-01 a 10, mensagens, riscos e decisões **D-REC-01 a 07** com padrão proposto. Entrada `rerec` no portal de estudo.
+- **Recomendação:** dividir a fatia 3 em **3a Checklist e Inspeção do veículo** e **3b Recebimento** (D-REC-01).
+- **Não feito:** nada foi construído; aguarda aprovação das decisões.
+
 ## 2026-12-29 (noite, 12) · Claude · Migração 34 e tela Qualificação de fornecedor (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-QUA-01 a 06 ("Aprovo todas").

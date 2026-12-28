@@ -221,6 +221,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-qualificacao-de-fornecedor.md',
   },
   {
+    id: 'rerec',
+    codigo: 'AR-REC-01',
+    titulo: 'Requisitos do Recebimento com inspeção do veículo',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-recebimento-e-inspecao-do-veiculo.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
