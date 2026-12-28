@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-LOT-01 a 06 |
+| Situação | Aprovado em 29/12/2026 (D-LOT-01 a 06). Migração 33 e tela Lotes feitas; aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 29/12/2026: "Aprovo, pode seguir" (proposta da Onda 2a, fatia 1) |
 
 **Histórico de revisões**
@@ -26,6 +26,7 @@
 | Versão | Data | Quem | O que mudou |
 |---|---|---|---|
 | 0.1 | 29/12/2026 | Claude | Primeira versão |
+| 0.2 | 29/12/2026 | Claude | Decisões aprovadas; migração 33 e tela Lotes construídas. Ajuste: a migração 33 inclui a tela de consulta e a exportação; o número interno ficou `AAAA-NNNNNN` (D-LOT-02) |
 
 ## 1. Acrônimos e abreviações
 

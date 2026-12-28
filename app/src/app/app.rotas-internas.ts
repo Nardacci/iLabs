@@ -204,6 +204,12 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./notificacoes/notificacoes').then((m) => m.Notificacoes),
   },
   {
+    path: 'estoque/lotes',
+    canActivate: [guardaPermissao],
+    data: dados({ titulo: 'Lotes', funcao: 'estoque.lotes', menu: { grupo: 'Estoque' } }),
+    loadComponent: () => import('./estoque/lotes').then((m) => m.Lotes),
+  },
+  {
     path: 'configuracao',
     canActivate: [guardaPermissao],
     data: dados({

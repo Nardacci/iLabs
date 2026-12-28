@@ -1,0 +1,153 @@
+import { TestBed } from '@angular/core/testing';
+import { comBancoFalso, permissao, violacoesDeAcessibilidade } from '../../testing/apoio';
+import { SessaoService } from '../compartilhado/sessao/sessao.service';
+import { Lotes } from './lotes';
+
+const LINHA = {
+  id: 'l1',
+  numero_interno: '2027-000001',
+  lote_fabricante: 'F-001',
+  material_id: 'm1',
+  material_codigo: 'LAC-01',
+  material_descricao: 'Lactose',
+  validade: '2027-12-31',
+  vencido: false,
+  quantidade_inicial: 10,
+  unidade: 'kg',
+  situacao: 'quarentena',
+  situacao_antes_retencao: null,
+  total: 2,
+};
+const OUTRA = {
+  ...LINHA,
+  id: 'l2',
+  numero_interno: '2027-000002',
+  situacao: 'retido',
+  situacao_antes_retencao: 'aprovado',
+  vencido: true,
+};
+
+function preparar(extras = { alterar: true, imprimir: true, consultar_historico: true }) {
+  const banco = comBancoFalso();
+  banco.respostas['listar_lotes'] = [LINHA, OUTRA];
+  banco.respostas['historico_do_lote'] = [
+    {
+      em: '2027-01-02T10:00:00Z',
+      de: null,
+      para: 'quarentena',
+      motivo: 'Lote criado',
+      origem: 'criacao',
+      quem: 'Admin A',
+    },
+  ];
+  banco.respostas['reter_lote'] = null;
+  banco.respostas['liberar_retencao_lote'] = null;
+  (
+    TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+  )._permissoes.set([permissao('estoque.lotes', extras)]);
+  return banco;
+}
+
+async function esperar(f: {
+  detectChanges(): void;
+  whenStable(): Promise<unknown>;
+}): Promise<void> {
+  f.detectChanges();
+  await f.whenStable();
+  await new Promise((r) => setTimeout(r, 0));
+  f.detectChanges();
+}
+async function abrir() {
+  const f = TestBed.createComponent(Lotes);
+  await esperar(f);
+  return { f, el: f.nativeElement as HTMLElement };
+}
+function clicar(el: HTMLElement, texto: string, n = 0): void {
+  const b = [...el.querySelectorAll('button')].filter((x) =>
+    (x.textContent ?? '').trim().startsWith(texto),
+  )[n];
+  if (!b) throw new Error(`Botão não encontrado: ${texto}`);
+  b.click();
+}
+
+describe('Lotes', () => {
+  it('lista os lotes com situação e marca de vencido', async () => {
+    preparar();
+    const { el } = await abrir();
+    const linhas = el.querySelectorAll('tbody tr');
+    expect(linhas.length).toBe(2);
+    expect(linhas[0]?.textContent).toContain('2027-000001');
+    expect(linhas[0]?.textContent).toContain('Quarentena');
+    expect(linhas[1]?.textContent).toContain('Retido');
+    expect(linhas[1]?.textContent).toContain('Vencido');
+  });
+
+  it('oferece Reter para lote que não está retido e Liberar para o retido', async () => {
+    preparar();
+    const { el } = await abrir();
+    const linhas = el.querySelectorAll('tbody tr');
+    expect(linhas[0]?.textContent).toContain('Reter');
+    expect(linhas[1]?.textContent).toContain('Liberar da retenção');
+  });
+
+  it('reter pede o motivo e manda ao banco a situação que a tela mostrava', async () => {
+    const banco = preparar();
+    const { f, el } = await abrir();
+    clicar(el, 'Reter');
+    await esperar(f);
+    const area = el.querySelector('textarea')!;
+    area.value = 'Suspeita de desvio';
+    area.dispatchEvent(new Event('input'));
+    clicar(el, 'Confirmar');
+    await esperar(f);
+    const chamada = banco.chamadas.find((c) => c.nome === 'reter_lote');
+    expect(chamada?.args).toEqual({
+      p_lote: 'l1',
+      p_motivo: 'Suspeita de desvio',
+      p_situacao_esperada: 'quarentena',
+    });
+    expect(el.textContent).toContain('Lote retido. Motivo registrado no histórico.');
+  });
+
+  it('mostra a recusa do banco dentro da janela e não a fecha', async () => {
+    const banco = preparar();
+    const { f, el } = await abrir();
+    clicar(el, 'Reter');
+    await esperar(f);
+    vi.spyOn(banco, 'rpc').mockRejectedValueOnce(new Error('Informe o motivo.'));
+    clicar(el, 'Confirmar');
+    await esperar(f);
+    expect(el.querySelector('il-janela [role="alert"]')).not.toBeNull();
+  });
+
+  it('abre o histórico do lote', async () => {
+    const banco = preparar();
+    const { f, el } = await abrir();
+    clicar(el, 'Histórico');
+    await esperar(f);
+    expect(banco.chamadas.some((c) => c.nome === 'historico_do_lote')).toBe(true);
+    expect(el.textContent).toContain('Lote criado');
+    expect(el.textContent).toContain('Admin A');
+  });
+
+  it('sem a permissão de alterar não aparecem Reter nem Liberar', async () => {
+    preparar({ alterar: false, imprimir: false, consultar_historico: false });
+    const { el } = await abrir();
+    expect(el.textContent).not.toContain('Reter');
+    expect(el.textContent).not.toContain('Liberar');
+    expect(el.textContent).not.toContain('Exportar lista');
+  });
+
+  it('sem lotes diz que o lote nasce no recebimento', async () => {
+    const banco = preparar();
+    banco.respostas['listar_lotes'] = [];
+    const { el } = await abrir();
+    expect(el.textContent).toContain('O lote nasce no recebimento do material.');
+  });
+
+  it('não tem violações de acessibilidade', async () => {
+    preparar();
+    const { f } = await abrir();
+    expect(await violacoesDeAcessibilidade(f)).toEqual([]);
+  });
+});

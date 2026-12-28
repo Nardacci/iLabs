@@ -136,6 +136,15 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 33: Lote e situação única do lote (não aplicada)
+
+Arquivo `banco/migracoes/20270102090000_lote_e_situacao.sql`; análise AR-LOT-01 (D-LOT-01 a 06 aprovadas em 29/12/2026).
+
+- `lotes` (material, número interno `AAAA-NNNNNN`, lote do fabricante, validade, quantidade inicial, **situação única**: quarentena, em análise, aprovado, reprovado, retido), `lote_historico` (imutável, também por truncate) e `lote_sequencias`. Só funções gravam.
+- `ilab_interno.criar_lote` (usada pelo recebimento): recusa lote vencido e exige validade quando o material controla; nasce em quarentena se o material exige análise, senão aprovado. `ilab_interno.mudar_situacao_lote`: matriz de transições; aprovar e reprovar só com origem "laudo" (Onda 2b); confere a situação que a tela mostrava; muda situação e histórico num só ato. `ilab_interno.lote_impedimento`: a pergunta única "o lote pode ser usado?" (aprovado e dentro da validade).
+- API: `reter_lote`, `liberar_retencao_lote` (motivo obrigatório), `listar_lotes`, `historico_do_lote`, `exportar_lotes` (registrada), `lote_pode_ser_usado`. Função de acesso `estoque.lotes`.
+- Parâmetro `dias_aviso_validade_lote` (padrão 30) e tipo de aviso `validade_de_lote` na Central de Notificações.
+
 ## Migração 32: Central de Notificações (aplicada em 29/12/2026)
 
 Arquivo `banco/migracoes/20261231090000_central_de_notificacoes.sql`; análise AR-NOT-01 (decisões D-NOT-01 a 06 aprovadas em 29/12/2026).
