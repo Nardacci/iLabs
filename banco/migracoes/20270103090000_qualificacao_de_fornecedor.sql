@@ -1,5 +1,5 @@
 -- Migração 34: Qualificação de fornecedor, versão mínima. Análise AR-QUA-01, decisões D-QUA-01 a 06 aprovadas em 29/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 29/12/2026, com autorização do responsável.
 --
 --  1. ilab.qualificacoes_fornecedor (uma por vínculo material + fornecedor/fabricante) e ilab.qualificacao_historico (imutável).
 --  2. ilab.avaliar_fornecedor e ilab.decidir_qualificacao (decisão assinada, quem avaliou não decide).

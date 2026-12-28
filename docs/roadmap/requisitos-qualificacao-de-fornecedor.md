@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 29/12/2026 (D-QUA-01 a 06). Migração 34 e tela feitas; aguardam aplicação no Supabase |
+| Situação | Aprovado em 29/12/2026 (D-QUA-01 a 06). Migração 34 aplicada no Supabase em 29/12/2026; tela pronta |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (fatia 2 da Onda 2a) |
 
 **Histórico de revisões**

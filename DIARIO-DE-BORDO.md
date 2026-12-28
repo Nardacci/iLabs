@@ -7,7 +7,7 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 - **Autorizado:** o responsável aprovou D-QUA-01 a 06 ("Aprovo todas").
 - **Feito:** `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql` (qualificação por vínculo, histórico imutável, avaliar e decidir com assinatura e segregação, "pode fornecer?", parâmetros, aviso na Central); testes `testes_qualificacao_fornecedor.mjs` (suíte: 1596 passaram, 0 falharam); tela **Qualificação de fornecedor** (rota `qualidade/qualificacao-fornecedor`, grupo novo "Qualidade"). Front: tipos, lint, formatação, testes e build em dia.
 - **Ajuste em teste antigo:** os testes da Configuração agora esperam 18 parâmetros.
-- **Não feito:** a migração **não foi aplicada** (espera "Autorizo aplicar"); a tela não foi vista no navegador.
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (2 tabelas com RLS, 10 funções, parâmetros, aviso). A tela não foi vista no navegador.
 
 ## 2026-12-29 (noite, 11) · Claude · Análise AR-QUA-01 (rascunho)
 
@@ -26,7 +26,7 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 - **Autorizado:** o responsável aprovou D-LOT-01 a 06 ("Aprovo todas").
 - **Feito:** `banco/migracoes/20270102090000_lote_e_situacao.sql` (lotes, histórico imutável, numeração, matriz de transições, reter/liberar, consulta, exportação, "pode ser usado?", parâmetro de aviso e aviso na Central); testes `testes_lote.mjs` (suíte: 1536 passaram, 0 falharam); tela **Lotes** (rota `estoque/lotes`, grupo novo "Estoque"). Front: tipos, lint, formatação, 373 testes e build em dia.
 - **Ajuste em teste antigo:** os testes da Configuração agora esperam 15 parâmetros (entrou `dias_aviso_validade_lote`).
-- **Não feito:** a migração **não foi aplicada** (espera "Autorizo aplicar"); a tela não foi vista no navegador. Não há como criar lote pela tela (nasce no recebimento, fatia 3).
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (2 tabelas com RLS, 10 funções, parâmetros, aviso). A tela não foi vista no navegador. Não há como criar lote pela tela (nasce no recebimento, fatia 3).
 
 ## 2026-12-29 (noite, 8) · Claude · Proposta da Onda 2a e análise AR-LOT-01 (rascunho)
 
