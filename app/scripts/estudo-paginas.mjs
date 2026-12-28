@@ -189,6 +189,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-material-e-classificacao.md',
   },
   {
+    id: 'reqcfg',
+    codigo: 'AR-CFG-01',
+    titulo: 'Requisitos da tela Configuração da Plataforma',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-configuracao-da-plataforma.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 2) · Claude · Análise AR-CFG-01: Configuração da Plataforma (rascunho)
+
+- **Feito:** `docs/roadmap/requisitos-configuracao-da-plataforma.md` (13 RF, 10 RN, 5 RNF, 7 mensagens, 17 casos CT-CFG, 6 decisões D-CFG-01 a 06) e a página `reqcfg` no portal de estudo. Inclui o destino dos 56 campos do legado.
+- **Achados:** a política de segurança existe no banco com função de alteração, mas **sem tela**; o aviso de registro ANVISA tem 90 dias escritos na tela do Material (regra no front, passa a parâmetro); assinatura de relatório era nome digitado na configuração.
+- **Não feito:** nada de banco nem de tela; aguarda D-CFG-01 a 06.
+
 ## 2026-12-29 (noite) · Claude · Migração 30 aplicada no Supabase
 
 - **Autorizado pelo responsável** e aplicada (migração `salvar_material_e_exportacoes`). Conferido no banco: as três funções existem (salvar material, exportar materiais, exportar classificações). As tabelas de material e classificação estavam vazias.
