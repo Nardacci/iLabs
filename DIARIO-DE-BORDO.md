@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 7) · Claude · Migração 32 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma; antes conferi que nada existia, depois conferi: 3 tipos de aviso, 8 funções, 2 tabelas com RLS.
+- **Onda 1 de telas fechada.** Falta ver as telas novas (Material, Classificação, Configuração, Central e sino) no navegador.
+
 ## 2026-12-29 (noite, 6) · Claude · Migração 32, Central de Notificações e sino (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-NOT-01 a 06 ("Aprovo todas").

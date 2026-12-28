@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 29/12/2026 (D-NOT-01 a 06). Migração 32 e telas feitas; aguardam aplicação no Supabase |
+| Situação | Aprovado em 29/12/2026 (D-NOT-01 a 06). Migração 32 aplicada no Supabase em 29/12/2026; telas feitas |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (último item da Onda 1) |
 
 **Histórico de revisões**

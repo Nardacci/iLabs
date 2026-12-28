@@ -1,5 +1,5 @@
 -- Migração 32: Central de Notificações. Análise AR-NOT-01, decisões D-NOT-01 a 06 aprovadas em 29/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA no Supabase em 29/12/2026, com autorização do responsável.
 --
 --  1. ilab.notificacao_tipos: catálogo dos tipos de aviso (fonte, destino, gravidade), definido só por migração.
 --  2. ilab.notificacao_leituras: "lido" por pessoa (aviso + versão do prazo). Lido não é resolvido.
