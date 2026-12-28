@@ -1942,3 +1942,50 @@ td {
 .perfil-chip {
   white-space: nowrap;
 }
+
+/* Sino e Central de Notificações */
+.icone-btn {
+  position: relative;
+}
+.sino-n {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--bad, #b42318);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.avisos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #d0d5dd);
+  border-radius: 10px;
+}
+.aviso.lido {
+  opacity: 0.75;
+}
+.aviso-corpo {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.aviso-msg {
+  margin: 0;
+  font-weight: 600;
+}

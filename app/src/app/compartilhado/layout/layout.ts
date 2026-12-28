@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   OnDestroy,
@@ -12,6 +13,7 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { rotasInternas } from '../../app.rotas-internas';
+import { NotificacoesService } from '../../notificacoes/notificacoes.service';
 import { menuDasRotas } from '../menu';
 import { InatividadeService } from '../sessao/inatividade.service';
 import { SessaoService } from '../sessao/sessao.service';
@@ -147,18 +149,35 @@ type Popover = 'sino' | 'avatar' | null;
               <button
                 type="button"
                 class="icone-btn"
-                aria-label="Notificações"
+                [attr.aria-label]="rotuloDoSino()"
                 aria-haspopup="true"
                 [attr.aria-expanded]="popover() === 'sino'"
                 aria-controls="pop-sino"
                 (click)="alternarPopover('sino', $event)"
               >
                 <il-icone nome="sino" />
+                @if (notificacoes.contagem().naoLidas > 0) {
+                  <span class="sino-n" aria-hidden="true">{{ notificacoes.rotulo() }}</span>
+                }
               </button>
               @if (popover() === 'sino') {
                 <div class="pop" id="pop-sino">
                   <h2>Notificações</h2>
-                  <p class="pop-vazio">Nenhuma notificação por enquanto.</p>
+                  @if (notificacoes.contagem().pendencias === 0) {
+                    <p class="pop-vazio">Nenhum aviso. Tudo em dia.</p>
+                  } @else {
+                    <p class="pop-vazio">
+                      {{ notificacoes.contagem().naoLidas }} não lido(s) ·
+                      {{ notificacoes.contagem().pendencias }}
+                      pendência(s)
+                      @if (notificacoes.contagem().criticas > 0) {
+                        · {{ notificacoes.contagem().criticas }} crítica(s)
+                      }
+                    </p>
+                  }
+                  <a routerLink="/notificacoes" (click)="popover.set(null)"
+                    >Abrir a Central de Notificações</a
+                  >
                 </div>
               }
             </div>
@@ -227,6 +246,7 @@ export class Layout implements OnInit, OnDestroy {
   protected readonly sessao = inject(SessaoService);
   protected readonly tema = inject(TemaService);
   protected readonly inatividade = inject(InatividadeService);
+  protected readonly notificacoes = inject(NotificacoesService);
   private readonly router = inject(Router);
   private readonly elemento = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -268,12 +288,26 @@ export class Layout implements OnInit, OnDestroy {
     ),
     { initialValue: this.router.url },
   );
+  /** O sino se atualiza ao entrar e a cada tela aberta (sem consulta repetida por tempo). */
+  constructor() {
+    effect(() => {
+      this.url();
+      void this.notificacoes.atualizar();
+    });
+  }
+
   /** O grupo da tela aberta fica sempre aberto no menu. */
   protected readonly grupoAtivo = computed(() => {
     const url = this.url().split(/[?#]/)[0] ?? '';
     return this.menu().find((g) =>
       g.itens.some((i) => url === i.rota || url.startsWith(`${i.rota}/`)),
     )?.grupo;
+  });
+
+  /** Texto do sino para quem usa leitor de tela (a contagem vem do banco). */
+  protected readonly rotuloDoSino = computed(() => {
+    const n = this.notificacoes.contagem().naoLidas;
+    return n === 0 ? 'Notificações' : `Notificações: ${n} não lida(s)`;
   });
 
   ngOnInit(): void {

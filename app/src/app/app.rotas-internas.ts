@@ -199,6 +199,11 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
   {
+    path: 'notificacoes',
+    data: dados({ titulo: 'Central de Notificações', menu: { grupo: 'Minha conta' } }),
+    loadComponent: () => import('./notificacoes/notificacoes').then((m) => m.Notificacoes),
+  },
+  {
     path: 'configuracao',
     canActivate: [guardaPermissao],
     data: dados({

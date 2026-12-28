@@ -136,6 +136,15 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 32: Central de Notificações (não aplicada)
+
+Arquivo `banco/migracoes/20261231090000_central_de_notificacoes.sql`; análise AR-NOT-01 (decisões D-NOT-01 a 06 aprovadas em 29/12/2026).
+
+- `notificacao_tipos` (catálogo, só por migração: módulo, função de acesso de destino, função-fonte `avisos_*`) e `notificacao_leituras` (lido por pessoa, por aviso e versão do prazo; só as funções gravam).
+- Fontes (`ilab_interno.avisos_*`): `avisos_registro_anvisa` (usa o parâmetro `dias_aviso_registro_anvisa`; vencido é crítico), `avisos_parametro_nao_definido` e `avisos_conta_bloqueada`. Calculam do dado na hora; sem rotina agendada.
+- `ilab.minhas_notificacoes` (modos "não lidos" e "pendências", filtros, paginação, mais graves primeiro), `ilab.contar_notificacoes` (sino), `marcar_notificacao_lida`, `marcar_notificacoes_lidas`. Uma fonte com erro não derruba a Central.
+- Lido não é resolvido: a pendência fica até a origem ser corrigida; prazo que muda vira aviso novo.
+
 ## Migração 31: Configuração da Plataforma (aplicada em 29/12/2026)
 
 Arquivo `banco/migracoes/20261230090000_configuracao_da_plataforma.sql`; análise AR-CFG-01 (decisões D-CFG-01 a 06 aprovadas em 29/12/2026).

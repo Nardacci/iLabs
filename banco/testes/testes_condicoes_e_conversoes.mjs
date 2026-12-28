@@ -54,7 +54,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   registrar('não se escolhe condição inativa', !!t.erro && /inativa/.test(t.erro), t.erro);
   t = await mudar('condicoes_armazenagem', c2, 'ativo', 'Reativada para o teste');
   registrar('reativa a condição com motivo', !t.erro, t.erro);
-  t = await novo(`insert into ilab.materiais (codigo, descricao, tipo, unidade_id, condicao_armazenagem_id) values ('MC-003', 'Condição de outra empresa', 'excipiente', ${un('kg')}, '${c1.replace(/.$/, '0')}')`);
+  t = await novo(`insert into ilab.materiais (codigo, descricao, tipo, unidade_id, condicao_armazenagem_id) values ('MC-003', 'Condição de outra empresa', 'excipiente', ${un('kg')}, '${c1.replace(/.$/, c1.endsWith('0') ? '1' : '0')}')`);
   registrar('condição inexistente ou de outra empresa é recusada', !!t.erro, t.erro);
   registrar('a coluna de texto livre saiu do material', (await q(`select count(*)::int n from information_schema.columns where table_schema = 'ilab' and table_name = 'materiais' and column_name = 'condicao_armazenagem'`))[0].n === 0);
   const uso = await q(`select ilab_interno.contar_usos('condicoes_armazenagem', '${c1}') n`).catch(() => null);

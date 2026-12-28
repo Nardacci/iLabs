@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-NOT-01 a 06 |
+| Situação | Aprovado em 29/12/2026 (D-NOT-01 a 06). Migração 32 e telas feitas; aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (último item da Onda 1) |
 
 **Histórico de revisões**
@@ -26,6 +26,7 @@
 | Versão | Data | Quem | O que mudou |
 |---|---|---|---|
 | 0.1 | 29/12/2026 | Claude | Primeira versão |
+| 0.2 | 29/12/2026 | Claude | Decisões aprovadas; migração 32, Central e sino construídos. Refinamento: o aviso de conta bloqueada lê o estado real da conta (bloqueada até quando), e não a marca de leitura única de `avisos_admin`; some sozinho quando o bloqueio termina |
 
 ## 1. Acrônimos e abreviações
 

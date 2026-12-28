@@ -1709,6 +1709,69 @@ export type Database = {
         }
         Relationships: []
       }
+      notificacao_leituras: {
+        Row: {
+          usuario_id: string
+          empresa_id: string
+          tipo: string
+          referencia: string
+          versao: string
+          lida_em: string
+        }
+        Insert: {
+          usuario_id: string
+          empresa_id: string
+          tipo: string
+          referencia: string
+          versao: string
+          lida_em?: string
+        }
+        Update: {
+          usuario_id?: string
+          empresa_id?: string
+          tipo?: string
+          referencia?: string
+          versao?: string
+          lida_em?: string
+        }
+        Relationships: []
+      }
+      notificacao_tipos: {
+        Row: {
+          chave: string
+          modulo: string
+          rotulo: string
+          descricao: string
+          funcao_destino: string
+          acao_destino: string
+          fonte: string
+          ordem: number
+          ativo: boolean
+        }
+        Insert: {
+          chave: string
+          modulo: string
+          rotulo: string
+          descricao: string
+          funcao_destino: string
+          acao_destino?: string
+          fonte: string
+          ordem: number
+          ativo?: boolean
+        }
+        Update: {
+          chave?: string
+          modulo?: string
+          rotulo?: string
+          descricao?: string
+          funcao_destino?: string
+          acao_destino?: string
+          fonte?: string
+          ordem?: number
+          ativo?: boolean
+        }
+        Relationships: []
+      }
       ocupacoes: {
         Row: {
           codigo: string
@@ -2598,6 +2661,7 @@ export type Database = {
       buscar_cep: { Args: { p_cep: string }; Returns: { logradouro: string | null; complemento: string | null; uf: string | null; municipio_id: number | null; municipio: string | null; bairro: string | null }[] }
       cancelar_convite: { Args: { p_convite_id: string; p_motivo: string }; Returns: undefined }
       consultar_convite: { Args: { p_token: string }; Returns: { situacao: string | null; empresa_nome: string | null }[] }
+      contar_notificacoes: { Args: never; Returns: { nao_lidas: number | null; pendencias: number | null; criticas: number | null }[] }
       converter_quantidade: { Args: { p_quantidade: number; p_origem: string; p_destino: string; p_material?: string }; Returns: number }
       criar_conta_usuario: { Args: { p_profissional_id: string; p_email: string; p_perfil_ids: string[]; p_valida_de?: string; p_valida_ate?: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
       criar_convite: { Args: { p_email: string; p_nome: string; p_perfil_id: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
@@ -2642,8 +2706,11 @@ export type Database = {
       listar_profissionais_sem_conta: { Args: never; Returns: { id: string | null; codigo: string | null; nome: string | null; cpf: string | null }[] }
       listar_usuarios: { Args: never; Returns: { id: string | null; nome: string | null; email: string | null; ativo: boolean | null; senha_a_trocar: boolean | null; bloqueado: boolean | null; perfis: Json | null }[] }
       marcar_aviso_lido: { Args: { p_aviso_id: string }; Returns: undefined }
+      marcar_notificacao_lida: { Args: { p_tipo: string; p_referencia: string; p_versao: string }; Returns: undefined }
+      marcar_notificacoes_lidas: { Args: { p_tipo?: string }; Returns: number }
       meu_estado: { Args: never; Returns: { usuario_id: string | null; empresa_id: string | null; nome: string | null; ativo: boolean | null; senha_a_trocar: boolean | null; bloqueado_ate: string | null; situacao_empresa: string | null; teste_ate: string | null; dias_restantes: number | null }[] }
       minha_sessao: { Args: never; Returns: { inatividade_minutos: number | null; aviso_segundos: number | null; renovar_segundos: number | null }[] }
+      minhas_notificacoes: { Args: { p_modo?: string; p_tipo?: string; p_gravidade?: string; p_modulo?: string; p_limite?: number; p_deslocamento?: number }; Returns: { tipo: string | null; tipo_rotulo: string | null; modulo: string | null; referencia: string | null; versao: string | null; mensagem: string | null; link: string | null; gravidade: string | null; quando: string | null; lida: boolean | null; total: number | null }[] }
       minhas_permissoes: { Args: never; Returns: { funcao_chave: string | null; consultar: boolean | null; incluir: boolean | null; alterar: boolean | null; excluir: boolean | null; imprimir: boolean | null; consultar_historico: boolean | null }[] }
       mudar_situacao: { Args: { p_tabela: string; p_id: string; p_situacao: string; p_motivo: string }; Returns: undefined }
       mudar_situacao_cadastro: { Args: { p_tabela: string; p_id: string; p_ativo: boolean; p_motivo: string }; Returns: undefined }

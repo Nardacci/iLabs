@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 6) · Claude · Migração 32, Central de Notificações e sino (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-NOT-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261231090000_central_de_notificacoes.sql` (catálogo de tipos, leitura por pessoa, três fontes de aviso, funções da Central e do sino); testes `testes_notificacoes.mjs` (suíte: 1466 passaram, 0 falharam); tela **Central de Notificações** (rota `notificacoes`, menu "Minha conta") e **sino com contagem** no cabeçalho, atualizado a cada tela aberta. Front: tipos, lint, formatação, 365 testes e build em dia.
+- **Achado no meio do caminho:** um teste antigo da migração 28 falhava de vez em quando (1 chance em 16: o código de teste trocava o último caractere por "0" e às vezes o id não mudava). Corrigido no teste.
+- **Refinamento:** o aviso de conta bloqueada lê o estado real da conta e some quando o bloqueio termina.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador. Fecha a Onda 1 de telas.
+
 ## 2026-12-29 (noite, 5) · Claude · Análise AR-NOT-01: Central de Notificações (rascunho)
 
 - **Feito:** `docs/roadmap/requisitos-central-de-notificacoes.md` (14 RF, 9 RN, 5 RNF, 6 mensagens, 17 casos CT-NOT, 6 decisões D-NOT-01 a 06) e a página `reqnot` no portal de estudo.
