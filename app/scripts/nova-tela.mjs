@@ -17,10 +17,15 @@ const nome = args.find((a) => !a.startsWith('--'));
 const opcao = (chave) => args.find((a) => a.startsWith(`--${chave}=`))?.slice(chave.length + 3);
 
 if (!nome || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(nome)) {
-  console.error('Uso: npm run nova-tela <nome-em-minusculas-com-hifen>   (exemplo: npm run nova-tela lotes)');
+  console.error(
+    'Uso: npm run nova-tela <nome-em-minusculas-com-hifen>   (exemplo: npm run nova-tela lotes)',
+  );
   process.exit(1);
 }
-const pascal = nome.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+const pascal = nome
+  .split('-')
+  .map((p) => p[0].toUpperCase() + p.slice(1))
+  .join('');
 const camel = pascal[0].toLowerCase() + pascal.slice(1);
 const titulo = opcao('titulo') ?? pascal.replace(/([a-z])([A-Z])/g, '$1 $2');
 const funcao = opcao('funcao');
@@ -45,7 +50,9 @@ const dataDaRota = (extra = '') =>
 let novaRota;
 if (cadastro) {
   if (!funcao) {
-    console.error('ERRO: cadastro por metadados precisa de --funcao=<chave da função no banco>, exemplo: --funcao=cadastros.materiais');
+    console.error(
+      'ERRO: cadastro por metadados precisa de --funcao=<chave da função no banco>, exemplo: --funcao=cadastros.materiais',
+    );
     process.exit(1);
   }
   const arquivo = join(raiz, 'cadastros', `${nome}.ts`);
@@ -70,7 +77,10 @@ export const ${camel} = definirCadastro({
 });
 `,
   );
-  rotas = rotas.replace("import type { DadosDaRota } from './compartilhado/menu';", `import type { DadosDaRota } from './compartilhado/menu';\nimport { ${camel} } from './cadastros/${nome}';`);
+  rotas = rotas.replace(
+    "import type { DadosDaRota } from './compartilhado/menu';",
+    `import type { DadosDaRota } from './compartilhado/menu';\nimport { ${camel} } from './cadastros/${nome}';`,
+  );
   novaRota = `  {
     path: 'cadastros/${nome}',
     canActivate: [guardaPermissao],
@@ -78,7 +88,9 @@ export const ${camel} = definirCadastro({
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
 `;
-  console.log(`Criado: src/app/cadastros/${nome}.ts (edite os campos) e a rota /cadastros/${nome}.`);
+  console.log(
+    `Criado: src/app/cadastros/${nome}.ts (edite os campos) e a rota /cadastros/${nome}.`,
+  );
 } else {
   const pasta = join(raiz, nome);
   if (existsSync(pasta)) {
@@ -132,5 +144,7 @@ describe('tela ${titulo}', () => {
 
 rotas = rotas.replace(MARCADOR, novaRota + MARCADOR);
 writeFileSync(arquivoDeRotas, rotas);
-console.log(`Menu: "${titulo}" no grupo "${grupo}"${funcao ? ` (só para quem tem a função ${funcao})` : ' (todas as pessoas logadas)'}.`);
+console.log(
+  `Menu: "${titulo}" no grupo "${grupo}"${funcao ? ` (só para quem tem a função ${funcao})` : ' (todas as pessoas logadas)'}.`,
+);
 console.log('Próximo passo: npm run formatar && npm run verificar');

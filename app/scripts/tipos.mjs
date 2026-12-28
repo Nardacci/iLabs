@@ -23,19 +23,51 @@ const CABECALHO = `// ARQUIVO GERADO por \`npm run tipos\`. NÃO EDITE À MÃO.
 
 function viaSupabase() {
   const projeto = process.env.ILABS_SUPABASE_PROJETO;
-  const saida = execFileSync('npx', ['--yes', 'supabase', 'gen', 'types', 'typescript', '--project-id', projeto, '--schema', 'ilab'], {
-    encoding: 'utf8',
-    shell: process.platform === 'win32',
-    env: process.env,
-  });
+  const saida = execFileSync(
+    'npx',
+    [
+      '--yes',
+      'supabase',
+      'gen',
+      'types',
+      'typescript',
+      '--project-id',
+      projeto,
+      '--schema',
+      'ilab',
+    ],
+    {
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+      env: process.env,
+    },
+  );
   return CABECALHO + saida;
 }
 
 const MAPA = {
-  int2: 'number', int4: 'number', int8: 'number', float4: 'number', float8: 'number', numeric: 'number',
-  text: 'string', varchar: 'string', bpchar: 'string', uuid: 'string', timestamptz: 'string', timestamp: 'string',
-  date: 'string', time: 'string', citext: 'string', name: 'string', inet: 'string',
-  bool: 'boolean', json: 'Json', jsonb: 'Json', void: 'undefined', trigger: 'unknown',
+  int2: 'number',
+  int4: 'number',
+  int8: 'number',
+  float4: 'number',
+  float8: 'number',
+  numeric: 'number',
+  text: 'string',
+  varchar: 'string',
+  bpchar: 'string',
+  uuid: 'string',
+  timestamptz: 'string',
+  timestamp: 'string',
+  date: 'string',
+  time: 'string',
+  citext: 'string',
+  name: 'string',
+  inet: 'string',
+  bool: 'boolean',
+  json: 'Json',
+  jsonb: 'Json',
+  void: 'undefined',
+  trigger: 'unknown',
 };
 const tsDe = (t) => (t.startsWith('_') ? `${tsDe(t.slice(1))}[]` : (MAPA[t] ?? 'unknown'));
 const chave = (s) => (/^[a-z_][a-z0-9_]*$/i.test(s) ? s : JSON.stringify(s));
@@ -55,7 +87,9 @@ async function viaMigracoes() {
     create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
     grant usage on schema auth to anon, authenticated;
   `);
-  for (const f of readdirSync(pastaMigracoes).filter((x) => x.endsWith('.sql')).sort()) {
+  for (const f of readdirSync(pastaMigracoes)
+    .filter((x) => x.endsWith('.sql'))
+    .sort()) {
     await db.exec(readFileSync(join(pastaMigracoes, f), 'utf8'));
   }
 
@@ -80,9 +114,16 @@ async function viaMigracoes() {
      where n.nspname = 'ilab' and p.prokind = 'f'
      order by p.proname, p.oid`)
   ).rows;
-  const nomesDeTipo = Object.fromEntries((await db.query('select oid::int as oid, typname from pg_type')).rows.map((r) => [r.oid, r.typname]));
+  const nomesDeTipo = Object.fromEntries(
+    (await db.query('select oid::int as oid, typname from pg_type')).rows.map((r) => [
+      r.oid,
+      r.typname,
+    ]),
+  );
 
-  let saida = CABECALHO + `
+  let saida =
+    CABECALHO +
+    `
 export type Json = string | number | boolean | null | { [chave: string]: Json | undefined } | Json[];
 
 export type Database = {
@@ -101,7 +142,11 @@ export type Database = {
       if (forma === 'Insert' && c.sempre_gerada) return null;
       return `          ${chave(c.coluna)}${opcional ? '?' : ''}: ${ts}`;
     };
-    const bloco = (forma) => cols.map((c) => linha(c, forma)).filter(Boolean).join('\n');
+    const bloco = (forma) =>
+      cols
+        .map((c) => linha(c, forma))
+        .filter(Boolean)
+        .join('\n');
     saida += `      ${chave(nome)}: {
         Row: {\n${bloco('Row')}\n        }
         Insert: {\n${bloco('Insert')}\n        }
@@ -120,16 +165,22 @@ export type Database = {
     f.tipos.forEach((oid, i) => {
       const modo = modos[i];
       const nome = f.nomes[i] ?? `arg${i + 1}`;
-      if (modo === 'i' || modo === 'b' || modo === 'v') entradas.push({ nome, tipo: tsDe(nomesDeTipo[oid]) });
+      if (modo === 'i' || modo === 'b' || modo === 'v')
+        entradas.push({ nome, tipo: tsDe(nomesDeTipo[oid]) });
       else if (modo === 't' || modo === 'o') colunas.push({ nome, tipo: tsDe(nomesDeTipo[oid]) });
     });
     const primeiroOpcional = entradas.length - f.qtd_padrao;
     const args = entradas.length
-      ? '{ ' + entradas.map((e, i) => `${chave(e.nome)}${i >= primeiroOpcional ? '?' : ''}: ${e.tipo}`).join('; ') + ' }'
+      ? '{ ' +
+        entradas
+          .map((e, i) => `${chave(e.nome)}${i >= primeiroOpcional ? '?' : ''}: ${e.tipo}`)
+          .join('; ') +
+        ' }'
       : 'never';
     let retorno;
     // O catálogo não diz se uma coluna devolvida por função aceita nulo; por segurança todas saem "| null".
-    if (colunas.length) retorno = `{ ${colunas.map((c) => `${chave(c.nome)}: ${c.tipo} | null`).join('; ')} }[]`;
+    if (colunas.length)
+      retorno = `{ ${colunas.map((c) => `${chave(c.nome)}: ${c.tipo} | null`).join('; ')} }[]`;
     else retorno = f.conjunto ? `${tsDe(f.retorno)}[]` : tsDe(f.retorno);
     saida += `      ${chave(f.nome)}: { Args: ${args}; Returns: ${retorno} }\n`;
   }
@@ -162,7 +213,9 @@ const normalizar = (s) => s.replace(/\r\n/g, '\n');
 if (conferir) {
   const atual = existsSync(destino) ? normalizar(readFileSync(destino, 'utf8')) : '';
   if (atual !== normalizar(conteudo)) {
-    console.error('ERRO: app/src/tipos-do-banco.ts está desatualizado em relação ao banco. Rode: npm run tipos');
+    console.error(
+      'ERRO: app/src/tipos-do-banco.ts está desatualizado em relação ao banco. Rode: npm run tipos',
+    );
     process.exit(1);
   }
   console.log('Tipos do banco em dia.');

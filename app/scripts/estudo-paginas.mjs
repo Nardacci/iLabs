@@ -205,6 +205,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-central-de-notificacoes.md',
   },
   {
+    id: 'reqlot',
+    codigo: 'AR-LOT-01',
+    titulo: 'Requisitos do Lote e da situação única do lote',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-lote-e-situacao.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

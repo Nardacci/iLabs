@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 8) · Claude · Proposta da Onda 2a e análise AR-LOT-01 (rascunho)
+
+- **Autorizado:** "Propor Onda 2" e "Aprovo, pode seguir" (fatia 1 da Onda 2a).
+- **Feito:** `docs/roadmap/proposta-onda-2a.md` (6 fatias, decisões D1, D6, D11, D12 com padrão proposto) e `docs/roadmap/requisitos-lote-e-situacao.md` (AR-LOT-01: situação única do lote, histórico imutável, 14 RF, 11 RN, 18 casos). Entra no portal de estudo (Para começar).
+- **Aguarda:** o responsável responder D-LOT-01 a 06 (recomendação "Sim" em todas). Só depois escrevo a migração 33 e a tela Lotes. Nada aplicado.
+
 ## 2026-12-29 (noite, 7) · Claude · Migração 32 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma; antes conferi que nada existia, depois conferi: 3 tipos de aviso, 8 funções, 2 tabelas com RLS.
