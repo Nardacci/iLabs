@@ -6,7 +6,7 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 
 - **Autorizado:** o responsável aprovou D-REC-01 a 07 ("Aprovo todas"), inclusive dividir a fatia 3 em 3a (inspeção) e 3b (recebimento).
 - **Feito:** `banco/migracoes/20270104090000_checklist_e_inspecao_do_veiculo.sql`; testes `testes_checklist_inspecao.mjs` (suíte: 1644 passaram, 0 falharam); telas **Modelos de checklist do veículo** e **Inspeção do veículo** (grupo "Estoque"). Front: tipos, lint, formatação, 393 testes e build em dia. Os testes da Configuração agora esperam 19 parâmetros.
-- **Não feito:** a migração **não foi aplicada** (espera "Autorizo aplicar"); as telas não foram vistas no navegador. A fatia 3b (recebimento) começa depois.
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (4 tabelas com RLS, 8 funções, 2 funções de acesso, 1 parâmetro). As telas não foram vistas no navegador. A fatia 3b (recebimento) começa depois.
 
 ## 2026-12-30 (1) · Claude · Análise AR-REC-01 (Recebimento com inspeção do veículo, rascunho)
 

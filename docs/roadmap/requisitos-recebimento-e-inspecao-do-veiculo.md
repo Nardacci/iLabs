@@ -18,7 +18,7 @@
 | Data | 30/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 30/12/2026 (D-REC-01 a 07). Fatia 3a (checklist e inspeção do veículo): migração 35 e telas feitas, aguardam aplicação. Fatia 3b (recebimento) ainda não começou |
+| Situação | Aprovado em 30/12/2026 (D-REC-01 a 07). Fatia 3a (checklist e inspeção do veículo): migração 35 aplicada no Supabase em 30/12/2026 e telas prontas. Fatia 3b (recebimento) ainda não começou |
 | Origem do pedido | Responsável, 30/12/2026: "Pode seguir" (fatia 3 da Onda 2a) |
 
 **Histórico de revisões**

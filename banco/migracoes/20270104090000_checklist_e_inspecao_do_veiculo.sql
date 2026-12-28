@@ -1,5 +1,5 @@
 -- Migração 35: Checklist e inspeção do veículo (fatia 3a da Onda 2a). Análise AR-REC-01, decisões D-REC-01 a 07 aprovadas em 30/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 30/12/2026, com autorização do responsável.
 --
 --  1. ilab.checklist_modelos e ilab.checklist_modelo_perguntas (perguntas não se apagam: inativam-se).
 --  2. ilab.inspecoes_veiculo e ilab.inspecao_respostas (imutáveis; a inspeção guarda o texto das perguntas da época).
