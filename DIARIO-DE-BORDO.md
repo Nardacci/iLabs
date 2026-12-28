@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-28 (tarde) · Claude · Migração 29 e telas de Almoxarifados e Endereços do estoque (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-AL-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261228090000_almoxarifados_e_enderecos.sql` (árvore de quatro níveis, marcações, sigla, código completo, segregação, exportações), testes `testes_almoxarifados_enderecos.mjs` (suíte: 1337 passaram, 0 falharam), telas "Almoxarifados" e "Endereços do estoque" em Tabelas Compartilhadas. Pipeline do front em dia (tipos, lint, formatação, 342 testes, build).
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador.
+
 ## 2026-12-28 · Claude · Onda 1: análise de Almoxarifados e Endereços do estoque (AR-AL-01)
 
 - **Pedido do responsável:** "Pode seguir" para o próximo da Onda 1.

@@ -748,6 +748,17 @@ export type Database = {
           atualizado_por: string | null
           situacao: string
           ativo: boolean | null
+          nivel: string
+          pai_id: string | null
+          sigla: string | null
+          quarentena: boolean
+          refrigerado: boolean
+          controlado: boolean
+          umidade_controlada: boolean
+          refugo: boolean
+          condicao_armazenagem_id: string | null
+          codigo_completo: string
+          marcacoes: string | null
         }
         Insert: {
           id?: string
@@ -761,6 +772,17 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          nivel?: string
+          pai_id?: string | null
+          sigla?: string | null
+          quarentena?: boolean
+          refrigerado?: boolean
+          controlado?: boolean
+          umidade_controlada?: boolean
+          refugo?: boolean
+          condicao_armazenagem_id?: string | null
+          codigo_completo: string
+          marcacoes?: string | null
         }
         Update: {
           id?: string
@@ -774,6 +796,17 @@ export type Database = {
           atualizado_por?: string | null
           situacao?: string
           ativo?: boolean | null
+          nivel?: string
+          pai_id?: string | null
+          sigla?: string | null
+          quarentena?: boolean
+          refrigerado?: boolean
+          controlado?: boolean
+          umidade_controlada?: boolean
+          refugo?: boolean
+          condicao_armazenagem_id?: string | null
+          codigo_completo?: string
+          marcacoes?: string | null
         }
         Relationships: []
       }
@@ -2484,8 +2517,10 @@ export type Database = {
       desbloquear_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
       exigir_troca_de_senha: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
+      exportar_almoxarifados: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string }; Returns: { codigo: string | null; nome: string | null; tipo: string | null; situacao: string | null }[] }
       exportar_condicoes_armazenagem: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; temperatura_min: string | null; temperatura_max: string | null; umidade_max: string | null; proteger_luz: string | null; situacao: string | null }[] }
       exportar_conversoes_unidade: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { unidade_origem: string | null; unidade_destino: string | null; fator: string | null; material: string | null; situacao: string | null }[] }
+      exportar_enderecos_almoxarifado: { Args: { p_busca?: string; p_situacoes?: string[]; p_almoxarifado?: string }; Returns: { codigo_completo: string | null; nivel: string | null; descricao: string | null; sigla: string | null; marcacoes: string | null; situacao: string | null }[] }
       exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       inativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }

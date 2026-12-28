@@ -18,7 +18,7 @@
 | Data | 28/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-AL-01 a 06 |
+| Situação | Aprovado em 28/12/2026 (D-AL-01 a 06). Migração 29 e telas feitas; aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 28/12/2026: "Pode seguir" (próximo da Onda 1) |
 
 **Histórico de revisões**

@@ -1,0 +1,135 @@
+import { definirCadastro } from '../compartilhado/cadastro/descricao';
+
+const SIM_NAO = [
+  { valor: 'true', rotulo: 'Sim' },
+  { valor: 'false', rotulo: 'Não' },
+] as const;
+
+/**
+ * Endereços do estoque (AR-AL-01): árvore de quatro níveis dentro de um almoxarifado (local, rua, coluna, andar).
+ * O banco confere a ordem dos níveis, o código completo, as marcações (só no local) e a segregação.
+ */
+export const enderecosEstoque = definirCadastro({
+  tabela: 'enderecos_almoxarifado',
+  titulo: 'Endereços do estoque',
+  singular: 'endereço',
+  genero: 'm',
+  funcao: 'cadastros.almoxarifados',
+  identificador: 'codigo_completo',
+  busca: ['codigo', 'codigo_completo', 'descricao'],
+  ordenarPor: 'codigo_completo',
+  arvore: { pai: 'pai_id' },
+  filtros: ['almoxarifado_id'],
+  exportacao: {
+    funcaoDoBanco: 'exportar_enderecos_almoxarifado',
+    arquivo: 'enderecos-do-estoque',
+    filtros: { almoxarifado_id: 'p_almoxarifado' },
+    colunas: [
+      { chave: 'codigo_completo', rotulo: 'Endereço' },
+      { chave: 'nivel', rotulo: 'Nível' },
+      { chave: 'descricao', rotulo: 'Descrição' },
+      { chave: 'sigla', rotulo: 'Sigla' },
+      { chave: 'marcacoes', rotulo: 'Marcações' },
+      { chave: 'situacao', rotulo: 'Situação' },
+    ],
+  },
+  campos: [
+    {
+      nome: 'almoxarifado_id',
+      rotulo: 'Almoxarifado',
+      tipo: 'lista',
+      obrigatorio: true,
+      referencia: { tabela: 'almoxarifados', rotulo: 'nome' },
+      dica: 'Não muda depois de gravado.',
+    },
+    {
+      nome: 'nivel',
+      rotulo: 'Nível',
+      tipo: 'lista',
+      obrigatorio: true,
+      opcoes: [
+        { valor: 'local', rotulo: 'Local' },
+        { valor: 'rua', rotulo: 'Rua' },
+        { valor: 'coluna', rotulo: 'Coluna' },
+        { valor: 'andar', rotulo: 'Andar' },
+      ],
+      dica: 'Um nível só fica dentro de um nível maior: local, rua, coluna e andar, nessa ordem.',
+    },
+    {
+      nome: 'pai_id',
+      rotulo: 'Está dentro de',
+      tipo: 'lista',
+      referencia: { tabela: 'enderecos_almoxarifado', rotulo: 'codigo_completo' },
+      naLista: false,
+      dica: 'Deixe em branco para um local. Rua, coluna e andar ficam dentro do nível de cima.',
+    },
+    {
+      nome: 'codigo',
+      rotulo: 'Código',
+      obrigatorio: true,
+      max: 20,
+      dica: 'Não muda depois de gravado.',
+    },
+    { nome: 'descricao', rotulo: 'Descrição', max: 120 },
+    {
+      nome: 'sigla',
+      rotulo: 'Sigla do local',
+      max: 4,
+      dica: 'Só no local. De 1 a 4 letras ou números; entra no número do lote.',
+    },
+    {
+      nome: 'quarentena',
+      rotulo: 'Quarentena',
+      tipo: 'lista',
+      obrigatorio: true,
+      padrao: 'false',
+      opcoes: SIM_NAO,
+      naLista: false,
+    },
+    {
+      nome: 'refrigerado',
+      rotulo: 'Refrigerado',
+      tipo: 'lista',
+      obrigatorio: true,
+      padrao: 'false',
+      opcoes: SIM_NAO,
+      naLista: false,
+    },
+    {
+      nome: 'controlado',
+      rotulo: 'Controlado',
+      tipo: 'lista',
+      obrigatorio: true,
+      padrao: 'false',
+      opcoes: SIM_NAO,
+      naLista: false,
+    },
+    {
+      nome: 'umidade_controlada',
+      rotulo: 'Umidade controlada',
+      tipo: 'lista',
+      obrigatorio: true,
+      padrao: 'false',
+      opcoes: SIM_NAO,
+      naLista: false,
+    },
+    {
+      nome: 'refugo',
+      rotulo: 'Refugo',
+      tipo: 'lista',
+      obrigatorio: true,
+      padrao: 'false',
+      opcoes: SIM_NAO,
+      naLista: false,
+    },
+    {
+      nome: 'condicao_armazenagem_id',
+      rotulo: 'Condição de armazenagem',
+      tipo: 'lista',
+      referencia: { tabela: 'condicoes_armazenagem', rotulo: 'nome' },
+      naLista: false,
+      dica: 'Só no local. Opcional.',
+    },
+    { nome: 'marcacoes', rotulo: 'Marcações', somenteLista: true },
+  ],
+});
