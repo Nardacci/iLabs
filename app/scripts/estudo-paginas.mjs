@@ -213,6 +213,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-lote-e-situacao.md',
   },
   {
+    id: 'requa',
+    codigo: 'AR-QUA-01',
+    titulo: 'Requisitos da Qualificação de fornecedor (versão mínima)',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-qualificacao-de-fornecedor.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

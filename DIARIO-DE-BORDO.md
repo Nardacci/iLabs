@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 11) · Claude · Análise AR-QUA-01 (rascunho)
+
+- **Autorizado:** "Pode seguir" (fatia 2 da Onda 2a, qualificação de fornecedor).
+- **Feito:** `docs/roadmap/requisitos-qualificacao-de-fornecedor.md` (13 RF, 9 RN, 20 casos; qualificação do vínculo material + fornecedor, decisão assinada com a assinatura já existente, quem avalia não decide, validade, aviso na Central, "pode fornecer?" para o recebimento). Entra no portal de estudo.
+- **Achado:** a assinatura eletrônica já existe no banco e no front; a proposta da Onda 2a a dava como pendente (corrigido na análise).
+- **Aguarda:** D-QUA-01 a 06 (recomendação "Sim" em todas). Nada construído nem aplicado.
+
 ## 2026-12-29 (noite, 10) · Claude · Migração 33 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Antes conferi que nada existia; depois: 3 tabelas com RLS, 12 funções, função `estoque.lotes` dada ao Administrador, parâmetro de aviso e tipo de aviso na Central (agora 4 tipos).

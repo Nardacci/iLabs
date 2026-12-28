@@ -25,4 +25,4 @@ Sugestão: começar pela fatia 1, porque todas as outras dependem dela.
 - **D11** recebimento por nota fiscal: padrão proposto, o recebimento usa o documento do fornecedor e a nota fica como anexo.
 - **D12** SJB e Nível de Segurança: ninguém explicou; padrão proposto, **não construir** agora.
 - **D6** substâncias controladas (Portaria 344): padrão proposto, o cadastro de material já tem a marca; relatório próprio fica para depois.
-- **Assinatura eletrônica:** a Onda 0 deixou pendente a tela de assinar dentro de qualquer ação; a fatia 3 precisa dela para a autorização do recebimento.
+- **Assinatura eletrônica:** a função `ilab.assinar_registro` e a tela de assinatura já existem; as fatias 2 e 3 só as usam (correção de 29/12/2026).
