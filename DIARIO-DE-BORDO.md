@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-28 · Claude · Onda 1: análise de Almoxarifados e Endereços do estoque (AR-AL-01)
+
+- **Pedido do responsável:** "Pode seguir" para o próximo da Onda 1.
+- **Entregue:** `docs/roadmap/requisitos-almoxarifados-e-enderecos.md` (16 RF, 11 RN, 5 RNF, 7 mensagens, 8 cenários de estresse, 16 casos de teste, 6 decisões D-AL-01 a 06), publicado no portal "Para começar".
+- **Achados:** o banco tem o almoxarifado e uma lista plana de endereços, sem níveis, marcações nem sigla; as duas tabelas estão vazias no Supabase.
+- **Atenção:** nada foi construído nem aplicado. A migração 29 e as telas esperam as respostas D-AL-01 a 06.
+
 ## 2026-12-27 (noite) · Claude · Migração 28 aplicada no Supabase
 
 - **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `condicoes_e_conversoes`). Conferido no banco: as duas tabelas, as três funções e as duas funções do catálogo existem; a coluna de texto do Material saiu e a nova (`condicao_armazenagem_id`) entrou. Não havia materiais, então nada precisou ser migrado.

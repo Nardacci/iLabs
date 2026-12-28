@@ -173,6 +173,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-condicoes-e-conversoes.md',
   },
   {
+    id: 'reqal',
+    codigo: 'AR-AL-01',
+    titulo: 'Requisitos das telas Almoxarifados e Endereços do estoque',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-almoxarifados-e-enderecos.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
