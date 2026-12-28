@@ -453,6 +453,84 @@ export type Database = {
         }
         Relationships: []
       }
+      checklist_modelo_perguntas: {
+        Row: {
+          id: string
+          empresa_id: string
+          modelo_id: string
+          ordem: number
+          texto: string
+          obrigatoria: boolean
+          ativo: boolean
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          modelo_id: string
+          ordem: number
+          texto: string
+          obrigatoria?: boolean
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          modelo_id?: string
+          ordem?: number
+          texto?: string
+          obrigatoria?: boolean
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      checklist_modelos: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          ativo: boolean
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          ativo?: boolean
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       classificacoes_material: {
         Row: {
           id: string
@@ -957,6 +1035,83 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      inspecao_respostas: {
+        Row: {
+          id: number
+          empresa_id: string
+          inspecao_id: string
+          ordem: number
+          pergunta: string
+          obrigatoria: boolean
+          resposta: string
+          observacao: string | null
+        }
+        Insert: {
+          empresa_id: string
+          inspecao_id: string
+          ordem: number
+          pergunta: string
+          obrigatoria: boolean
+          resposta: string
+          observacao?: string | null
+        }
+        Update: {
+          id?: number
+          empresa_id?: string
+          inspecao_id?: string
+          ordem?: number
+          pergunta?: string
+          obrigatoria?: boolean
+          resposta?: string
+          observacao?: string | null
+        }
+        Relationships: []
+      }
+      inspecoes_veiculo: {
+        Row: {
+          id: string
+          empresa_id: string
+          modelo_id: string
+          placa: string
+          condutor: string
+          documento_condutor: string | null
+          transportadora_id: string | null
+          parecer: string
+          observacao: string | null
+          inspecionado_por: string
+          inspecionado_em: string
+          recebimento_id: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          modelo_id: string
+          placa: string
+          condutor: string
+          documento_condutor?: string | null
+          transportadora_id?: string | null
+          parecer: string
+          observacao?: string | null
+          inspecionado_por?: string
+          inspecionado_em?: string
+          recebimento_id?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          modelo_id?: string
+          placa?: string
+          condutor?: string
+          documento_condutor?: string | null
+          transportadora_id?: string | null
+          parecer?: string
+          observacao?: string | null
+          inspecionado_por?: string
+          inspecionado_em?: string
+          recebimento_id?: string | null
         }
         Relationships: []
       }
@@ -2889,6 +3044,7 @@ export type Database = {
       exportar_condicoes_armazenagem: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; temperatura_min: string | null; temperatura_max: string | null; umidade_max: string | null; proteger_luz: string | null; situacao: string | null }[] }
       exportar_conversoes_unidade: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { unidade_origem: string | null; unidade_destino: string | null; fator: string | null; material: string | null; situacao: string | null }[] }
       exportar_enderecos_almoxarifado: { Args: { p_busca?: string; p_situacoes?: string[]; p_almoxarifado?: string }; Returns: { codigo_completo: string | null; nivel: string | null; descricao: string | null; sigla: string | null; marcacoes: string | null; situacao: string | null }[] }
+      exportar_inspecoes_veiculo: { Args: { p_parecer?: string }; Returns: { data_hora: string | null; placa: string | null; condutor: string | null; transportadora: string | null; modelo: string | null; parecer: string | null; ligada_a_recebimento: string | null }[] }
       exportar_lotes: { Args: { p_material?: string; p_situacao?: string }; Returns: { numero_interno: string | null; lote_fabricante: string | null; material_codigo: string | null; material_descricao: string | null; validade: string | null; quantidade: string | null; situacao: string | null; vencido: string | null }[] }
       exportar_materiais: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string; p_classificacao?: string }; Returns: { codigo: string | null; descricao: string | null; tipo: string | null; unidade: string | null; classificacao: string | null; ncm: string | null; controla_lote: string | null; controla_validade: string | null; refrigerado: string | null; condicao_armazenagem: string | null; situacao: string | null }[] }
       exportar_parametros: { Args: never; Returns: { aba: string | null; grupo: string | null; parametro: string | null; valor: string | null; padrao: string | null; situacao: string | null; usado_por: string | null }[] }
@@ -2919,7 +3075,9 @@ export type Database = {
       kb_regras_telas: { Args: never; Returns: { menu: string | null; tela: string | null; total: number | null }[] }
       kb_versoes_pendentes: { Args: { p_empresa_id: string; p_limite?: number }; Returns: { versao_id: string | null; documento_id: string | null }[] }
       liberar_retencao_lote: { Args: { p_lote: string; p_motivo: string; p_situacao_esperada: string }; Returns: undefined }
+      listar_checklist_modelos: { Args: { p_somente_ativos?: boolean }; Returns: { id: string | null; codigo: string | null; nome: string | null; ativo: boolean | null; perguntas: Json | null }[] }
       listar_contas_usuario: { Args: never; Returns: { tipo: string | null; id: string | null; nome: string | null; email: string | null; profissional_id: string | null; cpf: string | null; ativo: boolean | null; situacao: string | null; senha_a_trocar: boolean | null; bloqueado: boolean | null; valida_de: string | null; valida_ate: string | null; na_validade: boolean | null; convite_expira_em: string | null; perfis: Json | null }[] }
+      listar_inspecoes_veiculo: { Args: { p_parecer?: string; p_busca?: string; p_limite?: number; p_deslocamento?: number }; Returns: { id: string | null; inspecionado_em: string | null; placa: string | null; condutor: string | null; transportadora: string | null; modelo: string | null; parecer: string | null; vinculada: boolean | null; utilizavel: boolean | null; motivo: string | null; inspecionado_por: string | null; total: number | null }[] }
       listar_lotes: { Args: { p_material?: string; p_situacao?: string; p_validade_ate?: string; p_busca?: string; p_somente_vencidos?: boolean; p_limite?: number; p_deslocamento?: number }; Returns: { id: string | null; numero_interno: string | null; lote_fabricante: string | null; material_id: string | null; material_codigo: string | null; material_descricao: string | null; validade: string | null; vencido: boolean | null; quantidade_inicial: number | null; unidade: string | null; situacao: string | null; situacao_antes_retencao: string | null; total: number | null }[] }
       listar_parametros: { Args: never; Returns: { chave: string | null; aba: string | null; grupo: string | null; rotulo: string | null; ajuda: string | null; tipo: string | null; minimo: number | null; maximo: number | null; tamanho_max: number | null; obrigatorio: boolean | null; padrao: string | null; valor_rigoroso: string | null; usado_por: string | null; ordem: number | null; valor: string | null; definido: boolean | null; diferente_do_padrao: boolean | null; afrouxou: boolean | null; atualizado_em: string | null }[] }
       listar_perfis: { Args: { p_incluir_inativos?: boolean }; Returns: { id: string | null; nome: string | null; descricao: string | null; ativo: boolean | null; qtd_usuarios: number | null; qtd_funcoes: number | null }[] }
@@ -2942,10 +3100,13 @@ export type Database = {
       registrar_acesso: { Args: { p_email: string; p_evento: string; p_resultado: string; p_ip?: string; p_navegador?: string; p_detalhe?: string }; Returns: number }
       registrar_atividade: { Args: never; Returns: undefined }
       registrar_impressao: { Args: { p_tabela: string; p_filtros: Json; p_linhas: number }; Returns: undefined }
+      registrar_inspecao_veiculo: { Args: { p_modelo: string; p_placa: string; p_condutor: string; p_documento: string; p_transportadora: string; p_respostas: Json; p_observacao?: string }; Returns: { id: string | null; parecer: string | null }[] }
       registrar_troca_de_senha: { Args: { p_usuario_id: string; p_ip?: string; p_navegador?: string }; Returns: undefined }
       registros_a_vencer: { Args: { p_dias?: number }; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
       registros_a_vencer_da_empresa: { Args: never; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
+      respostas_da_inspecao: { Args: { p_inspecao: string }; Returns: { ordem: number | null; pergunta: string | null; obrigatoria: boolean | null; resposta: string | null; observacao: string | null }[] }
       reter_lote: { Args: { p_lote: string; p_motivo: string; p_situacao_esperada: string }; Returns: undefined }
+      salvar_checklist_modelo: { Args: { p_id: string; p_codigo: string; p_nome: string; p_ativo: boolean; p_perguntas: Json; p_motivo?: string }; Returns: string }
       salvar_material: { Args: { p_id: string; p_dados: Json; p_extensao: Json; p_fornecedores: Json; p_motivo: string }; Returns: string }
       salvar_parametros: { Args: { p_valores: Json; p_motivo: string; p_lido_em?: string }; Returns: number }
       salvar_pessoa_juridica: { Args: { p_id: string; p_dados: Json; p_enderecos: Json; p_contatos: Json; p_motivo: string }; Returns: string }

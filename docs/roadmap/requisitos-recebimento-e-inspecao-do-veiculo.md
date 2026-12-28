@@ -18,7 +18,7 @@
 | Data | 30/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-REC-01 a 07 |
+| Situação | Aprovado em 30/12/2026 (D-REC-01 a 07). Fatia 3a (checklist e inspeção do veículo): migração 35 e telas feitas, aguardam aplicação. Fatia 3b (recebimento) ainda não começou |
 | Origem do pedido | Responsável, 30/12/2026: "Pode seguir" (fatia 3 da Onda 2a) |
 
 **Histórico de revisões**
@@ -26,6 +26,7 @@
 | Versão | Data | Quem | O que mudou |
 |---|---|---|---|
 | 0.1 | 30/12/2026 | Claude | Primeira versão |
+| 0.2 | 30/12/2026 | Claude | Decisões aprovadas; fatia 3a construída (migração 35, telas Modelos de checklist e Inspeção do veículo). A inspeção ganhou resposta "não se aplica" e explicação obrigatória para não conformidade |
 
 ## 1. Acrônimos e abreviações
 

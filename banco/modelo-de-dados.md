@@ -136,6 +136,15 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 35: Checklist e inspeção do veículo, fatia 3a (não aplicada)
+
+Arquivo `banco/migracoes/20270104090000_checklist_e_inspecao_do_veiculo.sql`; análise AR-REC-01 (D-REC-01 a 07 aprovadas em 30/12/2026).
+
+- `checklist_modelos` e `checklist_modelo_perguntas` (a pergunta que sai do modelo fica inativa, não se apaga).
+- `inspecoes_veiculo` e `inspecao_respostas`: **imutáveis** (nem pelo dono do banco; só o vínculo com o recebimento pode ser gravado, uma vez). A inspeção guarda o texto das perguntas da época.
+- `salvar_checklist_modelo`, `listar_checklist_modelos`, `registrar_inspecao_veiculo` (o **parecer é calculado no banco**: reprovado se alguma pergunta obrigatória não for "conforme"; todas as perguntas precisam de resposta; não conformidade exige explicação; placa validada), `listar_inspecoes_veiculo`, `respostas_da_inspecao`, `exportar_inspecoes_veiculo` (registrada) e `ilab_interno.inspecao_impedimento` (aprovada, dentro do prazo, ainda não usada; será chamada pelo recebimento, fatia 3b).
+- Funções de acesso `estoque.checklist_veiculo` e `estoque.inspecao_veiculo`; parâmetro `validade_inspecao_veiculo_horas` (padrão 24).
+
 ## Migração 34: Qualificação de fornecedor, versão mínima (aplicada em 29/12/2026)
 
 Arquivo `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql`; análise AR-QUA-01 (D-QUA-01 a 06 aprovadas em 29/12/2026).

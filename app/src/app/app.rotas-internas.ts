@@ -210,6 +210,26 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/lotes').then((m) => m.Lotes),
   },
   {
+    path: 'estoque/checklist-veiculo',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Modelos de checklist do veículo',
+      funcao: 'estoque.checklist_veiculo',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/checklist-veiculo').then((m) => m.ChecklistVeiculo),
+  },
+  {
+    path: 'estoque/inspecao-veiculo',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Inspeção do veículo',
+      funcao: 'estoque.inspecao_veiculo',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/inspecao-veiculo').then((m) => m.InspecaoVeiculo),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({

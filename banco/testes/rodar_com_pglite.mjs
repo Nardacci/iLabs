@@ -211,5 +211,8 @@ await m33.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 const m34 = await import('./testes_qualificacao_fornecedor.mjs');
 await m34.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 
+const m35 = await import('./testes_checklist_inspecao.mjs');
+await m35.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);
