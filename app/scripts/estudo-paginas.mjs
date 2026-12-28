@@ -181,6 +181,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-almoxarifados-e-enderecos.md',
   },
   {
+    id: 'reqma',
+    codigo: 'AR-MA-01',
+    titulo: 'Requisitos das telas Material e Classificação do material',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-material-e-classificacao.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

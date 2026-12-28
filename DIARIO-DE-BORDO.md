@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 · Claude · Onda 1: análise de Material e Classificação do material (AR-MA-01)
+
+- **Pedido do responsável:** "Pode seguir" (próximo da Onda 1).
+- **Entregue:** `docs/roadmap/requisitos-material-e-classificacao.md` (18 RF, 12 RN, 5 RNF, 7 mensagens, 8 cenários de estresse, 19 casos de teste, 6 decisões D-MA-01 a 06), publicado no portal "Para começar".
+- **Achado principal:** o banco do material está pronto e aplicado (migração 24), mas não há tela; e a gravação do material com a extensão não é atômica, então proponho uma função de gravação tudo ou nada (migração 30).
+- **Atenção:** nada foi construído nem aplicado; espera as respostas D-MA-01 a 06.
+
 ## 2026-12-28 (noite) · Claude · Migração 29 aplicada no Supabase
 
 - **Autorizado pelo responsável** e aplicada (migração `almoxarifados_e_enderecos`). Conferido no banco: colunas novas dos endereços, as duas funções de exportação, os dois gatilhos de conferência e os três índices. As duas tabelas estavam vazias, então nada foi migrado.
