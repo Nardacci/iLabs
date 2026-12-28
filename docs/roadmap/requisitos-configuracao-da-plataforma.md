@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-CFG-01 a 06 |
+| Situação | Aprovado em 29/12/2026 (D-CFG-01 a 06). Migração 31 e tela feitas; aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (próximo da Onda 1) |
 
 **Histórico de revisões**
@@ -26,6 +26,7 @@
 | Versão | Data | Quem | O que mudou |
 |---|---|---|---|
 | 0.1 | 29/12/2026 | Claude | Primeira versão |
+| 0.2 | 29/12/2026 | Claude | Decisões D-CFG-01 a 06 aprovadas; migração 31 e tela construídas. Catálogo ficou com 14 parâmetros (4 de identidade e 10 de estoque e qualidade) |
 
 ## 1. Acrônimos e abreviações
 

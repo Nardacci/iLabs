@@ -27,9 +27,9 @@ export const materiais = definirCadastro({
   ordenarPor: 'descricao',
   filtros: ['tipo', 'classificacao_id'],
   alertaDoBanco: {
-    funcaoDoBanco: 'registros_a_vencer',
-    argumentos: { p_dias: 90 },
-    titulo: 'Registro na ANVISA vencido ou a vencer em 90 dias:',
+    funcaoDoBanco: 'registros_a_vencer_da_empresa',
+    argumentos: {},
+    titulo: 'Registro na ANVISA vencido ou perto de vencer (prazo definido em Configuração):',
     linha: (r) => {
       const dias = Number(r['dias_restantes']);
       const quando = dias < 0 ? `vencido há ${-dias} dia(s)` : `vence em ${dias} dia(s)`;

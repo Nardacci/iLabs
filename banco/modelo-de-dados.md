@@ -136,6 +136,17 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 31: Configuração da Plataforma (não aplicada)
+
+Arquivo `banco/migracoes/20261230090000_configuracao_da_plataforma.sql`; análise AR-CFG-01 (decisões D-CFG-01 a 06 aprovadas em 29/12/2026).
+
+- `parametros_catalogo` (14 parâmetros, definidos só por migração: tipo, faixa, padrão, se é obrigatório, valor rigoroso) e `parametros_empresa` (valor por empresa, com marca "afrouxou"; só as funções gravam; auditada).
+- Parâmetro numérico obrigatório **não tem padrão** (o banco recusa um catálogo que tente inventar um).
+- `ilab.salvar_parametros(valores, motivo, lido_em)`: tudo ou nada, motivo obrigatório, "Nada mudou.", recusa de valor mudado desde que a tela abriu; marca quando sai do valor mais rigoroso.
+- `ilab.listar_parametros`, `historico_do_parametro`, `exportar_parametros` (permissão de imprimir, auditada), `ilab.valor_do_parametro` (leitura única para os módulos; obrigatório vazio recusa com «Defina … em Configuração»).
+- `ilab.registros_a_vencer_da_empresa`: o aviso de registro ANVISA usa `dias_aviso_registro_anvisa` (antes eram 90 dias escritos na tela).
+- Função nova `cadastros.parametros`, dada ao perfil Administrador. A aba Segurança usa a função que já existia (`alterar_politica_seguranca`).
+
 ## Migração 30: salvar material tudo ou nada e exportações (aplicada em 29/12/2026)
 
 Arquivo `banco/migracoes/20261229090000_salvar_material_e_exportacoes.sql`; análise AR-MA-01 (decisões D-MA-01 a 06 aprovadas em 29/12/2026).

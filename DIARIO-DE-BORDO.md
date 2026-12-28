@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 3) · Claude · Migração 31 e tela Configuração da Plataforma (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-CFG-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261230090000_configuracao_da_plataforma.sql` (catálogo de 14 parâmetros, valores por empresa, gravação tudo ou nada com motivo, histórico, exportação, leitura única para os módulos); testes `testes_configuracao.mjs` (suíte: 1423 passaram, 0 falharam); tela **Configuração da Plataforma** (abas Identidade, Estoque e qualidade e Segurança) em Tabelas Compartilhadas; o aviso de registro ANVISA do Material passou a usar o parâmetro. Front: tipos, lint, formatação, 355 testes e build em dia.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); a tela não foi vista no navegador. Logotipos ficam para quando houver armazenamento de arquivos (D-CFG-06).
+
 ## 2026-12-29 (noite, 2) · Claude · Análise AR-CFG-01: Configuração da Plataforma (rascunho)
 
 - **Feito:** `docs/roadmap/requisitos-configuracao-da-plataforma.md` (13 RF, 10 RN, 5 RNF, 7 mensagens, 17 casos CT-CFG, 6 decisões D-CFG-01 a 06) e a página `reqcfg` no portal de estudo. Inclui o destino dos 56 campos do legado.

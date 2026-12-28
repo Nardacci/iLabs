@@ -199,6 +199,16 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
   {
+    path: 'configuracao',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Configuração da Plataforma',
+      funcao: 'cadastros.parametros',
+      menu: { grupo: 'Tabelas Compartilhadas' },
+    }),
+    loadComponent: () => import('./configuracao/configuracao').then((m) => m.Configuracao),
+  },
+  {
     path: 'usuarios',
     canActivate: [guardaPermissao],
     data: dados({
