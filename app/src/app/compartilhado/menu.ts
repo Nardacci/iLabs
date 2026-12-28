@@ -47,6 +47,7 @@ const ESTRUTURA: Estrutura[] = [
   { grupo: 'Cadastros Corporativos', icone: 'corporativo' },
   { grupo: 'Cadastros Farmacêuticos', icone: 'farmaceuticos' },
   { grupo: 'Estoque', icone: 'fisica' },
+  { grupo: 'Qualidade', icone: 'cadastros' },
   { grupo: 'Tabelas Compartilhadas', icone: 'cadastros' },
   // Onde o cliente avalia o iLabs (IN 134/2022, arts. 21 a 23 e 35): formulários A a D.
   { grupo: 'Avaliação do sistema', icone: 'cadastros' },

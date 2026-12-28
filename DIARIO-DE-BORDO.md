@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 12) · Claude · Migração 34 e tela Qualificação de fornecedor (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-QUA-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql` (qualificação por vínculo, histórico imutável, avaliar e decidir com assinatura e segregação, "pode fornecer?", parâmetros, aviso na Central); testes `testes_qualificacao_fornecedor.mjs` (suíte: 1596 passaram, 0 falharam); tela **Qualificação de fornecedor** (rota `qualidade/qualificacao-fornecedor`, grupo novo "Qualidade"). Front: tipos, lint, formatação, testes e build em dia.
+- **Ajuste em teste antigo:** os testes da Configuração agora esperam 18 parâmetros.
+- **Não feito:** a migração **não foi aplicada** (espera "Autorizo aplicar"); a tela não foi vista no navegador.
+
 ## 2026-12-29 (noite, 11) · Claude · Análise AR-QUA-01 (rascunho)
 
 - **Autorizado:** "Pode seguir" (fatia 2 da Onda 2a, qualificação de fornecedor).

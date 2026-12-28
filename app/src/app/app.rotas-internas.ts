@@ -210,6 +210,17 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/lotes').then((m) => m.Lotes),
   },
   {
+    path: 'qualidade/qualificacao-fornecedor',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Qualificação de fornecedor',
+      funcao: 'qualidade.qualificacao_fornecedor',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () =>
+      import('./qualidade/qualificacao-fornecedor').then((m) => m.QualificacaoFornecedor),
+  },
+  {
     path: 'configuracao',
     canActivate: [guardaPermissao],
     data: dados({

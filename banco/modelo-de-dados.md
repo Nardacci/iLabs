@@ -136,6 +136,15 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 34: Qualificação de fornecedor, versão mínima (não aplicada)
+
+Arquivo `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql`; análise AR-QUA-01 (D-QUA-01 a 06 aprovadas em 29/12/2026).
+
+- `qualificacoes_fornecedor` (uma por vínculo `materiais_fornecedores`: situação, validade, restrições, avaliação e decisão) e `qualificacao_historico` (imutável; guarda a assinatura usada, que vale para uma só decisão). Só funções gravam.
+- `ilab.avaliar_fornecedor` (quem avalia fica registrado) e `ilab.decidir_qualificacao`: exige função, avaliação pendente, **quem avaliou não decide**, assinatura própria (aprovador, ou reprovador ao desqualificar) feita há no máximo 10 minutos e depois da avaliação, validade futura e restrições no condicional.
+- `ilab_interno.fornecedor_impedimento` / `ilab.fornecedor_pode_fornecer`: a pergunta única do recebimento. Só material que exige análise exige qualificação; vencida vale como sem qualificação; condicional depende do parâmetro `aceita_fornecedor_condicional`.
+- `listar_qualificacoes`, `historico_da_qualificacao`, `exportar_qualificacoes` (registrada). Função de acesso `qualidade.qualificacao_fornecedor`. Parâmetros `aceita_fornecedor_condicional`, `validade_padrao_qualificacao_meses` e `dias_aviso_qualificacao`; tipo de aviso `qualificacao_de_fornecedor` na Central.
+
 ## Migração 33: Lote e situação única do lote (aplicada em 29/12/2026)
 
 Arquivo `banco/migracoes/20270102090000_lote_e_situacao.sql`; análise AR-LOT-01 (D-LOT-01 a 06 aprovadas em 29/12/2026).

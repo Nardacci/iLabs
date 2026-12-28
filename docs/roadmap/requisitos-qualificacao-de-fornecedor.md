@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguarda as decisões D-QUA-01 a 06 |
+| Situação | Aprovado em 29/12/2026 (D-QUA-01 a 06). Migração 34 e tela feitas; aguardam aplicação no Supabase |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (fatia 2 da Onda 2a) |
 
 **Histórico de revisões**
@@ -26,6 +26,7 @@
 | Versão | Data | Quem | O que mudou |
 |---|---|---|---|
 | 0.1 | 29/12/2026 | Claude | Primeira versão |
+| 0.2 | 29/12/2026 | Claude | Decisões aprovadas; migração 34 e tela construídas. A decisão grava a assinatura antes (a tela assina e decide em seguida) e cada assinatura vale para uma só decisão |
 
 ## 1. Acrônimos e abreviações
 
