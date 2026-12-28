@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 30: gravação do material "tudo ou nada" e exportações de Material e Classificação do material.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md). Testes: banco/testes/testes_salvar_material.mjs.
+-- APLICADA no Supabase em 29/12/2026, com autorização do responsável (nome lá: salvar_material_e_exportacoes). Testes: banco/testes/testes_salvar_material.mjs.
 --
 -- Origem: docs/roadmap/requisitos-material-e-classificacao.md (AR-MA-01, 29/12/2026) e as decisões D-MA-01 a 06,
 -- aprovadas pelo responsável em 29/12/2026.

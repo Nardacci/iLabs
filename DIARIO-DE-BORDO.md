@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite) · Claude · Migração 30 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (migração `salvar_material_e_exportacoes`). Conferido no banco: as três funções existem (salvar material, exportar materiais, exportar classificações). As tabelas de material e classificação estavam vazias.
+- **Falta:** ver as telas Material e Classificação do material no navegador e cadastrar uma classificação, um insumo ativo com DCB e um medicamento de ponta a ponta.
+
 ## 2026-12-29 (tarde) · Claude · Migração 30 e telas de Material e Classificação do material (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-MA-01 a 06 ("Aprovo todas").
