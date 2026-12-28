@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 10) · Claude · Migração 33 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Antes conferi que nada existia; depois: 3 tabelas com RLS, 12 funções, função `estoque.lotes` dada ao Administrador, parâmetro de aviso e tipo de aviso na Central (agora 4 tipos).
+- **Falta:** ver a tela Lotes no navegador; próxima fatia da Onda 2a é a qualificação de fornecedor (fatia 2).
+
 ## 2026-12-29 (noite, 9) · Claude · Migração 33 e tela Lotes (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-LOT-01 a 06 ("Aprovo todas").

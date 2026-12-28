@@ -1,5 +1,5 @@
 -- Migração 33: Lote e situação única do lote. Análise AR-LOT-01, decisões D-LOT-01 a 06 aprovadas em 29/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA no Supabase em 29/12/2026, com autorização do responsável.
 --
 --  1. ilab.lotes (uma situação por lote), ilab.lote_historico (imutável), ilab.lote_sequencias (número interno).
 --  2. ilab_interno.criar_lote (usada pelo recebimento, fatia 3) e mudar_situacao_lote (matriz de transições).

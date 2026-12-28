@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 29/12/2026 (D-LOT-01 a 06). Migração 33 e tela Lotes feitas; aguardam aplicação no Supabase |
+| Situação | Aprovado em 29/12/2026 (D-LOT-01 a 06). Migração 33 aplicada no Supabase em 29/12/2026; tela Lotes feita |
 | Origem do pedido | Responsável, 29/12/2026: "Aprovo, pode seguir" (proposta da Onda 2a, fatia 1) |
 
 **Histórico de revisões**
