@@ -197,6 +197,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-configuracao-da-plataforma.md',
   },
   {
+    id: 'reqnot',
+    codigo: 'AR-NOT-01',
+    titulo: 'Requisitos da tela Central de Notificações',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-central-de-notificacoes.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

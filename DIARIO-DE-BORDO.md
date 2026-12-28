@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 5) · Claude · Análise AR-NOT-01: Central de Notificações (rascunho)
+
+- **Feito:** `docs/roadmap/requisitos-central-de-notificacoes.md` (14 RF, 9 RN, 5 RNF, 6 mensagens, 17 casos CT-NOT, 6 decisões D-NOT-01 a 06) e a página `reqnot` no portal de estudo.
+- **Desenho:** avisos calculados do dado na hora (sem rotina que possa falhar); destino = função de acesso; lido não é resolvido; três tipos iniciais (registro ANVISA a vencer, parâmetro não definido, conta bloqueada); e-mail fica para depois.
+- **Achados:** o legado tem duas famílias de tabelas de notificação e destinatários em listas de texto; o aviso de conta bloqueada do iLabs não tem tela.
+- **Não feito:** nada de banco nem de tela; aguarda D-NOT-01 a 06.
+
 ## 2026-12-29 (noite, 4) · Claude · Migração 31 aplicada no Supabase
 
 - **Autorizado pelo responsável** e aplicada (`configuracao_da_plataforma`). Conferido no banco: 14 parâmetros no catálogo, 6 funções, 2 gatilhos na tabela de valores, permissão `cadastros.parametros` dada ao Administrador, e 1 valor (nome de exibição da empresa existente).
