@@ -1,5 +1,5 @@
 -- Migração 31: Configuração da Plataforma (parâmetros por empresa). Análise AR-CFG-01, decisões D-CFG-01 a 06 aprovadas em 29/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA no Supabase em 29/12/2026, com autorização do responsável (nome lá: configuracao_da_plataforma).
 --
 --  1. ilab.parametros_catalogo: o que existe, com tipo, faixa, padrão e se é obrigatório (definido só por migração).
 --  2. ilab.parametros_empresa: o valor de cada empresa; só as funções abaixo gravam; auditada.

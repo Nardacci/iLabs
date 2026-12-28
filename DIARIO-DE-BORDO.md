@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (noite, 4) · Claude · Migração 31 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (`configuracao_da_plataforma`). Conferido no banco: 14 parâmetros no catálogo, 6 funções, 2 gatilhos na tabela de valores, permissão `cadastros.parametros` dada ao Administrador, e 1 valor (nome de exibição da empresa existente).
+- **Falta:** ver a tela no navegador e definir na implantação os cinco números obrigatórios (prazo de estorno, limite de divergência, validade do kit, margem de remessa, aviso de reanálise).
+
 ## 2026-12-29 (noite, 3) · Claude · Migração 31 e tela Configuração da Plataforma (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-CFG-01 a 06 ("Aprovo todas").

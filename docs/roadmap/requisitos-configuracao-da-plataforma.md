@@ -18,7 +18,7 @@
 | Data | 29/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 29/12/2026 (D-CFG-01 a 06). Migração 31 e tela feitas; aguardam aplicação no Supabase |
+| Situação | Aprovado em 29/12/2026 (D-CFG-01 a 06). Migração 31 aplicada e tela feita |
 | Origem do pedido | Responsável, 29/12/2026: "Pode seguir" (próximo da Onda 1) |
 
 **Histórico de revisões**
