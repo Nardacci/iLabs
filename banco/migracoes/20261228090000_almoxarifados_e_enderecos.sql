@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 29: Almoxarifados e Endereços do estoque (árvore de quatro níveis, marcações, sigla).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md). Testes: banco/testes/testes_almoxarifados_enderecos.mjs.
+-- APLICADA no Supabase em 28/12/2026, com autorização do responsável (nome lá: almoxarifados_e_enderecos). Testes: banco/testes/testes_almoxarifados_enderecos.mjs.
 --
 -- Origem: docs/roadmap/requisitos-almoxarifados-e-enderecos.md (AR-AL-01, 28/12/2026) e as decisões D-AL-01 a 06, aprovadas
 -- pelo responsável em 28/12/2026. Antes: o almoxarifado tinha uma lista PLANA de endereços (código e descrição). Agora:

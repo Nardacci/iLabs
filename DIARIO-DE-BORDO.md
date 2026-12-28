@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-28 (noite) · Claude · Migração 29 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (migração `almoxarifados_e_enderecos`). Conferido no banco: colunas novas dos endereços, as duas funções de exportação, os dois gatilhos de conferência e os três índices. As duas tabelas estavam vazias, então nada foi migrado.
+- **Falta:** ver as telas Almoxarifados e Endereços do estoque no navegador e cadastrar uma árvore de ponta a ponta.
+
 ## 2026-12-28 (tarde) · Claude · Migração 29 e telas de Almoxarifados e Endereços do estoque (não aplicada)
 
 - **Autorizado:** o responsável aprovou D-AL-01 a 06 ("Aprovo todas").
