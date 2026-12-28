@@ -166,6 +166,16 @@ const TAMANHO_DA_PAGINA = 10;
         @if (aviso(); as texto) {
           <p class="msg ok" role="status">{{ texto }}</p>
         }
+        @if (alertasDoBanco().length > 0) {
+          <section class="msg warn nao-imprimir" role="status" aria-label="Alertas">
+            <strong>{{ cadastro().alertaDoBanco?.titulo }}</strong>
+            <ul>
+              @for (a of alertasDoBanco(); track a) {
+                <li>{{ a }}</li>
+              }
+            </ul>
+          </section>
+        }
         <div class="scroll-x">
           <table class="tabela-cadastro">
             <caption class="sr">
@@ -677,6 +687,7 @@ export class Cadastro {
   protected readonly total = signal(0);
   protected readonly pagina = signal(1);
   protected readonly carregando = signal(false);
+  protected readonly alertasDoBanco = signal<string[]>([]);
   protected readonly erro = signal<string | null>(null);
   protected readonly aviso = signal<string | null>(null);
   /** Cadastro com envio de arquivo (documentos): o arquivo escolhido, o aviso sobre ele e os envios iguais já feitos. */
@@ -843,6 +854,7 @@ export class Cadastro {
         this.valoresDosFiltros.set({});
         void this.carregarReferencias();
         void this.carregar();
+        void this.carregarAlertas();
       });
     });
     this.busca.valueChanges.pipe(debounceTime(300), takeUntilDestroyed()).subscribe((v) => {
@@ -1650,6 +1662,23 @@ export class Cadastro {
     this.aviso.set(r.alteracao ? 'Alteração salva e registrada no histórico.' : 'Registro salvo.');
     if (r.alteracao) await this.verificarNovoLogin(r.id);
     await this.carregar();
+    await this.carregarAlertas();
+  }
+
+  /** O alerta é só informativo: se a consulta falhar, a lista segue sem ele. */
+  private async carregarAlertas(): Promise<void> {
+    const alerta = this.cadastro().alertaDoBanco;
+    if (!alerta) {
+      this.alertasDoBanco.set([]);
+      return;
+    }
+    try {
+      const resultado = (await this.banco.rpc(alerta.funcaoDoBanco, alerta.argumentos)) as unknown;
+      const linhas = Array.isArray(resultado) ? (resultado as Record<string, unknown>[]) : [];
+      this.alertasDoBanco.set(linhas.map((l) => alerta.linha(l)));
+    } catch {
+      this.alertasDoBanco.set([]);
+    }
   }
 
   /** Pergunta ao banco se a alteração que acabou de ser salva exige que alguém entre de novo no sistema. */

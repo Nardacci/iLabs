@@ -136,6 +136,14 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 30: salvar material tudo ou nada e exportações (não aplicada)
+
+Arquivo `banco/migracoes/20261229090000_salvar_material_e_exportacoes.sql`; análise AR-MA-01 (decisões D-MA-01 a 06 aprovadas em 29/12/2026).
+
+- `ilab.salvar_material(id, dados, extensão, fornecedores, motivo)`: grava o material, os dados do seu tipo (insumo, medicamento ou embalagem) e os fornecedores numa transação só; qualquer falha desfaz tudo. Exige os dados do tipo (DCB no insumo ativo; medicamento no produto acabado; acondicionamento ou apresentação na embalagem). Alteração exige motivo e recusa "Nada mudou". Fornecedor retirado fica inativo; o mesmo volta reativado, sem duplicar.
+- `ilab.exportar_materiais` e `ilab.exportar_classificacoes_material` (permissão imprimir, registradas na auditoria).
+- As funções genéricas não mudam.
+
 ## Migração 29: almoxarifados e endereços do estoque (aplicada em 28/12/2026)
 
 Arquivo `banco/migracoes/20261228090000_almoxarifados_e_enderecos.sql`; análise AR-AL-01 (decisões D-AL-01 a 06 aprovadas em 28/12/2026).

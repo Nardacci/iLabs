@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-29 (tarde) · Claude · Migração 30 e telas de Material e Classificação do material (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-MA-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261229090000_salvar_material_e_exportacoes.sql` (gravação do material tudo ou nada, exportações), testes `testes_salvar_material.mjs` (suíte: 1374 passaram, 0 falharam), telas "Material" (formulário com abas, aviso de registro ANVISA a vencer no alto da lista) e "Classificação do material" (árvore) em Tabelas Compartilhadas. Pipeline do front em dia (tipos, lint, formatação, 347 testes, build).
+- **Achado no meio do caminho:** os campos Sim/Não do formulário iam vazios (nulo) e o banco recusaria; o teste do front pegou e agora vão sempre Sim ou Não.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador.
+
 ## 2026-12-29 · Claude · Onda 1: análise de Material e Classificação do material (AR-MA-01)
 
 - **Pedido do responsável:** "Pode seguir" (próximo da Onda 1).

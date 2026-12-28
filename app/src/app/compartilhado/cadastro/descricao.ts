@@ -85,6 +85,16 @@ export interface DescricaoDeCadastro {
     filtros?: Readonly<Record<string, string>>;
   };
   /**
+   * Alerta no alto da lista, vindo de uma função do banco (por exemplo, registros da ANVISA a vencer). A função decide
+   * o que alertar; a tela só mostra uma linha por resultado.
+   */
+  alertaDoBanco?: {
+    funcaoDoBanco: NomeDaFuncao;
+    argumentos: Readonly<Record<string, unknown>>;
+    titulo: string;
+    linha: (resultado: Record<string, unknown>) => string;
+  };
+  /**
    * Cadastro com muitos campos: um componente próprio no lugar do formulário genérico da aba Dados (migalhas, abas,
    * histórico, situação e o aviso de "entrar de novo" continuam sendo do cadastro genérico). Recebe
    * `EntradasDoFormularioProprio` como entradas.

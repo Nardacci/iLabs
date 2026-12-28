@@ -1,0 +1,222 @@
+import { TestBed } from '@angular/core/testing';
+import { comBancoFalso, violacoesDeAcessibilidade } from '../../../testing/apoio';
+import { ErroDoBanco } from '../../compartilhado/dados/banco';
+import { ConsultaService } from '../../compartilhado/dados/consulta';
+import { FormularioMaterial } from './formulario-material';
+
+const REGISTRO = {
+  id: 'm1',
+  codigo: 'MP-001',
+  descricao: 'Dipirona sódica',
+  tipo: 'insumo_ativo',
+  unidade_id: 'u1',
+  classificacao_id: null,
+  ncm: null,
+  controla_lote: true,
+  controla_validade: true,
+  exige_analise: true,
+  prazo_reteste_dias: null,
+  controla_destruicao: false,
+  exige_teor: false,
+  exige_umidade: false,
+  exige_amostra_retencao: false,
+  exige_amostra_referencia: false,
+  exige_estudo_estabilidade: false,
+  controle_anvisa: false,
+  controle_policia_federal: false,
+  controle_exercito: false,
+  substancia_controlada: false,
+  condicao_armazenagem_id: null,
+  refrigerado: false,
+  estoque_minimo: null,
+  estoque_maximo: null,
+  almoxarifado_padrao_id: null,
+  exige_fornecedor_aprovado: true,
+  exige_fabricante: false,
+  situacao: 'ativo',
+};
+
+function preparar() {
+  const banco = comBancoFalso();
+  banco.respostas['salvar_material'] = 'novo-id';
+  const consulta = {
+    linhas: vi.fn((tabela: string) =>
+      Promise.resolve(
+        tabela === 'unidades_medida'
+          ? [{ id: 'u1', sigla: 'kg' }]
+          : tabela === 'materiais_insumo'
+            ? [{ dcb: 'Dipirona', importado: false }]
+            : tabela === 'materiais_fornecedores'
+              ? [
+                  {
+                    id: 'f1',
+                    pessoa_juridica_id: 'p1',
+                    papel: 'fornecedor',
+                    codigo_no_fornecedor: 'ALF-1',
+                  },
+                ]
+              : tabela === 'pessoas_juridicas'
+                ? [{ id: 'p1', razao_social: 'Alfa Química', tipos: ['fornecedor'] }]
+                : [],
+      ),
+    ),
+  };
+  TestBed.overrideProvider(ConsultaService, { useValue: consulta });
+  return { banco, consulta };
+}
+
+async function esperar(f: {
+  detectChanges(): void;
+  whenStable(): Promise<unknown>;
+}): Promise<void> {
+  f.detectChanges();
+  await f.whenStable();
+  await new Promise((r) => setTimeout(r, 0));
+  f.detectChanges();
+}
+
+async function abrir(registro: Record<string, unknown> | null = null) {
+  const aoSalvar = vi.fn();
+  const aoCancelar = vi.fn();
+  const f = TestBed.createComponent(FormularioMaterial);
+  f.componentRef.setInput('registro', registro);
+  f.componentRef.setInput('aoSalvar', aoSalvar);
+  f.componentRef.setInput('aoCancelar', aoCancelar);
+  await esperar(f);
+  return { f, el: f.nativeElement as HTMLElement, aoSalvar, aoCancelar };
+}
+
+function campo(el: HTMLElement, rotulo: string): HTMLInputElement {
+  const r = [...el.querySelectorAll('label')].find(
+    (l) => (l.textContent ?? '').replace(/\s*\*\s*$/, '').trim() === rotulo,
+  );
+  const alvo = el.querySelector<HTMLInputElement>(`#${r?.getAttribute('for') ?? ''}`);
+  if (!alvo) throw new Error(`Campo não encontrado: ${rotulo}`);
+  return alvo;
+}
+
+function digitar(el: HTMLElement, rotulo: string, valor: string): void {
+  const c = campo(el, rotulo);
+  c.value = valor;
+  c.dispatchEvent(new Event(c.tagName === 'SELECT' ? 'change' : 'input'));
+}
+
+function clicar(el: HTMLElement, texto: string): void {
+  const botao = [...el.querySelectorAll('button')].find((b) =>
+    (b.textContent ?? '').trim().startsWith(texto),
+  );
+  if (!botao) throw new Error(`Botão não encontrado: ${texto}`);
+  botao.click();
+}
+
+function abas(el: HTMLElement): string[] {
+  return [...el.querySelectorAll('[role="tab"]')].map((a) => (a.textContent ?? '').trim());
+}
+
+describe('formulário do Material', () => {
+  it('mostra a aba dos dados do tipo só quando o tipo pede', async () => {
+    preparar();
+    const { f, el } = await abrir();
+    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+    digitar(el, 'Tipo', 'produto_acabado');
+    await esperar(f);
+    expect(abas(el)).toContain('Medicamento');
+    digitar(el, 'Tipo', 'insumo_ativo');
+    await esperar(f);
+    expect(abas(el)).toContain('Insumo farmacêutico');
+    digitar(el, 'Tipo', 'embalagem_primaria');
+    await esperar(f);
+    expect(abas(el)).toContain('Embalagem');
+    digitar(el, 'Tipo', 'material_apoio');
+    await esperar(f);
+    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+  });
+
+  it('na inclusão envia material, dados do tipo e fornecedores numa chamada só', async () => {
+    const { banco } = preparar();
+    const { f, el, aoSalvar } = await abrir();
+    digitar(el, 'Código', 'MP-100');
+    digitar(el, 'Descrição', ' Lactose ');
+    digitar(el, 'Tipo', 'insumo_ativo');
+    digitar(el, 'Unidade de medida', 'u1');
+    await esperar(f);
+    clicar(el, 'Insumo farmacêutico');
+    await esperar(f);
+    digitar(el, 'DCB (nome oficial da substância)', 'Lactose');
+    clicar(el, 'Fornecedores');
+    await esperar(f);
+    clicar(el, 'Acrescentar fornecedor ou fabricante');
+    await esperar(f);
+    digitar(el, 'Pessoa jurídica', 'p1');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_id']).toBeNull();
+    expect(args['p_motivo']).toBeNull();
+    expect(args['p_dados']).toMatchObject({
+      codigo: 'MP-100',
+      descricao: 'Lactose',
+      tipo: 'insumo_ativo',
+      unidade_id: 'u1',
+      ncm: null,
+      controla_lote: true,
+      controle_anvisa: false,
+    });
+    expect(args['p_extensao']).toMatchObject({ dcb: 'Lactose' });
+    expect(args['p_fornecedores']).toEqual([
+      expect.objectContaining({ pessoa_juridica_id: 'p1', papel: 'fornecedor' }),
+    ]);
+    expect(aoSalvar).toHaveBeenCalledWith({ id: 'novo-id', alteracao: false });
+  });
+
+  it('mostra a recusa do banco em português, sem fechar', async () => {
+    const { banco } = preparar();
+    vi.spyOn(banco, 'rpc').mockRejectedValue(
+      new ErroDoBanco('O insumo ativo precisa da DCB (nome oficial da substância).'),
+    );
+    const { f, el, aoSalvar } = await abrir();
+    digitar(el, 'Código', 'MP-1');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('precisa da DCB');
+    expect(aoSalvar).not.toHaveBeenCalled();
+  });
+
+  it('na alteração carrega o que está gravado e só salva com motivo', async () => {
+    const { banco } = preparar();
+    const { f, el, aoSalvar } = await abrir(REGISTRO);
+    expect(campo(el, 'Descrição').value).toBe('Dipirona sódica');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    expect(el.textContent).toContain('Nada mudou');
+    digitar(el, 'Descrição', 'Dipirona sódica monoidratada');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    expect(document.body.textContent).toContain('Descrição mudou');
+    const motivo = document.querySelector<HTMLTextAreaElement>('il-janela textarea');
+    expect(motivo).not.toBeNull();
+    clicar(document.body, 'Confirmar e salvar');
+    await esperar(f);
+    expect(banco.chamadas.some((c) => c.nome === 'salvar_material')).toBe(false);
+    motivo!.value = 'Nome completo da substância';
+    motivo!.dispatchEvent(new Event('input'));
+    clicar(document.body, 'Confirmar e salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_id']).toBe('m1');
+    expect(args['p_motivo']).toBe('Nome completo da substância');
+    expect(aoSalvar).toHaveBeenCalledWith({ id: 'novo-id', alteracao: true });
+  });
+
+  it('não tem violações de acessibilidade', async () => {
+    preparar();
+    const { f } = await abrir(REGISTRO);
+    expect(await violacoesDeAcessibilidade(f)).toEqual([]);
+  });
+});

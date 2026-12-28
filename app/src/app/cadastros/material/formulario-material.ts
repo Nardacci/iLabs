@@ -1,0 +1,662 @@
+import { DOCUMENT } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { FormArray, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import type { EntradasDoFormularioProprio } from '../../compartilhado/cadastro/descricao';
+import type { NomeDaTabela } from '../../compartilhado/dados/banco';
+import { BancoService } from '../../compartilhado/dados/banco';
+import { ConsultaService } from '../../compartilhado/dados/consulta';
+import { mensagemDeErro } from '../../compartilhado/dados/mensagem';
+import { Campo, type OpcaoDeLista } from '../../compartilhado/ui/campo';
+import { Janela } from '../../compartilhado/ui/janela';
+import { TIPOS_DE_MATERIAL } from '../materiais';
+
+type Linha = Record<string, unknown>;
+type GrupoDeTexto = FormGroup<Record<string, FormControl<string>>>;
+
+const SIM_NAO: readonly OpcaoDeLista[] = [
+  { valor: 'true', rotulo: 'Sim' },
+  { valor: 'false', rotulo: 'Não' },
+];
+
+/** Um campo do formulário. `ref` busca as opções num cadastro de apoio (só os ativos). */
+interface CampoDoMaterial {
+  nome: string;
+  rotulo: string;
+  tipo?: 'texto' | 'numero' | 'data' | 'textolongo' | 'simnao' | 'lista';
+  obrigatorio?: boolean;
+  max?: number;
+  dica?: string;
+  padrao?: string;
+  opcoes?: readonly OpcaoDeLista[];
+  ref?: { tabela: NomeDaTabela; rotulo: string };
+}
+
+type Aba = 'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores';
+
+const GERAL: readonly CampoDoMaterial[] = [
+  {
+    nome: 'codigo',
+    rotulo: 'Código',
+    obrigatorio: true,
+    max: 30,
+    dica: 'Letras, números, ponto, hífen ou sublinhado, sem espaço.',
+  },
+  { nome: 'descricao', rotulo: 'Descrição', obrigatorio: true, max: 200 },
+  {
+    nome: 'tipo',
+    rotulo: 'Tipo',
+    tipo: 'lista',
+    obrigatorio: true,
+    opcoes: TIPOS_DE_MATERIAL,
+    dica: 'O tipo define os dados complementares. Depois de usado, não muda mais.',
+  },
+  {
+    nome: 'unidade_id',
+    rotulo: 'Unidade de medida',
+    tipo: 'lista',
+    obrigatorio: true,
+    ref: { tabela: 'unidades_medida', rotulo: 'sigla' },
+  },
+  {
+    nome: 'classificacao_id',
+    rotulo: 'Classificação',
+    tipo: 'lista',
+    ref: { tabela: 'classificacoes_material', rotulo: 'nome' },
+  },
+  { nome: 'ncm', rotulo: 'NCM', max: 8, dica: '8 dígitos, só números.' },
+];
+
+const CONTROLES: readonly CampoDoMaterial[] = [
+  { nome: 'controla_lote', rotulo: 'Controla lote', tipo: 'simnao', padrao: 'true' },
+  { nome: 'controla_validade', rotulo: 'Controla validade', tipo: 'simnao', padrao: 'true' },
+  { nome: 'exige_analise', rotulo: 'Exige análise (quarentena)', tipo: 'simnao', padrao: 'true' },
+  { nome: 'prazo_reteste_dias', rotulo: 'Prazo de reteste (dias)', tipo: 'numero' },
+  { nome: 'controla_destruicao', rotulo: 'Controla destruição', tipo: 'simnao' },
+  { nome: 'exige_teor', rotulo: 'Exige teor', tipo: 'simnao' },
+  { nome: 'exige_umidade', rotulo: 'Exige umidade', tipo: 'simnao' },
+  { nome: 'exige_amostra_retencao', rotulo: 'Exige amostra de retenção', tipo: 'simnao' },
+  { nome: 'exige_amostra_referencia', rotulo: 'Exige amostra de referência', tipo: 'simnao' },
+  { nome: 'exige_estudo_estabilidade', rotulo: 'Exige estudo de estabilidade', tipo: 'simnao' },
+  { nome: 'controle_anvisa', rotulo: 'Controle ANVISA', tipo: 'simnao' },
+  { nome: 'controle_policia_federal', rotulo: 'Controle da Polícia Federal', tipo: 'simnao' },
+  { nome: 'controle_exercito', rotulo: 'Controle do Exército', tipo: 'simnao' },
+  { nome: 'substancia_controlada', rotulo: 'Substância controlada', tipo: 'simnao' },
+];
+
+const ARMAZENAGEM: readonly CampoDoMaterial[] = [
+  {
+    nome: 'condicao_armazenagem_id',
+    rotulo: 'Condição de armazenagem',
+    tipo: 'lista',
+    ref: { tabela: 'condicoes_armazenagem', rotulo: 'nome' },
+  },
+  { nome: 'refrigerado', rotulo: 'Refrigerado', tipo: 'simnao' },
+  { nome: 'estoque_minimo', rotulo: 'Estoque mínimo', tipo: 'numero' },
+  { nome: 'estoque_maximo', rotulo: 'Estoque máximo', tipo: 'numero' },
+  {
+    nome: 'almoxarifado_padrao_id',
+    rotulo: 'Almoxarifado padrão',
+    tipo: 'lista',
+    ref: { tabela: 'almoxarifados', rotulo: 'nome' },
+  },
+  {
+    nome: 'exige_fornecedor_aprovado',
+    rotulo: 'Exige fornecedor aprovado',
+    tipo: 'simnao',
+    padrao: 'true',
+  },
+  { nome: 'exige_fabricante', rotulo: 'Exige fabricante', tipo: 'simnao' },
+];
+
+const INSUMO: readonly CampoDoMaterial[] = [
+  {
+    nome: 'dcb',
+    rotulo: 'DCB (nome oficial da substância)',
+    max: 200,
+    dica: 'Obrigatória no insumo ativo.',
+  },
+  { nome: 'importado', rotulo: 'Importado', tipo: 'simnao' },
+];
+
+const MEDICAMENTO: readonly CampoDoMaterial[] = [
+  {
+    nome: 'notificacao_simplificada',
+    rotulo: 'Notificação simplificada',
+    tipo: 'simnao',
+    dica: 'Se "Sim", o registro não é exigido.',
+  },
+  { nome: 'registro_anvisa', rotulo: 'Registro na ANVISA', max: 30 },
+  { nome: 'registro_validade', rotulo: 'Validade do registro', tipo: 'data' },
+  { nome: 'validade_produto_meses', rotulo: 'Validade do produto (meses)', tipo: 'numero' },
+  { nome: 'classe_terapeutica', rotulo: 'Classe terapêutica', max: 120 },
+  { nome: 'forma_farmaceutica', rotulo: 'Forma farmacêutica', max: 120 },
+  { nome: 'via_administracao', rotulo: 'Via de administração', max: 120 },
+  { nome: 'gtin', rotulo: 'GTIN', max: 14, dica: 'Código de barras de 8, 12, 13 ou 14 dígitos.' },
+  { nome: 'restricao_uso', rotulo: 'Restrição de uso', tipo: 'textolongo', max: 500 },
+  { nome: 'destinacao', rotulo: 'Destinação', tipo: 'textolongo', max: 500 },
+  { nome: 'conservacao', rotulo: 'Conservação', tipo: 'textolongo', max: 500 },
+  { nome: 'composicao', rotulo: 'Composição', tipo: 'textolongo', max: 2000 },
+];
+
+const EMBALAGEM: readonly CampoDoMaterial[] = [
+  {
+    nome: 'acondicionamento',
+    rotulo: 'Acondicionamento',
+    max: 120,
+    dica: 'Informe o acondicionamento ou a apresentação.',
+  },
+  { nome: 'apresentacao', rotulo: 'Apresentação', max: 120 },
+];
+
+const PAPEIS_DO_FORNECEDOR: readonly OpcaoDeLista[] = [
+  { valor: 'fornecedor', rotulo: 'Fornecedor' },
+  { valor: 'fabricante', rotulo: 'Fabricante' },
+];
+
+const ABAS: readonly { id: Aba; rotulo: string }[] = [
+  { id: 'geral', rotulo: 'Geral' },
+  { id: 'controles', rotulo: 'Controles' },
+  { id: 'armazenagem', rotulo: 'Armazenagem' },
+  { id: 'extensao', rotulo: '' },
+  { id: 'fornecedores', rotulo: 'Fornecedores' },
+];
+
+function texto(v: unknown): string {
+  if (typeof v === 'string') return v;
+  return typeof v === 'number' || typeof v === 'boolean' ? String(v) : '';
+}
+
+/** Qual conjunto de dados complementares o tipo pede (o banco confere a combinação). */
+function extensaoDoTipo(tipo: string): {
+  tabela: NomeDaTabela;
+  titulo: string;
+  campos: readonly CampoDoMaterial[];
+} | null {
+  if (tipo === 'insumo_ativo' || tipo === 'excipiente') {
+    return { tabela: 'materiais_insumo', titulo: 'Insumo farmacêutico', campos: INSUMO };
+  }
+  if (tipo === 'produto_acabado') {
+    return { tabela: 'materiais_medicamento', titulo: 'Medicamento', campos: MEDICAMENTO };
+  }
+  if (tipo === 'embalagem_primaria' || tipo === 'embalagem_secundaria') {
+    return { tabela: 'materiais_embalagem', titulo: 'Embalagem', campos: EMBALAGEM };
+  }
+  return null;
+}
+
+/**
+ * Formulário do material, com abas (Geral, Controles, Armazenagem, dados do tipo e Fornecedores). Só coleta e
+ * apresenta: o tipo, a DCB, o registro da ANVISA, o GTIN, os fornecedores, o motivo e o histórico são conferidos pelo
+ * banco em `ilab.salvar_material`, numa transação só.
+ */
+@Component({
+  selector: 'il-formulario-material',
+  imports: [ReactiveFormsModule, Campo, Janela],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .aba {
+      border: 0;
+      background: none;
+      padding: 8px 14px;
+      font: inherit;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .aba[aria-selected='true'] {
+      font-weight: 600;
+      border-bottom-color: var(--accent, #2563eb);
+    }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .item-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+  `,
+  template: `
+    <form [formGroup]="formulario" (ngSubmit)="pedirSalvar()" novalidate>
+      @if (erro(); as texto) {
+        <p class="msg bad" role="alert" tabindex="-1" id="erro-material">{{ texto }}</p>
+      }
+      @if (editando()) {
+        <p class="dica">
+          Material <strong>{{ registro()?.['codigo'] }}</strong>
+        </p>
+      }
+
+      <div class="abas" role="tablist" aria-label="Partes do cadastro do material">
+        @for (a of abasVisiveis(); track a.id) {
+          <button
+            type="button"
+            role="tab"
+            class="aba"
+            [id]="'aba-material-' + a.id"
+            [attr.aria-selected]="aba() === a.id"
+            [attr.aria-controls]="'painel-material'"
+            (click)="aba.set(a.id)"
+          >
+            {{ a.rotulo }}
+          </button>
+        }
+      </div>
+
+      <div id="painel-material" role="tabpanel" [attr.aria-labelledby]="'aba-material-' + aba()">
+        @if (aba() === 'fornecedores') {
+          <p class="dica">
+            Pessoas jurídicas que fornecem ou fabricam este material. O papel precisa estar marcado
+            no cadastro da pessoa jurídica.
+          </p>
+          @for (e of fornecedores.controls; track e; let i = $index) {
+            <div class="item" [formGroup]="e" role="group" [attr.aria-label]="'Vínculo ' + (i + 1)">
+              <div class="item-topo">
+                <strong>Vínculo {{ i + 1 }}</strong>
+                <button type="button" class="btn" (click)="tirarFornecedor(i)">Retirar</button>
+              </div>
+              <div class="grade-campos">
+                <il-campo
+                  rotulo="Papel"
+                  tipo="lista"
+                  [opcoes]="papeis"
+                  [obrigatorio]="true"
+                  [controle]="g(e, 'papel')"
+                />
+                <il-campo
+                  rotulo="Pessoa jurídica"
+                  tipo="lista"
+                  [opcoes]="pessoasDoPapel(g(e, 'papel').value)"
+                  [obrigatorio]="true"
+                  [controle]="g(e, 'pessoa_juridica_id')"
+                />
+                <il-campo
+                  rotulo="Código do material no fornecedor"
+                  [maximo]="60"
+                  [controle]="g(e, 'codigo_no_fornecedor')"
+                />
+              </div>
+            </div>
+          }
+          <button type="button" class="btn" (click)="acrescentarFornecedor()">
+            Acrescentar fornecedor ou fabricante
+          </button>
+        } @else {
+          <div class="grade-campos">
+            @for (campo of camposDaAba(); track campo.nome) {
+              <il-campo
+                [class.largo]="campo.tipo === 'textolongo'"
+                [rotulo]="campo.rotulo"
+                [tipo]="tipoDoCampo(campo)"
+                [opcoes]="opcoesDe(campo)"
+                [obrigatorio]="campo.obrigatorio ?? false"
+                [maximo]="campo.max"
+                [modo]="campo.tipo === 'numero' ? 'decimal' : undefined"
+                [dica]="campo.dica"
+                [controle]="c(campo.nome)"
+              />
+            }
+          </div>
+        }
+      </div>
+
+      <div class="acoes">
+        <button type="submit" class="btn primary" [disabled]="trabalhando()">
+          {{ trabalhando() ? 'Salvando…' : 'Salvar' }}
+        </button>
+        <button type="button" class="btn" (click)="aoCancelar()()">Cancelar</button>
+      </div>
+    </form>
+
+    @if (confirmando()) {
+      <il-janela titulo="Confirmar as alterações" (fechar)="fecharConfirmacao()">
+        @if (erroDaJanela(); as texto) {
+          <p class="msg bad" role="alert">{{ texto }}</p>
+        }
+        <form [formGroup]="formMotivo" (ngSubmit)="confirmar()" novalidate>
+          <p>O que vai mudar neste cadastro:</p>
+          <ul class="resumo-mudancas">
+            @for (m of mudancas(); track m) {
+              <li>{{ m }}</li>
+            }
+          </ul>
+          <il-campo
+            rotulo="Motivo da alteração (obrigatório)"
+            tipo="textolongo"
+            [obrigatorio]="true"
+            dica="Pelo menos 5 caracteres. Fica registrado no histórico, com o antes e o depois."
+            [controle]="motivo"
+          />
+          <div class="acoes">
+            <button type="submit" class="btn primary" [disabled]="trabalhando()">
+              Confirmar e salvar
+            </button>
+            <button type="button" class="btn" (click)="fecharConfirmacao()">Voltar</button>
+          </div>
+        </form>
+      </il-janela>
+    }
+  `,
+})
+export class FormularioMaterial implements OnInit {
+  readonly registro = input<Linha | null>(null);
+  readonly aoSalvar = input.required<EntradasDoFormularioProprio['aoSalvar']>();
+  readonly aoCancelar = input.required<EntradasDoFormularioProprio['aoCancelar']>();
+
+  private readonly banco = inject(BancoService);
+  private readonly consulta = inject(ConsultaService);
+  private readonly documento = inject(DOCUMENT);
+
+  protected readonly papeis = PAPEIS_DO_FORNECEDOR;
+  protected readonly aba = signal<Aba>('geral');
+
+  /** Todos os campos do formulário (material e dados do tipo) ficam num grupo só, pelo nome da coluna. */
+  protected readonly formulario = new FormGroup<Record<string, FormControl<string>>>({});
+  protected readonly fornecedores = new FormArray<GrupoDeTexto>([]);
+  protected readonly motivo = new FormControl('', { nonNullable: true });
+  protected readonly formMotivo = new FormGroup({ motivo: this.motivo });
+
+  protected readonly erro = signal<string | null>(null);
+  protected readonly erroDaJanela = signal<string | null>(null);
+  protected readonly trabalhando = signal(false);
+  protected readonly confirmando = signal(false);
+  protected readonly editando = computed(() => this.registro() !== null);
+
+  private readonly tipo = signal('');
+  private readonly opcoesDeApoio = signal<Record<string, OpcaoDeLista[]>>({});
+  private readonly pessoas = signal<{ id: string; nome: string; tipos: string[] }[]>([]);
+  private readonly versao = signal(0);
+  private inicial = '';
+
+  protected readonly extensao = computed(() => extensaoDoTipo(this.tipo()));
+  protected readonly abasVisiveis = computed(() =>
+    ABAS.filter((a) => a.id !== 'extensao' || this.extensao() !== null).map((a) =>
+      a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a,
+    ),
+  );
+  protected readonly camposDaAba = computed<readonly CampoDoMaterial[]>(() => {
+    switch (this.aba()) {
+      case 'geral':
+        return GERAL;
+      case 'controles':
+        return CONTROLES;
+      case 'armazenagem':
+        return ARMAZENAGEM;
+      case 'extensao':
+        return this.extensao()?.campos ?? [];
+      default:
+        return [];
+    }
+  });
+
+  private todosOsCampos(): readonly CampoDoMaterial[] {
+    return [...GERAL, ...CONTROLES, ...ARMAZENAGEM, ...INSUMO, ...MEDICAMENTO, ...EMBALAGEM];
+  }
+
+  protected readonly mudancas = computed(() => {
+    this.versao();
+    const lista: string[] = [];
+    const ini = this.inicial ? (JSON.parse(this.inicial) as Record<string, unknown>) : {};
+    const atual = this.fotografia() as Record<string, unknown>;
+    const campos = [...GERAL, ...CONTROLES, ...ARMAZENAGEM, ...(this.extensao()?.campos ?? [])];
+    for (const campo of campos) {
+      const antes = texto((ini['campos'] as Linha | undefined)?.[campo.nome]);
+      if (antes !== texto((atual['campos'] as Linha)[campo.nome])) {
+        lista.push(`${campo.rotulo} mudou`);
+      }
+    }
+    if (JSON.stringify(ini['fornecedores']) !== JSON.stringify(atual['fornecedores'])) {
+      lista.push('Fornecedores e fabricantes mudaram');
+    }
+    return lista;
+  });
+
+  ngOnInit(): void {
+    for (const campo of this.todosOsCampos()) {
+      this.formulario.addControl(
+        campo.nome,
+        new FormControl(campo.padrao ?? (campo.tipo === 'simnao' ? 'false' : ''), {
+          nonNullable: true,
+        }),
+      );
+    }
+    void this.carregar();
+  }
+
+  private async carregar(): Promise<void> {
+    const r = this.registro();
+    await this.carregarApoios();
+    if (r) {
+      for (const campo of [...GERAL, ...CONTROLES, ...ARMAZENAGEM]) {
+        this.c(campo.nome).setValue(texto(r[campo.nome]));
+      }
+      this.tipo.set(texto(r['tipo']));
+      const id = texto(r['id']);
+      try {
+        const ext = extensaoDoTipo(this.tipo());
+        if (ext) {
+          const linhas = await this.consulta.linhas(ext.tabela, '*', {
+            onde: { material_id: id, situacao: 'ativo' },
+          });
+          const dados = linhas[0];
+          if (dados)
+            for (const campo of ext.campos) this.c(campo.nome).setValue(texto(dados[campo.nome]));
+        }
+        const forn = await this.consulta.linhas(
+          'materiais_fornecedores',
+          'id,pessoa_juridica_id,papel,codigo_no_fornecedor',
+          { onde: { material_id: id, situacao: 'ativo' }, ordenarPor: 'criado_em' },
+        );
+        for (const f of forn) this.fornecedores.push(this.novoFornecedor(f));
+      } catch (e) {
+        this.erro.set(mensagemDeErro(e));
+      }
+    }
+    this.c('tipo').valueChanges.subscribe((v) => this.tipo.set(v));
+    this.inicial = JSON.stringify(this.fotografia());
+    this.formulario.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
+    this.fornecedores.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
+  }
+
+  /** Listas de escolha: só os registros ativos (mais o que já estava gravado, que o banco aceita). */
+  private async carregarApoios(): Promise<void> {
+    const mapa: Record<string, OpcaoDeLista[]> = {};
+    const referencias = this.todosOsCampos().filter((c) => c.ref);
+    for (const campo of referencias) {
+      if (!campo.ref) continue;
+      try {
+        const linhas = await this.consulta.linhas(campo.ref.tabela, `id,${campo.ref.rotulo}`, {
+          onde: { situacao: 'ativo' },
+          ordenarPor: campo.ref.rotulo,
+        });
+        mapa[campo.nome] = linhas.map((l) => ({
+          valor: texto(l['id']),
+          rotulo: texto(l[campo.ref?.rotulo ?? '']),
+        }));
+      } catch (e) {
+        this.erro.set(mensagemDeErro(e));
+      }
+    }
+    this.opcoesDeApoio.set(mapa);
+    try {
+      const pj = await this.consulta.linhas('pessoas_juridicas', 'id,razao_social,tipos', {
+        onde: { situacao: 'ativo' },
+        ordenarPor: 'razao_social',
+      });
+      this.pessoas.set(
+        pj.map((l) => ({
+          id: texto(l['id']),
+          nome: texto(l['razao_social']),
+          tipos: Array.isArray(l['tipos']) ? (l['tipos'] as string[]) : [],
+        })),
+      );
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  protected c(nome: string): FormControl<string> {
+    return this.formulario.get(nome) as FormControl<string>;
+  }
+
+  protected g(grupo: GrupoDeTexto, nome: string): FormControl<string> {
+    return grupo.get(nome) as FormControl<string>;
+  }
+
+  protected tipoDoCampo(campo: CampoDoMaterial): 'text' | 'date' | 'lista' | 'textolongo' {
+    if (campo.tipo === 'data') return 'date';
+    if (campo.tipo === 'textolongo') return 'textolongo';
+    if (campo.tipo === 'lista' || campo.tipo === 'simnao') return 'lista';
+    return 'text';
+  }
+
+  protected opcoesDe(campo: CampoDoMaterial): readonly OpcaoDeLista[] {
+    if (campo.tipo === 'simnao') return SIM_NAO;
+    if (campo.ref) return this.opcoesDeApoio()[campo.nome] ?? [];
+    return campo.opcoes ?? [];
+  }
+
+  // ---- fornecedores ----
+  protected pessoasDoPapel(papel: string): OpcaoDeLista[] {
+    return this.pessoas()
+      .filter((p) => !papel || p.tipos.includes(papel))
+      .map((p) => ({ valor: p.id, rotulo: p.nome }));
+  }
+
+  private novoFornecedor(valores: Linha): GrupoDeTexto {
+    return new FormGroup<Record<string, FormControl<string>>>({
+      id: new FormControl(texto(valores['id']), { nonNullable: true }),
+      papel: new FormControl(texto(valores['papel']) || 'fornecedor', { nonNullable: true }),
+      pessoa_juridica_id: new FormControl(texto(valores['pessoa_juridica_id']), {
+        nonNullable: true,
+      }),
+      codigo_no_fornecedor: new FormControl(texto(valores['codigo_no_fornecedor']), {
+        nonNullable: true,
+      }),
+    });
+  }
+
+  protected acrescentarFornecedor(): void {
+    this.fornecedores.push(this.novoFornecedor({}));
+  }
+
+  protected tirarFornecedor(i: number): void {
+    this.fornecedores.removeAt(i);
+  }
+
+  // ---- salvar ----
+  private valorDoCampo(campo: CampoDoMaterial): string | boolean | number | null {
+    const bruto = this.c(campo.nome).value.trim();
+    if (campo.tipo === 'simnao') return bruto === 'true'; // sim/não nunca vai vazio: o banco tem padrão
+    if (bruto === '') return campo.obrigatorio ? '' : null;
+    if (campo.tipo === 'numero') {
+      const n = Number(bruto.replace(',', '.'));
+      return Number.isNaN(n) ? bruto : n;
+    }
+    return bruto;
+  }
+
+  private objeto(
+    campos: readonly CampoDoMaterial[],
+  ): Record<string, string | boolean | number | null> {
+    return Object.fromEntries(campos.map((campo) => [campo.nome, this.valorDoCampo(campo)]));
+  }
+
+  private itensDeFornecedor(): Record<string, string>[] {
+    return this.fornecedores.controls.map((grupo) => {
+      const item: Record<string, string> = {};
+      const id = grupo.controls['id']?.value ?? '';
+      if (id) item['id'] = id;
+      else {
+        item['pessoa_juridica_id'] = grupo.controls['pessoa_juridica_id']?.value ?? '';
+        item['papel'] = grupo.controls['papel']?.value ?? '';
+      }
+      item['codigo_no_fornecedor'] = (grupo.controls['codigo_no_fornecedor']?.value ?? '').trim();
+      return item;
+    });
+  }
+
+  private fotografia(): { campos: Linha; fornecedores: Record<string, string>[] } {
+    const ext = this.extensao()?.campos ?? [];
+    return {
+      campos: this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM, ...ext]),
+      fornecedores: this.itensDeFornecedor(),
+    };
+  }
+
+  protected pedirSalvar(): void {
+    if (this.trabalhando()) return;
+    this.erro.set(null);
+    if (this.editando()) {
+      if (this.mudancas().length === 0) {
+        this.mostrarErro('Nada mudou. Altere algum campo ou cancele.');
+        return;
+      }
+      this.erroDaJanela.set(null);
+      this.confirmando.set(true);
+      return;
+    }
+    void this.gravar();
+  }
+
+  protected fecharConfirmacao(): void {
+    this.confirmando.set(false);
+  }
+
+  protected confirmar(): void {
+    this.motivo.markAsTouched();
+    if (this.motivo.value.trim().length < 5) {
+      this.erroDaJanela.set('Informe o motivo da alteração (pelo menos 5 caracteres).');
+      return;
+    }
+    void this.gravar();
+  }
+
+  private async gravar(): Promise<void> {
+    if (this.trabalhando()) return;
+    const atual = this.registro();
+    this.trabalhando.set(true);
+    this.erroDaJanela.set(null);
+    try {
+      const ext = this.extensao();
+      const id = await this.banco.rpc('salvar_material', {
+        p_id: (atual ? texto(atual['id']) : null) as unknown as string, // nulo = inclusão (o banco aceita)
+        p_dados: this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM]),
+        p_extensao: ext ? this.objeto(ext.campos) : null,
+        p_fornecedores: this.itensDeFornecedor(),
+        p_motivo: (atual ? this.motivo.value : null) as unknown as string,
+      });
+      this.confirmando.set(false);
+      this.aoSalvar()({ id: texto(id), alteracao: atual !== null });
+    } catch (e) {
+      // o motivo digitado fica guardado; a recusa do banco aparece no alto
+      this.confirmando.set(false);
+      this.mostrarErro(mensagemDeErro(e));
+    } finally {
+      this.trabalhando.set(false);
+    }
+  }
+
+  private mostrarErro(mensagem: string): void {
+    this.erro.set(mensagem);
+    setTimeout(() => this.documento.getElementById('erro-material')?.focus(), 0);
+  }
+}

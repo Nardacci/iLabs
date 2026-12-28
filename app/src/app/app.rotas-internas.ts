@@ -8,6 +8,8 @@ import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
+import { classificacoesMaterial } from './cadastros/classificacoes-material';
+import { materiais } from './cadastros/materiais';
 import { enderecosEstoque } from './cadastros/enderecos-estoque';
 import { conversoesUnidade } from './cadastros/conversoes-unidade';
 import { pessoasJuridicas } from './cadastros/pessoas-juridicas';
@@ -63,6 +65,32 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: enderecosEstoque,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/materiais',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Material',
+        funcao: 'cadastros.materiais',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: materiais,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/classificacoes-material',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Classificação do material',
+        funcao: 'cadastros.classificacoes_material',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: classificacoesMaterial,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
