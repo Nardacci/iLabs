@@ -234,7 +234,7 @@ Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arqu
 
 `ilab.painel_avaliacoes()` calcula as contas do painel (pontuação do fornecedor, nota e taxas das funções, aceite sem regressão, satisfação e NPS) só sobre a empresa de quem chama. Tudo por empresa (RLS), com trilha de auditoria e sem exclusão física. Quatro funções novas no catálogo ("Avaliação do sistema"), dadas ao perfil Administrador.
 
-## Migração 36: Recebimento de material, fatia 3b (NÃO aplicada)
+## Migração 36: Recebimento de material, fatia 3b (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270105090000_recebimento_de_material.sql`; análise AR-REC-01.
 

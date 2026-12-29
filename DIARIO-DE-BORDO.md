@@ -2,12 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
-## 2026-12-31 · Claude · Fatia 3b: migração 36 e tela Recebimento de material (não aplicada)
+## 2026-12-31 · Claude · Fatia 3b: migração 36 e tela Recebimento de material (aplicada)
 
 - **Autorizado:** "Pode seguir" para começar a 3b.
 - **Feito:** `banco/migracoes/20270105090000_recebimento_de_material.sql` (registrar, conferir, autorizar, endereçar, recusar; histórico; aviso de recebimento parado); testes `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam); tela **Recebimento de material** (grupo "Estoque"). Front: tipos, lint, formatação, 399 testes e build passam. A tela não foi vista no navegador.
 - **Decisões de desenho (dentro do aprovado em AR-REC-01):** o lote só nasce na autorização, com a quantidade conferida; a análise abre sozinha (solicitação mínima) ao endereçar; a qualificação do fornecedor é conferida de novo na autorização; recusa só antes da autorização.
-- **Pendente:** aplicar a migração 36 no Supabase (aguarda "Autorizo aplicar"). Depois: fatia 4 (situação, histórico e disponibilidade do lote).
+- **Aplicada no Supabase** com autorização e conferida (6 tabelas com RLS, 9 funções, 4 funções de acesso, 20 parâmetros, 1 aviso). Próximo: fatia 4 (situação, histórico e disponibilidade do lote).
 
 ## 2026-12-30 (2) · Claude · Fatia 3a: migração 35 e telas Checklist e Inspeção do veículo (não aplicada)
 

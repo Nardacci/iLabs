@@ -1,5 +1,5 @@
 -- Migração 36: Recebimento de material (fatia 3b da Onda 2a). Análise AR-REC-01, decisões D-REC-01 a 07 aprovadas em 30/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. ilab.recebimentos, recebimento_itens, recebimento_historico (imutável), recebimento_enderecamentos (imutável),
 --     recebimento_sequencias, solicitacoes_analise (aberta sozinha ao endereçar material que exige análise).

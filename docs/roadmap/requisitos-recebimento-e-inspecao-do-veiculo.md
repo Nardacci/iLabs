@@ -18,7 +18,7 @@
 | Data | 30/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 30/12/2026 (D-REC-01 a 07). Fatia 3a (checklist e inspeção do veículo): migração 35 aplicada no Supabase em 30/12/2026 e telas prontas. Fatia 3b (recebimento): migração 36 e tela prontas, não aplicada. Ajustes de desenho na 3b: o lote só é criado na autorização; a solicitação de análise é mínima; a recusa só vale antes da autorização e a inspeção fica consumida |
+| Situação | Aprovado em 30/12/2026 (D-REC-01 a 07). Fatia 3a (checklist e inspeção do veículo): migração 35 aplicada no Supabase em 30/12/2026 e telas prontas. Fatia 3b (recebimento): migração 36 aplicada no Supabase em 31/12/2026 e tela pronta. Ajustes de desenho na 3b: o lote só é criado na autorização; a solicitação de análise é mínima; a recusa só vale antes da autorização e a inspeção fica consumida |
 | Origem do pedido | Responsável, 30/12/2026: "Pode seguir" (fatia 3 da Onda 2a) |
 
 **Histórico de revisões**
