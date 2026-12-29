@@ -277,6 +277,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-amostragem.md',
   },
   {
+    id: 'rlst',
+    codigo: 'AR-LST-01',
+    titulo: 'Requisitos das listas simples',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-listas-simples.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

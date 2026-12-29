@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (20) · Claude · Análise AR-LST-01 (listas simples), Principal fatia P1
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-listas-simples.md` (rascunho v0.1: 12 requisitos, 4 regras, decisões D-LST-01 a 08, valores iniciais sugeridos). Entrada no portal de estudo.
+- **Efeito na meta:** 6 listas do legado viram 2 tabelas e 1 tela.
+- **Próximo:** o responsável responde D-LST-01 a 08; depois migração, testes e tela.
+
 ## 2026-12-31 (19) · Claude · Principal fechado no papel; implementar antes do Estoque
 
 - **Decisões:** perfil limitado por setor: levar; estado civil: sem tabela (combo de opções fixas, se o campo ficar); posto: descartar; local físico: separado. Quadro do Principal fechado (`docs/roadmap/quadro-principal.md`).
