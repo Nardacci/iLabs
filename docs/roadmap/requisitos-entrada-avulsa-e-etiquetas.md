@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-ENT-01 |
 | Telas | Entrada de material (avulsa) · Etiqueta do lote (dentro da tela Lotes) |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-ENT-01 a 06 |
+| Situação | Aprovado em 31/12/2026 (D-ENT-01 a 06). Migração 38 e telas prontas, não aplicadas |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 5 da Onda 2a) |
 
 ## 1. Escopo
@@ -69,7 +69,7 @@
 |---|---|---|
 | RN-ENT-001 | Material inativo, motivo inativo ou de outra empresa são recusados | M-01 |
 | RN-ENT-002 | Lote em branco é recusado; o lote fica **exatamente como digitado** (só se tiram espaços das pontas) | M-02 |
-| RN-ENT-003 | Material que controla validade exige validade; **lote vencido** é recusado; lote repetido (mesmo material e lote) é recusado, exceto como devolução com lote de origem | M-03 |
+| RN-ENT-003 | Material que controla validade exige validade; **lote vencido** é recusado; lote repetido (mesmo material e lote) é recusado. Na devolução o lote novo recebe sozinho o número do lote de origem + `-DEV`n e a validade do lote de origem | M-03 |
 | RN-ENT-004 | Quantidade maior que zero | M-04 |
 | RN-ENT-005 | Se o fabricante é informado, ele deve estar qualificado para o material; o fornecedor não se aplica à entrada avulsa | M-05 |
 | RN-ENT-006 | Devolução: o lote de origem deve existir, ser do mesmo material, e o **novo lote** nunca herda a situação do lote de origem | M-06 |

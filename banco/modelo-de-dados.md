@@ -252,3 +252,13 @@ Arquivo `banco/migracoes/20270106090000_ficha_do_lote.sql`; análise AR-LOT-02. 
 - **Permissões por parte:** lote e disponibilidade exigem `estoque.lotes`; origem, inspeção, responsáveis, localização e análise exigem `estoque.recebimento`; a linha do tempo mostra os passos do lote com o histórico de lotes e os do recebimento com o histórico de recebimento. Parte sem permissão volta como "sem permissão".
 - Lote sem recebimento (entrada avulsa) abre sem erro. Testes: `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam).
 
+## Migração 38: Entrada avulsa e etiquetas do lote, fatia 5 (NÃO aplicada)
+
+Arquivo `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; análise AR-ENT-01.
+
+- **Tabelas:** `motivos_entrada` (por empresa, ativo/inativo, tipo a que se aplica), `entradas` (registrada → autorizada → endereçada, ou recusada; `versao` para "mudou desde que você abriu a tela"), `entrada_itens`, `entrada_historico` e `entrada_enderecamentos` (imutáveis), `entrada_sequencias` (número ENT-AAAA-NNNNNN), `etiqueta_emissoes` (imutável; uma linha por via). `solicitacoes_analise` passou a aceitar a origem "entrada" e ganhou o tipo de análise (normal ou produto acabado).
+- **Funções:** `registrar_entrada`, `autorizar_entrada` (assina como aprovador; **cria os lotes**), `enderecar_item_entrada`, `recusar_entrada`, `listar_entradas`, `itens_da_entrada`, `historico_da_entrada`, `exportar_entradas`, `salvar_motivo_entrada`, `listar_motivos_entrada`, `emitir_etiqueta_lote`, `listar_etiquetas_do_lote`.
+- **Regras no banco:** motivo ativo e do tipo certo; produto acabado exige ordem de produção; lote vencido, em branco ou repetido recusado; devolução exige lote de origem do mesmo material e cria **lote novo** (número do origem + `-DEV`n, validade do origem), em quarentena quando o material exige análise; quem registra não autoriza; etiqueta traz a situação real do lote, segunda via exige motivo e etiqueta de aprovado só sai para lote aprovado e dentro da validade.
+- **Funções de acesso:** `estoque.entrada`, `estoque.entrada_autorizar`, `estoque.entrada_enderecar`, `estoque.motivos_entrada`, `estoque.etiquetas`. **Aviso:** `entrada_parada` (usa o parâmetro `horas_aviso_recebimento_parado`).
+- Testes: `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam).
+

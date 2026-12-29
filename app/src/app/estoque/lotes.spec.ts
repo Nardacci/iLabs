@@ -229,3 +229,78 @@ describe('Ficha do lote', () => {
     expect(el.textContent).toContain('Lote sem recebimento (entrada avulsa).');
   });
 });
+
+function digitar(el: HTMLElement, rotulo: string, valor: string): void {
+  const campo = [...el.querySelectorAll('il-janela il-campo')].find((c) =>
+    (c.querySelector('label')?.textContent ?? '').trim().startsWith(rotulo),
+  );
+  const entrada = campo?.querySelector('input, textarea, select');
+  if (!entrada) throw new Error(`Campo não encontrado: ${rotulo}`);
+  (entrada as HTMLInputElement).value = valor;
+  entrada.dispatchEvent(new Event(entrada.tagName === 'SELECT' ? 'change' : 'input'));
+}
+
+describe('Etiqueta do lote', () => {
+  function comEtiquetas(banco: ReturnType<typeof preparar>, emissoes: unknown[]) {
+    (
+      TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+    )._permissoes.set([
+      permissao('estoque.lotes', { alterar: true, imprimir: true, consultar_historico: true }),
+      permissao('estoque.etiquetas', { incluir: true }),
+    ]);
+    banco.respostas['listar_etiquetas_do_lote'] = emissoes;
+    banco.respostas['emitir_etiqueta_lote'] = [
+      {
+        via: emissoes.length + 1,
+        numero_interno: '2027-000001',
+        lote_fabricante: 'L-001',
+        material: 'MP-1 · Lactose',
+        validade: '2028-01-01',
+        quantidade: 95,
+        unidade: 'kg',
+        situacao: 'quarentena',
+        destaque: 'QUARENTENA: NÃO USAR',
+        emitida_em: '2027-01-04T10:00:00Z',
+        emitida_por: 'Jorge',
+      },
+    ];
+  }
+
+  it('emite a etiqueta e mostra o destaque da situação', async () => {
+    const banco = preparar();
+    comEtiquetas(banco, []);
+    const { f, el } = await abrir();
+    clicar(el, 'Etiqueta');
+    await esperar(f);
+    clicar(el, 'Emitir etiqueta');
+    await esperar(f);
+    expect(el.querySelector('.etiqueta-destaque')?.textContent).toContain('QUARENTENA: NÃO USAR');
+    expect(el.textContent).toContain('Imprimir');
+    expect(banco.chamadas.find((c) => c.nome === 'emitir_etiqueta_lote')?.args).toMatchObject({
+      p_lote: 'l1',
+    });
+  });
+
+  it('a segunda via pede o motivo e manda ao banco', async () => {
+    const banco = preparar();
+    comEtiquetas(banco, [
+      {
+        via: 1,
+        situacao: 'quarentena',
+        motivo: null,
+        emitida_em: '2027-01-04T10:00:00Z',
+        emitida_por: 'Jorge',
+      },
+    ]);
+    const { f, el } = await abrir();
+    clicar(el, 'Etiqueta');
+    await esperar(f);
+    expect(el.textContent).toContain('exige motivo');
+    digitar(el, 'Motivo da nova via', 'Etiqueta danificada');
+    clicar(el, 'Emitir etiqueta');
+    await esperar(f);
+    expect(banco.chamadas.find((c) => c.nome === 'emitir_etiqueta_lote')?.args).toMatchObject({
+      p_motivo: 'Etiqueta danificada',
+    });
+  });
+});

@@ -10,6 +10,25 @@ import { Janela } from '../compartilhado/ui/janela';
 
 const TAMANHO = 20;
 
+interface Etiqueta {
+  via: number;
+  numeroInterno: string;
+  loteFabricante: string;
+  material: string;
+  validade: string | null;
+  quantidade: number;
+  unidade: string;
+  situacao: string;
+  destaque: string;
+  emitidaEm: string;
+  emitidaPor: string;
+}
+interface Emissao {
+  via: number;
+  motivo: string | null;
+  emitidaEm: string;
+  emitidaPor: string;
+}
 interface LinhaDaFicha {
   rotulo: string;
   valor: string;
@@ -159,6 +178,9 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
                 </td>
                 <td class="acoes">
                   <button type="button" class="btn" (click)="abrirFicha(l)">Ficha</button>
+                  @if (sessao.pode('estoque.etiquetas', 'incluir')) {
+                    <button type="button" class="btn" (click)="abrirEtiqueta(l)">Etiqueta</button>
+                  }
                   @if (sessao.pode('estoque.lotes', 'consultar_historico')) {
                     <button type="button" class="btn" (click)="abrirHistorico(l)">Histórico</button>
                   }
@@ -199,6 +221,60 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
         </div>
       }
     </section>
+
+    @if (etiquetaDe(); as et) {
+      <il-janela
+        [titulo]="'Etiqueta do lote ' + et.lote.numeroInterno"
+        (fechar)="etiquetaDe.set(null)"
+      >
+        @if (et.emissoes.length > 0) {
+          <p class="sub">
+            Este lote já teve {{ et.emissoes.length }} etiqueta(s) emitida(s). Uma nova via exige
+            motivo e fica registrada.
+          </p>
+          <ul>
+            @for (m of et.emissoes; track m.via) {
+              <li>
+                Via {{ m.via }} · {{ m.emitidaEm | date: 'dd/MM/yyyy HH:mm' }} · {{ m.emitidaPor
+                }}{{ m.motivo ? ' · ' + m.motivo : '' }}
+              </li>
+            }
+          </ul>
+          <il-campo rotulo="Motivo da nova via" [controle]="motivoEtiqueta" [obrigatorio]="true" />
+        }
+        @if (erroDaEtiqueta(); as texto) {
+          <p class="msg bad" role="alert">{{ texto }}</p>
+        }
+        @if (et.etiqueta; as e) {
+          <div class="etiqueta" role="group" [attr.aria-label]="'Etiqueta via ' + e.via">
+            <strong class="etiqueta-destaque">{{ e.destaque }}</strong>
+            <div>Lote interno: {{ e.numeroInterno }}</div>
+            <div>Lote do fabricante: {{ e.loteFabricante }}</div>
+            <div>{{ e.material }}</div>
+            <div>Validade: {{ e.validade ? (e.validade | date: 'dd/MM/yyyy') : '—' }}</div>
+            <div>Quantidade: {{ e.quantidade }} {{ e.unidade }}</div>
+            <div class="sub">
+              Via {{ e.via }} · emitida em {{ e.emitidaEm | date: 'dd/MM/yyyy HH:mm' }} por
+              {{ e.emitidaPor }}
+            </div>
+          </div>
+        }
+        <div class="acoes">
+          <button
+            type="button"
+            class="btn primary"
+            [disabled]="emitindo()"
+            (click)="emitirEtiqueta()"
+          >
+            Emitir etiqueta
+          </button>
+          @if (et.etiqueta) {
+            <button type="button" class="btn nao-imprimir" (click)="imprimir()">Imprimir</button>
+          }
+          <button type="button" class="btn" (click)="etiquetaDe.set(null)">Fechar</button>
+        </div>
+      </il-janela>
+    }
 
     @if (ficha(); as f) {
       <il-janela [titulo]="'Ficha do lote ' + f.lote.numeroInterno" (fechar)="ficha.set(null)">
@@ -341,6 +417,14 @@ export class Lotes implements OnInit {
   protected readonly aviso = signal<string | null>(null);
   protected readonly erroDoMotivo = signal<string | null>(null);
   protected readonly semPermissao = SEM_PERMISSAO;
+  protected readonly etiquetaDe = signal<{
+    lote: Lote;
+    emissoes: Emissao[];
+    etiqueta: Etiqueta | null;
+  } | null>(null);
+  protected readonly emitindo = signal(false);
+  protected readonly erroDaEtiqueta = signal<string | null>(null);
+  protected readonly motivoEtiqueta = new FormControl('', { nonNullable: true });
   protected readonly ficha = signal<Ficha | null>(null);
   protected readonly historico = signal<{ lote: Lote; passos: Passo[] } | null>(null);
   protected readonly motivoDe = signal<{ lote: Lote; acao: 'reter' | 'liberar' } | null>(null);
@@ -407,6 +491,70 @@ export class Lotes implements OnInit {
     } finally {
       this.carregando.set(false);
     }
+  }
+
+  protected async abrirEtiqueta(lote: Lote): Promise<void> {
+    this.erro.set(null);
+    this.erroDaEtiqueta.set(null);
+    this.motivoEtiqueta.reset('');
+    try {
+      const emissoes = await this.carregarEmissoes(lote);
+      this.etiquetaDe.set({ lote, emissoes, etiqueta: null });
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  private async carregarEmissoes(lote: Lote): Promise<Emissao[]> {
+    const e = await this.banco.rpc('listar_etiquetas_do_lote', { p_lote: lote.id });
+    return e.map((x): Emissao => ({
+      via: x.via ?? 0,
+      motivo: x.motivo,
+      emitidaEm: x.emitida_em ?? '',
+      emitidaPor: x.emitida_por ?? '',
+    }));
+  }
+
+  protected async emitirEtiqueta(): Promise<void> {
+    const atual = this.etiquetaDe();
+    if (!atual || this.emitindo()) return;
+    this.emitindo.set(true);
+    this.erroDaEtiqueta.set(null);
+    try {
+      const [r] = await this.banco.rpc('emitir_etiqueta_lote', {
+        p_lote: atual.lote.id,
+        p_motivo: this.motivoEtiqueta.value || undefined,
+        p_somente_aprovado: false,
+      });
+      if (!r) throw new Error('A etiqueta não foi emitida.');
+      const etiqueta: Etiqueta = {
+        via: r.via ?? 0,
+        numeroInterno: r.numero_interno ?? '',
+        loteFabricante: r.lote_fabricante ?? '',
+        material: r.material ?? '',
+        validade: r.validade,
+        quantidade: r.quantidade ?? 0,
+        unidade: r.unidade ?? '',
+        situacao: r.situacao ?? '',
+        destaque: r.destaque ?? '',
+        emitidaEm: r.emitida_em ?? '',
+        emitidaPor: r.emitida_por ?? '',
+      };
+      this.motivoEtiqueta.reset('');
+      this.etiquetaDe.set({
+        lote: atual.lote,
+        emissoes: await this.carregarEmissoes(atual.lote),
+        etiqueta,
+      });
+    } catch (e) {
+      this.erroDaEtiqueta.set(mensagemDeErro(e));
+    } finally {
+      this.emitindo.set(false);
+    }
+  }
+
+  protected imprimir(): void {
+    window.print();
   }
 
   protected async abrirFicha(lote: Lote): Promise<void> {

@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (5) · Claude · Fatia 5: migração 38, tela Entrada de material e etiquetas (não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-ENT-01 a 06).
+- **Feito:** `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; testes `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam); tela **Entrada de material** (grupo "Estoque", com cadastro de motivos) e botão **Etiqueta** na tela Lotes (emissão, segunda via com motivo, impressão). Front: tipos, lint, formatação, 410 testes e build passam. As telas não foram vistas no navegador.
+- **Ajuste de desenho:** na devolução, o lote novo recebe sozinho o número do lote de origem + `-DEV`n (o banco não aceita dois lotes com o mesmo número para o material); a validade é a do lote de origem. Registrado na análise (v0.2).
+- **Pendente:** aplicar a migração 38 (aguarda "Autorizo aplicar"). Não há motivos de entrada iniciais: a empresa cadastra os seus na própria tela. Depois: fatia 6 (amostras de retenção).
+
 ## 2026-12-31 (4) · Claude · Análise AR-ENT-01 (Entrada avulsa e Etiquetas, fatia 5, rascunho)
 
 - **Autorizado:** "Pode seguir" para a fatia 5.

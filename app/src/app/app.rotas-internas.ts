@@ -240,6 +240,16 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/recebimento').then((m) => m.RecebimentoDeMaterial),
   },
   {
+    path: 'estoque/entrada-de-material',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Entrada de material',
+      funcao: 'estoque.entrada',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/entrada-de-material').then((m) => m.EntradaDeMaterial),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({
