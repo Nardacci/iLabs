@@ -262,3 +262,14 @@ Arquivo `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; anális
 - **Funções de acesso:** `estoque.entrada`, `estoque.entrada_autorizar`, `estoque.entrada_enderecar`, `estoque.motivos_entrada`, `estoque.etiquetas`. **Aviso:** `entrada_parada` (usa o parâmetro `horas_aviso_recebimento_parado`).
 - Testes: `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam).
 
+## Migração 39: Amostras de retenção e referência, fatia 6 (NÃO aplicada)
+
+Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-AMO-01.
+
+- **Tabelas:** `amostras` (número AMO-AAAA-NNNNNN, lote, tipo retenção/referência, categoria de guarda, saldo, **data limite calculada pelo banco**, situação guardada/encerrada, versão), `amostra_pedidos` (saída antes do prazo: pendente, autorizado, recusado), `amostra_movimentos` (imutável: entrada e cada saída, com assinatura e autorizador), `motivos_saida_amostra` (por empresa), `amostra_sequencias`. `almoxarifados` ganha o tipo **amostra**.
+- **Funções:** `guardar_amostra`, `dar_saida_amostra` (só depois do prazo, com assinatura "autor"), `pedir_saida_antecipada`, `autorizar_saida_antecipada` (assinatura "aprovador" de outra pessoa), `recusar_saida_antecipada`, `listar_amostras`, `pedidos_da_amostra`, `historico_da_amostra`, `exportar_amostras`, `salvar_motivo_saida_amostra`, `listar_motivos_saida_amostra`.
+- **Regras no banco:** só lote aprovado e material com a marca do tipo; data limite = validade do lote + dias de guarda (produto acabado 365, grande volume 30, matéria-prima 0), **sempre pelo menos o mínimo da norma**, mesmo que o parâmetro da empresa seja menor; endereço só de almoxarifado ativo do tipo amostra ou geral; saída antes do prazo exige justificativa e outra pessoa assinando; quem pediu não autoriza; assinatura própria, de até 10 minutos, não reutilizada; amostra não entra no saldo do lote.
+- **Funções de acesso:** `estoque.amostras`, `estoque.amostras_autorizar`, `estoque.motivos_saida_amostra`. **Parâmetros novos (agora 23):** `dias_guarda_amostra_produto_acabado` (mín. 365), `dias_guarda_amostra_grande_volume` (mín. 30), `dias_aviso_prazo_amostra`. **Aviso:** `amostra_prazo`.
+- **Pendência registrada:** o recebimento ainda aceita endereçar material de estoque comum num almoxarifado do tipo "amostra" (o saldo disponível é da Onda 3); revisar quando houver disponibilidade.
+- Testes: `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam).
+

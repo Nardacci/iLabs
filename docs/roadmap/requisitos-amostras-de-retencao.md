@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-AMO-01 |
 | Telas | Amostras guardadas (nova, grupo Estoque) |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-AMO-01 a 07 |
+| Situação | Aprovado em 31/12/2026 (D-AMO-01 a 07). Migração 39 e tela prontas, não aplicadas |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 6 da Onda 2a) |
 
 ## 1. Escopo
@@ -134,7 +134,7 @@ CT-AMO-001 a 030: guardar retenção e referência; recusa para cada situação 
 |---|---|---|
 | D-AMO-01 | De quanto é o prazo de guarda? | **Parâmetro por empresa**, com mínimo da norma que não se reduz: produto acabado 1 ano depois da validade do lote; solução parenteral de grande volume e concentrado para hemodiálise 30 dias; matéria-prima até a validade dela. **Falta conferir o texto integral da IN 139/2022** com a Qualidade |
 | D-AMO-02 | Retenção e referência são o mesmo fluxo? | **Sim**: um só registro, com o tipo escolhido. A orientação da ANVISA permite que a retenção substitua a referência; fica como observação |
-| D-AMO-03 | Que almoxarifado aceita amostra? | Padrão: almoxarifado do tipo **geral** ou um tipo **amostra** (a conferir como o cadastro de almoxarifados trata hoje; se faltar, a migração acrescenta o tipo) |
+| D-AMO-03 | Que almoxarifado aceita amostra? | **Decidido:** almoxarifado do tipo **amostra** (novo, acrescentado pela migração) ou **geral** |
 | D-AMO-04 | Saída antes do prazo: proibida ou permitida com justificativa assinada? | **Permitida com justificativa e assinatura de segunda pessoa da Qualidade**; descarte com termo e testemunha fica para depois |
 | D-AMO-05 | Quais motivos de saída? | Cadastrados por empresa; sugestão inicial: consumo em análise, descarte, devolução ao lote |
 | D-AMO-06 | Estabilidade entra agora? | **Não.** Análise própria depois (acompanhamento, pontos, condições) |

@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (8) · Claude · Fatia 6: migração 39, tela Amostras de retenção (não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-AMO-01 a 07).
+- **Feito:** `banco/migracoes/20270108090000_amostras_de_retencao.sql`; testes `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam; o teste de configuração agora espera 23 parâmetros); tela **Amostras de retenção** (grupo Estoque, com motivos de saída, pedido e autorização de saída antecipada). Front: tipos, lint, formatação, 418 testes e build passam. A tela não foi vista no navegador.
+- **Pendência:** o recebimento ainda aceita endereçar estoque comum em almoxarifado do tipo "amostra" (revisar na Onda 3). Prazos da norma vêm da orientação da ANVISA; texto integral da IN 139/2022 não lido.
+- **Próximo:** aplicar a migração 39 (aguarda "Autorizo aplicar"); ver no navegador as telas novas; depois fechar a Onda 2a.
+
 ## 2026-12-31 (7) · Claude · Análise AR-AMO-01 (amostras de retenção e referência), fatia 6
 
 - **Feito:** `docs/roadmap/requisitos-amostras-de-retencao.md` (rascunho v0.1, 16 requisitos, 12 regras, decisões D-AMO-01 a 07), a partir do fluxo 7 e da orientação da IN 139/2022 (texto integral **não** lido). Entrada no portal de estudo. Nada de código ou banco.
