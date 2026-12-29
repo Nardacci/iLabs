@@ -253,6 +253,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-amostras-de-retencao.md',
   },
   {
+    id: 'ponda2b',
+    codigo: 'PROP-2B',
+    titulo: 'Proposta da Onda 2b: Controle da Qualidade (regras, amostragem, análise e laudo)',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'proposta-onda-2b.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

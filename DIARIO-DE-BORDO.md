@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (10) · Claude · Proposta da Onda 2b (CQ: regras, amostragem, análise e laudo)
+
+- **Pedido:** "pode seguir" (começar a Onda 2b). Aberto o PR 139 (ramo de trabalho para a main) para o responsável testar as telas da Onda 2a; mesclar e publicar é com o responsável.
+- **Feito:** `docs/roadmap/proposta-onda-2b.md`: quatro fatias (regras com versão aprovada; amostragem; análise; laudo assinado e etiqueta) e decisões D-CQ-01 a 08. Nada de código ou banco.
+- **Próximo:** o responsável aprova a proposta; depois análise da fatia 1 (AR-REG-01).
+
 ## 2026-12-31 (9) · Claude · Migração 39 aplicada (Amostras de retenção)
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 5 tabelas novas com RLS, 3 funções de acesso (3 vínculos ao Administrador), 11 funções novas, aviso `amostra_prazo`, parâmetros agora 23, tipo "amostra" aceito em almoxarifados.
