@@ -233,3 +233,13 @@ Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arqu
 | `avaliacoes_periodicas` | D | Avaliação do art. 35: adequação, incidentes, satisfação, recomendação (0 a 10), revalidação; não se altera |
 
 `ilab.painel_avaliacoes()` calcula as contas do painel (pontuação do fornecedor, nota e taxas das funções, aceite sem regressão, satisfação e NPS) só sobre a empresa de quem chama. Tudo por empresa (RLS), com trilha de auditoria e sem exclusão física. Quatro funções novas no catálogo ("Avaliação do sistema"), dadas ao perfil Administrador.
+
+## Migração 36: Recebimento de material, fatia 3b (NÃO aplicada)
+
+Arquivo `banco/migracoes/20270105090000_recebimento_de_material.sql`; análise AR-REC-01.
+
+- **Tabelas:** `recebimentos` (situação registrado → conferido → autorizado → endereçado, ou recusado; `versao` sobe a cada passo, para o aviso "o recebimento mudou desde que você abriu a tela"), `recebimento_itens`, `recebimento_historico` e `recebimento_enderecamentos` (os dois últimos não se alteram nem se apagam), `recebimento_sequencias` (número REC-AAAA-NNNNNN), `solicitacoes_analise` (mínima: abre sozinha ao endereçar material que exige análise; o Controle da Qualidade completo é da Onda 3).
+- **Funções:** `registrar_recebimento`, `conferir_recebimento` (assina como revisor), `autorizar_recebimento` (assina como aprovador; **cria os lotes** com a quantidade conferida), `enderecar_item_recebimento`, `recusar_recebimento`, `listar_recebimentos`, `itens_do_recebimento`, `historico_do_recebimento`, `exportar_recebimentos`.
+- **Regras no banco:** inspeção aprovada, recente e ainda não usada; fornecedor qualificado (conferido de novo na autorização); validade obrigatória e não vencida; lote exatamente como digitado; quem registra, quem confere e quem autoriza são pessoas diferentes; divergência de quantidade exige justificativa; material que exige análise só vai para almoxarifado de quarentena; recusa só antes da autorização.
+- **Funções de acesso:** `estoque.recebimento`, `estoque.recebimento_conferir`, `estoque.recebimento_autorizar`, `estoque.recebimento_enderecar`. **Parâmetro:** `horas_aviso_recebimento_parado` (padrão 24; agora 20 parâmetros). **Aviso:** `recebimento_parado`.
+- Testes: `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam).

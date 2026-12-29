@@ -2864,6 +2864,226 @@ export type Database = {
         }
         Relationships: []
       }
+      recebimento_enderecamentos: {
+        Row: {
+          id: number
+          empresa_id: string
+          item_id: string
+          lote_id: string
+          endereco_id: string
+          quantidade: number
+          usuario_id: string | null
+          em: string
+        }
+        Insert: {
+          empresa_id: string
+          item_id: string
+          lote_id: string
+          endereco_id: string
+          quantidade: number
+          usuario_id?: string | null
+          em?: string
+        }
+        Update: {
+          id?: number
+          empresa_id?: string
+          item_id?: string
+          lote_id?: string
+          endereco_id?: string
+          quantidade?: number
+          usuario_id?: string | null
+          em?: string
+        }
+        Relationships: []
+      }
+      recebimento_historico: {
+        Row: {
+          id: number
+          empresa_id: string
+          recebimento_id: string
+          de: string | null
+          para: string
+          motivo: string | null
+          assinatura_id: number | null
+          usuario_id: string | null
+          em: string
+        }
+        Insert: {
+          empresa_id: string
+          recebimento_id: string
+          de?: string | null
+          para: string
+          motivo?: string | null
+          assinatura_id?: number | null
+          usuario_id?: string | null
+          em?: string
+        }
+        Update: {
+          id?: number
+          empresa_id?: string
+          recebimento_id?: string
+          de?: string | null
+          para?: string
+          motivo?: string | null
+          assinatura_id?: number | null
+          usuario_id?: string | null
+          em?: string
+        }
+        Relationships: []
+      }
+      recebimento_itens: {
+        Row: {
+          id: string
+          empresa_id: string
+          recebimento_id: string
+          ordem: number
+          material_id: string
+          fabricante_id: string | null
+          lote_fabricante: string
+          validade: string | null
+          quantidade: number
+          quantidade_conferida: number | null
+          justificativa_divergencia: string | null
+          lote_id: string | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          recebimento_id: string
+          ordem: number
+          material_id: string
+          fabricante_id?: string | null
+          lote_fabricante: string
+          validade?: string | null
+          quantidade: number
+          quantidade_conferida?: number | null
+          justificativa_divergencia?: string | null
+          lote_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          recebimento_id?: string
+          ordem?: number
+          material_id?: string
+          fabricante_id?: string | null
+          lote_fabricante?: string
+          validade?: string | null
+          quantidade?: number
+          quantidade_conferida?: number | null
+          justificativa_divergencia?: string | null
+          lote_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      recebimento_sequencias: {
+        Row: {
+          empresa_id: string
+          ano: number
+          ultimo: number
+        }
+        Insert: {
+          empresa_id: string
+          ano: number
+          ultimo?: number
+        }
+        Update: {
+          empresa_id?: string
+          ano?: number
+          ultimo?: number
+        }
+        Relationships: []
+      }
+      recebimentos: {
+        Row: {
+          id: string
+          empresa_id: string
+          numero: string
+          fornecedor_id: string
+          transportadora_id: string | null
+          inspecao_id: string
+          documento_numero: string
+          documento_data: string
+          observacao: string | null
+          situacao: string
+          versao: number
+          registrado_por: string
+          registrado_em: string
+          conferido_por: string | null
+          conferido_em: string | null
+          autorizado_por: string | null
+          autorizado_em: string | null
+          enderecado_em: string | null
+          motivo_recusa: string | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          numero: string
+          fornecedor_id: string
+          transportadora_id?: string | null
+          inspecao_id: string
+          documento_numero: string
+          documento_data: string
+          observacao?: string | null
+          situacao?: string
+          versao?: number
+          registrado_por?: string
+          registrado_em?: string
+          conferido_por?: string | null
+          conferido_em?: string | null
+          autorizado_por?: string | null
+          autorizado_em?: string | null
+          enderecado_em?: string | null
+          motivo_recusa?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          numero?: string
+          fornecedor_id?: string
+          transportadora_id?: string | null
+          inspecao_id?: string
+          documento_numero?: string
+          documento_data?: string
+          observacao?: string | null
+          situacao?: string
+          versao?: number
+          registrado_por?: string
+          registrado_em?: string
+          conferido_por?: string | null
+          conferido_em?: string | null
+          autorizado_por?: string | null
+          autorizado_em?: string | null
+          enderecado_em?: string | null
+          motivo_recusa?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       sessoes_atividade: {
         Row: {
           sessao_id: string
@@ -2888,6 +3108,39 @@ export type Database = {
           iniciada_em?: string
           ultima_atividade?: string
           encerrada_em?: string | null
+        }
+        Relationships: []
+      }
+      solicitacoes_analise: {
+        Row: {
+          id: string
+          empresa_id: string
+          lote_id: string
+          recebimento_item_id: string
+          origem: string
+          situacao: string
+          aberta_em: string
+          aberta_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          lote_id: string
+          recebimento_item_id: string
+          origem?: string
+          situacao?: string
+          aberta_em?: string
+          aberta_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          lote_id?: string
+          recebimento_item_id?: string
+          origem?: string
+          situacao?: string
+          aberta_em?: string
+          aberta_por?: string | null
         }
         Relationships: []
       }
@@ -3023,10 +3276,12 @@ export type Database = {
       alterar_politica_seguranca: { Args: { p_alteracoes: Json; p_motivo: string }; Returns: undefined }
       alterar_validade_conta: { Args: { p_usuario_id: string; p_valida_de: string; p_valida_ate: string; p_motivo: string }; Returns: undefined }
       assinar_registro: { Args: { p_tabela: string; p_registro_id: string; p_significado: string; p_motivo: string; p_senha: string }; Returns: { ok: boolean | null; assinatura_id: number | null; mensagem: string | null }[] }
+      autorizar_recebimento: { Args: { p_recebimento: string; p_versao: number }; Returns: undefined }
       avaliar_fornecedor: { Args: { p_vinculo: string; p_resumo: string; p_documentos?: string }; Returns: string }
       bloquear_por_tentativas: { Args: { p_email: string; p_ip?: string; p_navegador?: string }; Returns: boolean }
       buscar_cep: { Args: { p_cep: string }; Returns: { logradouro: string | null; complemento: string | null; uf: string | null; municipio_id: number | null; municipio: string | null; bairro: string | null }[] }
       cancelar_convite: { Args: { p_convite_id: string; p_motivo: string }; Returns: undefined }
+      conferir_recebimento: { Args: { p_recebimento: string; p_versao: number; p_conferencias: Json }; Returns: undefined }
       consultar_convite: { Args: { p_token: string }; Returns: { situacao: string | null; empresa_nome: string | null }[] }
       contar_notificacoes: { Args: never; Returns: { nao_lidas: number | null; pendencias: number | null; criticas: number | null }[] }
       converter_quantidade: { Args: { p_quantidade: number; p_origem: string; p_destino: string; p_material?: string }; Returns: number }
@@ -3038,6 +3293,7 @@ export type Database = {
       definir_situacao_perfil: { Args: { p_perfil_id: string; p_ativo: boolean; p_motivo: string }; Returns: undefined }
       desbloquear_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
+      enderecar_item_recebimento: { Args: { p_item: string; p_endereco: string }; Returns: string }
       exigir_troca_de_senha: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       exportar_almoxarifados: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string }; Returns: { codigo: string | null; nome: string | null; tipo: string | null; situacao: string | null }[] }
       exportar_classificacoes_material: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; dentro_de: string | null; situacao: string | null }[] }
@@ -3051,11 +3307,14 @@ export type Database = {
       exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       exportar_qualificacoes: { Args: { p_situacao?: string }; Returns: { material_codigo: string | null; material_descricao: string | null; fornecedor: string | null; papel: string | null; situacao: string | null; validade: string | null; restricoes: string | null }[] }
+      exportar_recebimentos: { Args: { p_situacao?: string }; Returns: { numero: string | null; documento: string | null; data_documento: string | null; fornecedor: string | null; placa: string | null; situacao: string | null; itens: string | null; registrado_em: string | null }[] }
       fornecedor_pode_fornecer: { Args: { p_material: string; p_pessoa: string; p_papel?: string }; Returns: { pode: boolean | null; motivo: string | null; restricoes: string | null }[] }
       historico_da_qualificacao: { Args: { p_qualificacao: string }; Returns: { em: string | null; tipo: string | null; situacao: string | null; validade: string | null; restricoes: string | null; texto: string | null; assinada: boolean | null; quem: string | null }[] }
       historico_do_lote: { Args: { p_lote: string }; Returns: { em: string | null; de: string | null; para: string | null; motivo: string | null; origem: string | null; quem: string | null }[] }
       historico_do_parametro: { Args: { p_chave: string }; Returns: { em: string | null; quem: string | null; antes: string | null; depois: string | null; afrouxou: boolean | null; motivo: string | null }[] }
+      historico_do_recebimento: { Args: { p_recebimento: string }; Returns: { em: string | null; de: string | null; para: string | null; motivo: string | null; assinada: boolean | null; quem: string | null }[] }
       inativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
+      itens_do_recebimento: { Args: { p_recebimento: string }; Returns: { item_id: string | null; ordem: number | null; material_codigo: string | null; material_descricao: string | null; exige_analise: boolean | null; fabricante: string | null; lote_fabricante: string | null; validade: string | null; quantidade: number | null; quantidade_conferida: number | null; justificativa_divergencia: string | null; lote_numero: string | null; lote_situacao: string | null; endereco: string | null; solicitacao_analise: string | null }[] }
       kb_arquivo_ja_existe: { Args: { p_checksum: string }; Returns: { documento_id: string | null; titulo: string | null; numero: number | null }[] }
       kb_buscar: { Args: { p_consulta: string; p_tipos?: string[]; p_fonte_id?: string; p_limite?: number; p_modulo?: string }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; fonte_nome: string | null; caminho: string | null; secao: string | null; pagina: number | null; trecho: string | null; relevancia: number | null; repetido_em: number | null; tipo_arquivo: string | null; modulo: string | null; legenda: string | null }[] }
       kb_buscar_para_ia: { Args: { p_consulta: string; p_limite?: number }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; identificacao_oficial: string | null; consultado_em: string | null; situacao_lida: string | null; secao: string | null; pagina: number | null; texto: string | null; relevancia: number | null }[] }
@@ -3083,6 +3342,7 @@ export type Database = {
       listar_perfis: { Args: { p_incluir_inativos?: boolean }; Returns: { id: string | null; nome: string | null; descricao: string | null; ativo: boolean | null; qtd_usuarios: number | null; qtd_funcoes: number | null }[] }
       listar_profissionais_sem_conta: { Args: never; Returns: { id: string | null; codigo: string | null; nome: string | null; cpf: string | null }[] }
       listar_qualificacoes: { Args: { p_material?: string; p_pessoa?: string; p_situacao?: string; p_busca?: string; p_limite?: number; p_deslocamento?: number }; Returns: { vinculo_id: string | null; qualificacao_id: string | null; material_id: string | null; material_codigo: string | null; material_descricao: string | null; exige_qualificacao: boolean | null; pessoa_id: string | null; pessoa_nome: string | null; papel: string | null; situacao: string | null; validade: string | null; restricoes: string | null; avaliacao_pendente: boolean | null; avaliacao_numero: number | null; avaliado_por: string | null; total: number | null }[] }
+      listar_recebimentos: { Args: { p_situacao?: string; p_busca?: string; p_limite?: number; p_deslocamento?: number }; Returns: { id: string | null; numero: string | null; situacao: string | null; versao: number | null; documento_numero: string | null; documento_data: string | null; fornecedor: string | null; transportadora: string | null; placa: string | null; itens: number | null; registrado_por: string | null; registrado_em: string | null; parado_horas: number | null; total: number | null }[] }
       listar_usuarios: { Args: never; Returns: { id: string | null; nome: string | null; email: string | null; ativo: boolean | null; senha_a_trocar: boolean | null; bloqueado: boolean | null; perfis: Json | null }[] }
       lote_pode_ser_usado: { Args: { p_lote: string }; Returns: { pode: boolean | null; motivo: string | null }[] }
       marcar_aviso_lido: { Args: { p_aviso_id: string }; Returns: undefined }
@@ -3097,10 +3357,12 @@ export type Database = {
       painel_avaliacoes: { Args: never; Returns: { indicador: string | null; valor: number | null }[] }
       proximo_passo: { Args: never; Returns: { proximo: string | null; nome: string | null; situacao_empresa: string | null; dias_restantes: number | null }[] }
       reativar_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
+      recusar_recebimento: { Args: { p_recebimento: string; p_versao: number; p_motivo: string }; Returns: undefined }
       registrar_acesso: { Args: { p_email: string; p_evento: string; p_resultado: string; p_ip?: string; p_navegador?: string; p_detalhe?: string }; Returns: number }
       registrar_atividade: { Args: never; Returns: undefined }
       registrar_impressao: { Args: { p_tabela: string; p_filtros: Json; p_linhas: number }; Returns: undefined }
       registrar_inspecao_veiculo: { Args: { p_modelo: string; p_placa: string; p_condutor: string; p_documento: string; p_transportadora: string; p_respostas: Json; p_observacao?: string }; Returns: { id: string | null; parecer: string | null }[] }
+      registrar_recebimento: { Args: { p_fornecedor: string; p_transportadora: string; p_inspecao: string; p_documento_numero: string; p_documento_data: string; p_observacao: string; p_itens: Json }; Returns: string }
       registrar_troca_de_senha: { Args: { p_usuario_id: string; p_ip?: string; p_navegador?: string }; Returns: undefined }
       registros_a_vencer: { Args: { p_dias?: number }; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
       registros_a_vencer_da_empresa: { Args: never; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
