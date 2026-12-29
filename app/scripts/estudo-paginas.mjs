@@ -237,6 +237,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-ficha-do-lote.md',
   },
   {
+    id: 'reent',
+    codigo: 'AR-ENT-01',
+    titulo: 'Requisitos da Entrada avulsa e das Etiquetas do lote',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-entrada-avulsa-e-etiquetas.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

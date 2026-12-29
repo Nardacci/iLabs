@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (4) · Claude · Análise AR-ENT-01 (Entrada avulsa e Etiquetas, fatia 5, rascunho)
+
+- **Autorizado:** "Pode seguir" para a fatia 5.
+- **Feito:** `docs/roadmap/requisitos-entrada-avulsa-e-etiquetas.md` (RF-ENT-001 a 017, RN-ENT-001 a 014, mensagens M-01 a M-13, CT-ENT-001 a 035) e página no portal de estudo. Corrige DV-EST-024, 025, 026, 104 e a devolução que entrava como disponível. Decisões D-ENT-01 a 06 aguardam o responsável. Nada de banco ou tela ainda.
+- **Ponto que merece atenção:** sobra da produção e entrada de serviço ficam fora (dependem do módulo Produção, ainda não analisado).
+
 ## 2026-12-31 (3) · Claude · Fatia 4: migração 37 e Ficha do lote na tela Lotes (aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-LOT2-01 a 04).
