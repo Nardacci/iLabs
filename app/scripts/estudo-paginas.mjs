@@ -245,6 +245,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-entrada-avulsa-e-etiquetas.md',
   },
   {
+    id: 'reamo',
+    codigo: 'AR-AMO-01',
+    titulo: 'Requisitos das Amostras de retenção e referência',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-amostras-de-retencao.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

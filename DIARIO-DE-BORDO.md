@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (7) · Claude · Análise AR-AMO-01 (amostras de retenção e referência), fatia 6
+
+- **Feito:** `docs/roadmap/requisitos-amostras-de-retencao.md` (rascunho v0.1, 16 requisitos, 12 regras, decisões D-AMO-01 a 07), a partir do fluxo 7 e da orientação da IN 139/2022 (texto integral **não** lido). Entrada no portal de estudo. Nada de código ou banco.
+- **Ponto de atenção:** D-AMO-03 (tipo de almoxarifado que aceita amostra) precisa ser conferido no cadastro de almoxarifados antes da migração. Estabilidade fica de fora (D-AMO-06).
+- **Próximo:** o responsável responde D-AMO-01 a 07; depois migração 39, testes e tela.
+
 ## 2026-12-31 (6) · Claude · Migração 38 aplicada (Entrada avulsa e etiquetas)
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 7 tabelas novas com RLS, 5 funções de acesso (e 5 vínculos ao perfil Administrador), 12 funções novas, aviso `entrada_parada`, parâmetros seguem 20.
