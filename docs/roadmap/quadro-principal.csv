@@ -26,7 +26,7 @@ SIS_MODULO;8;DESCARTAR;;sim;Lista de módulos com versão e link: vira coluna �
 SIS_OCUPACAO_USUARIO;5;JUNTAR;profissional_ocupacoes;sim;Ligação usuário × ocupação.
 SIS_PERFIL;9;PLATAFORMA;perfis;sim;Perfis de acesso.
 SIS_PERFIL_FUNCAO;9;PLATAFORMA;perfil_funcoes;sim;Permissões do perfil.
-SIS_PERFIL_LOCAL;4;A DECIDIR;perfil_locais;não;Limita o perfil a certos locais da estrutura organizacional (setor ou unidade), não a telas. Acesso a telas já está em perfil × função. Aguarda resposta do responsável.
+SIS_PERFIL_LOCAL;4;PLATAFORMA;perfil_locais;não;"Decidido (31/12/2026): levar. Limita o perfil a setores da estrutura organizacional (não a telas; telas já são perfil × função). A regra será conferida no banco em toda gravação e leitura."
 SIS_TIPO_FUNCAO;2;DESCARTAR;;sim;"Lista de 2 colunas repetida em 3 módulos; vira coluna de `funcoes`."
 SIS_USUARIO;73;GLOBAL;usuarios;sim;73 colunas misturam login, segurança e dados da pessoa. No iLabs já está dividido em usuário e profissional.
 SIS_USUARIO_PERFIL;5;PLATAFORMA;usuario_perfis;sim;Perfis do usuário.
@@ -46,7 +46,7 @@ TBL_EQUIPAMENTO_AMBIENTE;8;JUNTAR;bem_ambientes;não;Três ligações idênticas
 TBL_EQUIPAMENTO_TIPO_MANUTENCAO;3;JUNTAR;categorias_bem_manutencao;não;Duas ligações de manutenção (por categoria e por equipamento) viram uma, com o equipamento herdando da categoria.
 TBL_ESCOLARIDADE;2;LISTA;listas;não;Escolaridade do profissional (formação conta na qualificação).
 TBL_ESPECIFICACAO;7;LISTA;listas;não;"Código e descrição; repetida em 3 módulos."
-TBL_ESTADO_CIVIL;2;A DECIDIR;listas;não;"Sem uso regulatório conhecido; só entra se o cliente pedir."
+TBL_ESTADO_CIVIL;2;DESCARTAR;;;Decidido (31/12/2026): sem tabela. Se o campo for mantido, são opções fixas no cadastro da pessoa (combo), conferidas por regra no banco.
 TBL_FUNCAO_PROFISSIONAL;8;GLOBAL;funcoes_profissionais;sim;"Cargos; já feita no iLabs."
 TBL_GRAU_CONTAMINACAO;9;LISTA;listas;não;Lista de graus.
 TBL_GRUPO_USUARIO;12;GLOBAL;grupos_usuarios;sim;Já feita no iLabs.

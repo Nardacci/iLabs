@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (19) · Claude · Principal fechado no papel; implementar antes do Estoque
+
+- **Decisões:** perfil limitado por setor: levar; estado civil: sem tabela (combo de opções fixas, se o campo ficar); posto: descartar; local físico: separado. Quadro do Principal fechado (`docs/roadmap/quadro-principal.md`).
+- **Decisão nova:** implementar no iLabs as mudanças do Principal **antes** de passar ao Estoque.
+- **Plano em fatias (cada uma: análise, decisões, migração, testes, tela, "Autorizo aplicar"):** P1 listas simples em estrutura única; P2 ambientes e pontos de água; P3 bens (equipamento, instrumento, utensílio, utilidade) com categorias e manutenção; P4 plano de contas e locais físicos; P5 perfil por setor; P6 pessoa jurídica (papéis e filial).
+
 ## 2026-12-31 (18) · Claude · Quadro de decisão do Principal (diagnóstico de tabelas, passo 1)
 
 - **Decisões do responsável:** critério global × módulo aceito; estrutura única para listas simples aceita; meta ideal abaixo de 300 tabelas, passo a passo; começar pelo Principal.
