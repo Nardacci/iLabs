@@ -1,5 +1,5 @@
 -- Migração 41: Amostragem (fatia 2 da Onda 2b). Análise AR-AGM-01, decisões D-AGM-01 a 07 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. amostragens (programada, amostrada, concluída, cancelada), respostas do checklist e histórico imutáveis.
 --  2. Programar uma vez por solicitação e tipo, só com regra de amostragem vigente (a versão fica guardada); reagendar e cancelar com motivo.

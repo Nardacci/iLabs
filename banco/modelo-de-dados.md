@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 41: Amostragem, Onda 2b fatia 2 (NÃO APLICADA)
+## Migração 41: Amostragem, Onda 2b fatia 2 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (decisões D-AGM-01 a 07 aprovadas em 31/12/2026).
 

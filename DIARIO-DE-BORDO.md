@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (16) · Claude · Migração 41 aplicada no Supabase (Onda 2b, fatia 2)
+
+- **Autorizado:** "Autorizo aplicar", depois de 2043 testes de banco sem falha.
+- **Feito:** migração 41 aplicada no projeto LabPharma. Conferido: 3 tabelas com RLS, 3 funções de acesso (e 3 vínculos no perfil Administrador), 11 funções `ilab`, 1 tipo de aviso. Cabeçalho da migração e `modelo-de-dados.md` marcados como aplicados.
+- **Não visto:** a tela Amostragens não foi aberta no navegador; depende da publicação do site.
+- **Próximo:** o responsável libera o site e testa; depois fatia 3 (Análise).
+
 ## 2026-12-31 (15) · Claude · Migração 41 e tela de Amostragens escritas (Onda 2b, fatia 2)
 
 - **Autorizado:** "Aprovo todas" (D-AGM-01 a 07). **Não aplicada no Supabase:** falta o "Autorizo aplicar".
