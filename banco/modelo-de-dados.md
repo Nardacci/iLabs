@@ -273,7 +273,7 @@ Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-A
 - **Pendência registrada:** o recebimento ainda aceita endereçar material de estoque comum num almoxarifado do tipo "amostra" (o saldo disponível é da Onda 3); revisar quando houver disponibilidade.
 - Testes: `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam).
 
-## Migração 40: Regras de amostragem e de análise com versão aprovada, Onda 2b fatia 1 (NÃO APLICADA; depende da autorização)
+## Migração 40: Regras de amostragem e de análise com versão aprovada, Onda 2b fatia 1 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; análise AR-REG-01 (decisões D-REG-01 a 06 aprovadas em 31/12/2026).
 

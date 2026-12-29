@@ -1,5 +1,5 @@
 -- Migração 40: Regras de amostragem e de análise, com versão aprovada (fatia 1 da Onda 2b). Análise AR-REG-01, decisões D-REG-01 a 06 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. regras_amostragem e regras_analise: rascunho, em aprovação, vigente, substituída, descartada; número de versão por regra.
 --  2. Só uma regra vigente (e uma aberta) por chave; aprovação por assinatura de pessoa diferente de quem cadastrou; nova versão substitui na mesma transação.

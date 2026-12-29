@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (13) · Claude · Migração 40 aplicada no Supabase (Onda 2b, fatia 1)
+
+- **Autorizado:** "Autorizo aplicar". Pré-checagem: nada da migração existia. Aplicada e conferida no banco: 5 tabelas com RLS, 3 funções de acesso (3 vínculos no perfil Administrador), 14 funções `ilab`, 2 tipos de aviso, 25 parâmetros.
+- **Próximo:** pedir a liberação do site (PR 139) para testar as telas e começar a fatia 2 (Amostragem), com análise AR-AMO-02 e decisões.
+
 ## 2026-12-31 (12) · Claude · Onda 2b fatia 1 construída: migração 40 e telas de regras e padrões (aguarda "Autorizo aplicar")
 
 - **Autorizado:** "Aprovo todas" (D-REG-01 a 06). A aplicação no Supabase **não** foi feita: depende da autorização do responsável.
