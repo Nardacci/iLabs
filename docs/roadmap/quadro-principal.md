@@ -9,10 +9,10 @@
 |---|---|---|
 | Plataforma (serviço comum) | 24 | Já resolvidas no iLabs (perfis, funções, acessos, avisos, parâmetros): 24 tabelas viram 9 |
 | Juntar com outra | 18 | Viram 7 (pessoa jurídica, bens, ligações de ambiente e manutenção, plano de contas, ocupações) |
-| Global (cadastro do Principal) | 16 | Ficam, uma a uma |
-| Descartar | 14 | Log próprio, módulo, bairro e faixas de CEP, religião, plugin, controle de campos por tela, versão de script |
+| Global (cadastro do Principal) | 17 | Ficam, uma a uma (inclui o local físico, mantido separado) |
+| Descartar | 15 | Log próprio, módulo, bairro e faixas de CEP, religião, plugin, controle de campos por tela, versão de script |
 | Lista (estrutura única) | 7 | Entram numa tabela só de listas |
-| A decidir | 4 | Ver seção 3 |
+| A decidir | 2 | Ver seção 3 |
 
 **De 83 tabelas para cerca de 35** (32 cadastros e serviços + a estrutura única de listas + `profissionais`, que já existe no iLabs e sai da divisão de `SIS_USUARIO`): redução de **cerca de 58%** só no Principal. Isso é antes de somar o que o iLabs criou e o legado não tinha (assinaturas, convites, auditoria única, políticas de segurança…), que são tabelas de plataforma e entram na conta final.
 
@@ -27,13 +27,13 @@ O Principal tem **78 páginas** `.aspx`. O padrão do legado é **três páginas
 
 Padrão nos outros módulos (contagem de arquivos, para o próximo passo): Produção 240 páginas (74 listas, 72 edições, 62 relatórios), Estoque 302 (100, 77, 66), Controle da Qualidade 69 visões, Garantia da Qualidade 250, Controle de Documentos 50, Comercial 39, Rastreabilidade 38, OPE 17. **Total de cerca de 1.080 páginas no legado.** O mesmo raciocínio de “três por cadastro” vale para Produção e Estoque, onde está a maior parte.
 
-## 3. Quatro pontos que precisam da sua decisão
-| Tabela | Pergunta |
-|---|---|
-| `SIS_PERFIL_LOCAL` | Limitar um perfil a certos locais é regra que o cliente precisa? (o iLabs não tem hoje) |
-| `TBL_ESTADO_CIVIL` | Vale levar? Não tem uso na norma; proponho **não levar** (entra só se o cliente pedir). |
-| `TBL_POSTO` | O que guarda e quem usa? Só tem o nome. Sem uso conhecido, proponho **não levar**. |
-| `TBL_LOCAL_FISICO` | Juntar à estrutura organizacional (proposta) ou manter separado? |
+## 3. Os quatro pontos (respostas do responsável em 31/12/2026)
+| Tabela | O que é (conferido no código do legado) | Situação |
+|---|---|---|
+| `SIS_PERFIL_LOCAL` | Liga um perfil a **locais da estrutura organizacional** (setor ou unidade), e o sistema usa isso para saber em quais locais o usuário atua (`retornarLocaisPorUsuario`). **Não é acesso a tela:** o acesso a telas já é perfil × função, que o iLabs tem. | **Aberto.** O “sim” foi dado supondo acesso a telas; precisa confirmar se o cliente quer limitar o perfil a certos setores. |
+| `TBL_ESTADO_CIVIL` | Lista “solteiro, casado…” usada num campo do cadastro da pessoa. Não aparece em nenhuma regra da norma. | **Aberto.** Proposta: não levar (menos um dado pessoal sem uso). |
+| `TBL_POSTO` | “Posto/Graduação” (patente militar) do cadastro de usuário, módulos Principal e Estoque; o campo está **comentado na tela**. Herança de sistema militar/hospitalar. | **Proposta: descartar** (sem uso). Aguarda confirmação. |
+| `TBL_LOCAL_FISICO` | Local com conta gerencial, responsável e centro de custo. | **Decidido: manter separado** da estrutura organizacional (continua um cadastro global). |
 
 E dois pontos de segurança que o legado confirma e o iLabs já corrige: **`SIS_ACESSO` guarda senha** na própria tabela de acesso, e **religião** é dado sensível (LGPD) sem uso na norma (proposta: não levar).
 

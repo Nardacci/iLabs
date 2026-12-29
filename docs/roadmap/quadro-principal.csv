@@ -26,7 +26,7 @@ SIS_MODULO;8;DESCARTAR;;sim;Lista de módulos com versão e link: vira coluna �
 SIS_OCUPACAO_USUARIO;5;JUNTAR;profissional_ocupacoes;sim;Ligação usuário × ocupação.
 SIS_PERFIL;9;PLATAFORMA;perfis;sim;Perfis de acesso.
 SIS_PERFIL_FUNCAO;9;PLATAFORMA;perfil_funcoes;sim;Permissões do perfil.
-SIS_PERFIL_LOCAL;4;A DECIDIR;perfil_locais;não;"Limita o perfil a certos locais. Não existe no iLabs; decidir se a regra é necessária."
+SIS_PERFIL_LOCAL;4;A DECIDIR;perfil_locais;não;Limita o perfil a certos locais da estrutura organizacional (setor ou unidade), não a telas. Acesso a telas já está em perfil × função. Aguarda resposta do responsável.
 SIS_TIPO_FUNCAO;2;DESCARTAR;;sim;"Lista de 2 colunas repetida em 3 módulos; vira coluna de `funcoes`."
 SIS_USUARIO;73;GLOBAL;usuarios;sim;73 colunas misturam login, segurança e dados da pessoa. No iLabs já está dividido em usuário e profissional.
 SIS_USUARIO_PERFIL;5;PLATAFORMA;usuario_perfis;sim;Perfis do usuário.
@@ -53,7 +53,7 @@ TBL_GRUPO_USUARIO;12;GLOBAL;grupos_usuarios;sim;Já feita no iLabs.
 TBL_INSTRUMENTO;22;JUNTAR;bens;não;Quatro tabelas de 20 a 27 colunas quase iguais (tag, patrimônio, modelo, série, fabricante, local, datas). Um cadastro com “tipo” (equipamento, instrumento, utensílio, utilidade). Existem também cópias mínimas no Estoque e na Rastreabilidade.
 TBL_INSTRUMENTO_AMBIENTE;8;JUNTAR;bem_ambientes;não;Três ligações idênticas bem × ambiente viram uma.
 TBL_LEITURA;4;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.
-TBL_LOCAL_FISICO;13;A DECIDIR;estrutura_organizacional;não;Local com conta gerencial, responsável e centro de custo: parece parte da estrutura organizacional (ponto a confirmar do estudo de 19/11).
+TBL_LOCAL_FISICO;13;GLOBAL;locais_fisicos;não;Decisão do responsável (31/12/2026): manter separado da estrutura organizacional. Local com conta gerencial, responsável e centro de custo.
 TBL_LOGRADOURO;11;GLOBAL;logradouros;sim;Referência de endereço com CEP.
 TBL_LOG_ALTERACAO;11;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
 TBL_LOG_ALTERACAO_2;7;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
@@ -69,7 +69,7 @@ TBL_ORGAO_EMISSOR;3;GLOBAL;orgaos_emissores;sim;Já feita no iLabs.
 TBL_PAIS;2;GLOBAL;paises;sim;Referência de endereço.
 TBL_PJ_FILIAL;20;JUNTAR;pessoas_juridicas;não;Filial é uma pessoa jurídica com “matriz”, não uma tabela de 20 campos repetidos.
 TBL_PONTOS_AGUA;13;GLOBAL;pontos_agua;não;Lugar fixo de coleta de água na fábrica (não é o ponto de amostragem do CQ).
-TBL_POSTO;2;A DECIDIR;listas;não;"Só tem o nome; o estudo de 19/11 já marcou “o que guarda e quem usa” como ponto a confirmar."
+TBL_POSTO;2;DESCARTAR;;;"“Posto/Graduação” (patente militar) do cadastro de usuário; o campo está comentado na tela do Principal e do Estoque. Herança de sistema hospitalar/militar, sem uso numa fábrica de medicamentos."
 TBL_PROFISSAO;2;JUNTAR;ocupacoes;parcial;Profissão e ocupação são o mesmo conceito.
 TBL_RELIGIAO;2;DESCARTAR;;;Dado sensível (LGPD) sem uso na norma. Não levar.
 TBL_TIPO_AGUA;2;LISTA;listas;não;"Lista; existe outra com mesmo nome no CQ (a confirmar se é a mesma)."
