@@ -151,3 +151,81 @@ describe('Lotes', () => {
     expect(await violacoesDeAcessibilidade(f)).toEqual([]);
   });
 });
+
+const FICHA = {
+  lote: { id: 'l1', numero_interno: '2027-000001' },
+  disponibilidade: {
+    pode: false,
+    motivo: 'Lote «L-001» está em quarentena: não pode ser usado.',
+  },
+  origem: {
+    permitido: true,
+    avulsa: false,
+    recebimento: 'REC-2027-000001',
+    fornecedor: 'Fornecedor Alfa',
+    documento_numero: 'NF-1001',
+    documento_data: '2027-01-04',
+  },
+  inspecao: { permitido: false },
+  responsaveis: {
+    permitido: true,
+    avulsa: false,
+    conferido_por: 'Carlos',
+    autorizado_por: 'Marta',
+    quantidade_recebida: 100,
+    quantidade_conferida: 95,
+  },
+  localizacao: {
+    permitido: true,
+    avulsa: false,
+    endereco: 'A-01',
+    nota: 'Endereço do recebimento.',
+  },
+  analise: { permitido: true, avulsa: true },
+  linha_do_tempo: {
+    permitido: true,
+    passos: [
+      {
+        em: '2027-01-04T10:00:00Z',
+        fonte: 'Recebimento',
+        de: null,
+        para: 'registrado',
+        motivo: null,
+        quem: 'Jorge',
+        assinada: false,
+      },
+    ],
+  },
+};
+
+describe('Ficha do lote', () => {
+  it('mostra disponibilidade, origem, responsáveis e linha do tempo', async () => {
+    const banco = preparar();
+    banco.respostas['ficha_do_lote'] = FICHA;
+    const { f, el } = await abrir();
+    clicar(el, 'Ficha');
+    await esperar(f);
+    const t = el.textContent ?? '';
+    expect(t).toContain('Não pode ser usado');
+    expect(t).toContain('em quarentena');
+    expect(t).toContain('Fornecedor Alfa');
+    expect(t).toContain('NF-1001');
+    expect(t).toContain('04/01/2027');
+    expect(t).toContain('Marta');
+    expect(t).toContain('Endereço do recebimento.');
+    expect(t).toContain('Recebimento');
+    expect(banco.chamadas.find((c) => c.nome === 'ficha_do_lote')?.args).toMatchObject({
+      p_lote: 'l1',
+    });
+  });
+
+  it('parte sem permissão aparece como nota, sem dados', async () => {
+    const banco = preparar();
+    banco.respostas['ficha_do_lote'] = FICHA;
+    const { f, el } = await abrir();
+    clicar(el, 'Ficha');
+    await esperar(f);
+    expect(el.textContent).toContain('Sem permissão para esta parte da ficha.');
+    expect(el.textContent).toContain('Lote sem recebimento (entrada avulsa).');
+  });
+});

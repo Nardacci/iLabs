@@ -243,3 +243,12 @@ Arquivo `banco/migracoes/20270105090000_recebimento_de_material.sql`; análise A
 - **Regras no banco:** inspeção aprovada, recente e ainda não usada; fornecedor qualificado (conferido de novo na autorização); validade obrigatória e não vencida; lote exatamente como digitado; quem registra, quem confere e quem autoriza são pessoas diferentes; divergência de quantidade exige justificativa; material que exige análise só vai para almoxarifado de quarentena; recusa só antes da autorização.
 - **Funções de acesso:** `estoque.recebimento`, `estoque.recebimento_conferir`, `estoque.recebimento_autorizar`, `estoque.recebimento_enderecar`. **Parâmetro:** `horas_aviso_recebimento_parado` (padrão 24; agora 20 parâmetros). **Aviso:** `recebimento_parado`.
 - Testes: `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam).
+
+## Migração 37: Ficha do lote, fatia 4 (NÃO aplicada)
+
+Arquivo `banco/migracoes/20270106090000_ficha_do_lote.sql`; análise AR-LOT-02. **Só consulta: nenhuma tabela nova.**
+
+- **Funções:** `ficha_do_lote(lote)` (origem, inspeção do veículo, quem registrou/conferiu/autorizou, endereço do recebimento, solicitação de análise, disponibilidade pela regra única `lote_impedimento`, linha do tempo reunida) e `exportar_ficha_do_lote(lote)` (seção, campo, valor; registra emissão).
+- **Permissões por parte:** lote e disponibilidade exigem `estoque.lotes`; origem, inspeção, responsáveis, localização e análise exigem `estoque.recebimento`; a linha do tempo mostra os passos do lote com o histórico de lotes e os do recebimento com o histórico de recebimento. Parte sem permissão volta como "sem permissão".
+- Lote sem recebimento (entrada avulsa) abre sem erro. Testes: `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam).
+

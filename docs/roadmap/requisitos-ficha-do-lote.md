@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-LOT-02 |
 | Tela | Lotes (ganha a **ficha do lote**; nenhuma tela nova) |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-LOT2-01 a 04 |
+| Situação | Aprovado em 31/12/2026 (D-LOT2-01 a 04). Migração 37 e ficha na tela Lotes prontas, não aplicadas |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 4 da Onda 2a) |
 
 ## 1. Escopo

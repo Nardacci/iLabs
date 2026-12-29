@@ -10,6 +10,26 @@ import { Janela } from '../compartilhado/ui/janela';
 
 const TAMANHO = 20;
 
+interface LinhaDaFicha {
+  rotulo: string;
+  valor: string;
+}
+interface SecaoDaFicha {
+  titulo: string;
+  linhas: LinhaDaFicha[];
+  nota: string | null;
+}
+interface Ficha {
+  lote: Lote;
+  disponivel: boolean;
+  motivo: string | null;
+  secoes: SecaoDaFicha[];
+  passos: (Passo & { fonte: string; assinada: boolean })[];
+  passosPermitidos: boolean;
+}
+type Parte = Record<string, unknown>;
+const SEM_PERMISSAO = 'Sem permissão para esta parte da ficha.';
+
 interface Lote {
   id: string;
   numeroInterno: string;
@@ -138,6 +158,7 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
                   </span>
                 </td>
                 <td class="acoes">
+                  <button type="button" class="btn" (click)="abrirFicha(l)">Ficha</button>
                   @if (sessao.pode('estoque.lotes', 'consultar_historico')) {
                     <button type="button" class="btn" (click)="abrirHistorico(l)">Histórico</button>
                   }
@@ -178,6 +199,75 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
         </div>
       }
     </section>
+
+    @if (ficha(); as f) {
+      <il-janela [titulo]="'Ficha do lote ' + f.lote.numeroInterno" (fechar)="ficha.set(null)">
+        <p>
+          <span class="pill" [class.bad]="!f.disponivel">{{
+            f.disponivel ? 'Pode ser usado' : 'Não pode ser usado'
+          }}</span>
+          @if (f.motivo) {
+            <span class="sub">{{ f.motivo }}</span>
+          }
+        </p>
+        @for (sec of f.secoes; track sec.titulo) {
+          <h2>{{ sec.titulo }}</h2>
+          @if (sec.nota) {
+            <p class="sub">{{ sec.nota }}</p>
+          }
+          @if (sec.linhas.length > 0) {
+            <table class="tabela">
+              <caption class="visually-hidden">
+                {{
+                  sec.titulo
+                }}
+              </caption>
+              <tbody>
+                @for (li of sec.linhas; track li.rotulo) {
+                  <tr>
+                    <th scope="row">{{ li.rotulo }}</th>
+                    <td>{{ li.valor }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+        <h2>Linha do tempo</h2>
+        @if (!f.passosPermitidos) {
+          <p class="sub">{{ semPermissao }}</p>
+        } @else if (f.passos.length === 0) {
+          <p>Sem registros.</p>
+        } @else {
+          <ol class="linha-do-tempo">
+            @for (p of f.passos; track $index) {
+              <li>
+                <strong>{{ p.em | date: 'dd/MM/yyyy HH:mm' }}</strong>
+                · {{ p.fonte }} · {{ p.de ? rotuloDaSituacao(p.de) + ' → ' : ''
+                }}{{ rotuloDaSituacao(p.para) }} · {{ p.quem }}{{ p.assinada ? ' · assinada' : '' }}
+                @if (p.motivo) {
+                  <br />
+                  <span class="sub">{{ p.motivo }}</span>
+                }
+              </li>
+            }
+          </ol>
+        }
+        <div class="acoes">
+          @if (sessao.pode('estoque.lotes', 'imprimir')) {
+            <button
+              type="button"
+              class="btn"
+              [disabled]="exportando()"
+              (click)="exportarFicha(f.lote)"
+            >
+              Exportar ficha
+            </button>
+          }
+          <button type="button" class="btn" (click)="ficha.set(null)">Fechar</button>
+        </div>
+      </il-janela>
+    }
 
     @if (historico(); as h) {
       <il-janela
@@ -250,6 +340,8 @@ export class Lotes implements OnInit {
   protected readonly erro = signal<string | null>(null);
   protected readonly aviso = signal<string | null>(null);
   protected readonly erroDoMotivo = signal<string | null>(null);
+  protected readonly semPermissao = SEM_PERMISSAO;
+  protected readonly ficha = signal<Ficha | null>(null);
   protected readonly historico = signal<{ lote: Lote; passos: Passo[] } | null>(null);
   protected readonly motivoDe = signal<{ lote: Lote; acao: 'reter' | 'liberar' } | null>(null);
   protected readonly busca = new FormControl('', { nonNullable: true });
@@ -314,6 +406,113 @@ export class Lotes implements OnInit {
       this.erro.set(mensagemDeErro(e));
     } finally {
       this.carregando.set(false);
+    }
+  }
+
+  protected async abrirFicha(lote: Lote): Promise<void> {
+    this.erro.set(null);
+    try {
+      const j = (await this.banco.rpc('ficha_do_lote', { p_lote: lote.id })) as unknown as Parte;
+      const parte = (k: string): Parte => (j[k] ?? {}) as Parte;
+      const dado = (p: Parte, k: string): string => {
+        const v = p[k];
+        if (v === null || v === undefined || v === '') return '—';
+        if (typeof v === 'boolean') return v ? 'Sim' : 'Não';
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v)) {
+          return new Date(v).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+        }
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v))
+          return v.split('-').reverse().join('/');
+        return typeof v === 'string' || typeof v === 'number' ? String(v) : '—';
+      };
+      const secao = (titulo: string, k: string, campos: [string, string][]): SecaoDaFicha => {
+        const p = parte(k);
+        if (p['permitido'] === false) return { titulo, linhas: [], nota: SEM_PERMISSAO };
+        if (p['avulsa'] === true) {
+          return { titulo, linhas: [], nota: 'Lote sem recebimento (entrada avulsa).' };
+        }
+        const nota = typeof p['nota'] === 'string' ? p['nota'] : null;
+        return { titulo, linhas: campos.map(([r, c]) => ({ rotulo: r, valor: dado(p, c) })), nota };
+      };
+      const disp = parte('disponibilidade');
+      const tempo = parte('linha_do_tempo');
+      const passos = ((tempo['passos'] ?? []) as Parte[]).map((p) => ({
+        em: dado(p, 'em') === '—' ? '' : (p['em'] as string),
+        de: (p['de'] as string | null) ?? null,
+        para: (p['para'] as string | undefined) ?? '',
+        motivo: (p['motivo'] as string | null) ?? null,
+        origem: '',
+        quem: (p['quem'] as string | undefined) ?? '',
+        fonte: (p['fonte'] as string | undefined) ?? '',
+        assinada: p['assinada'] === true,
+      }));
+      this.ficha.set({
+        lote,
+        disponivel: disp['pode'] === true,
+        motivo: (disp['motivo'] as string | null) ?? null,
+        secoes: [
+          secao('Origem', 'origem', [
+            ['Recebimento', 'recebimento'],
+            ['Fornecedor', 'fornecedor'],
+            ['Fabricante', 'fabricante'],
+            ['Documento do fornecedor', 'documento_numero'],
+            ['Data do documento', 'documento_data'],
+            ['Transportadora', 'transportadora'],
+          ]),
+          secao('Inspeção do veículo', 'inspecao', [
+            ['Parecer', 'parecer'],
+            ['Placa', 'placa'],
+            ['Condutor', 'condutor'],
+            ['Inspecionado por', 'inspecionado_por'],
+            ['Inspecionado em', 'inspecionado_em'],
+          ]),
+          secao('Quem fez e quanto chegou', 'responsaveis', [
+            ['Registrado por', 'registrado_por'],
+            ['Conferido por', 'conferido_por'],
+            ['Autorizado por', 'autorizado_por'],
+            ['Quantidade recebida', 'quantidade_recebida'],
+            ['Quantidade conferida', 'quantidade_conferida'],
+            ['Justificativa da divergência', 'justificativa_divergencia'],
+          ]),
+          secao('Onde está', 'localizacao', [
+            ['Almoxarifado', 'almoxarifado'],
+            ['Endereço', 'endereco'],
+            ['Endereçado em', 'enderecado_em'],
+          ]),
+          secao('Análise', 'analise', [
+            ['Situação da solicitação', 'situacao'],
+            ['Aberta em', 'aberta_em'],
+          ]),
+        ],
+        passos,
+        passosPermitidos: tempo['permitido'] === true,
+      });
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  protected async exportarFicha(lote: Lote): Promise<void> {
+    if (this.exportando()) return;
+    this.exportando.set(true);
+    try {
+      const linhas = await this.banco.rpc('exportar_ficha_do_lote', { p_lote: lote.id });
+      baixarArquivo(
+        `ficha-do-lote-${lote.numeroInterno}.csv`,
+        gerarCsv(
+          [
+            { chave: 'secao', rotulo: 'Seção' },
+            { chave: 'campo', rotulo: 'Campo' },
+            { chave: 'valor', rotulo: 'Valor' },
+          ],
+          linhas,
+        ),
+      );
+      this.aviso.set('Ficha exportada e registrada na auditoria.');
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    } finally {
+      this.exportando.set(false);
     }
   }
 
