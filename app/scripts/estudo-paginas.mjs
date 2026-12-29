@@ -229,6 +229,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-recebimento-e-inspecao-do-veiculo.md',
   },
   {
+    id: 'relot2',
+    codigo: 'AR-LOT-02',
+    titulo: 'Requisitos da Ficha do lote',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-ficha-do-lote.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

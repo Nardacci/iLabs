@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (2) · Claude · Análise AR-LOT-02 (Ficha do lote, fatia 4, rascunho)
+
+- **Autorizado:** "Pode seguir" para a fatia 4.
+- **Achado:** a situação, o histórico e "o lote pode ser usado?" já foram entregues na fatia 1 (migração 33, tela Lotes). O que falta é juntar origem, inspeção, quem conferiu e autorizou, endereço e disponibilidade numa **ficha do lote**.
+- **Feito:** `docs/roadmap/requisitos-ficha-do-lote.md` (RF-LOT-020 a 029, RN-LOT-020 a 025, CT-LOT-020 a 032) e página no portal de estudo. Decisões D-LOT2-01 a 04 aguardam o responsável. Nada de banco ou tela ainda.
+
 ## 2026-12-31 · Claude · Fatia 3b: migração 36 e tela Recebimento de material (aplicada)
 
 - **Autorizado:** "Pode seguir" para começar a 3b.
