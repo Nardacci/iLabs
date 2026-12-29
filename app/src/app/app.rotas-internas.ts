@@ -281,6 +281,16 @@ export const rotasInternas: Routes = [
       import('./qualidade/padroes-de-referencia').then((m) => m.PadroesDeReferencia),
   },
   {
+    path: 'qualidade/amostragens',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Amostragens',
+      funcao: 'qualidade.amostragem',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/amostragens').then((m) => m.Amostragens),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({

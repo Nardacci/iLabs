@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (15) · Claude · Migração 41 e tela de Amostragens escritas (Onda 2b, fatia 2)
+
+- **Autorizado:** "Aprovo todas" (D-AGM-01 a 07). **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+- **Feito:** AR-AGM-01 v0.2; `banco/migracoes/20270110090000_amostragem.sql`; `banco/testes/testes_amostragem.mjs` (suíte 2043 passaram, 0 falharam); tela Amostragens (`qualidade/amostragens`) com testes; seção da migração 41 em `banco/modelo-de-dados.md`.
+- **Verificações do front:** tipos, lint, formatação, 440 testes e build sem erro. A tela não foi vista no navegador.
+- **Limite conhecido:** a tolerância da regra só é conferida em regra de quantidade fixa na mesma unidade do lote.
+- **Próximo:** autorização para aplicar a migração 41; depois fatia 3 (Análise).
+
 ## 2026-12-31 (14) · Claude · Análise AR-AGM-01 (Amostragem), Onda 2b fatia 2
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

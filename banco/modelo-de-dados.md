@@ -283,3 +283,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Funções de acesso:** `qualidade.regras`, `qualidade.regras_aprovar`, `qualidade.padroes_referencia`. **Parâmetros novos (agora 25):** `horas_aviso_regra_em_aprovacao` (48) e `dias_aviso_padrao_referencia` (30), na aba Estoque, grupo Qualidade. **Avisos:** `regra_em_aprovacao`, `padrao_referencia`.
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
+
+## Migração 41: Amostragem, Onda 2b fatia 2 (NÃO APLICADA)
+
+Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (decisões D-AGM-01 a 07 aprovadas em 31/12/2026).
+
+- **Tabelas:** `amostragens` (número AGM-AAAA-NNNNNN, solicitação, lote, tipo de análise, regra e versão da regra usadas, responsável, data de início, situação programada, amostrada, concluída ou cancelada, quantidades de análise, retenção, referência e estabilidade, amostrador e verificador), `amostragem_respostas` (checklist respondido, guardado com o texto da pergunta, imutável) e `amostragem_historico` (imutável). Todas com RLS por empresa.
+- **Garantias no banco:** uma amostragem por solicitação e tipo de análise (cancelada não conta); só programa com regra de amostragem vigente; o responsável precisa ter a função de amostrador; só o responsável registra, com assinatura de autor; outra pessoa verifica, com assinatura de revisor; quantidades nunca negativas, total maior que zero e dentro da quantidade do lote (a estabilidade entra na soma); retenção, referência e estabilidade só com a marca no material; checklist obrigatório respondido; fora da tolerância da regra exige observação; verificada ou cancelada não se altera.
+- **Funções:** `programar_amostragem`, `reagendar_amostragem`, `cancelar_amostragem`, `registrar_amostragem`, `verificar_amostragem`, `solicitacoes_para_amostragem`, `amostradores`, `listar_amostragens`, `detalhe_da_amostragem`, `historico_da_amostragem`, `exportar_amostragens`.
+- **Funções de acesso:** `qualidade.amostragem`, `qualidade.amostragem_registrar`, `qualidade.amostragem_verificar`. **Aviso novo:** amostragem atrasada (sem parâmetro novo).
+- **Fora desta fatia:** baixa de saldo e separação pelo Estoque (Onda 3); a tolerância só é conferida quando a regra é de quantidade fixa na mesma unidade do lote.
+- Testes: `testes_amostragem.mjs` (suíte: 2043 passaram, 0 falharam). Tela: Amostragens (`qualidade/amostragens`).
+

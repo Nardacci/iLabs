@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a amostragem siga procedimento aprovado, seja feita por pessoa autorizada e fique registrada. No legado, programar duas vezes criava duas amostragens (DV-CQ-010), qualquer usuário (até o de consulta) registrava (DV-CQ-029, DV-CQ-032), datas vinham do formulário, e a estabilidade ficava fora da conta de saldo.
 
-> **Rascunho de 31/12/2026, fatia 2 da Onda 2b ([proposta](proposta-onda-2b.md)).** Fontes: [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (etapas B2 e B3), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (a regra vigente e o checklist), [AR-AMO-01](requisitos-amostras-de-retencao.md) (as amostras guardadas depois do laudo). Decisões já tomadas na proposta: D-CQ-02 (a análise guarda a versão da regra) e D-REG-06 (a trava por falta de regra entra aqui).
+> **Versão 0.2 de 31/12/2026: decisões D-AGM-01 a 07 aprovadas pelo responsável.** Rascunho original: fatia 2 da Onda 2b ([proposta](proposta-onda-2b.md)).** Fontes: [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (etapas B2 e B3), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (a regra vigente e o checklist), [AR-AMO-01](requisitos-amostras-de-retencao.md) (as amostras guardadas depois do laudo). Decisões já tomadas na proposta: D-CQ-02 (a análise guarda a versão da regra) e D-REG-06 (a trava por falta de regra entra aqui).
 
 ## Ficha do documento
 
