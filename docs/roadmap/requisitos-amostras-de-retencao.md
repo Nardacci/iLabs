@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 31/12/2026 (D-AMO-01 a 07). Migração 39 e tela prontas, não aplicadas |
+| Situação | Aprovado em 31/12/2026 (D-AMO-01 a 07). Migração 39 aplicada em 31/12/2026 e tela pronta |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 6 da Onda 2a) |
 
 ## 1. Escopo

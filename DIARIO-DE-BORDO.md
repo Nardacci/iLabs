@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (9) · Claude · Migração 39 aplicada (Amostras de retenção)
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 5 tabelas novas com RLS, 3 funções de acesso (3 vínculos ao Administrador), 11 funções novas, aviso `amostra_prazo`, parâmetros agora 23, tipo "amostra" aceito em almoxarifados.
+- **Pendente:** ver no navegador as telas Entrada de material, Etiqueta e Amostras de retenção. Onda 2a: as seis fatias estão aplicadas. Próximo passo a combinar (Onda 2b ou revisão das telas).
+
 ## 2026-12-31 (8) · Claude · Fatia 6: migração 39, tela Amostras de retenção (não aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-AMO-01 a 07).

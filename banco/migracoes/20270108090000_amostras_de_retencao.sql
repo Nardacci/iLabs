@@ -1,5 +1,5 @@
 -- Migração 39: Amostras de retenção e referência (fatia 6 da Onda 2a). Análise AR-AMO-01, decisões D-AMO-01 a 07 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. almoxarifados ganha o tipo "amostra".
 --  2. amostras, amostra_movimentos (imutável), amostra_pedidos (saída antes do prazo), motivos_saida_amostra, amostra_sequencias.

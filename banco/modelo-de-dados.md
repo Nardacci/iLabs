@@ -262,7 +262,7 @@ Arquivo `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; anális
 - **Funções de acesso:** `estoque.entrada`, `estoque.entrada_autorizar`, `estoque.entrada_enderecar`, `estoque.motivos_entrada`, `estoque.etiquetas`. **Aviso:** `entrada_parada` (usa o parâmetro `horas_aviso_recebimento_parado`).
 - Testes: `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam).
 
-## Migração 39: Amostras de retenção e referência, fatia 6 (NÃO aplicada)
+## Migração 39: Amostras de retenção e referência, fatia 6 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-AMO-01.
 
