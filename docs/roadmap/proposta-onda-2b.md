@@ -1,6 +1,6 @@
 # Proposta da Onda 2b: Controle da Qualidade (regras, amostragem, análise e laudo)
 
-**Estado:** proposta de 31/12/2026, aguarda aprovação do responsável. Nada foi construído. Base: `roadmap-de-telas.md` (Onda 2b), [fluxo 3](fluxo-03-regras-analise-e-laudo.md), [fluxo 4](fluxo-04-reprovado-reanalise-revalidacao.md) e a Onda 2a já aplicada (migrações 33 a 39).
+**Estado:** proposta de 31/12/2026, **aprovada em 31/12/2026** (D-CQ-01 a 08). Fatia 1: análise AR-REG-01 escrita (rascunho). Base: `roadmap-de-telas.md` (Onda 2b), [fluxo 3](fluxo-03-regras-analise-e-laudo.md), [fluxo 4](fluxo-04-reprovado-reanalise-revalidacao.md) e a Onda 2a já aplicada (migrações 33 a 39).
 
 ## Ponto de partida
 Já existem no banco: **lote com situação única e histórico**, **solicitação de análise** (abre sozinha no recebimento e na entrada avulsa, com o tipo normal ou produto acabado), **assinatura eletrônica**, checklist versionado, materiais com os tipos de análise e as marcas de amostra, **amostras de retenção e referência**, Central de Notificações e Configuração. **Falta tudo o que acontece entre a solicitação e o lote aprovado ou reprovado**: hoje nada faz o lote sair da quarentena (trava 2).

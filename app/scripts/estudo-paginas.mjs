@@ -261,6 +261,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'proposta-onda-2b.md',
   },
   {
+    id: 'rereg',
+    codigo: 'AR-REG-01',
+    titulo: 'Requisitos das Regras de amostragem e de análise, com versão aprovada',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-regras-de-amostragem-e-analise.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

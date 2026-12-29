@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (11) · Claude · Análise AR-REG-01 (regras de amostragem e de análise com versão aprovada), Onda 2b fatia 1
+
+- **Autorizado:** "Aprovo todas" (proposta da Onda 2b e D-CQ-01 a 08).
+- **Feito:** `docs/roadmap/requisitos-regras-de-amostragem-e-analise.md` (rascunho v0.1: 17 requisitos, 12 regras, decisões D-REG-01 a 06). Entrada no portal de estudo. Nada de código ou banco.
+- **Próximo:** o responsável responde D-REG-01 a 06; depois migração 40, testes e telas.
+
 ## 2026-12-31 (10) · Claude · Proposta da Onda 2b (CQ: regras, amostragem, análise e laudo)
 
 - **Pedido:** "pode seguir" (começar a Onda 2b). Aberto o PR 139 (ramo de trabalho para a main) para o responsável testar as telas da Onda 2a; mesclar e publicar é com o responsável.
