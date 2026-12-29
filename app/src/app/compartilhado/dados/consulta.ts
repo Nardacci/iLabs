@@ -27,6 +27,9 @@ interface ErroDeTabela {
   message: string;
 }
 
+/** Colunas que guardam uma lista de valores (filtro por "contém"). */
+const COLUNAS_DE_LISTA: ReadonlySet<string> = new Set(['tipos']);
+
 /** Traduz os erros comuns do Postgres para uma frase simples. O banco continua sendo quem recusa. */
 function traduzir(erro: ErroDeTabela): ErroDoBanco {
   if (erro.code === '23505') return new ErroDoBanco('Já existe um registro com este valor.');
@@ -55,11 +58,21 @@ export class ConsultaService {
       consulta = consulta.in('situacao' as never, [...p.situacoes] as never);
     }
     for (const [coluna, valor] of Object.entries(p.filtros ?? {})) {
-      if (valor) consulta = consulta.eq(coluna as never, valor);
+      if (!valor) continue;
+      // colunas que guardam uma lista de valores (os papéis da pessoa jurídica): "contém", e não "é igual"
+      consulta = COLUNAS_DE_LISTA.has(coluna)
+        ? consulta.contains(coluna as never, [valor] as never)
+        : consulta.eq(coluna as never, valor);
     }
     const termo = p.busca.trim().replace(/[%,()*]/g, ' ');
     if (termo && p.colunasDeBusca.length > 0) {
-      consulta = consulta.or(p.colunasDeBusca.map((c) => `${c}.ilike.%${termo}%`).join(','));
+      // quem digita um CNPJ ou um código com máscara (12.345.678/0001-95) também acha pelo valor sem pontuação
+      const semMascara = termo.replace(/[./-]/g, '');
+      const termos =
+        semMascara !== termo && /^[0-9A-Za-z]+$/.test(semMascara) ? [termo, semMascara] : [termo];
+      consulta = consulta.or(
+        termos.flatMap((t) => p.colunasDeBusca.map((c) => `${c}.ilike.%${t}%`)).join(','),
+      );
     }
     const { data, error, count } = await consulta;
     if (error) throw traduzir(error);

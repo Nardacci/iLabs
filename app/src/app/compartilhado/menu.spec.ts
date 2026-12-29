@@ -9,10 +9,11 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
   const itensVisiveis = (pode: (f: string | undefined) => boolean): string[] =>
     menuDasRotas(rotasInternas, pode).flatMap((g) => g.itens.map((i) => i.rota));
 
-  it('sem nenhuma permissão só aparecem as telas livres (início e minha segurança)', () => {
+  it('sem nenhuma permissão só aparecem as telas livres (início, central de notificações e minha segurança)', () => {
     expect(itensVisiveis(() => false)).toEqual([]);
     expect(itensVisiveis((f) => f === undefined)).toEqual([
       '/inicio',
+      '/notificacoes',
       '/seguranca',
       '/estudo/roadmap',
     ]);
@@ -27,6 +28,8 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
       'Estrutura Física',
       'Cadastros Corporativos',
       'Cadastros Farmacêuticos',
+      'Estoque',
+      'Qualidade',
       'Tabelas Compartilhadas',
       'Avaliação do sistema',
       'Central de Notificações',
@@ -48,7 +51,7 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
   it('a segurança da conta fica fora do menu lateral, mas continua na pesquisa', () => {
     const grupo = menuDasRotas(rotasInternas, () => true).find((g) => g.grupo === 'Minha conta');
     expect(grupo?.lateral).toBe(false);
-    expect(grupo?.itens.map((i) => i.rota)).toEqual(['/seguranca']);
+    expect(grupo?.itens.map((i) => i.rota)).toEqual(['/notificacoes', '/seguranca']);
   });
 
   it('a Base de conhecimento fica fora do menu lateral (abre pelo botão flutuante), mas continua na pesquisa de telas', () => {

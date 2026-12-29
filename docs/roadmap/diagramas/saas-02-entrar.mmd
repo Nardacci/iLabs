@@ -1,0 +1,26 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  classDef novo fill:#e6f0fb,stroke:#1f5fae,stroke-width:2px,color:#17191c
+  A["E-mail e senha"]:::passo --> B{"Credencial certa?"}:::trava
+  B -- não --> X1(["Mensagem única e tempo igual<br/>conta tentativa, bloqueia após 5 em 15 min"]):::bloqueio
+  B -- sim --> C{"Conta ativa e<br/>não bloqueada?"}:::trava
+  C -- não --> X2(["Recusa genérica"]):::bloqueio
+  C -- sim --> D{"Conta tem empresa?"}:::trava
+  D -- não --> W["Assistente de cadastro da empresa"]:::passo
+  D -- sim --> E{"Empresa suspensa?"}:::trava
+  E -- sim --> S["Tela de suspensa:<br/>administrador só consulta e exporta"]:::novo
+  E -- não --> F{"Senha a trocar?"}:::trava
+  F -- sim --> T["Trocar a senha"]:::passo
+  F -- não --> G{"Tem filial ativa?"}:::trava
+  G -- não --> H["Aviso: fale com o administrador"]:::novo
+  G -- sim --> I{"Termo novo e<br/>sou administrador?"}:::trava
+  I -- sim --> J["Tela de aceite da nova versão"]:::novo
+  I -- não --> K{"Empresa em carência?"}:::trava
+  J --> K
+  K -- sim --> L["Entra só para leitura"]:::passo
+  K -- não --> M["Entra"]:::fim
+  M --> N["Faixa: período de teste, N dias<br/>faixa: termo novo para aceitar (demais usuários)"]:::novo
+  L --> N

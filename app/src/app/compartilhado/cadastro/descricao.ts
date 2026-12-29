@@ -7,13 +7,15 @@ export interface CampoDeCadastro {
   /** Nome da coluna no banco. */
   nome: string;
   rotulo: string;
-  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data';
+  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data' | 'numero';
   obrigatorio?: boolean;
   min?: number;
   max?: number;
   /** Para `tipo: 'lista'`: as opções de apoio. */
   opcoes?: readonly OpcaoDeLista[];
   dica?: string;
+  /** Valor que a inclusão já traz preenchido (por exemplo, "false" num sim/não). */
+  padrao?: string;
   /** Aparece como coluna da lista (padrão: sim). */
   naLista?: boolean;
   /**
@@ -81,6 +83,16 @@ export interface DescricaoDeCadastro {
     arquivo: string;
     colunas: readonly ColunaDeCsv[];
     filtros?: Readonly<Record<string, string>>;
+  };
+  /**
+   * Alerta no alto da lista, vindo de uma função do banco (por exemplo, registros da ANVISA a vencer). A função decide
+   * o que alertar; a tela só mostra uma linha por resultado.
+   */
+  alertaDoBanco?: {
+    funcaoDoBanco: NomeDaFuncao;
+    argumentos: Readonly<Record<string, unknown>>;
+    titulo: string;
+    linha: (resultado: Record<string, unknown>) => string;
   };
   /**
    * Cadastro com muitos campos: um componente próprio no lugar do formulário genérico da aba Dados (migalhas, abas,

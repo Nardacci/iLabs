@@ -104,8 +104,8 @@ export async function rodar({ db, registrar, como, tenta, dono, n, A, B, X, eA, 
            or has_table_privilege('authenticated', c.oid, 'DELETE') or has_table_privilege('authenticated', c.oid, 'TRUNCATE')
            or has_any_column_privilege('authenticated', c.oid, 'UPDATE') or has_any_column_privilege('authenticated', c.oid, 'INSERT'))
     order by 1`)).map((x) => x.t);
-  registrar('só 22 tabelas aceitam gravação pela API (cadastros, perfis, profissionais, estrutura, material, o nome do usuário e as avaliações do cliente)',
-    JSON.stringify(gravaveis) === JSON.stringify(['aceites_versao', 'almoxarifados', 'avaliacoes_fornecedor', 'avaliacoes_fornecedor_itens', 'avaliacoes_funcao', 'avaliacoes_periodicas', 'centros_custo', 'classificacoes_material', 'enderecos_almoxarifado', 'estrutura_organizacional', 'funcoes_profissionais', 'grupos_usuarios', 'materiais', 'materiais_embalagem', 'materiais_fornecedores', 'materiais_insumo', 'materiais_medicamento', 'perfis', 'pessoas_juridicas', 'profissionais', 'unidades_medida', 'usuarios']), gravaveis.join(','));
+  registrar('só 24 tabelas aceitam gravação pela API (cadastros, perfis, profissionais, estrutura, material, o nome do usuário e as avaliações do cliente)',
+    JSON.stringify(gravaveis) === JSON.stringify(['aceites_versao', 'almoxarifados', 'avaliacoes_fornecedor', 'avaliacoes_fornecedor_itens', 'avaliacoes_funcao', 'avaliacoes_periodicas', 'centros_custo', 'classificacoes_material', 'condicoes_armazenagem', 'conversoes_unidade', 'enderecos_almoxarifado', 'estrutura_organizacional', 'funcoes_profissionais', 'grupos_usuarios', 'materiais', 'materiais_embalagem', 'materiais_fornecedores', 'materiais_insumo', 'materiais_medicamento', 'perfis', 'pessoas_juridicas', 'profissionais', 'unidades_medida', 'usuarios']), gravaveis.join(','));
   registrar('toda política de gravação confere função e ação (pode)',
     await n(`select count(*)::int n from pg_policies where schemaname = 'ilab' and cmd in ('INSERT','UPDATE','DELETE','ALL')
              and (coalesce(qual,'') || coalesce(with_check,'')) !~ 'pode'`) === 0);
@@ -240,7 +240,7 @@ export async function rodar({ db, registrar, como, tenta, dono, n, A, B, X, eA, 
   await como(DUAL);
   t = await tenta(`insert into ilab.enderecos_almoxarifado (almoxarifado_id, codigo) values ('${ALM}','E-CONTROLE')`);
   registrar('controle: quem tem a função grava o mesmo endereço que a consulta não grava', !t.erro, t.erro);
-  t = await tenta(`insert into ilab.pessoas_juridicas (cnpj, razao_social) values ('45723174000110','Controle Ltda')`);
+  t = await tenta(`insert into ilab.pessoas_juridicas (cnpj, razao_social, tipos) values ('45723174000110','Controle Ltda','{cliente}')`);
   registrar('controle: quem tem a função grava a pessoa jurídica', !t.erro, t.erro);
 
   console.log('RF-ACE-008: inativar encerra as sessões');

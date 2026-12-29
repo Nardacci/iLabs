@@ -2,6 +2,239 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (9) · Claude · Migração 39 aplicada (Amostras de retenção)
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 5 tabelas novas com RLS, 3 funções de acesso (3 vínculos ao Administrador), 11 funções novas, aviso `amostra_prazo`, parâmetros agora 23, tipo "amostra" aceito em almoxarifados.
+- **Pendente:** ver no navegador as telas Entrada de material, Etiqueta e Amostras de retenção. Onda 2a: as seis fatias estão aplicadas. Próximo passo a combinar (Onda 2b ou revisão das telas).
+
+## 2026-12-31 (8) · Claude · Fatia 6: migração 39, tela Amostras de retenção (não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-AMO-01 a 07).
+- **Feito:** `banco/migracoes/20270108090000_amostras_de_retencao.sql`; testes `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam; o teste de configuração agora espera 23 parâmetros); tela **Amostras de retenção** (grupo Estoque, com motivos de saída, pedido e autorização de saída antecipada). Front: tipos, lint, formatação, 418 testes e build passam. A tela não foi vista no navegador.
+- **Pendência:** o recebimento ainda aceita endereçar estoque comum em almoxarifado do tipo "amostra" (revisar na Onda 3). Prazos da norma vêm da orientação da ANVISA; texto integral da IN 139/2022 não lido.
+- **Próximo:** aplicar a migração 39 (aguarda "Autorizo aplicar"); ver no navegador as telas novas; depois fechar a Onda 2a.
+
+## 2026-12-31 (7) · Claude · Análise AR-AMO-01 (amostras de retenção e referência), fatia 6
+
+- **Feito:** `docs/roadmap/requisitos-amostras-de-retencao.md` (rascunho v0.1, 16 requisitos, 12 regras, decisões D-AMO-01 a 07), a partir do fluxo 7 e da orientação da IN 139/2022 (texto integral **não** lido). Entrada no portal de estudo. Nada de código ou banco.
+- **Ponto de atenção:** D-AMO-03 (tipo de almoxarifado que aceita amostra) precisa ser conferido no cadastro de almoxarifados antes da migração. Estabilidade fica de fora (D-AMO-06).
+- **Próximo:** o responsável responde D-AMO-01 a 07; depois migração 39, testes e tela.
+
+## 2026-12-31 (6) · Claude · Migração 38 aplicada (Entrada avulsa e etiquetas)
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 7 tabelas novas com RLS, 5 funções de acesso (e 5 vínculos ao perfil Administrador), 12 funções novas, aviso `entrada_parada`, parâmetros seguem 20.
+- **Pendente:** ver as telas Entrada de material e Etiqueta no navegador. Depois: fatia 6 (amostras de retenção), começando pela análise.
+
+## 2026-12-31 (5) · Claude · Fatia 5: migração 38, tela Entrada de material e etiquetas (não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-ENT-01 a 06).
+- **Feito:** `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; testes `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam); tela **Entrada de material** (grupo "Estoque", com cadastro de motivos) e botão **Etiqueta** na tela Lotes (emissão, segunda via com motivo, impressão). Front: tipos, lint, formatação, 410 testes e build passam. As telas não foram vistas no navegador.
+- **Ajuste de desenho:** na devolução, o lote novo recebe sozinho o número do lote de origem + `-DEV`n (o banco não aceita dois lotes com o mesmo número para o material); a validade é a do lote de origem. Registrado na análise (v0.2).
+- **Pendente:** aplicar a migração 38 (aguarda "Autorizo aplicar"). Não há motivos de entrada iniciais: a empresa cadastra os seus na própria tela. Depois: fatia 6 (amostras de retenção).
+
+## 2026-12-31 (4) · Claude · Análise AR-ENT-01 (Entrada avulsa e Etiquetas, fatia 5, rascunho)
+
+- **Autorizado:** "Pode seguir" para a fatia 5.
+- **Feito:** `docs/roadmap/requisitos-entrada-avulsa-e-etiquetas.md` (RF-ENT-001 a 017, RN-ENT-001 a 014, mensagens M-01 a M-13, CT-ENT-001 a 035) e página no portal de estudo. Corrige DV-EST-024, 025, 026, 104 e a devolução que entrava como disponível. Decisões D-ENT-01 a 06 aguardam o responsável. Nada de banco ou tela ainda.
+- **Ponto que merece atenção:** sobra da produção e entrada de serviço ficam fora (dependem do módulo Produção, ainda não analisado).
+
+## 2026-12-31 (3) · Claude · Fatia 4: migração 37 e Ficha do lote na tela Lotes (aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-LOT2-01 a 04).
+- **Feito:** `banco/migracoes/20270106090000_ficha_do_lote.sql` (só consulta, sem tabela nova); testes `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam); botão **Ficha** na tela Lotes, com exportação. Front: tipos, lint, formatação, 401 testes e build passam. A tela não foi vista no navegador.
+- **Aplicada no Supabase** com autorização e conferida (2 funções, sem acesso para anônimos). Próximo: fatia 5 (entrada avulsa e etiquetas).
+
+## 2026-12-31 (2) · Claude · Análise AR-LOT-02 (Ficha do lote, fatia 4, rascunho)
+
+- **Autorizado:** "Pode seguir" para a fatia 4.
+- **Achado:** a situação, o histórico e "o lote pode ser usado?" já foram entregues na fatia 1 (migração 33, tela Lotes). O que falta é juntar origem, inspeção, quem conferiu e autorizou, endereço e disponibilidade numa **ficha do lote**.
+- **Feito:** `docs/roadmap/requisitos-ficha-do-lote.md` (RF-LOT-020 a 029, RN-LOT-020 a 025, CT-LOT-020 a 032) e página no portal de estudo. Decisões D-LOT2-01 a 04 aguardam o responsável. Nada de banco ou tela ainda.
+
+## 2026-12-31 · Claude · Fatia 3b: migração 36 e tela Recebimento de material (aplicada)
+
+- **Autorizado:** "Pode seguir" para começar a 3b.
+- **Feito:** `banco/migracoes/20270105090000_recebimento_de_material.sql` (registrar, conferir, autorizar, endereçar, recusar; histórico; aviso de recebimento parado); testes `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam); tela **Recebimento de material** (grupo "Estoque"). Front: tipos, lint, formatação, 399 testes e build passam. A tela não foi vista no navegador.
+- **Decisões de desenho (dentro do aprovado em AR-REC-01):** o lote só nasce na autorização, com a quantidade conferida; a análise abre sozinha (solicitação mínima) ao endereçar; a qualificação do fornecedor é conferida de novo na autorização; recusa só antes da autorização.
+- **Aplicada no Supabase** com autorização e conferida (6 tabelas com RLS, 9 funções, 4 funções de acesso, 20 parâmetros, 1 aviso). Próximo: fatia 4 (situação, histórico e disponibilidade do lote).
+
+## 2026-12-30 (2) · Claude · Fatia 3a: migração 35 e telas Checklist e Inspeção do veículo (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-REC-01 a 07 ("Aprovo todas"), inclusive dividir a fatia 3 em 3a (inspeção) e 3b (recebimento).
+- **Feito:** `banco/migracoes/20270104090000_checklist_e_inspecao_do_veiculo.sql`; testes `testes_checklist_inspecao.mjs` (suíte: 1644 passaram, 0 falharam); telas **Modelos de checklist do veículo** e **Inspeção do veículo** (grupo "Estoque"). Front: tipos, lint, formatação, 393 testes e build em dia. Os testes da Configuração agora esperam 19 parâmetros.
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (4 tabelas com RLS, 8 funções, 2 funções de acesso, 1 parâmetro). As telas não foram vistas no navegador. A fatia 3b (recebimento) começa depois.
+
+## 2026-12-30 (1) · Claude · Análise AR-REC-01 (Recebimento com inspeção do veículo, rascunho)
+
+- **Feito:** a migração 34 foi aplicada e conferida (ver entrada abaixo). Escrevi `docs/roadmap/requisitos-recebimento-e-inspecao-do-veiculo.md` (AR-REC-01 v0.1): escopo, fluxo, requisitos RF-REC-001 a 014, regras RN-REC-01 a 10, mensagens, riscos e decisões **D-REC-01 a 07** com padrão proposto. Entrada `rerec` no portal de estudo.
+- **Recomendação:** dividir a fatia 3 em **3a Checklist e Inspeção do veículo** e **3b Recebimento** (D-REC-01).
+- **Não feito:** nada foi construído; aguarda aprovação das decisões.
+
+## 2026-12-29 (noite, 12) · Claude · Migração 34 e tela Qualificação de fornecedor (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-QUA-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql` (qualificação por vínculo, histórico imutável, avaliar e decidir com assinatura e segregação, "pode fornecer?", parâmetros, aviso na Central); testes `testes_qualificacao_fornecedor.mjs` (suíte: 1596 passaram, 0 falharam); tela **Qualificação de fornecedor** (rota `qualidade/qualificacao-fornecedor`, grupo novo "Qualidade"). Front: tipos, lint, formatação, testes e build em dia.
+- **Ajuste em teste antigo:** os testes da Configuração agora esperam 18 parâmetros.
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (2 tabelas com RLS, 10 funções, parâmetros, aviso). A tela não foi vista no navegador.
+
+## 2026-12-29 (noite, 11) · Claude · Análise AR-QUA-01 (rascunho)
+
+- **Autorizado:** "Pode seguir" (fatia 2 da Onda 2a, qualificação de fornecedor).
+- **Feito:** `docs/roadmap/requisitos-qualificacao-de-fornecedor.md` (13 RF, 9 RN, 20 casos; qualificação do vínculo material + fornecedor, decisão assinada com a assinatura já existente, quem avalia não decide, validade, aviso na Central, "pode fornecer?" para o recebimento). Entra no portal de estudo.
+- **Achado:** a assinatura eletrônica já existe no banco e no front; a proposta da Onda 2a a dava como pendente (corrigido na análise).
+- **Aguarda:** D-QUA-01 a 06 (recomendação "Sim" em todas). Nada construído nem aplicado.
+
+## 2026-12-29 (noite, 10) · Claude · Migração 33 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Antes conferi que nada existia; depois: 3 tabelas com RLS, 12 funções, função `estoque.lotes` dada ao Administrador, parâmetro de aviso e tipo de aviso na Central (agora 4 tipos).
+- **Falta:** ver a tela Lotes no navegador; próxima fatia da Onda 2a é a qualificação de fornecedor (fatia 2).
+
+## 2026-12-29 (noite, 9) · Claude · Migração 33 e tela Lotes (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-LOT-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20270102090000_lote_e_situacao.sql` (lotes, histórico imutável, numeração, matriz de transições, reter/liberar, consulta, exportação, "pode ser usado?", parâmetro de aviso e aviso na Central); testes `testes_lote.mjs` (suíte: 1536 passaram, 0 falharam); tela **Lotes** (rota `estoque/lotes`, grupo novo "Estoque"). Front: tipos, lint, formatação, 373 testes e build em dia.
+- **Ajuste em teste antigo:** os testes da Configuração agora esperam 15 parâmetros (entrou `dias_aviso_validade_lote`).
+- **Aplicada no Supabase** com autorização ("Autorizo aplicar") e conferida (2 tabelas com RLS, 10 funções, parâmetros, aviso). A tela não foi vista no navegador. Não há como criar lote pela tela (nasce no recebimento, fatia 3).
+
+## 2026-12-29 (noite, 8) · Claude · Proposta da Onda 2a e análise AR-LOT-01 (rascunho)
+
+- **Autorizado:** "Propor Onda 2" e "Aprovo, pode seguir" (fatia 1 da Onda 2a).
+- **Feito:** `docs/roadmap/proposta-onda-2a.md` (6 fatias, decisões D1, D6, D11, D12 com padrão proposto) e `docs/roadmap/requisitos-lote-e-situacao.md` (AR-LOT-01: situação única do lote, histórico imutável, 14 RF, 11 RN, 18 casos). Entra no portal de estudo (Para começar).
+- **Aguarda:** o responsável responder D-LOT-01 a 06 (recomendação "Sim" em todas). Só depois escrevo a migração 33 e a tela Lotes. Nada aplicado.
+
+## 2026-12-29 (noite, 7) · Claude · Migração 32 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma; antes conferi que nada existia, depois conferi: 3 tipos de aviso, 8 funções, 2 tabelas com RLS.
+- **Onda 1 de telas fechada.** Falta ver as telas novas (Material, Classificação, Configuração, Central e sino) no navegador.
+
+## 2026-12-29 (noite, 6) · Claude · Migração 32, Central de Notificações e sino (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-NOT-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261231090000_central_de_notificacoes.sql` (catálogo de tipos, leitura por pessoa, três fontes de aviso, funções da Central e do sino); testes `testes_notificacoes.mjs` (suíte: 1466 passaram, 0 falharam); tela **Central de Notificações** (rota `notificacoes`, menu "Minha conta") e **sino com contagem** no cabeçalho, atualizado a cada tela aberta. Front: tipos, lint, formatação, 365 testes e build em dia.
+- **Achado no meio do caminho:** um teste antigo da migração 28 falhava de vez em quando (1 chance em 16: o código de teste trocava o último caractere por "0" e às vezes o id não mudava). Corrigido no teste.
+- **Refinamento:** o aviso de conta bloqueada lê o estado real da conta e some quando o bloqueio termina.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador. Fecha a Onda 1 de telas.
+
+## 2026-12-29 (noite, 5) · Claude · Análise AR-NOT-01: Central de Notificações (rascunho)
+
+- **Feito:** `docs/roadmap/requisitos-central-de-notificacoes.md` (14 RF, 9 RN, 5 RNF, 6 mensagens, 17 casos CT-NOT, 6 decisões D-NOT-01 a 06) e a página `reqnot` no portal de estudo.
+- **Desenho:** avisos calculados do dado na hora (sem rotina que possa falhar); destino = função de acesso; lido não é resolvido; três tipos iniciais (registro ANVISA a vencer, parâmetro não definido, conta bloqueada); e-mail fica para depois.
+- **Achados:** o legado tem duas famílias de tabelas de notificação e destinatários em listas de texto; o aviso de conta bloqueada do iLabs não tem tela.
+- **Não feito:** nada de banco nem de tela; aguarda D-NOT-01 a 06.
+
+## 2026-12-29 (noite, 4) · Claude · Migração 31 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (`configuracao_da_plataforma`). Conferido no banco: 14 parâmetros no catálogo, 6 funções, 2 gatilhos na tabela de valores, permissão `cadastros.parametros` dada ao Administrador, e 1 valor (nome de exibição da empresa existente).
+- **Falta:** ver a tela no navegador e definir na implantação os cinco números obrigatórios (prazo de estorno, limite de divergência, validade do kit, margem de remessa, aviso de reanálise).
+
+## 2026-12-29 (noite, 3) · Claude · Migração 31 e tela Configuração da Plataforma (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-CFG-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261230090000_configuracao_da_plataforma.sql` (catálogo de 14 parâmetros, valores por empresa, gravação tudo ou nada com motivo, histórico, exportação, leitura única para os módulos); testes `testes_configuracao.mjs` (suíte: 1423 passaram, 0 falharam); tela **Configuração da Plataforma** (abas Identidade, Estoque e qualidade e Segurança) em Tabelas Compartilhadas; o aviso de registro ANVISA do Material passou a usar o parâmetro. Front: tipos, lint, formatação, 355 testes e build em dia.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); a tela não foi vista no navegador. Logotipos ficam para quando houver armazenamento de arquivos (D-CFG-06).
+
+## 2026-12-29 (noite, 2) · Claude · Análise AR-CFG-01: Configuração da Plataforma (rascunho)
+
+- **Feito:** `docs/roadmap/requisitos-configuracao-da-plataforma.md` (13 RF, 10 RN, 5 RNF, 7 mensagens, 17 casos CT-CFG, 6 decisões D-CFG-01 a 06) e a página `reqcfg` no portal de estudo. Inclui o destino dos 56 campos do legado.
+- **Achados:** a política de segurança existe no banco com função de alteração, mas **sem tela**; o aviso de registro ANVISA tem 90 dias escritos na tela do Material (regra no front, passa a parâmetro); assinatura de relatório era nome digitado na configuração.
+- **Não feito:** nada de banco nem de tela; aguarda D-CFG-01 a 06.
+
+## 2026-12-29 (noite) · Claude · Migração 30 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (migração `salvar_material_e_exportacoes`). Conferido no banco: as três funções existem (salvar material, exportar materiais, exportar classificações). As tabelas de material e classificação estavam vazias.
+- **Falta:** ver as telas Material e Classificação do material no navegador e cadastrar uma classificação, um insumo ativo com DCB e um medicamento de ponta a ponta.
+
+## 2026-12-29 (tarde) · Claude · Migração 30 e telas de Material e Classificação do material (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-MA-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261229090000_salvar_material_e_exportacoes.sql` (gravação do material tudo ou nada, exportações), testes `testes_salvar_material.mjs` (suíte: 1374 passaram, 0 falharam), telas "Material" (formulário com abas, aviso de registro ANVISA a vencer no alto da lista) e "Classificação do material" (árvore) em Tabelas Compartilhadas. Pipeline do front em dia (tipos, lint, formatação, 347 testes, build).
+- **Achado no meio do caminho:** os campos Sim/Não do formulário iam vazios (nulo) e o banco recusaria; o teste do front pegou e agora vão sempre Sim ou Não.
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador.
+
+## 2026-12-29 · Claude · Onda 1: análise de Material e Classificação do material (AR-MA-01)
+
+- **Pedido do responsável:** "Pode seguir" (próximo da Onda 1).
+- **Entregue:** `docs/roadmap/requisitos-material-e-classificacao.md` (18 RF, 12 RN, 5 RNF, 7 mensagens, 8 cenários de estresse, 19 casos de teste, 6 decisões D-MA-01 a 06), publicado no portal "Para começar".
+- **Achado principal:** o banco do material está pronto e aplicado (migração 24), mas não há tela; e a gravação do material com a extensão não é atômica, então proponho uma função de gravação tudo ou nada (migração 30).
+- **Atenção:** nada foi construído nem aplicado; espera as respostas D-MA-01 a 06.
+
+## 2026-12-28 (noite) · Claude · Migração 29 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada (migração `almoxarifados_e_enderecos`). Conferido no banco: colunas novas dos endereços, as duas funções de exportação, os dois gatilhos de conferência e os três índices. As duas tabelas estavam vazias, então nada foi migrado.
+- **Falta:** ver as telas Almoxarifados e Endereços do estoque no navegador e cadastrar uma árvore de ponta a ponta.
+
+## 2026-12-28 (tarde) · Claude · Migração 29 e telas de Almoxarifados e Endereços do estoque (não aplicada)
+
+- **Autorizado:** o responsável aprovou D-AL-01 a 06 ("Aprovo todas").
+- **Feito:** `banco/migracoes/20261228090000_almoxarifados_e_enderecos.sql` (árvore de quatro níveis, marcações, sigla, código completo, segregação, exportações), testes `testes_almoxarifados_enderecos.mjs` (suíte: 1337 passaram, 0 falharam), telas "Almoxarifados" e "Endereços do estoque" em Tabelas Compartilhadas. Pipeline do front em dia (tipos, lint, formatação, 342 testes, build).
+- **Não feito:** a migração **não foi aplicada** no Supabase (espera "Autorizo aplicar"); as telas não foram vistas no navegador.
+
+## 2026-12-28 · Claude · Onda 1: análise de Almoxarifados e Endereços do estoque (AR-AL-01)
+
+- **Pedido do responsável:** "Pode seguir" para o próximo da Onda 1.
+- **Entregue:** `docs/roadmap/requisitos-almoxarifados-e-enderecos.md` (16 RF, 11 RN, 5 RNF, 7 mensagens, 8 cenários de estresse, 16 casos de teste, 6 decisões D-AL-01 a 06), publicado no portal "Para começar".
+- **Achados:** o banco tem o almoxarifado e uma lista plana de endereços, sem níveis, marcações nem sigla; as duas tabelas estão vazias no Supabase.
+- **Atenção:** nada foi construído nem aplicado. A migração 29 e as telas esperam as respostas D-AL-01 a 06.
+
+## 2026-12-27 (noite) · Claude · Migração 28 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `condicoes_e_conversoes`). Conferido no banco: as duas tabelas, as três funções e as duas funções do catálogo existem; a coluna de texto do Material saiu e a nova (`condicao_armazenagem_id`) entrou. Não havia materiais, então nada precisou ser migrado.
+- **Falta:** ver as duas telas no navegador e cadastrar uma condição e uma conversão de ponta a ponta.
+
+## 2026-12-27 (tarde) · Claude · Condições de armazenagem e Conversão de unidades: migração 28 e telas (não aplicada)
+
+- **Pedido do responsável:** aprovou D-CS-01 a 06 ("Aprovo todas").
+- **Banco (`banco/migracoes/20261227090000_condicoes_e_conversoes.sql`, migração 28, NÃO APLICADA):** cadastro `condicoes_armazenagem` (código CA-0001 gerado, faixa de temperatura, umidade, luz); o Material passa a escolher da lista (`condicao_armazenagem_id`; os textos que já existiam viram condições e a coluna de texto sai); `conversoes_unidade` (geral ou por material, fator de 0,000001 a 1.000.000, inversa calculada); `ilab.converter_quantidade` (recusa se não houver conversão; nunca fator 1); exportação das duas listas. Testes em `banco/testes/testes_condicoes_e_conversoes.mjs`; suíte do banco: **1287 passaram, 0 falharam**.
+- **Telas:** "Tabelas Compartilhadas > Condições de armazenagem" e "Conversão de unidades", pelo cadastro genérico, que ganhou campo numérico (aceita vírgula) e valor inicial. 3 testes novos de tela (342 no total).
+- **Verificado:** tipos, lint, formatação, testes do app, build. **Não visto no navegador** e **nada aplicado no Supabase**.
+- **Atenção:** a migração dos textos antigos do Material não foi testada com dados reais (os testes partem de banco vazio). No Supabase real não há materiais ainda, então o risco é baixo.
+
+## 2026-12-27 · Claude · Onda 1: análise de Condições de armazenagem e Conversão de unidades (AR-CS-01)
+
+- **Pedido do responsável:** "Pode seguir" para os próximos cadastros simples da Onda 1.
+- **Entregue:** `docs/roadmap/requisitos-condicoes-e-conversoes.md` (14 RF, 8 RN, 5 RNF, 8 mensagens, 8 cenários de estresse, 16 casos de teste, 6 decisões D-CS-01 a 06), publicado no portal "Para começar".
+- **Achados:** o Material guarda a condição como texto livre de 120 caracteres; não existe tabela de conversão de unidade.
+- **Atenção:** nada foi construído nem aplicado. A migração e as telas esperam as respostas D-CS-01 a 06.
+
+## 2026-12-26 (noite) · Claude · Migração 27 aplicada no Supabase
+
+- **Autorizado pelo responsável** e aplicada no projeto LabPharma (migração `pessoas_juridicas_completo`). Conferido no banco: as duas tabelas novas e as três funções existem, nenhuma pessoa jurídica ficou sem código (o cadastro estava vazio) e o CNPJ numérico continua sendo aceito.
+- **Falta:** ver a tela no navegador com login real e testar uma inclusão de ponta a ponta.
+
+## 2026-12-26 (tarde) · Claude · Pessoas jurídicas: migração 27 e tela
+
+- **Pedido do responsável:** aprovou D-PJ-01 a 06 ("Aprovo todas") e a construção.
+- **Banco (`banco/migracoes/20261226090000_pessoas_juridicas_completo.sql`, migração 27, NÃO APLICADA):** CNPJ alfanumérico com dígitos conferidos, código `PJ-000001` por empresa, inscrições e site, endereços e contatos em tabelas próprias, papel em uso não se retira, função `salvar_pessoa_juridica` (grava tudo de uma vez, motivo na alteração), `usos_pessoa_juridica` e `exportar_pessoas_juridicas`. Testes novos em `banco/testes/testes_pessoas_juridicas.mjs`; suíte do banco: **1235 passaram, 0 falharam**.
+- **Tela:** menu "Tabelas Compartilhadas > Pessoas jurídicas" (`app/src/app/cadastros/pessoas-juridicas.ts` e `pessoa-juridica/formulario-pessoa-juridica.ts`). Formulário com Dados (papéis), Endereços (CEP preenche sozinho) e Contatos; alteração pede resumo e motivo; a recusa do banco aparece no alto. A lista mostra os papéis, filtra por papel e acha o CNPJ com ou sem pontuação (ajustes em `consulta.ts` e `cadastro.ts`, valem para os outros cadastros).
+- **Verificado:** tipos em dia, lint, formatação, 339 testes do app (9 novos, com acessibilidade) e build. **Não visto no navegador** e **nada aplicado no Supabase**: a tela só funciona depois que o responsável autorizar a migração 27.
+
+## 2026-12-26 · Claude · Onda 1: análise da tela Pessoas jurídicas (AR-PJ-01)
+
+- **Pedido do responsável:** seguir com as telas restantes; aprovou começar a Onda 1 por Pessoas jurídicas, análise primeiro.
+- **Entregue:** `docs/roadmap/requisitos-pessoas-juridicas.md` (14 RF, 12 RN, 6 RNF, 11 mensagens, 10 cenários de estresse, 16 casos de teste, 6 decisões D-PJ-01 a 06) e o Word `docs/roadmap/requisitos-word/requisitos-pessoas-juridicas.docx`; página nova no portal (Para começar).
+- **Achados no banco:** só aceita CNPJ com 14 números (o CNPJ alfanumérico seria recusado); dígitos verificadores só são conferidos no cadastro da empresa; a tabela não tem código, contatos, endereços, inscrições nem site; retirar um papel não confere uso.
+- **Atenção:** nada foi construído nem aplicado. A tela e a migração (código gerado, endereços, contatos, CNPJ alfanumérico) esperam as respostas D-PJ-01 a 04.
+
+## 24/12/2026 (noite) · Análise de requisitos no modelo Word da equipe
+- O responsável enviou o documento de análise do Módulo Principal como modelo. Reorganizei o AR-EMP-01 na ordem das seções dele (acrônimos, visão geral, resumo, fluxo, telas e campos, RF, RN, governança, mensagens, rastreabilidade, riscos, testes, conclusão, pontos de atenção), mantendo o que é nosso (códigos, estresse, decisões, pronto para HU).
+- Word gerado a partir do próprio arquivo-modelo (capa, histórico, acrônimos, rodapé): `docs/roadmap/requisitos-word/requisitos-01-da-conta-a-empresa.docx` (26 páginas, fluxograma incluído). Script de preparo: `requisitos-word/preparar_fonte.py`; usa o gerador `gerar_docx.py` do repositório do legado.
+- Falta: o responsável revisar e responder D-EMP-01 a 03; depois repetir para os fluxos 2 a 6. Nada aplicado no banco.
+
+## 2026-12-24 · Claude · Padrão, modelo e primeiro documento de análise de requisitos (fluxo 1)
+
+- **Pedido do responsável:** criar a análise de requisitos só do fluxo 1 (da conta à empresa), definindo antes o padrão e o modelo, para repetir nos outros fluxos.
+- **Entregue:** `docs/roadmap/padrao-de-analise-de-requisitos.md` (partes do documento, códigos `RF/RN/RNF/CT/D` com sigla de área, regras de escrita, vocabulário de colunas, lista "pronto para virar HU"); `modelo-de-analise-de-requisitos.md` (em branco); `requisitos-01-da-conta-a-empresa.md` (AR-EMP-01: 20 RF, 17 RN, 9 RNF, 19 mensagens, 14 cenários de estresse, 33 casos de teste, 9 decisões). Word em `docs/roadmap/requisitos-word/` (deitado, tabelas com grade; `formatar_word.py` faz o acabamento). Três páginas novas no portal (grupo "Para começar"), 65 no total; as seis imagens `saas-*` também foram para `app/public/estudo/`.
+- **Conferido no código e no banco (só leitura):** `criar_minha_empresa` e `criar_empresa` existem; o assistente hoje tem 4 passos; achados que viraram requisito corrigido: caixa "aceito" do cadastro da conta só na tela e não gravada; cargo, telefone e cidade obrigatórios só na tela; regras da senha só na tela (painel do Supabase nunca conferido); CNPJ único mas o raiz não; mensagem de CNPJ em uso confirma que a empresa é cliente.
+- **Atenção:** tudo que depende das decisões D-EMP-01 a 03 (CNPJ não verificado, final 0001, tipo da filial) está como **Proposto**. Nada foi construído nem aplicado. As HU só devem ser escritas depois da revisão do responsável. A numeração de `RF-ACE` continua de 011 (já existem 001 a 010).
+- **Verificação:** 330 testes da aplicação, lint, formatação, tipos e build passam.
+
+## 2026-12-24 · Claude · Conceito SaaS: fluxos desenhados (primeira etapa: login, empresa, assistente)
+
+- **Pedido do responsável:** pensar o conceito SaaS antes de escrever as HU; começar pelo login, cadastro da empresa e assistente, em etapas; depois, desenhar o modelo em fluxos e estressá-lo.
+- **Decisões do responsável (23 e 24/12/2026):** empresa com filiais, só dois níveis, cadastro das filiais dentro da tela Empresa (tabela própria ligada à empresa); usuário em uma só empresa; teste livre e o cliente faz os próprios cadastros; assistente cadastra só a matriz; aceite de termos de uso e LGPD no assistente (versão guardada com hash); código da filial gerado pelo sistema; alterar dados da matriz é do administrador, com motivo; filial escrita em cada registro, com o banco conferindo o vínculo do usuário; termo novo = aviso sem bloqueio; convite com filiais (padrão matriz); dados de teste definidos por data (`ativada_em`).
+- **Conferido no banco real (só leitura):** login, convite, `criar_minha_empresa`, política de segurança, acessos e assinaturas existem e estão aplicados; 1 empresa, 1 usuário e 1 perfil de teste. Não existe tabela de filiais. Os cabeçalhos de algumas migrações antigas ainda dizem "NÃO APLICADA" e o histórico do Supabase não as traz pelo nome; os objetos existem.
+- **Entregue:** seis fluxos em imagem, `docs/roadmap/diagramas/saas-01` a `saas-06` (.mmd e .png): da conta à empresa, entrar, filial e convite, ciclo da empresa, modelo de dados e ações manuais da plataforma. **São proposta**: seis pontos do teste de estresse ainda aguardam resposta (verificação de posse do CNPJ, último administrador e recuperação da 2ª etapa, tipo de filial e matriz com final 0001, dado de teste travado ao ativar, suspensa que consulta e exporta, convite recusado com mensagem genérica).
+- **Atenção:** nada foi construído nem aplicado; é desenho. Próximo passo combinado: detalhar cada fluxo com todos os caminhos de erro e só depois escrever as HU (épicos A e B primeiro).
+
 ## 2026-12-10 · Claude · Relatório de log: grupos por módulo e tela
 
 - **Pedido do responsável:** "colocar grupos no relatório. Grupos 1. Módulos 2. Telas. Apenas isso".

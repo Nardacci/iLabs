@@ -1,0 +1,28 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  classDef novo fill:#e6f0fb,stroke:#1f5fae,stroke-width:2px,color:#17191c
+  subgraph F["1 · Incluir filial (tela Empresa, seção Filiais, só administrador, com motivo)"]
+    direction TB
+    F1["Nova filial: CNPJ, tipo, CEP e endereço,<br/>AFE, responsável técnico e CRF, fuso"]:::passo --> F2{"CNPJ válido, mesmo raiz da empresa,<br/>não é 0001, único no sistema,<br/>CRF válido, empresa não está em<br/>carência ou suspensa?"}:::trava
+    F2 -- não --> F3(["Recusa com o motivo"]):::bloqueio
+    F2 -- sim --> F4(["Filial criada, código gerado (02, 03...)<br/>nunca reaproveitado, auditada"]):::fim
+  end
+  subgraph V["2 · Convidar pessoa"]
+    direction TB
+    V1["E-mail, perfil e filiais (padrão: matriz)"]:::passo --> V2{"E-mail já tem conta em outra empresa?"}:::trava
+    V2 -- sim --> V3(["Mensagem genérica ao administrador:<br/>não foi possível convidar"]):::bloqueio
+    V2 -- não --> V4["Link com validade (48 h)<br/>pode ser revogado"]:::passo
+    V4 --> V5{"Aceite: e-mail igual ao do convite,<br/>filial ainda ativa?"}:::trava
+    V5 -- sim --> V6(["Senha, 2ª etapa e vínculo<br/>usuário e filiais"]):::fim
+    V5 -- "filial inativada" --> V7(["Vínculo só com as filiais ativas;<br/>sem nenhuma, convite inválido"]):::bloqueio
+  end
+  subgraph I["3 · Inativar filial"]
+    direction TB
+    I1{"É a matriz? Tem estoque, lote,<br/>ordem aberta ou usuário só nela?"}:::trava
+    I1 -- sim --> I2(["Recusado"]):::bloqueio
+    I1 -- não --> I3(["Inativa com motivo;<br/>CNPJ e código continuam reservados"]):::fim
+  end
+  F ~~~ V ~~~ I

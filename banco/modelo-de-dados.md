@@ -136,6 +136,91 @@ erDiagram
 Regras que o banco impõe (a tela só mostra): o tipo define a extensão; insumo ativo exige DCB; medicamento exige registro e validade, ou notificação simplificada, e **não aceita registro vencido**; o material que já foi usado por outro registro não muda de tipo nem dos controles de lote e validade; a classificação não forma ciclo nem passa de 4 níveis; só vira fornecedor quem tem o papel na pessoa jurídica; código (letras, ponto, hífen e sublinhado) e descrição únicos entre os não excluídos; os dados das extensões e dos fornecedores não contam como "uso" para a exclusão do material. Alerta: `ilab.registros_a_vencer(dias)`. Os dois cadastros de tabela usam a situação em três valores, o motivo na alteração e a auditoria das migrações 9 e 10.
 
 
+## Migração 35: Checklist e inspeção do veículo, fatia 3a (aplicada em 30/12/2026)
+
+Arquivo `banco/migracoes/20270104090000_checklist_e_inspecao_do_veiculo.sql`; análise AR-REC-01 (D-REC-01 a 07 aprovadas em 30/12/2026).
+
+- `checklist_modelos` e `checklist_modelo_perguntas` (a pergunta que sai do modelo fica inativa, não se apaga).
+- `inspecoes_veiculo` e `inspecao_respostas`: **imutáveis** (nem pelo dono do banco; só o vínculo com o recebimento pode ser gravado, uma vez). A inspeção guarda o texto das perguntas da época.
+- `salvar_checklist_modelo`, `listar_checklist_modelos`, `registrar_inspecao_veiculo` (o **parecer é calculado no banco**: reprovado se alguma pergunta obrigatória não for "conforme"; todas as perguntas precisam de resposta; não conformidade exige explicação; placa validada), `listar_inspecoes_veiculo`, `respostas_da_inspecao`, `exportar_inspecoes_veiculo` (registrada) e `ilab_interno.inspecao_impedimento` (aprovada, dentro do prazo, ainda não usada; será chamada pelo recebimento, fatia 3b).
+- Funções de acesso `estoque.checklist_veiculo` e `estoque.inspecao_veiculo`; parâmetro `validade_inspecao_veiculo_horas` (padrão 24).
+
+## Migração 34: Qualificação de fornecedor, versão mínima (aplicada em 29/12/2026)
+
+Arquivo `banco/migracoes/20270103090000_qualificacao_de_fornecedor.sql`; análise AR-QUA-01 (D-QUA-01 a 06 aprovadas em 29/12/2026).
+
+- `qualificacoes_fornecedor` (uma por vínculo `materiais_fornecedores`: situação, validade, restrições, avaliação e decisão) e `qualificacao_historico` (imutável; guarda a assinatura usada, que vale para uma só decisão). Só funções gravam.
+- `ilab.avaliar_fornecedor` (quem avalia fica registrado) e `ilab.decidir_qualificacao`: exige função, avaliação pendente, **quem avaliou não decide**, assinatura própria (aprovador, ou reprovador ao desqualificar) feita há no máximo 10 minutos e depois da avaliação, validade futura e restrições no condicional.
+- `ilab_interno.fornecedor_impedimento` / `ilab.fornecedor_pode_fornecer`: a pergunta única do recebimento. Só material que exige análise exige qualificação; vencida vale como sem qualificação; condicional depende do parâmetro `aceita_fornecedor_condicional`.
+- `listar_qualificacoes`, `historico_da_qualificacao`, `exportar_qualificacoes` (registrada). Função de acesso `qualidade.qualificacao_fornecedor`. Parâmetros `aceita_fornecedor_condicional`, `validade_padrao_qualificacao_meses` e `dias_aviso_qualificacao`; tipo de aviso `qualificacao_de_fornecedor` na Central.
+
+## Migração 33: Lote e situação única do lote (aplicada em 29/12/2026)
+
+Arquivo `banco/migracoes/20270102090000_lote_e_situacao.sql`; análise AR-LOT-01 (D-LOT-01 a 06 aprovadas em 29/12/2026).
+
+- `lotes` (material, número interno `AAAA-NNNNNN`, lote do fabricante, validade, quantidade inicial, **situação única**: quarentena, em análise, aprovado, reprovado, retido), `lote_historico` (imutável, também por truncate) e `lote_sequencias`. Só funções gravam.
+- `ilab_interno.criar_lote` (usada pelo recebimento): recusa lote vencido e exige validade quando o material controla; nasce em quarentena se o material exige análise, senão aprovado. `ilab_interno.mudar_situacao_lote`: matriz de transições; aprovar e reprovar só com origem "laudo" (Onda 2b); confere a situação que a tela mostrava; muda situação e histórico num só ato. `ilab_interno.lote_impedimento`: a pergunta única "o lote pode ser usado?" (aprovado e dentro da validade).
+- API: `reter_lote`, `liberar_retencao_lote` (motivo obrigatório), `listar_lotes`, `historico_do_lote`, `exportar_lotes` (registrada), `lote_pode_ser_usado`. Função de acesso `estoque.lotes`.
+- Parâmetro `dias_aviso_validade_lote` (padrão 30) e tipo de aviso `validade_de_lote` na Central de Notificações.
+
+## Migração 32: Central de Notificações (aplicada em 29/12/2026)
+
+Arquivo `banco/migracoes/20261231090000_central_de_notificacoes.sql`; análise AR-NOT-01 (decisões D-NOT-01 a 06 aprovadas em 29/12/2026).
+
+- `notificacao_tipos` (catálogo, só por migração: módulo, função de acesso de destino, função-fonte `avisos_*`) e `notificacao_leituras` (lido por pessoa, por aviso e versão do prazo; só as funções gravam).
+- Fontes (`ilab_interno.avisos_*`): `avisos_registro_anvisa` (usa o parâmetro `dias_aviso_registro_anvisa`; vencido é crítico), `avisos_parametro_nao_definido` e `avisos_conta_bloqueada`. Calculam do dado na hora; sem rotina agendada.
+- `ilab.minhas_notificacoes` (modos "não lidos" e "pendências", filtros, paginação, mais graves primeiro), `ilab.contar_notificacoes` (sino), `marcar_notificacao_lida`, `marcar_notificacoes_lidas`. Uma fonte com erro não derruba a Central.
+- Lido não é resolvido: a pendência fica até a origem ser corrigida; prazo que muda vira aviso novo.
+
+## Migração 31: Configuração da Plataforma (aplicada em 29/12/2026)
+
+Arquivo `banco/migracoes/20261230090000_configuracao_da_plataforma.sql`; análise AR-CFG-01 (decisões D-CFG-01 a 06 aprovadas em 29/12/2026).
+
+- `parametros_catalogo` (14 parâmetros, definidos só por migração: tipo, faixa, padrão, se é obrigatório, valor rigoroso) e `parametros_empresa` (valor por empresa, com marca "afrouxou"; só as funções gravam; auditada).
+- Parâmetro numérico obrigatório **não tem padrão** (o banco recusa um catálogo que tente inventar um).
+- `ilab.salvar_parametros(valores, motivo, lido_em)`: tudo ou nada, motivo obrigatório, "Nada mudou.", recusa de valor mudado desde que a tela abriu; marca quando sai do valor mais rigoroso.
+- `ilab.listar_parametros`, `historico_do_parametro`, `exportar_parametros` (permissão de imprimir, auditada), `ilab.valor_do_parametro` (leitura única para os módulos; obrigatório vazio recusa com «Defina … em Configuração»).
+- `ilab.registros_a_vencer_da_empresa`: o aviso de registro ANVISA usa `dias_aviso_registro_anvisa` (antes eram 90 dias escritos na tela).
+- Função nova `cadastros.parametros`, dada ao perfil Administrador. A aba Segurança usa a função que já existia (`alterar_politica_seguranca`).
+
+## Migração 30: salvar material tudo ou nada e exportações (aplicada em 29/12/2026)
+
+Arquivo `banco/migracoes/20261229090000_salvar_material_e_exportacoes.sql`; análise AR-MA-01 (decisões D-MA-01 a 06 aprovadas em 29/12/2026).
+
+- `ilab.salvar_material(id, dados, extensão, fornecedores, motivo)`: grava o material, os dados do seu tipo (insumo, medicamento ou embalagem) e os fornecedores numa transação só; qualquer falha desfaz tudo. Exige os dados do tipo (DCB no insumo ativo; medicamento no produto acabado; acondicionamento ou apresentação na embalagem). Alteração exige motivo e recusa "Nada mudou". Fornecedor retirado fica inativo; o mesmo volta reativado, sem duplicar.
+- `ilab.exportar_materiais` e `ilab.exportar_classificacoes_material` (permissão imprimir, registradas na auditoria).
+- As funções genéricas não mudam.
+
+## Migração 29: almoxarifados e endereços do estoque (aplicada em 28/12/2026)
+
+Arquivo `banco/migracoes/20261228090000_almoxarifados_e_enderecos.sql`; análise AR-AL-01 (decisões D-AL-01 a 06 aprovadas em 28/12/2026).
+
+- `almoxarifados`: código conferido (maiúsculas, único sem diferenciar caixa, não muda); o tipo só muda se não contradisser as marcações dos locais.
+- `enderecos_almoxarifado` vira árvore de quatro níveis: `nivel` (local, rua, coluna, andar), `pai_id`, `codigo_completo` (montado pelo banco), código único dentro do mesmo pai. Só no local: `sigla` (1 a 4, única no almoxarifado), marcações `quarentena`, `refrigerado`, `controlado`, `umidade_controlada`, `refugo` (texto em `marcacoes`) e `condicao_armazenagem_id`.
+- Segregação: quarentena só em almoxarifado de quarentena ou geral; refugo só em reprovado ou geral. Inativa-se de baixo para cima.
+- Funções `ilab.exportar_almoxarifados` e `ilab.exportar_enderecos_almoxarifado`.
+- Fora (Onda 2): ligação grupo x almoxarifado e travas que dependem de saldo.
+
+## Migração 28: condições de armazenagem e conversão de unidades (aplicada em 27/12/2026)
+
+| Tabela | O que guarda |
+|---|---|
+| `condicoes_armazenagem` | Código gerado (CA-0001), nome único, temperatura mínima e máxima (°C), umidade máxima (%), proteger da luz, observações. O Material aponta para ela (`materiais.condicao_armazenagem_id`, no lugar do texto livre). |
+| `conversoes_unidade` | Unidade de origem e de destino, fator (0,000001 a 1.000.000) e, se for o caso, o material. Sem material: só mesma grandeza. A inversa não se cadastra. |
+
+Conta pela função `ilab.converter_quantidade` (recusa se não há conversão cadastrada).
+
+## Migração 27: pessoas jurídicas completo (aplicada em 26/12/2026)
+
+| Tabela | O que guarda |
+|---|---|
+| `pessoas_juridicas` (ampliada) | Ganha `codigo` (PJ-000001, por empresa, imutável), `inscricao_estadual`, `inscricao_municipal` e `site`. O CNPJ aceita letras e números (14 caracteres, dígitos verificadores conferidos). Pelo menos um papel; papel em uso por material ativo não se retira. |
+| `pessoa_juridica_enderecos` | Matriz, filial, entrega ou cobrança (uma matriz ativa por pessoa). Retirar = inativar, com motivo. |
+| `pessoa_juridica_contatos` | Nome, função, e-mail e telefone (e-mail ou telefone obrigatório). Fornecedor e transportadora ativos exigem um contato. |
+| `ilab_interno.sequencias` | Contador por empresa e nome (hoje, o código das pessoas jurídicas). |
+
+Gravação pela função `ilab.salvar_pessoa_juridica` (uma transação só); leitura direta por RLS.
+
 ## Migração 25: avaliação do iLabs pelo cliente (não aplicada)
 
 Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arquivo: `banco/migracoes/20261209090000_avaliacao_do_cliente.sql`; testes em `banco/testes/testes_avaliacao_do_cliente.mjs`.
@@ -148,3 +233,43 @@ Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arqu
 | `avaliacoes_periodicas` | D | Avaliação do art. 35: adequação, incidentes, satisfação, recomendação (0 a 10), revalidação; não se altera |
 
 `ilab.painel_avaliacoes()` calcula as contas do painel (pontuação do fornecedor, nota e taxas das funções, aceite sem regressão, satisfação e NPS) só sobre a empresa de quem chama. Tudo por empresa (RLS), com trilha de auditoria e sem exclusão física. Quatro funções novas no catálogo ("Avaliação do sistema"), dadas ao perfil Administrador.
+
+## Migração 36: Recebimento de material, fatia 3b (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270105090000_recebimento_de_material.sql`; análise AR-REC-01.
+
+- **Tabelas:** `recebimentos` (situação registrado → conferido → autorizado → endereçado, ou recusado; `versao` sobe a cada passo, para o aviso "o recebimento mudou desde que você abriu a tela"), `recebimento_itens`, `recebimento_historico` e `recebimento_enderecamentos` (os dois últimos não se alteram nem se apagam), `recebimento_sequencias` (número REC-AAAA-NNNNNN), `solicitacoes_analise` (mínima: abre sozinha ao endereçar material que exige análise; o Controle da Qualidade completo é da Onda 3).
+- **Funções:** `registrar_recebimento`, `conferir_recebimento` (assina como revisor), `autorizar_recebimento` (assina como aprovador; **cria os lotes** com a quantidade conferida), `enderecar_item_recebimento`, `recusar_recebimento`, `listar_recebimentos`, `itens_do_recebimento`, `historico_do_recebimento`, `exportar_recebimentos`.
+- **Regras no banco:** inspeção aprovada, recente e ainda não usada; fornecedor qualificado (conferido de novo na autorização); validade obrigatória e não vencida; lote exatamente como digitado; quem registra, quem confere e quem autoriza são pessoas diferentes; divergência de quantidade exige justificativa; material que exige análise só vai para almoxarifado de quarentena; recusa só antes da autorização.
+- **Funções de acesso:** `estoque.recebimento`, `estoque.recebimento_conferir`, `estoque.recebimento_autorizar`, `estoque.recebimento_enderecar`. **Parâmetro:** `horas_aviso_recebimento_parado` (padrão 24; agora 20 parâmetros). **Aviso:** `recebimento_parado`.
+- Testes: `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam).
+
+## Migração 37: Ficha do lote, fatia 4 (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270106090000_ficha_do_lote.sql`; análise AR-LOT-02. **Só consulta: nenhuma tabela nova.**
+
+- **Funções:** `ficha_do_lote(lote)` (origem, inspeção do veículo, quem registrou/conferiu/autorizou, endereço do recebimento, solicitação de análise, disponibilidade pela regra única `lote_impedimento`, linha do tempo reunida) e `exportar_ficha_do_lote(lote)` (seção, campo, valor; registra emissão).
+- **Permissões por parte:** lote e disponibilidade exigem `estoque.lotes`; origem, inspeção, responsáveis, localização e análise exigem `estoque.recebimento`; a linha do tempo mostra os passos do lote com o histórico de lotes e os do recebimento com o histórico de recebimento. Parte sem permissão volta como "sem permissão".
+- Lote sem recebimento (entrada avulsa) abre sem erro. Testes: `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam).
+
+## Migração 38: Entrada avulsa e etiquetas do lote, fatia 5 (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; análise AR-ENT-01.
+
+- **Tabelas:** `motivos_entrada` (por empresa, ativo/inativo, tipo a que se aplica), `entradas` (registrada → autorizada → endereçada, ou recusada; `versao` para "mudou desde que você abriu a tela"), `entrada_itens`, `entrada_historico` e `entrada_enderecamentos` (imutáveis), `entrada_sequencias` (número ENT-AAAA-NNNNNN), `etiqueta_emissoes` (imutável; uma linha por via). `solicitacoes_analise` passou a aceitar a origem "entrada" e ganhou o tipo de análise (normal ou produto acabado).
+- **Funções:** `registrar_entrada`, `autorizar_entrada` (assina como aprovador; **cria os lotes**), `enderecar_item_entrada`, `recusar_entrada`, `listar_entradas`, `itens_da_entrada`, `historico_da_entrada`, `exportar_entradas`, `salvar_motivo_entrada`, `listar_motivos_entrada`, `emitir_etiqueta_lote`, `listar_etiquetas_do_lote`.
+- **Regras no banco:** motivo ativo e do tipo certo; produto acabado exige ordem de produção; lote vencido, em branco ou repetido recusado; devolução exige lote de origem do mesmo material e cria **lote novo** (número do origem + `-DEV`n, validade do origem), em quarentena quando o material exige análise; quem registra não autoriza; etiqueta traz a situação real do lote, segunda via exige motivo e etiqueta de aprovado só sai para lote aprovado e dentro da validade.
+- **Funções de acesso:** `estoque.entrada`, `estoque.entrada_autorizar`, `estoque.entrada_enderecar`, `estoque.motivos_entrada`, `estoque.etiquetas`. **Aviso:** `entrada_parada` (usa o parâmetro `horas_aviso_recebimento_parado`).
+- Testes: `testes_entrada_etiquetas.mjs` (suíte: 1837 passaram, 0 falharam).
+
+## Migração 39: Amostras de retenção e referência, fatia 6 (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-AMO-01.
+
+- **Tabelas:** `amostras` (número AMO-AAAA-NNNNNN, lote, tipo retenção/referência, categoria de guarda, saldo, **data limite calculada pelo banco**, situação guardada/encerrada, versão), `amostra_pedidos` (saída antes do prazo: pendente, autorizado, recusado), `amostra_movimentos` (imutável: entrada e cada saída, com assinatura e autorizador), `motivos_saida_amostra` (por empresa), `amostra_sequencias`. `almoxarifados` ganha o tipo **amostra**.
+- **Funções:** `guardar_amostra`, `dar_saida_amostra` (só depois do prazo, com assinatura "autor"), `pedir_saida_antecipada`, `autorizar_saida_antecipada` (assinatura "aprovador" de outra pessoa), `recusar_saida_antecipada`, `listar_amostras`, `pedidos_da_amostra`, `historico_da_amostra`, `exportar_amostras`, `salvar_motivo_saida_amostra`, `listar_motivos_saida_amostra`.
+- **Regras no banco:** só lote aprovado e material com a marca do tipo; data limite = validade do lote + dias de guarda (produto acabado 365, grande volume 30, matéria-prima 0), **sempre pelo menos o mínimo da norma**, mesmo que o parâmetro da empresa seja menor; endereço só de almoxarifado ativo do tipo amostra ou geral; saída antes do prazo exige justificativa e outra pessoa assinando; quem pediu não autoriza; assinatura própria, de até 10 minutos, não reutilizada; amostra não entra no saldo do lote.
+- **Funções de acesso:** `estoque.amostras`, `estoque.amostras_autorizar`, `estoque.motivos_saida_amostra`. **Parâmetros novos (agora 23):** `dias_guarda_amostra_produto_acabado` (mín. 365), `dias_guarda_amostra_grande_volume` (mín. 30), `dias_aviso_prazo_amostra`. **Aviso:** `amostra_prazo`.
+- **Pendência registrada:** o recebimento ainda aceita endereçar material de estoque comum num almoxarifado do tipo "amostra" (o saldo disponível é da Onda 3); revisar quando houver disponibilidade.
+- Testes: `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam).
+

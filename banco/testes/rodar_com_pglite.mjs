@@ -187,5 +187,44 @@ await m24.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
 const m25 = await import('./testes_avaliacao_do_cliente.mjs');
 await m25.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
 
+const m27 = await import('./testes_pessoas_juridicas.mjs');
+await m27.rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB });
+
+const m28 = await import('./testes_condicoes_e_conversoes.mjs');
+await m28.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m29 = await import('./testes_almoxarifados_enderecos.mjs');
+await m29.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m30 = await import('./testes_salvar_material.mjs');
+await m30.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m31 = await import('./testes_configuracao.mjs');
+await m31.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m32 = await import('./testes_notificacoes.mjs');
+await m32.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m33 = await import('./testes_lote.mjs');
+await m33.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m34 = await import('./testes_qualificacao_fornecedor.mjs');
+await m34.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m35 = await import('./testes_checklist_inspecao.mjs');
+await m35.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m36 = await import('./testes_recebimento.mjs');
+await m36.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m37 = await import('./testes_ficha_lote.mjs');
+await m37.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m38 = await import('./testes_entrada_etiquetas.mjs');
+await m38.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
+const m39 = await import('./testes_amostras.mjs');
+await m39.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

@@ -4,6 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { violacoesDeAcessibilidade } from '../../../testing/apoio';
 import { InatividadeService } from '../sessao/inatividade.service';
 import { SessaoService } from '../sessao/sessao.service';
+import { NotificacoesService } from '../../notificacoes/notificacoes.service';
 import { Layout } from './layout';
 
 function preparar(pode: (f: string | undefined) => boolean = () => true) {
@@ -17,6 +18,13 @@ function preparar(pode: (f: string | undefined) => boolean = () => true) {
       avisando: signal(false),
       avisoSegundos: signal(60),
       continuar: vi.fn(),
+    },
+  });
+  TestBed.overrideProvider(NotificacoesService, {
+    useValue: {
+      contagem: signal({ naoLidas: 0, pendencias: 0, criticas: 0 }),
+      rotulo: signal('0'),
+      atualizar: () => Promise.resolve(),
     },
   });
   localStorage.removeItem('ilabs:menu-recolhido');
@@ -102,10 +110,10 @@ describe('casca da área logada', () => {
     const f = await abrir();
     botao(el(f), 'Notificações').click();
     f.detectChanges();
-    expect(el(f).textContent).toContain('Nenhuma notificação por enquanto.');
+    expect(el(f).textContent).toContain('Nenhum aviso. Tudo em dia.');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     f.detectChanges();
-    expect(el(f).textContent).not.toContain('Nenhuma notificação por enquanto.');
+    expect(el(f).textContent).not.toContain('Nenhum aviso. Tudo em dia.');
   });
 
   it('o menu do avatar leva a Minha segurança e sai', async () => {

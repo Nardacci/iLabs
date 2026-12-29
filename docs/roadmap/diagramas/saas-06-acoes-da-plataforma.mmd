@@ -1,0 +1,25 @@
+flowchart TB
+  classDef trava fill:#fff0e2,stroke:#c24f00,stroke-width:2px,color:#17191c
+  classDef passo fill:#ffffff,stroke:#565b63,color:#17191c
+  classDef fim fill:#e3f4ea,stroke:#17703f,stroke-width:2px,color:#17191c
+  classDef bloqueio fill:#fde8e6,stroke:#b42318,stroke-width:2px,color:#17191c
+  classDef novo fill:#e6f0fb,stroke:#1f5fae,stroke-width:2px,color:#17191c
+  subgraph K["1 · Contestação de CNPJ"]
+    direction TB
+    K1["Pessoa vê: CNPJ em uso<br/>e abre contestação"]:::passo --> K2["Plataforma pede prova de posse<br/>documento e e-mail institucional"]:::trava --> K3{"Prova aceita?"}:::trava
+    K3 -- sim --> K4(["Empresa antiga fica retida;<br/>decisão registrada com motivo"]):::fim
+    K3 -- não --> K5(["Contestação encerrada, registrada"]):::bloqueio
+  end
+  subgraph R["2 · Administrador trancado (perdeu a 2ª etapa ou saiu)"]
+    direction TB
+    R1["Pedido ao suporte"]:::passo --> R2["Prova de identidade e de vínculo<br/>com a empresa"]:::trava --> R3{"Aprovado por duas pessoas<br/>da plataforma?"}:::trava
+    R3 -- sim --> R4(["Redefine a 2ª etapa ou nomeia novo administrador;<br/>auditoria visível ao cliente"]):::fim
+    R3 -- não --> R5(["Negado, registrado"]):::bloqueio
+  end
+  subgraph V["3 · Verificar posse e ativar"]
+    direction TB
+    V1["Cliente envia documentos<br/>e AFE"]:::passo --> V2["Plataforma confere CNPJ,<br/>AFE e responsável técnico"]:::trava --> V3{"Tudo certo?"}:::trava
+    V3 -- sim --> V4(["Marca verificada e ativa;<br/>trava dados de teste"]):::fim
+    V3 -- não --> V5(["Devolve com a pendência"]):::bloqueio
+  end
+  K ~~~ R ~~~ V
