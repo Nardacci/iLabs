@@ -273,3 +273,13 @@ Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-A
 - **Pendência registrada:** o recebimento ainda aceita endereçar material de estoque comum num almoxarifado do tipo "amostra" (o saldo disponível é da Onda 3); revisar quando houver disponibilidade.
 - Testes: `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam).
 
+## Migração 40: Regras de amostragem e de análise com versão aprovada, Onda 2b fatia 1 (NÃO APLICADA; depende da autorização)
+
+Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; análise AR-REG-01 (decisões D-REG-01 a 06 aprovadas em 31/12/2026).
+
+- **Tabelas:** `regras_amostragem` e `regras_analise` (número RAM/RAN-NNNNNN, número de versão da regra, situação rascunho, em aprovação, vigente, substituída ou descartada, quem cadastrou, enviou e aprovou, versão de controle de gravação); `regra_historico` (imutável); `padroes_referencia` (código, lote, validade, fornecedor, material); `regra_sequencias`.
+- **Garantias no banco:** só uma regra vigente e só uma aberta (rascunho ou em aprovação) por material, tipo de análise e (na análise) ensaio; mínimo nunca maior que o máximo (inclusive com zero e negativos); quantidade maior que zero; tolerância percentual até 100; regra vigente nunca é alterada no mesmo registro; aprovação exige assinatura "aprovador" própria (até 10 min, posterior ao envio, não reutilizada), a função `qualidade.regras_aprovar` e pessoa diferente de quem cadastrou; aprovar a nova versão marca a anterior como substituída na mesma transação.
+- **Funções:** `salvar_regra_amostragem`, `salvar_regra_analise`, `enviar_regra`, `aprovar_regra`, `devolver_regra`, `descartar_regra`, `nova_versao_regra`, `listar_regras`, `detalhe_da_regra`, `historico_da_regra`, `regra_vigente` (a pergunta única que as fatias 2 e 3 usarão), `exportar_regras`, `salvar_padrao_referencia`, `listar_padroes_referencia`; internas `padrao_impedimento` (padrão vencido ou inativo não pode ser usado) e avisos.
+- **Funções de acesso:** `qualidade.regras`, `qualidade.regras_aprovar`, `qualidade.padroes_referencia`. **Parâmetros novos (agora 25):** `horas_aviso_regra_em_aprovacao` (48) e `dias_aviso_padrao_referencia` (30), na aba Estoque, grupo Qualidade. **Avisos:** `regra_em_aprovacao`, `padrao_referencia`.
+- **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
+- Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).

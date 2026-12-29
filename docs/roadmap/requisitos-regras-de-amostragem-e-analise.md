@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-REG-01 |
 | Telas | Regras de amostragem · Regras de análise · Padrões de referência |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-REG-01 a 06 |
+| Situação | v0.2: decisões D-REG-01 a 06 aprovadas em 31/12/2026; construída (migração 40, aguardando autorização para aplicar) |
 | Origem do pedido | Responsável, 31/12/2026: "Aprovo todas" (proposta da Onda 2b) |
 
 ## 1. Escopo

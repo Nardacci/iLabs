@@ -260,6 +260,27 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/amostras').then((m) => m.Amostras),
   },
   {
+    path: 'qualidade/regras',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Regras de amostragem e de análise',
+      funcao: 'qualidade.regras',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/regras').then((m) => m.Regras),
+  },
+  {
+    path: 'qualidade/padroes-de-referencia',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Padrões de referência',
+      funcao: 'qualidade.padroes_referencia',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () =>
+      import('./qualidade/padroes-de-referencia').then((m) => m.PadroesDeReferencia),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({

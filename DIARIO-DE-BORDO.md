@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (12) · Claude · Onda 2b fatia 1 construída: migração 40 e telas de regras e padrões (aguarda "Autorizo aplicar")
+
+- **Autorizado:** "Aprovo todas" (D-REG-01 a 06). A aplicação no Supabase **não** foi feita: depende da autorização do responsável.
+- **Feito:** migração `20270109090000_regras_de_amostragem_e_analise.sql` (cabeçalho "NÃO APLICADA"), `banco/testes/testes_regras.mjs` (banco: 1979 passaram, 0 falharam), telas **Regras de amostragem e de análise** e **Padrões de referência** (`app/src/app/qualidade/`), rotas, `banco/modelo-de-dados.md`. Front: tipos, lint, formatação, 434 testes e build passam. Telas ainda não vistas no navegador.
+- **Achados na construção (corrigidos antes de aplicar):** editar o rascunho de uma nova versão era barrado pela regra vigente (a conferência de regra igual agora ignora as versões do mesmo número); a lista de padrões passou a devolver fornecedor e material para a edição não apagá-los.
+- **Decisão de implementação:** os dois parâmetros novos ficam na aba Estoque (a configuração só tem as abas Identidade e Estoque); o grupo se chama Qualidade.
+- **Próximo:** "Autorizo aplicar" da migração 40; depois pedir a liberação do site e começar a fatia 2 (Amostragem).
+
 ## 2026-12-31 (11) · Claude · Análise AR-REG-01 (regras de amostragem e de análise com versão aprovada), Onda 2b fatia 1
 
 - **Autorizado:** "Aprovo todas" (proposta da Onda 2b e D-CQ-01 a 08).
