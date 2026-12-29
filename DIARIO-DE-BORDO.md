@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (18) · Claude · Quadro de decisão do Principal (diagnóstico de tabelas, passo 1)
+
+- **Decisões do responsável:** critério global × módulo aceito; estrutura única para listas simples aceita; meta ideal abaixo de 300 tabelas, passo a passo; começar pelo Principal.
+- **Feito:** `docs/roadmap/quadro-principal.md` e `quadro-principal.csv` (83 tabelas, uma linha cada, com classe, destino e observação). Contagem de páginas do legado (cerca de 1.080).
+- **Resultado:** Principal de 83 tabelas para cerca de 35 (58%); 78 páginas para cerca de 35 telas.
+- **Pendente:** 4 decisões (`SIS_PERFIL_LOCAL`, estado civil, posto, local físico); depois Estoque. Só leitura; nada de código ou banco.
+
 ## 2026-12-31 (17) · Claude · Diagnóstico das tabelas do legado e dos cadastros globais
 
 - **Pedido:** checagem geral de todos os módulos (global × do módulo), avaliar reduzir as ~500 tabelas e as telas, e fechar módulo a módulo (Principal, Estoque…). **A leitura é do legado e da versão nova dele**, não do iLabs.
