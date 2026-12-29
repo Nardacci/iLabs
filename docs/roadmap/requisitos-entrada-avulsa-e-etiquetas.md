@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 31/12/2026 (D-ENT-01 a 06). Migração 38 e telas prontas, não aplicadas |
+| Situação | Aprovado em 31/12/2026 (D-ENT-01 a 06). Migração 38 aplicada em 31/12/2026 e telas prontas |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 5 da Onda 2a) |
 
 ## 1. Escopo

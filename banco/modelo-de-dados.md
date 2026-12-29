@@ -252,7 +252,7 @@ Arquivo `banco/migracoes/20270106090000_ficha_do_lote.sql`; análise AR-LOT-02. 
 - **Permissões por parte:** lote e disponibilidade exigem `estoque.lotes`; origem, inspeção, responsáveis, localização e análise exigem `estoque.recebimento`; a linha do tempo mostra os passos do lote com o histórico de lotes e os do recebimento com o histórico de recebimento. Parte sem permissão volta como "sem permissão".
 - Lote sem recebimento (entrada avulsa) abre sem erro. Testes: `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam).
 
-## Migração 38: Entrada avulsa e etiquetas do lote, fatia 5 (NÃO aplicada)
+## Migração 38: Entrada avulsa e etiquetas do lote, fatia 5 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270107090000_entrada_avulsa_e_etiquetas.sql`; análise AR-ENT-01.
 

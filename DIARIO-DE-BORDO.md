@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (6) · Claude · Migração 38 aplicada (Entrada avulsa e etiquetas)
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 7 tabelas novas com RLS, 5 funções de acesso (e 5 vínculos ao perfil Administrador), 12 funções novas, aviso `entrada_parada`, parâmetros seguem 20.
+- **Pendente:** ver as telas Entrada de material e Etiqueta no navegador. Depois: fatia 6 (amostras de retenção), começando pela análise.
+
 ## 2026-12-31 (5) · Claude · Fatia 5: migração 38, tela Entrada de material e etiquetas (não aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-ENT-01 a 06).

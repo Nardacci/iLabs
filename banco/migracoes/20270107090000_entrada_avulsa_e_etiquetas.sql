@@ -1,5 +1,5 @@
 -- Migração 38: Entrada avulsa e etiquetas do lote (fatia 5 da Onda 2a). Análise AR-ENT-01, decisões D-ENT-01 a 06 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.: depende da autorização do responsável (CLAUDE.md).
 --
 --  1. motivos_entrada, entradas, entrada_itens, entrada_historico (imutável), entrada_enderecamentos (imutável), entrada_sequencias.
 --  2. solicitacoes_analise passa a aceitar a origem "entrada" e ganha o tipo de análise (normal ou produto acabado).
