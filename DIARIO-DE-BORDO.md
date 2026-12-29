@@ -2,11 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
-## 2026-12-31 (3) · Claude · Fatia 4: migração 37 e Ficha do lote na tela Lotes (não aplicada)
+## 2026-12-31 (3) · Claude · Fatia 4: migração 37 e Ficha do lote na tela Lotes (aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-LOT2-01 a 04).
 - **Feito:** `banco/migracoes/20270106090000_ficha_do_lote.sql` (só consulta, sem tabela nova); testes `testes_ficha_lote.mjs` (suíte: 1759 passaram, 0 falharam); botão **Ficha** na tela Lotes, com exportação. Front: tipos, lint, formatação, 401 testes e build passam. A tela não foi vista no navegador.
-- **Pendente:** aplicar a migração 37 (aguarda "Autorizo aplicar"). Depois: fatia 5 (entrada avulsa e etiquetas).
+- **Aplicada no Supabase** com autorização e conferida (2 funções, sem acesso para anônimos). Próximo: fatia 5 (entrada avulsa e etiquetas).
 
 ## 2026-12-31 (2) · Claude · Análise AR-LOT-02 (Ficha do lote, fatia 4, rascunho)
 

@@ -1,5 +1,5 @@
 -- Migração 37: Ficha do lote (fatia 4 da Onda 2a). Análise AR-LOT-02, decisões D-LOT2-01 a 04 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 -- Só consulta: nenhuma tabela nova, nenhuma situação muda por aqui.
 --  1. ilab.ficha_do_lote(lote): origem, inspeção, responsáveis, localização, solicitação de análise, disponibilidade

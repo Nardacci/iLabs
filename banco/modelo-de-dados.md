@@ -244,7 +244,7 @@ Arquivo `banco/migracoes/20270105090000_recebimento_de_material.sql`; análise A
 - **Funções de acesso:** `estoque.recebimento`, `estoque.recebimento_conferir`, `estoque.recebimento_autorizar`, `estoque.recebimento_enderecar`. **Parâmetro:** `horas_aviso_recebimento_parado` (padrão 24; agora 20 parâmetros). **Aviso:** `recebimento_parado`.
 - Testes: `testes_recebimento.mjs` (suíte: 1731 passaram, 0 falharam).
 
-## Migração 37: Ficha do lote, fatia 4 (NÃO aplicada)
+## Migração 37: Ficha do lote, fatia 4 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270106090000_ficha_do_lote.sql`; análise AR-LOT-02. **Só consulta: nenhuma tabela nova.**
 

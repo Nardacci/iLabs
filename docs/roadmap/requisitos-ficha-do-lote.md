@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovado em 31/12/2026 (D-LOT2-01 a 04). Migração 37 e ficha na tela Lotes prontas, não aplicadas |
+| Situação | Aprovado em 31/12/2026 (D-LOT2-01 a 04). Migração 37 aplicada no Supabase em 31/12/2026 e ficha na tela Lotes pronta |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 4 da Onda 2a) |
 
 ## 1. Escopo
