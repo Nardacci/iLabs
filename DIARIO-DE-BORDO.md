@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (14) · Claude · Análise AR-AGM-01 (Amostragem), Onda 2b fatia 2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-amostragem.md` (rascunho v0.1: 20 requisitos, 16 regras, decisões D-AGM-01 a 07). Entrada no portal de estudo.
+- **Achados na leitura:** (1) o iLabs ainda não tem saldo de estoque, então a baixa do lote e a separação pelo Estoque ficam para a Onda 3 (D-AGM-05); (2) a retenção e a referência só podem nascer de lote aprovado, então aqui só se registra a quantidade separada; (3) a proposta previa um cadastro de motivos do CQ, mas para esta fatia ele não acrescenta controle (D-AGM-06 propõe texto livre).
+- **Próximo:** o responsável responde D-AGM-01 a 07; depois migração 41, testes e tela.
+
 ## 2026-12-31 (13) · Claude · Migração 40 aplicada no Supabase (Onda 2b, fatia 1)
 
 - **Autorizado:** "Autorizo aplicar". Pré-checagem: nada da migração existia. Aplicada e conferida no banco: 5 tabelas com RLS, 3 funções de acesso (3 vínculos no perfil Administrador), 14 funções `ilab`, 2 tipos de aviso, 25 parâmetros.

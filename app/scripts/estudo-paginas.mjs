@@ -269,6 +269,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-regras-de-amostragem-e-analise.md',
   },
   {
+    id: 'ragm',
+    codigo: 'AR-AGM-01',
+    titulo: 'Requisitos da Amostragem',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-amostragem.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
