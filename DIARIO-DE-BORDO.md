@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (17) · Claude · Diagnóstico das tabelas do legado e dos cadastros globais
+
+- **Pedido:** checagem geral de todos os módulos (global × do módulo), avaliar reduzir as ~500 tabelas e as telas, e fechar módulo a módulo (Principal, Estoque…). **A leitura é do legado e da versão nova dele**, não do iLabs.
+- **Feito:** `docs/roadmap/diagnostico-tabelas-e-cadastros-globais.md`; script `docs/roadmap/ferramentas/inventario_tabelas.py`; `inventario-tabelas.csv` (555 tabelas) e `resumo-inventario.json`. Só leitura; nada de código ou banco.
+- **Achados:** legado tem 555 tabelas (não 650); 60 repetem conceito entre módulos, 87 são listas pequenas, 19 são logs próprios, 2 temporárias; teto de 151 candidatas a reduzir. A versão nova reproduz o legado tabela a tabela onde já foi feita (GQ: 91 de 91).
+- **Pendente:** o responsável responde as 4 decisões do documento; depois quadro de decisão do Principal e contagem das telas do legado.
+
 ## 2026-12-31 (16) · Claude · Migração 41 aplicada no Supabase (Onda 2b, fatia 2)
 
 - **Autorizado:** "Autorizo aplicar", depois de 2043 testes de banco sem falha.

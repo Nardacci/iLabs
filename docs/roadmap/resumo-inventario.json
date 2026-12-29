@@ -1,0 +1,20 @@
+{
+ "total": 555,
+ "por_modulo": {
+  "Principal": 84,
+  "Produção": 137,
+  "Estoque": 165,
+  "Controle da Qualidade": 36,
+  "Garantia da Qualidade": 91,
+  "Controle de Documentos": 15,
+  "Comercial": 27
+ },
+ "pistas": {
+  "outras": 447,
+  "log/histórico/auditoria": 19,
+  "lista pequena": 87,
+  "temporária": 2
+ },
+ "mesmo_nome_em_2_ou_mais_modulos": 25,
+ "tabelas_nessas": 60
+}
