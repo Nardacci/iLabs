@@ -6,14 +6,14 @@
 >
 > **Por que importa:** sem o registro do destino não dá para fazer um recolhimento de lote. A RDC 658/2022 exige rastreabilidade do lote até o destino; o Guia 33/2020 exige trilha de auditoria e assinatura.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando as decisões D-REM-01 a 10).** Sexta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo, da reserva e da movimentação (E1 a E5). Fluxo de origem: [ficha 9](fluxo-09-remessa-e-expedicao.md).
+> **Versão 0.2 de 31/12/2026 (decisões D-REM-01 a 10 aprovadas; construído, migração 53 aguarda autorização).** Sexta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo, da reserva e da movimentação (E1 a E5). Fluxo de origem: [ficha 9](fluxo-09-remessa-e-expedicao.md).
 
 ## Ficha do documento
 | Campo | Valor |
 |---|---|
 | Código | AR-EST-06 |
 | Telas | Remessa de material (montar, liberar, cancelar, estornar); Destinos do lote (consulta de rastreio) |
-| Versão | 0.1 (rascunho) |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
@@ -75,3 +75,9 @@ Montar sem cada obrigatório; destino inativo; transportadora de tipo errado; lo
 
 ## 8. Pronto para virar HU?
 Ainda não: faltam as decisões D-REM-01 a 10. Depois delas: migração 53 (2 tabelas, 3 funções de acesso, 2 parâmetros, motivo `REMESSA`, reserva na `reservado`, funções de montar, incluir/remover item, liberar, cancelar, estornar, listar, ficha, destinos do lote e exportar), testes de banco, duas telas, pipeline do front e pedido de autorização para aplicar. Os dois parâmetros novos levam o catálogo de 29 para 31.
+
+## 9. Ajustes feitos ao construir
+- **Destino:** qualquer pessoa jurídica ativa (não só cliente), porque consignatário, outra unidade e doação não têm um tipo próprio no cadastro; a transportadora precisa ter o tipo transportadora.
+- **Quem estorna:** além de outra pessoa, precisa da função própria `estoque.remessa_estornar`; quem liberou é recusado mesmo se tiver a função.
+- **Remover item:** o item sai da remessa aberta marcado como "removido" (sem apagar), e a reserva some.
+- **Fica para depois:** botão de exportar na tela (a função `exportar_remessas` já existe e registra a emissão); aviso da Central para remessa aberta parada.

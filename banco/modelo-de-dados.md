@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 53: Remessa de material, Estoque fatia E6 (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (2):** `remessas` (REM-NNNNNN; aberta, liberada, cancelada, estornada) e `remessa_itens` (reservada, liberada, removida, cancelada, estornada). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (3):** `estoque.remessa` (montar e consultar), `estoque.remessa_liberar`, `estoque.remessa_estornar`.
+- **Parâmetros (2, catálogo 29 → 31):** `dias_estorno_remessa` (padrão 3) e `remessa_exige_justificativa_fefo` (padrão ligado).
+- **Reserva:** o item montado entra em `ilab_interno.reservado`; ninguém mais separa nem dá saída desse saldo. A assinatura de remessa é de uso único (`assinatura_livre`).
+- **Baixa e estorno:** liberar grava um movimento de saída (motivo `REMESSA`, assinado, origem `remessas`); estornar grava o movimento de estorno, por outra pessoa, assinado e dentro do prazo.
+- **Funções:** `criar_remessa`, `incluir_item_remessa`, `remover_item_remessa`, `liberar_remessa`, `cancelar_remessa`, `estornar_remessa`, `listar_remessas`, `ficha_da_remessa`, `destinos_do_lote`, `exportar_remessas`.
+
 ## Migração 52: Inventário do estoque, Estoque fatia E5 (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `inventarios` (INV-NNNNNN; aberto, processado, cancelado), `inventario_itens` (fotografia do saldo por lote e endereço; situações pendente, divergente, a_justificar, fechado, justificado), `inventario_contagens` (até 3 por rodada; imutável). Só leitura por RLS; escrita só pelas funções.

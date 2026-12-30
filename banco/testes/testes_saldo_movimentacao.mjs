@@ -53,7 +53,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await como(A);
   const motivo = async (cod) => (await q(`select id from ilab.motivos_movimentacao where empresa_id = '${eA}' and codigo = '${cod}'`))[0]?.id;
   const mCons = await motivo('CONSUMO-PRD'), mDesc = await motivo('DESC-VENC'), mDev = await motivo('DEV-FORN'), mTr = await motivo('TRANSF-ORG');
-  registrar('os sete motivos padrão existem na empresa', !!mCons && !!mDesc && !!mDev && !!mTr && (await q(`select count(*)::int n from ilab.motivos_movimentacao where empresa_id = '${eA}'`))[0].n === 7);
+  registrar('os oito motivos padrão existem na empresa', !!mCons && !!mDesc && !!mDev && !!mTr && (await q(`select count(*)::int n from ilab.motivos_movimentacao where empresa_id = '${eA}'`))[0].n === 8);
   t = await tenta(`insert into ilab.motivos_movimentacao (empresa_id, codigo, nome, natureza) values ('${eA}', 'OUTRO-X', 'Outro motivo', 'outra')`);
   registrar('administrador cadastra motivo', !t.erro, t.erro);
   t = await tenta(`insert into ilab.motivos_movimentacao (empresa_id, codigo, nome, natureza) values ('${eA}', 'consumo-prd', 'Repetido', 'consumo')`);

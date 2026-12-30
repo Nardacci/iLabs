@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (55) · Claude · Construção da E6 (remessa), migração 53 pronta e NÃO aplicada
+
+- **Autorizado:** "Aprovo todas" (D-REM-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".
+- **Feito:** migração `20270122090000_remessa_de_material.sql` (2 tabelas, 3 funções de acesso, 2 parâmetros, motivo `REMESSA`, reserva e assinatura, 10 funções); testes `banco/testes/testes_remessa.mjs` (m53); duas telas (Remessa de material, Destinos do lote) em `app/src/app/estoque/remessa.ts`; modelo de dados; requisito v0.2 com a seção "Ajustes feitos ao construir".
+- **Testes:** banco 2678 passaram, 0 falharam (contagens de parâmetros 31 e motivos padrão 8 nos testes antigos); front 501 testes, lint, formatação, tipos e build em dia.
+- **Atenção:** botão de exportar não está na tela (o banco já tem a função).
+- **Onde ver:** menu Estoque > Remessa de material e Destinos do lote (depois de aplicada).
+- **Próximo:** autorizar a migração 53; depois E7 (pesagem).
+
 ## 2026-12-31 (54) · Claude · Análise AR-EST-06 (remessa), Estoque fatia E6
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

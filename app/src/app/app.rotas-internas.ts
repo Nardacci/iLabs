@@ -533,6 +533,32 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
   },
   {
+    path: 'estoque/remessa-de-material',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Remessa de material',
+        funcao: 'estoque.remessa',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'remessas',
+    },
+    loadComponent: () => import('./estoque/remessa').then((m) => m.RemessaDeMaterial),
+  },
+  {
+    path: 'estoque/destinos-do-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Destinos do lote',
+        funcao: 'estoque.remessa',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'destinos',
+    },
+    loadComponent: () => import('./estoque/remessa').then((m) => m.RemessaDeMaterial),
+  },
+  {
     path: 'estoque/devolucao-fornecedor',
     canActivate: [guardaPermissao],
     data: {
