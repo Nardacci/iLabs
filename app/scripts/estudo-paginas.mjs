@@ -293,6 +293,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-ambientes-pontos-agua.md',
   },
   {
+    id: 'rbem',
+    codigo: 'AR-BEM-01',
+    titulo: 'Requisitos de bens (equipamentos, instrumentos, utensílios e utilidades)',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-bens.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

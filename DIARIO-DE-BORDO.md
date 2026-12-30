@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (26) · Claude · Análise AR-BEM-01 (bens), Principal fatia P3
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-bens.md` (rascunho v0.1: 14 requisitos, 4 regras, decisões D-BEM-01 a 09, mensagens e casos de teste). Entrada no portal de estudo.
+- **Efeito na meta:** 11 tabelas do legado viram 4 (`bens`, `categorias_bem`, `categorias_bem_manutencao`, `bem_ambientes`) e 15 páginas viram 2 telas.
+- **Achados do legado corrigidos:** TAG opcional e repetível; quatro cadastros duplicados; vínculo com ambiente escondido na tela da sala; categoria só para equipamento; capacidade de produção obrigatória para todo equipamento.
+- **Próximo:** o responsável responde D-BEM-01 a 09; depois migração, testes e telas.
+
 ## 2026-12-31 (25) · Claude · Migração 43 (ambientes e pontos de água) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Testes do banco (2130/0) já tinham passado.
