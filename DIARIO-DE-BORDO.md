@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (58) · Claude · Pesagem (E7) construída, migração 54 aguarda autorização
+
+- **Aprovado:** "Aprovo todas" (D-PES-01 a 10).
+- **Banco:** `banco/migracoes/20270123090000_pesagem.sql` (2 tabelas, 3 colunas, 4 parâmetros, 2 funções de acesso, 11 funções, trava na entrega, gatilho que cancela a pesagem quando a separação é desfeita) e `banco/testes/testes_pesagem.mjs`. **2742 testes passam, 0 falham.**
+- **Front:** Central de Pesagem e Pesagens do lote (`app/src/app/estoque/pesagem.ts`), campos no Material e na Categoria de bem. **508 testes**, lint, formatação, tipos e build em dia.
+- **Registros:** `docs/roadmap/requisitos-pesagem.md` v0.2, `banco/modelo-de-dados.md` (Migração 54), página do portal `rpes`.
+- **Pendente:** autorização para aplicar a migração 54; botão de exportar na tela; calibração real da balança.
+- **Próximo:** E8 (kit), com análise antes.
+
 ## 2026-12-31 (57) · Claude · Análise da pesagem (E7), aguarda decisões
 
 - **Feito:** `docs/roadmap/requisitos-pesagem.md` (AR-EST-07 v0.1): escopo, 10 requisitos, 11 regras, mensagens, estresse, casos CT-PES-001 a 040 e decisões D-PES-01 a 10 com padrão proposto.

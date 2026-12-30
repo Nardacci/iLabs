@@ -559,6 +559,32 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/remessa').then((m) => m.RemessaDeMaterial),
   },
   {
+    path: 'estoque/central-de-pesagem',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Central de Pesagem',
+        funcao: 'estoque.pesagem',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'central',
+    },
+    loadComponent: () => import('./estoque/pesagem').then((m) => m.PesagemDeMaterial),
+  },
+  {
+    path: 'estoque/pesagens-do-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Pesagens do lote',
+        funcao: 'estoque.pesagem',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'lote',
+    },
+    loadComponent: () => import('./estoque/pesagem').then((m) => m.PesagemDeMaterial),
+  },
+  {
     path: 'estoque/devolucao-fornecedor',
     canActivate: [guardaPermissao],
     data: {

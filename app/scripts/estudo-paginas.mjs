@@ -381,6 +381,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-remessa.md',
   },
   {
+    id: 'rpes',
+    codigo: 'AR-EST-07',
+    titulo: 'Requisitos da pesagem de material',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-pesagem.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

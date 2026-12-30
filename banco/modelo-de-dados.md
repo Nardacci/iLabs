@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 54: Pesagem de material, Estoque fatia E7 (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (2):** `pesagens` (PES-NNNNNN; aberta, aguardando_conferencia, finalizada, anulada, cancelada; uma ativa por item separado) e `pesagem_volumes` (lacre, bruto, tara e líquido calculado pelo banco; ativo ou removido). Só leitura por RLS; escrita só pelas funções.
+- **Colunas novas (3):** `materiais.exige_pesagem`, `materiais.diferenca_pesagem_pct` (0 a 20; só com pesagem exigida; unidade de massa ou volume) e `categorias_bem.e_balanca` (só equipamento ou instrumento). A auditoria e o motivo na alteração das tabelas já valem.
+- **Funções de acesso (2):** `estoque.pesagem` (pesar e consultar), `estoque.pesagem_conferir` (conferir e anular).
+- **Parâmetros (4, catálogo 31 → 35):** `pesagem_diferenca_padrao_pct` (1%), `pesagem_exige_conferencia` (ligado), `pesagem_exige_calibracao_valida` (desligado; gancho `ilab_interno.balanca_calibrada`) e `exige_pesagem_antes_da_entrega` (ligado).
+- **Regras:** diferença entre o líquido pesado e o separado acima do limite não finaliza; quem pesou não confere; conferência assinada (autor); anular com motivo antes da entrega; separação desfeita cancela a pesagem (gatilho). A entrega (`entregar_solicitacao`, recriada) recusa item que exige pesagem sem pesagem finalizada.
+- **Funções:** `abrir_pesagem`, `lancar_volume_pesagem`, `remover_volume_pesagem`, `finalizar_pesagem`, `conferir_pesagem`, `anular_pesagem`, `fila_de_pesagem`, `listar_pesagens`, `ficha_da_pesagem`, `pesagens_do_lote`, `exportar_pesagens`. A lista de colunas editáveis do cadastro foi recriada com os campos novos.
+
 ## Migração 53: Remessa de material, Estoque fatia E6 (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `remessas` (REM-NNNNNN; aberta, liberada, cancelada, estornada) e `remessa_itens` (reservada, liberada, removida, cancelada, estornada). Só leitura por RLS; escrita só pelas funções.

@@ -39,6 +39,16 @@ export const categoriasBem = definirCadastro({
       ],
       dica: 'Não muda depois de gravado.',
     },
+    {
+      nome: 'e_balanca',
+      rotulo: 'É balança (usada na Central de Pesagem)',
+      tipo: 'lista',
+      padrao: 'false',
+      opcoes: [
+        { valor: 'false', rotulo: 'Não' },
+        { valor: 'true', rotulo: 'Sim (só equipamento ou instrumento)' },
+      ],
+    },
   ],
 });
 

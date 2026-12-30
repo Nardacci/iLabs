@@ -6,14 +6,14 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a pesagem de insumo seja registrada e conferida por uma segunda pessoa (art. 193), com rastro de quem pesou, em qual balança e com qual lote. O Guia 33/2020 exige trilha de auditoria e assinatura.
 
-> **Versão 0.1 de 31/12/2026 (rascunho; aguarda as decisões D-PES-01 a 10).** Sétima fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima da separação (E2). Fluxo de origem: [ficha 6](fluxo-06-solicitacao-separacao-atendimento.md), passo 4.
+> **Versão 0.2 de 31/12/2026 (decisões D-PES-01 a 10 aprovadas; construído, migração 54 aguarda autorização).** Sétima fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima da separação (E2). Fluxo de origem: [ficha 6](fluxo-06-solicitacao-separacao-atendimento.md), passo 4.
 
 ## Ficha do documento
 | Campo | Valor |
 |---|---|
 | Código | AR-EST-07 |
 | Telas | Central de Pesagem (fila, pesar, conferir); Pesagens do lote (consulta); campos novos no Material e na categoria de bem |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
@@ -76,4 +76,13 @@ Material sem "exige pesagem" não aparece na fila; pesar sem balança, com balan
 | D-PES-10 | Tabelas | **2** novas (`pesagens`, `pesagem_volumes`) e **3 colunas** (`exige_pesagem`, `diferenca_pesagem_pct` em material; `e_balanca` em categoria de bem) |
 
 ## 8. Pronto para virar HU?
-Ainda não: faltam as decisões D-PES-01 a 10. Depois delas: migração 54 (2 tabelas, 3 colunas, 3 parâmetros, 2 funções de acesso `estoque.pesagem` e `estoque.pesagem_conferir`, funções de abrir, lançar e remover volume, finalizar, conferir, anular, listar fila, ficha, pesagens do lote e exportar; ajuste na entrega), testes de banco, tela Central de Pesagem e consulta, e a tela do Material com os campos novos.
+Decisões aprovadas e fatia construída. Itens da migração 54: migração 54 (2 tabelas, 3 colunas, 3 parâmetros, 2 funções de acesso `estoque.pesagem` e `estoque.pesagem_conferir`, funções de abrir, lançar e remover volume, finalizar, conferir, anular, listar fila, ficha, pesagens do lote e exportar; ajuste na entrega), testes de banco, tela Central de Pesagem e consulta, e a tela do Material com os campos novos.
+
+## 9. Ajustes feitos ao construir
+- **Parâmetro da entrega:** `exige_pesagem_antes_da_entrega` não existia no catálogo (a análise da E2 só o previa); nasceu agora, com padrão ligado. São 4 parâmetros novos, não 3.
+- **Mensagem de limite:** "A diferença de 3,5 % passa do limite de 3 % deste material."
+- **Anular:** vale para pesagem em andamento, aguardando conferência ou finalizada, enquanto o material não foi entregue.
+- **Material:** além do campo, o banco recusa "diferença permitida" em material que não exige pesagem.
+- **Balança:** a tela só lista bens ativos de categoria marcada "é balança"; o banco confere de novo.
+- **Telas:** Central de Pesagem (fila, pesar, conferir, anular, recentes) e Pesagens do lote; campos novos no cadastro de Material e na Categoria de bem.
+- **Fica para depois:** botão de exportar na tela (a função `exportar_pesagens` já existe e registra a emissão); leitura automática da balança; calibração real (gancho `balanca_calibrada`).
