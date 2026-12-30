@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 46: Perfil por setor, Principal fatia P5 (NÃO APLICADA)
+
+Análise: `docs/roadmap/requisitos-perfil-por-setor.md` (AR-PRF-01 v0.2). Arquivo: `banco/migracoes/20270115090000_perfil_por_setor.sql`. Testes: `testes_perfil_setor.mjs` (43 verificações)
+
+- **`ilab.perfis.abrangencia`**: `todos` (padrão, como os perfis de hoje) ou `setores`. Não se grava direto pela API; muda só por `ilab.definir_abrangencia_perfil` (exige `acesso.perfis` alterar e motivo; fica na auditoria).
+- **`ilab.perfil_locais`**: os nós da estrutura organizacional liberados a cada perfil, com situação (ativo ou inativo) para guardar o histórico; liga, desliga e religa a mesma linha; perfil e setor da ligação não mudam. Sem escrita direta pela API: só por `ilab.definir_setores_perfil` (recebe a lista completa; desliga o que saiu, liga ou religa o que entrou; só nó ativo da mesma empresa; tudo ou nada).
+- **`ilab.setores_do_perfil`** (para a tela) e **`ilab.setor_permitido(local)`**: a resposta que os módulos usam. Algum perfil ativo "todos" libera tudo; senão vale a soma dos perfis restritos, e um nó liberado ativo cobre ele mesmo e tudo que está abaixo; perfil restrito sem setor ativo não acessa nenhum; perfil ou usuário inativo não vale.
+- Tela: janela "Setores" na tela de Perfis (abrangência e árvore de níveis com os liberados marcados).
+
 ## Migração 45: Plano de contas e Locais físicos, Principal fatia P4 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-plano-contas-locais.md` (AR-PLC-01 v0.2). Arquivo: `banco/migracoes/20270114090000_plano_contas_e_locais_fisicos.sql`. Testes: `testes_plano_contas.mjs` (57 verificações)

@@ -90,6 +90,10 @@ const vazio = (): Marcas => ({
                     {{ podeAlterar() ? 'Permissões' : 'Ver permissões'
                     }}<span class="sr"> de {{ p.nome }}</span>
                   </button>
+                  <button type="button" class="btn small" (click)="abrirSetores(p)">
+                    {{ podeAlterar() ? 'Setores' : 'Ver setores'
+                    }}<span class="sr"> de {{ p.nome }}</span>
+                  </button>
                   @if (podeAlterar()) {
                     <button type="button" class="btn small" (click)="abrirSituacao(p)">
                       {{ p.ativo ? 'Inativar' : 'Reativar' }}<span class="sr"> {{ p.nome }}</span>
@@ -174,6 +178,73 @@ const vazio = (): Marcas => ({
         }
       </il-janela>
     }
+    @if (janela() === 'setores') {
+      <il-janela [titulo]="'Setores: ' + (alvo()?.nome ?? '')" (fechar)="fechar()">
+        @if (erroDaJanela(); as texto) {
+          <p class="msg bad" role="alert">{{ texto }}</p>
+        }
+        <div class="field">
+          <label for="abrangencia">Onde este perfil pode trabalhar</label>
+          <select
+            id="abrangencia"
+            class="input"
+            [value]="abrangencia()"
+            [disabled]="!podeAlterar()"
+            (change)="mudarAbrangencia($event)"
+          >
+            <option value="todos">Em todos os setores</option>
+            <option value="setores">Só nos setores escolhidos</option>
+          </select>
+        </div>
+        @if (abrangencia() === 'setores') {
+          <fieldset>
+            <legend>Setores liberados (liberar um nível libera o que está dentro dele)</legend>
+            @for (n of nosDaEstrutura(); track n.id) {
+              <div class="field" [style.padding-left.rem]="n.nivel * 1.5">
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="setoresMarcados().has(n.id)"
+                    [disabled]="!podeAlterar()"
+                    (change)="alternarSetor(n.id)"
+                  />
+                  {{ n.nome }}
+                </label>
+              </div>
+            } @empty {
+              <p class="hint">Nenhum nível ativo na estrutura organizacional.</p>
+            }
+          </fieldset>
+          @if (setoresMarcados().size === 0) {
+            <p class="hint">Sem nenhum setor liberado, este perfil não acessa nenhum setor.</p>
+          }
+        }
+        @if (podeAlterar()) {
+          <form [formGroup]="grupoMotivo" (ngSubmit)="salvarSetores()" novalidate>
+            <il-campo
+              rotulo="Motivo da mudança (obrigatório)"
+              tipo="textolongo"
+              dica="Pelo menos 5 caracteres. Fica no histórico."
+              [controle]="motivo"
+            />
+            <div class="acoes">
+              <button
+                type="submit"
+                class="btn primary"
+                [disabled]="trabalhando() || !mudouSetores()"
+              >
+                Salvar
+              </button>
+              <button type="button" class="btn" (click)="fechar()">Fechar</button>
+            </div>
+          </form>
+        } @else {
+          <div class="acoes">
+            <button type="button" class="btn" (click)="fechar()">Fechar</button>
+          </div>
+        }
+      </il-janela>
+    }
     @if (janela() === 'situacao') {
       <il-janela
         [titulo]="(alvo()?.ativo ? 'Inativar' : 'Reativar') + ' perfil: ' + (alvo()?.nome ?? '')"
@@ -209,7 +280,7 @@ export class Perfis implements OnInit {
   /** Chaves de função com mudança pendente. */
   protected readonly alteradas = signal<Set<string>>(new Set());
   protected readonly alvo = signal<Perfil | null>(null);
-  protected readonly janela = signal<'nenhuma' | 'matriz' | 'situacao'>('nenhuma');
+  protected readonly janela = signal<'nenhuma' | 'matriz' | 'situacao' | 'setores'>('nenhuma');
   protected readonly carregando = signal(false);
   protected readonly trabalhando = signal(false);
   protected readonly erro = signal<string | null>(null);
@@ -286,6 +357,110 @@ export class Perfis implements OnInit {
       this.janela.set('matriz');
     } catch (e) {
       this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  /** Setores: abrangência do perfil e os níveis da estrutura organizacional liberados. O banco confere cada mudança. */
+  protected readonly abrangencia = signal<'todos' | 'setores'>('todos');
+  protected readonly setoresMarcados = signal<Set<string>>(new Set());
+  private abrangenciaInicial: 'todos' | 'setores' = 'todos';
+  private setoresIniciais = new Set<string>();
+  protected readonly nosDaEstrutura = signal<{ id: string; nome: string; nivel: number }[]>([]);
+  protected readonly mudouSetores = computed(() => {
+    const marcados = this.setoresMarcados();
+    return (
+      this.abrangencia() !== this.abrangenciaInicial ||
+      marcados.size !== this.setoresIniciais.size ||
+      [...marcados].some((id) => !this.setoresIniciais.has(id))
+    );
+  });
+
+  protected async abrirSetores(p: Perfil): Promise<void> {
+    this.erroDaJanela.set(null);
+    this.aviso.set(null);
+    this.motivo.reset('');
+    try {
+      const [nos, atual] = await Promise.all([
+        this.banco.cliente
+          .from('estrutura_organizacional')
+          .select('id, nome, pai_id')
+          .eq('situacao', 'ativo')
+          .order('nome'),
+        this.banco.rpc('setores_do_perfil', { p_perfil_id: p.id ?? '' }),
+      ]);
+      if (nos.error) throw new ErroDoBanco(nos.error.message);
+      const filhos = new Map<
+        string | null,
+        { id: string; nome: string; pai_id: string | null }[]
+      >();
+      const existentes = new Set(nos.data.map((n) => n.id));
+      for (const n of nos.data) {
+        const pai = n.pai_id && existentes.has(n.pai_id) ? n.pai_id : null;
+        filhos.set(pai, [...(filhos.get(pai) ?? []), n]);
+      }
+      const lista: { id: string; nome: string; nivel: number }[] = [];
+      const descer = (pai: string | null, nivel: number): void => {
+        for (const n of filhos.get(pai) ?? []) {
+          lista.push({ id: n.id, nome: n.nome, nivel });
+          descer(n.id, nivel + 1);
+        }
+      };
+      descer(null, 0);
+      const linha = atual[0];
+      this.abrangenciaInicial = linha?.abrangencia === 'setores' ? 'setores' : 'todos';
+      this.setoresIniciais = new Set(linha?.locais ?? []);
+      this.abrangencia.set(this.abrangenciaInicial);
+      this.setoresMarcados.set(new Set(this.setoresIniciais));
+      this.nosDaEstrutura.set(lista);
+      this.alvo.set(p);
+      this.janela.set('setores');
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  protected mudarAbrangencia(evento: Event): void {
+    const valor = (evento.target as HTMLSelectElement).value;
+    this.abrangencia.set(valor === 'setores' ? 'setores' : 'todos');
+  }
+
+  protected alternarSetor(id: string): void {
+    const novo = new Set(this.setoresMarcados());
+    if (!novo.delete(id)) novo.add(id);
+    this.setoresMarcados.set(novo);
+  }
+
+  protected async salvarSetores(): Promise<void> {
+    this.motivo.markAsTouched();
+    const alvo = this.alvo();
+    if (this.motivo.invalid || this.trabalhando() || !alvo?.id) return;
+    this.trabalhando.set(true);
+    this.erroDaJanela.set(null);
+    try {
+      if (this.abrangencia() !== this.abrangenciaInicial) {
+        await this.banco.rpc('definir_abrangencia_perfil', {
+          p_perfil_id: alvo.id,
+          p_abrangencia: this.abrangencia(),
+          p_motivo: this.motivo.value,
+        });
+      }
+      const marcados = this.setoresMarcados();
+      const mudouLista =
+        marcados.size !== this.setoresIniciais.size ||
+        [...marcados].some((id) => !this.setoresIniciais.has(id));
+      if (mudouLista) {
+        await this.banco.rpc('definir_setores_perfil', {
+          p_perfil_id: alvo.id,
+          p_locais: [...marcados],
+          p_motivo: this.motivo.value,
+        });
+      }
+      this.fechar();
+      this.aviso.set('Setores do perfil salvos e registrados no histórico.');
+    } catch (e) {
+      this.erroDaJanela.set(mensagemDeErro(e));
+    } finally {
+      this.trabalhando.set(false);
     }
   }
 

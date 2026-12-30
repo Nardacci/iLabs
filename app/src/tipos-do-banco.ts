@@ -3315,6 +3315,45 @@ export type Database = {
         }
         Relationships: []
       }
+      perfil_locais: {
+        Row: {
+          id: string
+          empresa_id: string
+          perfil_id: string
+          local_id: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          perfil_id: string
+          local_id: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          perfil_id?: string
+          local_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       perfis: {
         Row: {
           id: string
@@ -3326,6 +3365,7 @@ export type Database = {
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          abrangencia: string
         }
         Insert: {
           id?: string
@@ -3337,6 +3377,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          abrangencia?: string
         }
         Update: {
           id?: string
@@ -3348,6 +3389,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          abrangencia?: string
         }
         Relationships: []
       }
@@ -4713,7 +4755,9 @@ export type Database = {
       criar_minha_empresa: { Args: { p_responsavel_cargo: string; p_responsavel_telefone: string; p_razao_social: string; p_nome_fantasia: string; p_cnpj: string; p_telefone: string; p_email_contato: string; p_cep: string; p_logradouro: string; p_numero: string; p_complemento: string; p_cidade: string; p_uf: string; p_afe: string; p_responsavel_tecnico_nome: string; p_responsavel_tecnico_crf: string }; Returns: string }
       dar_saida_amostra: { Args: { p_amostra: string; p_versao: number; p_quantidade: number; p_motivo: string; p_justificativa?: string }; Returns: undefined }
       decidir_qualificacao: { Args: { p_qualificacao: string; p_decisao: string; p_validade?: string; p_restricoes?: string; p_justificativa?: string; p_avaliacao_esperada?: number }; Returns: undefined }
+      definir_abrangencia_perfil: { Args: { p_perfil_id: string; p_abrangencia: string; p_motivo: string }; Returns: undefined }
       definir_permissao_perfil: { Args: { p_perfil_id: string; p_funcao: string; p_consultar: boolean; p_incluir: boolean; p_alterar: boolean; p_excluir: boolean; p_imprimir: boolean; p_historico: boolean; p_motivo: string }; Returns: undefined }
+      definir_setores_perfil: { Args: { p_perfil_id: string; p_locais: string[]; p_motivo: string }; Returns: undefined }
       definir_situacao_perfil: { Args: { p_perfil_id: string; p_ativo: boolean; p_motivo: string }; Returns: undefined }
       desbloquear_usuario: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       descartar_regra: { Args: { p_tabela: string; p_regra: string; p_versao: number; p_motivo: string }; Returns: undefined }
@@ -4851,6 +4895,8 @@ export type Database = {
       salvar_regra_amostragem: { Args: { p_id: string; p_versao: number; p_material: string; p_tipo_analise: string; p_criterio: string; p_quantidade: number; p_unidade: string; p_tolerancia: number; p_tipo_tolerancia: string; p_checklist: string; p_utensilios?: string; p_metodo?: string; p_recipiente?: string; p_identificacao?: string; p_precaucoes?: string; p_armazenamento?: string; p_limpeza?: string }; Returns: string }
       salvar_regra_analise: { Args: { p_id: string; p_versao: number; p_material: string; p_tipo_analise: string; p_ensaio: string; p_tipo_resultado: string; p_minimo: number; p_maximo: number; p_unidade: string; p_exige_teor: boolean; p_metodo?: string }; Returns: string }
       salvar_valor_lista: { Args: { p_id: string; p_lista: string; p_codigo: string; p_nome: string; p_ordem: number; p_versao: number; p_motivo?: string }; Returns: string }
+      setor_permitido: { Args: { p_local: string }; Returns: boolean }
+      setores_do_perfil: { Args: { p_perfil_id: string }; Returns: { abrangencia: string | null; locais: string[] | null }[] }
       solicitacoes_para_amostragem: { Args: never; Returns: { id: string | null; lote: string | null; lote_fabricante: string | null; material: string | null; situacao: string | null; aberta_em: string | null; tipos_programados: string | null }[] }
       trocar_perfil_usuario: { Args: { p_usuario_id: string; p_perfil_ids: string[]; p_motivo: string }; Returns: undefined }
       usos_cadastro: { Args: { p_tabela: string; p_id: string }; Returns: number }

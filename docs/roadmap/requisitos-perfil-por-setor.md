@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a norma pede acesso restrito a quem precisa e segregação de funções. Hoje o iLabs diz o que cada perfil faz, mas não onde. No legado a lista de setores por perfil existia (`SIS_PERFIL_LOCAL`), mas era regravada do zero a cada edição (apagava todas as linhas e inseria de novo), sem histórico de quem liberou o quê, e o serviço que a lia não tinha nenhum uso visível no código. Aqui a regra mora no banco e cada mudança fica na trilha.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando decisões D-PRF-01 a 08).** Quinta fatia (P5) do Principal. Fontes (só leitura do legado): `SIS_PERFIL_LOCAL`, `dalPerfil` (gravação e leitura), `dalUsuario.retornarLocaisPorUsuario`, `svcLocal.retornarLocalPorUsuario`. Decisão anterior (31/12/2026): levar a lista de setores por perfil (P5), tratada como dado **sensível**, com a regra no banco.
+> **Versão 0.2 de 31/12/2026 (decisões D-PRF-01 a 08 aprovadas).** Quinta fatia (P5) do Principal. Fontes (só leitura do legado): `SIS_PERFIL_LOCAL`, `dalPerfil` (gravação e leitura), `dalUsuario.retornarLocaisPorUsuario`, `svcLocal.retornarLocalPorUsuario`. Decisão anterior (31/12/2026): levar a lista de setores por perfil (P5), tratada como dado **sensível**, com a regra no banco.
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-PRF-01 |
 | Telas | Perfis (ganha a seção "Setores do perfil") |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-PRF-01 a 08 |
+| Situação | Aprovada em 31/12/2026; migração 46 escrita e testada, aguardando autorização para aplicar |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P5 do Principal) |
 
 ## 1. Escopo e limites
