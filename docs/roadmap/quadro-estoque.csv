@@ -1,0 +1,166 @@
+tabela_legado;colunas;classe;destino_no_ilabs;observacao
+IMPORTAITEM;24;Descartar;—;Tabela temporária ou de carga única do legado.
+IMPORTASALDO;15;Descartar;—;Tabela temporária ou de carga única do legado.
+SIS_CONFIGURACAO;57;Plataforma;parametros_empresa / empresas;Configuração e dados da empresa já ficam na plataforma.
+SIS_CONSTANTE;3;Plataforma;parametros_plataforma;Constantes viram parâmetros com padrão.
+SIS_CONTROLE_CODIGO;5;Plataforma;sequencias do iLabs;Código automático por empresa já existe.
+SIS_STQ_TIPO_ENDERECO;4;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+SIS_TIPO_FUNCAO;2;Plataforma;funcoes_profissionais;Função do usuário já existe.
+SIS_USUARIO_OCUPACAO;4;Plataforma;profissional_ocupacoes;Ocupação do usuário já existe.
+TBL_ACONDICIONAMENTO;11;Já no iLabs;materiais_embalagem / materiais_fornecedores;Apresentação e acondicionamento do item.
+TBL_ALMOXARIFADO;18;Já no iLabs;almoxarifados;Almoxarifado e armazém são o mesmo conceito.
+TBL_ANALISE;10;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_CONTROLE;42;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_CONTROLE_AMOSTRA;8;Já no iLabs;amostras, amostragens, solicitacoes_analise;Amostras de retenção, referência e estabilidade (migrações 39 a 41).
+TBL_ANALISE_CONTROLE_ENDERECO;10;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_CONTROLE_OBSERVACAO;8;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_ESTOQUE;13;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_ESTOQUE_ITEM;19;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_ITEM;19;Outro módulo;Controle da Qualidade;Análise e laudo: análise do CQ (onda 2b, fatias 3 e 4).
+TBL_ANALISE_PLANEJAMENTO;12;A decidir;D-EST-04;Planejamento de kits e de análises por cliente: entra ou é do Comercial?
+TBL_ANALISE_PLANEJAMENTO_KIT_ITEM;11;A decidir;D-EST-04;Planejamento de kits e de análises por cliente: entra ou é do Comercial?
+TBL_APRESENTACAO_FORN;12;Já no iLabs;materiais_embalagem / materiais_fornecedores;Apresentação e acondicionamento do item.
+TBL_APRESENTACAO_PRODUTO;15;Já no iLabs;materiais_embalagem / materiais_fornecedores;Apresentação e acondicionamento do item.
+TBL_ARMAZEM;10;Já no iLabs;almoxarifados;Almoxarifado e armazém são o mesmo conceito.
+TBL_ATENDIMENTO;6;Novo no Estoque;atendimentos (dentro da solicitação);Atendimento vira etapa da solicitação.
+TBL_ATENDIMENTO_SOLICITACAO;4;Novo no Estoque;atendimentos (dentro da solicitação);Atendimento vira etapa da solicitação.
+TBL_CENTRO_CUSTO;12;Já no iLabs;centros_custo;
+TBL_CENTRO_CUSTO_ITEM;7;A decidir;D-EST-03;Limite de consumo por centro de custo e período: entra?
+TBL_CFOP;16;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CLASSE_ITEM;10;Já no iLabs;classificacoes_material;Grupo, subgrupo e classe viram uma árvore só.
+TBL_CLASSIFICACAO_ITEM;12;Já no iLabs;classificacoes_material;Grupo, subgrupo e classe viram uma árvore só.
+TBL_CLASSIFICACAO_REANALISE;8;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_CLIENTE;13;Já no iLabs;pessoas_juridicas;Cliente e fabricante são papéis da pessoa jurídica.
+TBL_CONCENTRACAO;11;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_CONDICAO_ARMAZENAGEM;10;Já no iLabs;condicoes_armazenagem;Condição de armazenagem e conservação do item são a mesma coisa.
+TBL_CONSERVACAO_ITEM;11;Já no iLabs;condicoes_armazenagem;Condição de armazenagem e conservação do item são a mesma coisa.
+TBL_CONTA_CORRENTE;10;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CONTA_FINANCEIRA;10;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CONTROLE_PESAGEM;14;Novo no Estoque;pesagens e pesagem_itens;Pesagem e dispensação de insumos (3 viram 2).
+TBL_CST_COFINS;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CST_ICMS;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CST_ICMS_ORIGEM;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CST_IPI;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CST_PIS;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_CURVA_ABC;15;Descartar;—;"Resultado calculado na hora a partir dos movimentos; não precisa de tabela (decisão D-EST-06)."
+TBL_CURVA_ABC_ITEM;9;Descartar;—;"Resultado calculado na hora a partir dos movimentos; não precisa de tabela (decisão D-EST-06)."
+TBL_CUSTO_DIA;4;Descartar;—;"Resultado calculado na hora a partir dos movimentos; não precisa de tabela (decisão D-EST-06)."
+TBL_DENOMINACAO_COMUM_BRASILEIRA;14;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_DOC_FISCAL;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_DOC_FRETE;5;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_DOC_PAGAMENTO;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_DOC_SITUACAO;4;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_EMBALAGEM_APRESENTACAO;10;Já no iLabs;materiais_embalagem / materiais_fornecedores;Apresentação e acondicionamento do item.
+TBL_EMPRESA;13;Plataforma;parametros_empresa / empresas;Configuração e dados da empresa já ficam na plataforma.
+TBL_ENTRADA_PRODUCAO;19;Já no iLabs;entradas;Entrada avulsa e etiqueta (migração 38).
+TBL_ENTRADA_PRODUCAO_ENDERECO;9;Já no iLabs;entradas;Entrada avulsa e etiqueta (migração 38).
+TBL_EQUIPAMENTO;10;Já no iLabs;bens;Equipamento é um tipo de bem (Principal, P3).
+TBL_EVENTO_ANVISA;9;Outro módulo;Rastreabilidade;Evento ANVISA / SNCM.
+TBL_EVENTO_ANVISA_DET;9;Outro módulo;Rastreabilidade;Evento ANVISA / SNCM.
+TBL_FABRICANTE;11;Já no iLabs;pessoas_juridicas;Cliente e fabricante são papéis da pessoa jurídica.
+TBL_GRUPO_USUARIO_ALMOXARIFADO;10;A decidir;D-EST-05;Quem acessa qual almoxarifado: perfil por setor (P5) ou ligação própria?
+TBL_GST_ALERTA;5;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_ALERTA_ITEM;7;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_ALERTA_USUARIO;7;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_MENSAGEM;7;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_PARAMETRO;6;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_TIPO_PROCESSO;12;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_GST_TIPO_PROCESSO_USUARIO;3;Plataforma;Central de Notificações;Dois motores de aviso do legado viram o único do iLabs (migração 32).
+TBL_INVENTARIO;24;Novo no Estoque;inventarios, inventario_itens, inventario_contagens;Inventário com recontagem (4 viram 3).
+TBL_INVENTARIO_CONTAGEM;3;Novo no Estoque;inventarios, inventario_itens, inventario_contagens;Inventário com recontagem (4 viram 3).
+TBL_INVENTARIO_ITEM;18;Novo no Estoque;inventarios, inventario_itens, inventario_contagens;Inventário com recontagem (4 viram 3).
+TBL_INV_ITEM_CONTAGEM;13;Novo no Estoque;inventarios, inventario_itens, inventario_contagens;Inventário com recontagem (4 viram 3).
+TBL_ITEM;74;Já no iLabs;materiais;Cadastro único de material (migração 24).
+TBL_ITEM_ALMOXARIFADO;10;A decidir;D-EST-05;Quem acessa qual almoxarifado: perfil por setor (P5) ou ligação própria?
+TBL_ITEM_GRUPO;14;Já no iLabs;classificacoes_material;Grupo, subgrupo e classe viram uma árvore só.
+TBL_ITEM_LOCAL;10;A decidir;D-EST-05;Quem acessa qual almoxarifado: perfil por setor (P5) ou ligação própria?
+TBL_ITEM_LOTE;19;Já no iLabs;lotes;Lote e situação única do lote (migração 33).
+TBL_ITEM_LOTE_TEOR;11;Já no iLabs;lotes;Lote e situação única do lote (migração 33).
+TBL_ITEM_LOTE_VOLUME;11;Já no iLabs;lotes;Lote e situação única do lote (migração 33).
+TBL_ITEM_SUBGRUPO;14;Já no iLabs;classificacoes_material;Grupo, subgrupo e classe viram uma árvore só.
+TBL_KIT;12;Novo no Estoque;kits e kit_itens;"Kit de material (4 viram 2); reposição do kit entra como movimento."
+TBL_KIT_ITEM;10;Novo no Estoque;kits e kit_itens;"Kit de material (4 viram 2); reposição do kit entra como movimento."
+TBL_KIT_REPOSICAO;13;Novo no Estoque;kits e kit_itens;"Kit de material (4 viram 2); reposição do kit entra como movimento."
+TBL_LOG_ALTERACAO;11;Descartar;—;"Fica a trilha de auditoria única; tabela própria de log some."
+TBL_LOTE_ENDERECO;5;Novo no Estoque;saldos_estoque;Saldo por lote e endereço, atualizado só pelos movimentos (hoje o iLabs só guarda o endereçamento de cada entrada).
+TBL_MOTIVO_INVENTARIO;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_MOTIVO_MOVIMENTACAO;13;Lista;listas (motivos de movimentação);Motivo e tipo de movimentação viram uma lista com a natureza (entrada, saída, ajuste).
+TBL_MOVIMENTACAO;20;Novo no Estoque;movimentacoes;Livro de movimentos: cabeçalho com motivo, itens com lote, endereço e quantidade (3 viram 2).
+TBL_MOVIMENTACAO_ITEM;14;Novo no Estoque;movimentacoes;Livro de movimentos: cabeçalho com motivo, itens com lote, endereço e quantidade (3 viram 2).
+TBL_NCM;12;Já no iLabs;materiais (campo NCM);O NCM fica como campo do material, sem tabela.
+TBL_NF_ITEM_LOTE;23;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_NF_ITEM_LOTE_ENDERECO;9;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_NF_ITEM_LOTE_PEDIDO;9;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_NF_ITEM_LOTE_VOLUME;12;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_NIVEL_SEGURANCA;10;Descartar;—;Controle de tela e de nível de segurança: o perfil do iLabs cobre.
+TBL_NOTA_FISCAL;47;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_NOTA_FISCAL_ITEM;40;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_OBJETOS_TELA;6;Descartar;—;Controle de tela e de nível de segurança: o perfil do iLabs cobre.
+TBL_PEDIDO_COMPRA;14;A decidir;D-EST-02;Compras ficam no Estoque, no Comercial ou fora? (fluxo 02)
+TBL_PEDIDO_COMPRA_ITEM;11;A decidir;D-EST-02;Compras ficam no Estoque, no Comercial ou fora? (fluxo 02)
+TBL_PEDIDO_COMPRA_ITEM_REC;13;A decidir;D-EST-02;Compras ficam no Estoque, no Comercial ou fora? (fluxo 02)
+TBL_PERFIL_TIPO_SOLICITACAO;3;Plataforma;perfis e funções;Quem pode pedir cada tipo de solicitação vira permissão do perfil.
+TBL_PERGUNTAS;6;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_PERGUNTA_RESPOSTA;3;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_PERIODICIDADE;2;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_PESAGEM;18;Novo no Estoque;pesagens e pesagem_itens;Pesagem e dispensação de insumos (3 viram 2).
+TBL_PESAGEM_ITEM;20;Novo no Estoque;pesagens e pesagem_itens;Pesagem e dispensação de insumos (3 viram 2).
+TBL_PLANEJAMENTO;11;A decidir;D-EST-04;Planejamento de kits e de análises por cliente: entra ou é do Comercial?
+TBL_PLANEJAMENTO_KIT;9;A decidir;D-EST-04;Planejamento de kits e de análises por cliente: entra ou é do Comercial?
+TBL_PORTARIA;26;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_PORTARIA_PERG_RESP;9;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_PRIORIDADE;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_PRODUCAO;21;Outro módulo;Produção;A produção é analisada no módulo dela.
+TBL_QUALIFICACAO_FORNECEDOR;13;Já no iLabs;qualificacoes_fornecedor;Qualificação de fornecedor (migração 34).
+TBL_QUALIFICACAO_ITEM;8;Já no iLabs;qualificacoes_fornecedor;Qualificação de fornecedor (migração 34).
+TBL_QUALIFICACAO_PERGUNTA;7;Já no iLabs;qualificacoes_fornecedor;Qualificação de fornecedor (migração 34).
+TBL_RECEBIMENTO;24;Já no iLabs;recebimentos e recebimento_itens;Recebimento e nota do fornecedor (migração 36).
+TBL_REGULATORIO_RESERVA;1;Já no iLabs;amostras, amostragens, solicitacoes_analise;Amostras de retenção, referência e estabilidade (migrações 39 a 41).
+TBL_REMESSA;53;Novo no Estoque;remessas e remessa_itens;Expedição (3 viram 2).
+TBL_REMESSA_ITEM;12;Novo no Estoque;remessas e remessa_itens;Expedição (3 viram 2).
+TBL_REMESSA_LOTE;19;Novo no Estoque;remessas e remessa_itens;Expedição (3 viram 2).
+TBL_RESERVA_ENDERECO;1;Já no iLabs;amostras, amostragens, solicitacoes_analise;Amostras de retenção, referência e estabilidade (migrações 39 a 41).
+TBL_RESERVA_ESTABILIDADE;1;Já no iLabs;amostras, amostragens, solicitacoes_analise;Amostras de retenção, referência e estabilidade (migrações 39 a 41).
+TBL_RESPOSTAS;5;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_SAIDA;24;Novo no Estoque;movimentacoes;Livro de movimentos: cabeçalho com motivo, itens com lote, endereço e quantidade (3 viram 2).
+TBL_SALDO_DIA;6;Descartar;—;"Resultado calculado na hora a partir dos movimentos; não precisa de tabela (decisão D-EST-06)."
+TBL_SEPARACAO;14;Novo no Estoque;separacoes e separacao_itens;Separação por lote e endereço (4 viram 2).
+TBL_SEPARACAO_ENDERECO;11;Novo no Estoque;separacoes e separacao_itens;Separação por lote e endereço (4 viram 2).
+TBL_SEPARACAO_ITEM;9;Novo no Estoque;separacoes e separacao_itens;Separação por lote e endereço (4 viram 2).
+TBL_SEPARACAO_LOTE;5;Novo no Estoque;separacoes e separacao_itens;Separação por lote e endereço (4 viram 2).
+TBL_SJB;10;Descartar;—;"Cadastro de dois campos (código e nome) sem uso encontrado nas regras; confirmar."
+TBL_SOLICITACAO;45;Novo no Estoque;solicitacoes_material e solicitacao_itens;Pedido de material à almoxarifado, com aprovação (7 viram 2).
+TBL_SOLICITACAO_ITEM;12;Novo no Estoque;solicitacoes_material e solicitacao_itens;Pedido de material à almoxarifado, com aprovação (7 viram 2).
+TBL_SOLICITACAO_ITEM_LOTE;11;Novo no Estoque;solicitacoes_material e solicitacao_itens;Pedido de material à almoxarifado, com aprovação (7 viram 2).
+TBL_SOLICITACAO_ITEM_NF;4;Novo no Estoque;solicitacoes_material e solicitacao_itens;Pedido de material à almoxarifado, com aprovação (7 viram 2).
+TBL_SOLICITACAO_ITEM_SEPARACAO;4;Novo no Estoque;solicitacoes_material e solicitacao_itens;Pedido de material à almoxarifado, com aprovação (7 viram 2).
+TBL_SOLICITACAO_KIT;20;Novo no Estoque;kits e kit_itens;"Kit de material (4 viram 2); reposição do kit entra como movimento."
+TBL_SOLICITACAO_KIT_ITEM;14;Novo no Estoque;kits e kit_itens;"Kit de material (4 viram 2); reposição do kit entra como movimento."
+TBL_STATUS_INVENTARIO;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_STATUS_PEDIDO_COMPRA;3;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_STATUS_SOLICITACAO;3;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_STQ_ANDAR;13;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_STQ_COLUNA;13;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_STQ_ENDERECO;23;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_STQ_LOCAL;24;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_STQ_RUA;13;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_SUBSTANCIA_CONTROLADA;12;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPI;14;Descartar;—;Imposto e financeiro fora do escopo (decisão D-EST-01): fica só o número e o valor da nota no recebimento.
+TBL_TIPO_ANALISE;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_ARMAZENAGEM;11;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_TIPO_CERTIDAO;2;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_DCB;2;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_DOCUMENTO;2;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_FUNCAO;11;Plataforma;funcoes_profissionais;Função do usuário já existe.
+TBL_TIPO_INVENTARIO;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_ITEM;3;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_KIT;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_LOCAL_ARMAZENAGEM;3;Já no iLabs;enderecos_almoxarifado;Rua, coluna, andar, local e endereço viram um endereço só (migração 29).
+TBL_TIPO_MOVIMENTACAO;20;Lista;listas (motivos de movimentação);Motivo e tipo de movimentação viram uma lista com a natureza (entrada, saída, ajuste).
+TBL_TIPO_MOV_PORTARIA;3;Já no iLabs;inspecoes_veiculo;Portaria e perguntas viram checklist e inspeção do veículo (migração 35).
+TBL_TIPO_PESAGEM;4;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_REFERENCIA;6;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_TIPO_SOLICITACAO;3;Lista;listas;Tabela de duas a quatro colunas: entra na estrutura única de listas.
+TBL_UNIDADE_MEDIDA;12;Já no iLabs;unidades_medida;
+TMP_FORNECEDORES;17;Já no iLabs;pessoas_juridicas / materiais_fornecedores;"Dado cadastral importado de planilha; some com a carga inicial."
+TMP_LOCAL;8;Descartar;—;Tabela temporária ou de carga única do legado.

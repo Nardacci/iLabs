@@ -325,6 +325,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-filial-e-unidade-propria.md',
   },
   {
+    id: 'rest0',
+    codigo: 'AR-EST-00',
+    titulo: 'Quadro de decisão do Estoque',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'quadro-estoque.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
