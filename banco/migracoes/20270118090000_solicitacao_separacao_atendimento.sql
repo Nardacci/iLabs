@@ -1,5 +1,5 @@
 -- Migração 49: Solicitação, separação e atendimento de material (Estoque, fatia E2; AR-EST-02 v0.2).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Pedido de material (produção e consumo interno), aprovação assinada, separação com sugestão pelo lote que vence primeiro
 -- e RESERVA do saldo, entrega que gera o movimento de saída (E1). A saída e a transferência da E1 passam a respeitar a reserva.
 -- Desvios do rascunho, por haver parâmetro ou coluna já existente: a justificativa do lote que não vence primeiro usa o

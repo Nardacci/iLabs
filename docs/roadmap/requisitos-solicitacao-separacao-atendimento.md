@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 pede o uso do material de forma a garantir a validade e a rotação do estoque (primeiro o que vence primeiro) e a rastreabilidade de quem pediu, aprovou, separou e entregou cada lote. No legado a lista de lotes **não era ordenada pela validade**, nada reservava o saldo (dois pedidos podiam disputar o mesmo lote), a situação da solicitação dependia de um gatilho **desligado** e a separação aceitava lote com reanálise vencida.
 
-> **Versão 0.2 de 31/12/2026 (decisões D-SOL-01 a 10 aprovadas; construído na migração 49, ainda não aplicada).** Segunda fatia do Estoque ([quadro](quadro-estoque.md), decisão D-EST-07), em cima do saldo e da movimentação (AR-EST-01, migração 48, aplicada). Fontes: fluxo do legado "Solicitação, separação e atendimento" (`fluxo-06`), tabelas `TBL_SOLICITACAO`, `TBL_SOLICITACAO_ITEM`, `TBL_SOLICITACAO_ITEM_LOTE`, `TBL_SEPARACAO`, `TBL_SEPARACAO_ITEM`, `TBL_ATENDIMENTO`; telas Solicitação de Material, Aprovação de Solicitação, Separação de Material e Atendimento de Solicitação.
+> **Versão 0.2 de 31/12/2026 (decisões D-SOL-01 a 10 aprovadas; migração 49 aplicada em 31/12/2026).** Segunda fatia do Estoque ([quadro](quadro-estoque.md), decisão D-EST-07), em cima do saldo e da movimentação (AR-EST-01, migração 48, aplicada). Fontes: fluxo do legado "Solicitação, separação e atendimento" (`fluxo-06`), tabelas `TBL_SOLICITACAO`, `TBL_SOLICITACAO_ITEM`, `TBL_SOLICITACAO_ITEM_LOTE`, `TBL_SEPARACAO`, `TBL_SEPARACAO_ITEM`, `TBL_ATENDIMENTO`; telas Solicitação de Material, Aprovação de Solicitação, Separação de Material e Atendimento de Solicitação.
 
 ## Ficha do documento
 | Campo | Valor |

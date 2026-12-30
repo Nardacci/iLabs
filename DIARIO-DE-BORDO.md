@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (44) · Claude · Migração 49 (solicitação, separação e atendimento) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2456 passaram, 0 falharam).
+- **Conferido no Supabase:** 4 tabelas com RLS, 14 funções novas, 3 gatilhos de auditoria, 4 vínculos de função de acesso ao Administrador, catálogo com 26 parâmetros.
+- **Próximo:** E3 (devolução e saída), com análise e decisões antes.
+
 ## 2026-12-31 (43) · Claude · Solicitação, separação e atendimento construídos (migração 49, não aplicada), Estoque fatia E2
 
 - **Autorizado:** "Aprovo todas" (D-SOL-01 a 10). Nada aplicado no Supabase.
