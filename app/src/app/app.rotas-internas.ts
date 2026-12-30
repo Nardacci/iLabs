@@ -10,6 +10,7 @@ import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
 import { ambientes } from './cadastros/ambientes';
 import { locaisFisicos } from './cadastros/locais-fisicos';
+import { motivosMovimentacao } from './cadastros/motivos-movimentacao';
 import { planoContas } from './cadastros/plano-contas';
 import {
   bensNosAmbientes,
@@ -367,6 +368,39 @@ export const rotasInternas: Routes = [
     path: 'notificacoes',
     data: dados({ titulo: 'Central de Notificações', menu: { grupo: 'Minha conta' } }),
     loadComponent: () => import('./notificacoes/notificacoes').then((m) => m.Notificacoes),
+  },
+  {
+    path: 'estoque/disponibilidade',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Disponibilidade de estoque',
+      funcao: 'estoque.disponibilidade',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/disponibilidade').then((m) => m.Disponibilidade),
+  },
+  {
+    path: 'estoque/movimentacoes',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Movimentações de estoque',
+      funcao: 'estoque.movimentacao',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/movimentacoes').then((m) => m.Movimentacoes),
+  },
+  {
+    path: 'cadastros/motivos-movimentacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Motivos de movimentação',
+        funcao: 'cadastros.motivos_movimentacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      cadastro: motivosMovimentacao,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
   {
     path: 'estoque/lotes',

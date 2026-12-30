@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 48: Saldo e movimentação de estoque, Estoque fatia E1 (NÃO APLICADA)
+
+- **Tabelas novas (4):** `motivos_movimentacao` (cadastro com natureza: consumo, descarte, devolução ao fornecedor, transferência, outra; seis motivos padrão para cada empresa, inclusive as novas), `movimentacoes` (código MOV-NNNNNN, tipo entrada, transferência, saída ou estorno; imutável), `movimentacao_itens` (linhas do movimento, com sentido entrada ou saída; imutável) e `saldos_estoque` (saldo por lote e endereço; só os gatilhos das linhas do movimento mexem, nunca fica negativo).
+- **Almoxarifado:** campo opcional `local_id` (nível da estrutura organizacional); com ele, só o perfil que tem esse setor enxerga e movimenta o almoxarifado.
+- **Regras no banco:** lote em quarentena, em análise ou retido só em endereço de quarentena; aprovado só em endereço comum; reprovado em refugo ou quarentena; almoxarifado de amostras não recebe estoque comum; material refrigerado, controlado ou com limite de umidade exige endereço compatível; consumo só de lote que pode ser usado (aprovado e dentro da validade); descarte, devolução e outras saídas exigem assinatura (aprovador, sobre o lote); estorno exige motivo e assinatura (anulador, sobre o movimento; quem fez o movimento não o estorna), não se estorna estorno e só se o saldo permitir.
+- **Integração:** o endereçamento do recebimento e da entrada avulsa gera o movimento de entrada por gatilho (as funções já aplicadas não mudaram); as linhas já endereçadas viram movimentos na própria migração.
+- **Funções:** `transferir_estoque`, `registrar_saida_estoque`, `estornar_movimento`, `listar_saldos`, `historico_de_movimentos`, `conferir_saldos` (devolve só o que não bate com a soma dos movimentos), `exportar_disponibilidade`, `exportar_motivos_movimentacao`. Funções de acesso: `estoque.disponibilidade`, `estoque.movimentacao`, `estoque.movimentacao_estornar`, `cadastros.motivos_movimentacao`.
+- Testes: `testes_saldo_movimentacao.mjs` (suíte: 2395 passaram, 0 falharam). Telas: Disponibilidade de estoque, Movimentações de estoque e Motivos de movimentação.
+
 ## Migração 47: Filial e unidade própria, Principal fatia P6 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-filial-e-unidade-propria.md` (AR-PJF-01 v0.2). Arquivo: `banco/migracoes/20270116090000_filial_e_unidade_propria.sql`. Testes: `testes_filial_unidade.mjs`. Nenhuma tabela nova.
