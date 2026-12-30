@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (23) · Claude · Análise AR-AMB-01 (ambientes e pontos de água), Principal fatia P2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-ambientes-pontos-agua.md` (rascunho v0.1: 13 requisitos, 4 regras, decisões D-AMB-01 a 07, mensagens e casos de teste). Entrada no portal de estudo.
+- **Achados do legado corrigidos:** TAG do ambiente opcional e repetível; ponto de água sem ambiente; exclusão física do ponto de água.
+- **Ligação com bens:** fica na P3 (no legado ela mora na tela do ambiente).
+- **Próximo:** o responsável responde D-AMB-01 a 07; depois migração, testes e telas.
+
 ## 2026-12-31 (22) · Claude · Migração 42 (listas simples) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Testes do banco (2084/0) já tinham passado.

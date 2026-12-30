@@ -285,6 +285,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-listas-simples.md',
   },
   {
+    id: 'ramb',
+    codigo: 'AR-AMB-01',
+    titulo: 'Requisitos de ambientes e pontos de água',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-ambientes-pontos-agua.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
