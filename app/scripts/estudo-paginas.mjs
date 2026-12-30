@@ -277,6 +277,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-amostragem.md',
   },
   {
+    id: 'rana',
+    codigo: 'AR-ANA-01',
+    titulo: 'Requisitos da Análise do CQ',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-analise.md',
+  },
+  {
     id: 'rlst',
     codigo: 'AR-LST-01',
     titulo: 'Requisitos das listas simples',

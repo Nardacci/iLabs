@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (61) · Claude · Análise AR-ANA-01 (Análise do CQ, Onda 2b fatia 3, rascunho)
+
+- **Autorizado:** "Pode seguir" (CQ). Nada de banco nem de tela mudou.
+- **Feito:** `docs/roadmap/requisitos-analise.md` v0.1: programar a análise de amostra verificada, digitar ensaios (equipamento, padrão, cálculo), classificação dentro/fora do limite pelo banco, concluir com assinatura, padrões de referência. 25 requisitos, 18 regras, 4 tabelas previstas, decisões D-ANA-01 a 10 com padrão proposto. Página do estudo `rana` incluída em `app/scripts/estudo-paginas.mjs`.
+- **Fora, de propósito:** laudo e etiqueta (fatia 4), reanálise (junto com o laudo), investigação formal (GQ), água e ambiente.
+- **Próximo:** aprovação das decisões; depois migração 55, testes e tela Análises.
+
 ## 2026-12-31 (60) · Claude · E8 (kit) retirada do Estoque
 
 - **Responsável:** "Tirar a E8". Coerente com a decisão de 19/11/2026 ("Kits não existe mais").
