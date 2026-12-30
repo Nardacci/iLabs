@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a norma exige que cada área tenha classificação e identificação própria, para saber que exigência de limpeza e monitoramento vale onde. No legado, a identificação (TAG) podia ficar em branco e repetida, e o ponto de água podia ficar sem sala. Aqui isso é conferido no banco.
 
-> **Versão 0.1 de 31/12/2026.** Segunda fatia (P2) da implementação do Principal. Fontes (só leitura do legado): `TBL_AMBIENTE`, `TBL_PONTOS_AGUA`, `TBL_GRAU_CONTAMINACAO`, `TBL_TIPO_AGUA`; telas `ambiente_lst/_ed/_rel` e `ponto_agua_lst/_ed/_rel`; regra de exclusão em `bllPontoAgua`. Quadro do Principal: `quadro-principal.md`.
+> **Versão 0.2 de 31/12/2026 (aprovada: D-AMB-01 a 07).** Segunda fatia (P2) da implementação do Principal. Fontes (só leitura do legado): `TBL_AMBIENTE`, `TBL_PONTOS_AGUA`, `TBL_GRAU_CONTAMINACAO`, `TBL_TIPO_AGUA`; telas `ambiente_lst/_ed/_rel` e `ponto_agua_lst/_ed/_rel`; regra de exclusão em `bllPontoAgua`. Quadro do Principal: `quadro-principal.md`.
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-AMB-01 |
 | Telas | Ambientes; Pontos de água (duas telas) |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-AMB-01 a 07 |
+| Situação | Aprovada em 31/12/2026 (D-AMB-01 a 07); migração 43 pronta, aguardando autorização para aplicar |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P2 do Principal) |
 
 ## 1. Escopo e limites
@@ -31,7 +31,7 @@
 - **RF-AMB-001** Cadastrar ambiente com: código (a antiga TAG), nome, localização na estrutura organizacional, grau microbiológico, grau do ar e situação.
 - **RF-AMB-002** O código é obrigatório e único por empresa (sem diferença de maiúsculas e espaços). *Corrige o legado: TAG opcional e repetível.*
 - **RF-AMB-003** O nome é obrigatório e único por empresa e localização.
-- **RF-AMB-004** A localização deve ser um nó **ativo** da estrutura organizacional da mesma empresa (D-AMB-03).
+- **RF-AMB-004** A localização é obrigatória e deve ser um nó **ativo** da estrutura organizacional da mesma empresa (D-AMB-03).
 - **RF-AMB-005** Os graus (microbiológico e do ar) vêm da lista Grau de contaminação; o banco confere que o valor existe, é da lista, da empresa e está ativo (inativo só se já era o valor gravado).
 - **RF-AMB-006** Ambiente nunca se exclui: inativa-se e reativa-se, com motivo.
 - **RF-AMB-007** Cadastrar ponto de água com: código, nome, ambiente, tipo de água e situação. Código obrigatório e único por empresa; ambiente e tipo de água obrigatórios (D-AMB-02). *Corrige o legado: ponto sem ambiente.*

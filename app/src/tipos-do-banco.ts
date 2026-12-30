@@ -128,6 +128,54 @@ export type Database = {
         }
         Relationships: []
       }
+      ambientes: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          local_id: string
+          grau_microbiologico_id: string | null
+          grau_ar_id: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          local_id: string
+          grau_microbiologico_id?: string | null
+          grau_ar_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          local_id?: string
+          grau_microbiologico_id?: string | null
+          grau_ar_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       amostra_movimentos: {
         Row: {
           id: number
@@ -3282,6 +3330,51 @@ export type Database = {
         }
         Relationships: []
       }
+      pontos_agua: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          ambiente_id: string
+          tipo_agua_id: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          ambiente_id: string
+          tipo_agua_id: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          ambiente_id?: string
+          tipo_agua_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       profissionais: {
         Row: {
           id: string
@@ -4340,6 +4433,7 @@ export type Database = {
       enviar_regra: { Args: { p_tabela: string; p_regra: string; p_versao: number }; Returns: undefined }
       exigir_troca_de_senha: { Args: { p_usuario_id: string; p_motivo: string }; Returns: undefined }
       exportar_almoxarifados: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string }; Returns: { codigo: string | null; nome: string | null; tipo: string | null; situacao: string | null }[] }
+      exportar_ambientes: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; localizacao: string | null; grau_microbiologico: string | null; grau_ar: string | null; situacao: string | null }[] }
       exportar_amostragens: { Args: { p_situacao?: string }; Returns: { numero: string | null; lote: string | null; material: string | null; tipo_analise: string | null; responsavel: string | null; data_inicio: string | null; situacao: string | null; regra: string | null }[] }
       exportar_amostras: { Args: { p_situacao?: string }; Returns: { numero: string | null; lote: string | null; material: string | null; tipo: string | null; saldo: string | null; endereco: string | null; data_limite: string | null; situacao: string | null }[] }
       exportar_classificacoes_material: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; dentro_de: string | null; situacao: string | null }[] }
@@ -4353,6 +4447,7 @@ export type Database = {
       exportar_materiais: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string; p_classificacao?: string }; Returns: { codigo: string | null; descricao: string | null; tipo: string | null; unidade: string | null; classificacao: string | null; ncm: string | null; controla_lote: string | null; controla_validade: string | null; refrigerado: string | null; condicao_armazenagem: string | null; situacao: string | null }[] }
       exportar_parametros: { Args: never; Returns: { aba: string | null; grupo: string | null; parametro: string | null; valor: string | null; padrao: string | null; situacao: string | null; usado_por: string | null }[] }
       exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
+      exportar_pontos_agua: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; ambiente: string | null; tipo_agua: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       exportar_qualificacoes: { Args: { p_situacao?: string }; Returns: { material_codigo: string | null; material_descricao: string | null; fornecedor: string | null; papel: string | null; situacao: string | null; validade: string | null; restricoes: string | null }[] }
       exportar_recebimentos: { Args: { p_situacao?: string }; Returns: { numero: string | null; documento: string | null; data_documento: string | null; fornecedor: string | null; placa: string | null; situacao: string | null; itens: string | null; registrado_em: string | null }[] }

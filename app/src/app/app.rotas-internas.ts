@@ -8,6 +8,8 @@ import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
+import { ambientes } from './cadastros/ambientes';
+import { pontosAgua } from './cadastros/pontos-agua';
 import { classificacoesMaterial } from './cadastros/classificacoes-material';
 import { materiais } from './cadastros/materiais';
 import { enderecosEstoque } from './cadastros/enderecos-estoque';
@@ -51,6 +53,32 @@ export const rotasInternas: Routes = [
       menu: { grupo: 'Tabelas Compartilhadas' },
     }),
     loadComponent: () => import('./cadastros/listas').then((m) => m.Listas),
+  },
+  {
+    path: 'cadastros/ambientes',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Ambientes',
+        funcao: 'cadastros.ambientes',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: ambientes,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/pontos-agua',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Pontos de água',
+        funcao: 'cadastros.pontos_agua',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: pontosAgua,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
   {
     path: 'cadastros/almoxarifados',

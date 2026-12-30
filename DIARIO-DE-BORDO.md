@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (24) · Claude · Principal P2: ambientes e pontos de água construídos (migração 43 pronta, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-AMB-01 a 07). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270112090000_ambientes_e_pontos_agua.sql`, `testes_ambientes.mjs` (banco: 2130 passam, 0 falham; o teste que lista as tabelas graváveis passou de 24 para 26), telas **Ambientes** e **Pontos de água** (cadastro genérico, menu Tabelas Compartilhadas); front: 448 testes, lint, formatação e build verdes. AR-AMB-01 passou a v0.2 aprovada.
+- **Decisão de detalhe:** a localização do ambiente é obrigatória (a análise dizia "deve ser nó ativo"). Para o cadastro de ambiente poder ler os graus, a leitura dos valores das listas ficou aberta a qualquer usuário da empresa; a tela Listas continua exigindo a sua função.
+- **Onde ver:** portal de estudo (AR-AMB-01), `banco/modelo-de-dados.md` (Migração 43).
+- **Próximo:** autorizar a aplicação; depois P3 (bens: equipamento, instrumento, utensílio, utilidade).
+
 ## 2026-12-31 (23) · Claude · Análise AR-AMB-01 (ambientes e pontos de água), Principal fatia P2
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

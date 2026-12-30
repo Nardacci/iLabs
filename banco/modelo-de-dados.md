@@ -284,6 +284,16 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 43: Ambientes e Pontos de água, Principal fatia P2 (pronta, não aplicada)
+
+Análise: `docs/roadmap/requisitos-ambientes-pontos-agua.md` (AR-AMB-01 v0.2). Arquivo: `banco/migracoes/20270112090000_ambientes_e_pontos_agua.sql`. Testes: `testes_ambientes.mjs` (banco com 2130 passando).
+
+- **`ilab.ambientes`**: código (maiúsculas, único por empresa, não muda), nome (único na mesma localização), localização obrigatória (nó ativo da estrutura organizacional), grau microbiológico e grau do ar (opcionais; valor da lista Grau de contaminação, ativo). Só se inativa, com motivo, e só sem ponto de água ativo.
+- **`ilab.pontos_agua`**: código (único, não muda), nome, ambiente (ativo) e tipo de água (lista Tipo de água), os dois obrigatórios. Só se inativa, com motivo; não se reativa ponto de ambiente inativo.
+- Mesmo padrão dos demais cadastros (situação em três valores, motivo na alteração, auditoria por gatilho, sem exclusão física). Funções de acesso `cadastros.ambientes` e `cadastros.pontos_agua` (Administrador: tudo, menos excluir). Exportações `exportar_ambientes` e `exportar_pontos_agua`.
+- **`ilab.lista_valores`**: a leitura passa a exigir só pertencer à empresa (antes exigia `cadastros.listas`), porque quem cadastra ambiente precisa ler os graus. A tela Listas e as funções de listagem continuam exigindo `cadastros.listas`.
+- Telas: Ambientes (`cadastros/ambientes`) e Pontos de água (`cadastros/pontos-agua`), no menu Tabelas Compartilhadas.
+
 ## Migração 42: Listas simples, Principal fatia P1 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-listas-simples.md` (AR-LST-01 v0.2). Arquivo: `banco/migracoes/20270111090000_listas_simples.sql`. Testes: `testes_listas.mjs` (41 verificações; banco com 2084 passando).
