@@ -1,5 +1,5 @@
 -- Migração 50: Devolução da sobra da produção e devolução ao fornecedor (Estoque, fatia E3; AR-EST-03 v0.2, D-DEV-01 a 08 aprovadas).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Duas tabelas (devolucoes, devolucao_itens), 2 funções de acesso, 1 parâmetro (devolucao_sobra_direta, padrão desligado).
 -- A sobra volta pela entrada de devolução (migração 38, lote …-DEVn com análise do CQ) ou, se o parâmetro estiver ligado,
 -- direto ao mesmo lote em endereço comum. A devolução ao fornecedor gera a saída (motivo DEV-FORN) com aprovação e assinatura.

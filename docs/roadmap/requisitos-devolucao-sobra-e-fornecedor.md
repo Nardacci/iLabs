@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige rastreabilidade do material e controle do que volta à área de estoque (sobra aberta pode ter sido contaminada) e do que sai por reprovação.
 
-> **Versão 0.2 de 31/12/2026 (decisões D-DEV-01 a 08 aprovadas; construído na migração 50, ainda não aplicada).** Terceira fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo e movimentação (AR-EST-01) e da solicitação (AR-EST-02).
+> **Versão 0.2 de 31/12/2026 (decisões D-DEV-01 a 08 aprovadas; migração 50 aplicada em 31/12/2026).** Terceira fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo e movimentação (AR-EST-01) e da solicitação (AR-EST-02).
 
 ## Ficha do documento
 | Campo | Valor |

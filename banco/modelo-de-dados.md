@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 50: Devolução da sobra e ao fornecedor, Estoque fatia E3 (NÃO APLICADA)
+## Migração 50: Devolução da sobra e ao fornecedor, Estoque fatia E3 (aplicada em 31/12/2026)
 
 - **Tabelas novas (2):** `devolucoes` (código DEV-NNNNNN; tipo sobra da produção ou fornecedor; situações registrada, aprovada, concluída, recusada, cancelada; vínculo com a solicitação, o fornecedor, o movimento e a entrada) e `devolucao_itens` (lote, endereço e quantidade). Só leitura por RLS; a escrita é pelas funções.
 - **Regras no banco:** sobra só de solicitação atendida e nunca acima do entregue menos o já devolvido; quem registrou não aprova; conclusão assinada; fornecedor ativo e nota obrigatória; saída respeita a reserva.

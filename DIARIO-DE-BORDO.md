@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (47) · Claude · Migração 50 (devolução da sobra e ao fornecedor) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2503 passaram, 0 falharam).
+- **Conferido no Supabase:** 2 tabelas com RLS, 9 funções novas, 2 gatilhos de auditoria, 2 vínculos de função de acesso ao Administrador, catálogo com 27 parâmetros.
+- **Próximo:** E4 (reprovado, reanálise e revalidação), com análise e decisões antes.
+
 ## 2026-12-31 (46) · Claude · Devolução da sobra e ao fornecedor construídas (migração 50, não aplicada), Estoque fatia E3
 
 - **Autorizado:** "Aprovo todas" (D-DEV-01 a 08). Nada aplicado no Supabase.
