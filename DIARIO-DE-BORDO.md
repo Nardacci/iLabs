@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (53) · Claude · Migração 52 (inventário) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2628 testes de banco sem falha.
+- **Conferido no Supabase:** 3 tabelas com RLS, 11 funções públicas, 6 internas, 4 funções de acesso, 2 travas (movimento e separação), motivo `AJ-INV`.
+- **Registros:** cabeçalho da migração, `banco/modelo-de-dados.md` (Migração 52 aplicada).
+- **Pendente:** botão de exportar e escolha de endereços na tela; testar as telas novas (Inventário, Contagem, Justificativa e apuração).
+- **Próximo:** E6 (remessa), com análise antes.
+
 ## 2026-12-31 (52) · Claude · Construção da E5 (inventário), migração 52 pronta e NÃO aplicada
 
 - **Autorizado:** "Aprovo todas" (D-INV-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".

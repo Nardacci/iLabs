@@ -1,5 +1,5 @@
 -- Migração 52: Inventário do estoque (Estoque, fatia E5; AR-EST-05 v0.2, D-INV-01 a 10 aprovadas).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Três tabelas (inventarios, inventario_itens, inventario_contagens), 4 funções de acesso, motivo de movimentação AJ-INV.
 -- Abrir tira a fotografia do saldo e trava os endereços com saldo (trava única na gravação de movimentos e de reservas).
 -- Contagem cega até 3 vezes, sempre por outra pessoa; justificativa; apuração por quem não contou nem justificou, num só

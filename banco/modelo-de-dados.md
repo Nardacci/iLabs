@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 52: Inventário do estoque, Estoque fatia E5 (NÃO APLICADA, aguarda autorização)
+## Migração 52: Inventário do estoque, Estoque fatia E5 (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `inventarios` (INV-NNNNNN; aberto, processado, cancelado), `inventario_itens` (fotografia do saldo por lote e endereço; situações pendente, divergente, a_justificar, fechado, justificado), `inventario_contagens` (até 3 por rodada; imutável). Só leitura por RLS; escrita só pelas funções.
 - **Funções de acesso (4):** `estoque.inventario` (abrir, contar, consultar), `estoque.inventario_justificar`, `estoque.inventario_apurar` (apurar, reabrir, cancelar, exportar), `estoque.inventario_aprovar` (aprovação da Qualidade). Itens e contagens só são lidos por quem justifica ou apura (contagem cega).
