@@ -1,6 +1,6 @@
 # Quadro de decisão do Estoque: 165 tabelas do legado, uma linha cada (AR-EST-00)
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando as decisões D-EST-01 a 07).** Segue o mesmo modelo do [quadro do Principal](quadro-principal.md). Lista completa, tabela por tabela: [quadro-estoque.csv](quadro-estoque.csv).
+> **Versão 0.2 de 31/12/2026 (decisões D-EST-01 a 07 aprovadas).** Segue o mesmo modelo do [quadro do Principal](quadro-principal.md). Lista completa, tabela por tabela: [quadro-estoque.csv](quadro-estoque.csv).
 
 **Leitura do legado.** Fonte: `Hsolutions.Estoque.DB/Tables` (165 arquivos) e as páginas `.aspx` do módulo. Não vi dados nem abri as telas em funcionamento. Uma parte grande do Estoque **já foi construída no iLabs** (material, almoxarifado e endereços, recebimento, ficha do lote, entrada avulsa, amostras, qualificação de fornecedor): por isso a maioria das tabelas já tem destino.
 

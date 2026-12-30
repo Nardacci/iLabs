@@ -333,6 +333,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'quadro-estoque.md',
   },
   {
+    id: 'rmov',
+    codigo: 'AR-EST-01',
+    titulo: 'Requisitos do saldo e da movimentação de estoque',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-saldo-e-movimentacao.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
