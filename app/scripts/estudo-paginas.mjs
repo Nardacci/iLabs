@@ -301,6 +301,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-bens.md',
   },
   {
+    id: 'rplc',
+    codigo: 'AR-PLC-01',
+    titulo: 'Requisitos de plano de contas e locais físicos',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-plano-contas-locais.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
