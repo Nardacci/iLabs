@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovada em 31/12/2026 (D-AMB-01 a 07); migração 43 pronta, aguardando autorização para aplicar |
+| Situação | Aprovada em 31/12/2026 (D-AMB-01 a 07); migração 43 aplicada em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P2 do Principal) |
 
 ## 1. Escopo e limites

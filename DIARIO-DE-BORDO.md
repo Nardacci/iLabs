@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (25) · Claude · Migração 43 (ambientes e pontos de água) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Testes do banco (2130/0) já tinham passado.
+- **Conferido no Supabase:** 2 tabelas com RLS, 12 gatilhos, 2 funções de exportação, 2 funções de acesso com 2 vínculos (Administrador), funções genéricas atualizadas e política única de leitura dos valores das listas.
+- **Onde testar:** menu Tabelas Compartilhadas, telas Ambientes e Pontos de água.
+- **Próximo:** P3 (bens: equipamento, instrumento, utensílio, utilidade), com análise e decisões antes.
+
 ## 2026-12-31 (24) · Claude · Principal P2: ambientes e pontos de água construídos (migração 43 pronta, não aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-AMB-01 a 07). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".

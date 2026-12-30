@@ -1,5 +1,5 @@
 -- Migração 43: Ambientes e Pontos de água, Principal fatia P2. Análise AR-AMB-01, decisões D-AMB-01 a 07 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. ilab.ambientes: código (a antiga TAG, obrigatório, único, não muda), nome, localização na estrutura organizacional,
 --     grau microbiológico e grau do ar (lista Grau de contaminação). Só se inativa, com motivo, e só sem ponto de água ativo.
