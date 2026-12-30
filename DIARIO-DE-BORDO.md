@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (45) · Claude · Análise AR-EST-03 (devolução de sobra e ao fornecedor), Estoque fatia E3
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-devolucao-sobra-e-fornecedor.md` (rascunho v0.1: 7 requisitos, 8 regras, 9 mensagens, decisões D-DEV-01 a 08). Entrada `rdev` no portal de estudo.
+- **Descoberta importante:** a Entrada de material (migração 38) já cobre devolução de material, entrada avulsa e produto acabado, e a E1 já cobre a saída avulsa. Por isso a E3 ficou menor: só a **sobra ligada à solicitação atendida** (com limite pelo entregue) e a **devolução ao fornecedor** (aprovada e assinada). 2 tabelas novas (`devolucoes`, `devolucao_itens`).
+- **Achados do legado corrigidos:** devolução da produção sem vínculo nem limite, e sobra voltando direto ao saldo sem avaliação; devolução ao fornecedor sem aprovação.
+- **Próximo:** o responsável responde D-DEV-01 a 08; depois migração 50, testes e telas.
+
 ## 2026-12-31 (44) · Claude · Migração 49 (solicitação, separação e atendimento) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2456 passaram, 0 falharam).

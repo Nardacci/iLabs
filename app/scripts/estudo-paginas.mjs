@@ -349,6 +349,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-solicitacao-separacao-atendimento.md',
   },
   {
+    id: 'rdev',
+    codigo: 'AR-EST-03',
+    titulo: 'Requisitos da devolução de sobra da produção e ao fornecedor',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-devolucao-sobra-e-fornecedor.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
