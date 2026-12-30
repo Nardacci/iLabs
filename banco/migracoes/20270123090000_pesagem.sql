@@ -1,5 +1,5 @@
 -- Migração 54: Pesagem de material (Estoque, fatia E7; AR-EST-07 v0.2, D-PES-01 a 10 aprovadas).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Duas tabelas (pesagens, pesagem_volumes), 3 colunas (materiais.exige_pesagem e diferenca_pesagem_pct, categorias_bem.e_balanca),
 -- 4 parâmetros, 2 funções de acesso. Pesagem em volumes com lacre, bruto e tara; diferença acima do limite não finaliza; conferência
 -- por segunda pessoa com assinatura; a entrega do que exige pesagem fica travada até a pesagem estar finalizada.

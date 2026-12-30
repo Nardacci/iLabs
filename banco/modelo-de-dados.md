@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 54: Pesagem de material, Estoque fatia E7 (NÃO APLICADA, aguarda autorização)
+## Migração 54: Pesagem de material, Estoque fatia E7 (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `pesagens` (PES-NNNNNN; aberta, aguardando_conferencia, finalizada, anulada, cancelada; uma ativa por item separado) e `pesagem_volumes` (lacre, bruto, tara e líquido calculado pelo banco; ativo ou removido). Só leitura por RLS; escrita só pelas funções.
 - **Colunas novas (3):** `materiais.exige_pesagem`, `materiais.diferenca_pesagem_pct` (0 a 20; só com pesagem exigida; unidade de massa ou volume) e `categorias_bem.e_balanca` (só equipamento ou instrumento). A auditoria e o motivo na alteração das tabelas já valem.

@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a pesagem de insumo seja registrada e conferida por uma segunda pessoa (art. 193), com rastro de quem pesou, em qual balança e com qual lote. O Guia 33/2020 exige trilha de auditoria e assinatura.
 
-> **Versão 0.2 de 31/12/2026 (decisões D-PES-01 a 10 aprovadas; construído, migração 54 aguarda autorização).** Sétima fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima da separação (E2). Fluxo de origem: [ficha 6](fluxo-06-solicitacao-separacao-atendimento.md), passo 4.
+> **Versão 0.2 de 31/12/2026 (decisões D-PES-01 a 10 aprovadas; construído e migração 54 aplicada em 31/12/2026).** Sétima fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima da separação (E2). Fluxo de origem: [ficha 6](fluxo-06-solicitacao-separacao-atendimento.md), passo 4.
 
 ## Ficha do documento
 | Campo | Valor |

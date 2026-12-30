@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (59) · Claude · Migração 54 (pesagem) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2742 testes de banco sem falha.
+- **Conferido no Supabase:** 2 tabelas com RLS, 11 funções públicas, 2 funções de acesso, 3 colunas novas, 35 parâmetros no catálogo e a trava de pesagem na entrega.
+- **Registros:** cabeçalho da migração, `banco/modelo-de-dados.md` e requisito AR-EST-07.
+- **Pendente:** testar as telas novas (Central de Pesagem, Pesagens do lote, campos no Material e na Categoria de bem); botão de exportar; calibração real.
+- **Próximo:** E8 (kit), com análise antes.
+
 ## 2026-12-31 (58) · Claude · Pesagem (E7) construída, migração 54 aguarda autorização
 
 - **Aprovado:** "Aprovo todas" (D-PES-01 a 10).
