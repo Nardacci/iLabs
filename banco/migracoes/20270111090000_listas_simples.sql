@@ -1,5 +1,5 @@
 -- Migração 42: Listas simples em estrutura única, Principal fatia P1. Análise AR-LST-01, decisões D-LST-01 a 08 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. listas (catálogo do sistema) e lista_valores (valores por empresa, nunca excluídos).
 --  2. Funções para salvar, inativar, reativar, listar, exportar e ler os valores ativos.

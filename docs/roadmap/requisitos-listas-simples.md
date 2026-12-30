@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovada em 31/12/2026 (D-LST-01 a 08); migração 42 pronta, aguardando autorização para aplicar |
+| Situação | Aprovada em 31/12/2026 (D-LST-01 a 08); migração 42 aplicada em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: “Pode seguir” (implementar o Principal antes do Estoque) |
 
 ## 1. Escopo e limites

@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (22) · Claude · Migração 42 (listas simples) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Testes do banco (2084/0) já tinham passado.
+- **Conferido no Supabase:** 2 tabelas com RLS, 6 funções, 3 colunas novas no profissional, função de acesso `cadastros.listas` com 1 vínculo (Administrador), 6 listas e 22 valores iniciais para a 1 empresa existente.
+- **Onde testar:** tela Listas (`cadastros/listas`) e aba Trabalho da ficha do profissional.
+- **Próximo:** P2 (ambientes e pontos de água), com análise e decisões antes.
+
 ## 2026-12-31 (21) · Claude · Principal P1: listas simples construídas (migração 42 pronta, não aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-LST-01 a 08). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".

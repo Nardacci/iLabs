@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 42: Listas simples, Principal fatia P1 (pronta, não aplicada)
+## Migração 42: Listas simples, Principal fatia P1 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-listas-simples.md` (AR-LST-01 v0.2). Arquivo: `banco/migracoes/20270111090000_listas_simples.sql`. Testes: `testes_listas.mjs` (41 verificações; banco com 2084 passando).
 
