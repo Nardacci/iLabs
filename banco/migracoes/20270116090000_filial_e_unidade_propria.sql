@@ -1,5 +1,5 @@
 -- Migração 47: Filial e unidade própria da pessoa jurídica (Principal, fatia P6; AR-PJF-01 v0.2).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- A filial é uma pessoa jurídica com CNPJ da mesma raiz da matriz; "unidade própria" é um papel novo;
 -- local físico só aceita unidade própria. Nenhuma tabela nova.
 

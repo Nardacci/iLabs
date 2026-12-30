@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 47: Filial e unidade própria, Principal fatia P6 (NÃO APLICADA)
+## Migração 47: Filial e unidade própria, Principal fatia P6 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-filial-e-unidade-propria.md` (AR-PJF-01 v0.2). Arquivo: `banco/migracoes/20270116090000_filial_e_unidade_propria.sql`. Testes: `testes_filial_unidade.mjs`. Nenhuma tabela nova.
 

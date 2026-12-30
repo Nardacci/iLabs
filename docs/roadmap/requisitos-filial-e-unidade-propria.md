@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovada em 31/12/2026; migração 47 escrita e testada, aguardando autorização para aplicar |
+| Situação | Aprovada em 31/12/2026; migração 47 aplicada no Supabase em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P6 do Principal) |
 
 ## 1. Escopo e limites
