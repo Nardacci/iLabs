@@ -365,6 +365,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-reprovado-reanalise-revalidacao.md',
   },
   {
+    id: 'rinv',
+    codigo: 'AR-EST-05',
+    titulo: 'Requisitos do inventário do estoque',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-inventario.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

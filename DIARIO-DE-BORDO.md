@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (51) · Claude · Análise AR-EST-05 (inventário), Estoque fatia E5
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-inventario.md` (rascunho v0.1: 9 requisitos, 10 regras, 10 mensagens, decisões D-INV-01 a 10). Entrada `rinv` no portal de estudo.
+- **Proposta em resumo:** abrir por almoxarifado, com fotografia do saldo e trava dos endereços; contagem cega, até três vezes, sempre por outra pessoa; justificativa da divergência; apuração por quem não contou nem justificou, num só movimento de ajuste assinado; divergência acima do limite da empresa exige segunda assinatura da Qualidade; reabrir e cancelar com motivo.
+- **Achados do legado corrigidos:** reabrir e cancelar sem motivo; apuração fora do log; relatório que deixava de fora itens sem custo; sem segregação de quem conta e quem apura.
+- **Efeito na meta:** 3 tabelas novas (o legado tinha 4 ou mais).
+- **Próximo:** o responsável responde D-INV-01 a 10; depois migração 52, testes e telas.
+
 ## 2026-12-31 (50) · Claude · Migração 51 (reprovado, reanálise e revalidação) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2567 passaram, 0 falharam).
