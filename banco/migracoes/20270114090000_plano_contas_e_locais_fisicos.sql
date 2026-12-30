@@ -1,5 +1,5 @@
 -- Migração 45: Plano de contas e Locais físicos, Principal fatia P4.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Análise AR-PLC-01, decisões D-PLC-01 a 08 aprovadas em 31/12/2026.
 --
 --  1. ilab.plano_contas: árvore de contas no formato 9.9.9.9.9.99.99 (sete níveis). A conta principal é deduzida do código;

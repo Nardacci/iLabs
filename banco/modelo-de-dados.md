@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 45: Plano de contas e Locais físicos, Principal fatia P4 (NÃO APLICADA)
+## Migração 45: Plano de contas e Locais físicos, Principal fatia P4 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-plano-contas-locais.md` (AR-PLC-01 v0.2). Arquivo: `banco/migracoes/20270114090000_plano_contas_e_locais_fisicos.sql`. Testes: `testes_plano_contas.mjs` (57 verificações)
 
