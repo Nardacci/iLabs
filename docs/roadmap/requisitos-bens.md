@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aprovada em 31/12/2026; migração 44 escrita e testada, aguardando autorização para aplicar |
+| Situação | Aprovada em 31/12/2026; migração 44 aplicada no Supabase em 31/12/2026 |
 | Desvio da construção | A ligação bem×ambiente e as manutenções exigidas por categoria ganharam **telas próprias** ("Bens nos ambientes" e "Manutenções por categoria"), em vez de ficarem dentro do formulário do bem. Mesmas regras; só muda o lugar da tela. Os quatro atalhos (Equipamentos, Instrumentos, Utensílios, Utilidades) abrem a mesma tabela `bens` filtrada pelo tipo. |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P3 do Principal) |
 

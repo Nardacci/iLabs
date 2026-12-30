@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (28) · Claude · Migração 44 (bens) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois dos testes de banco (2196, 0 falhas).
+- **Conferido no Supabase:** 4 tabelas com RLS, 24 gatilhos, 3 funções, 2 funções de acesso para o Administrador, funções genéricas reconhecem as tabelas novas.
+- **Próximo:** P4 (plano de contas e locais físicos), começando pela análise.
+
 ## 2026-12-31 (27) · Claude · Bens construídos (migração 44, não aplicada), Principal fatia P3
 
 - **Autorizado:** "Aprovo todas" (D-BEM-01 a 09). A migração **não** foi aplicada: falta "Autorizo aplicar".

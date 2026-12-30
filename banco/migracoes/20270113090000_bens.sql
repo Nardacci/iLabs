@@ -1,5 +1,5 @@
 -- Migração 44: Bens (equipamento, instrumento, utensílio, utilidade), categorias e ligação com ambientes, Principal fatia P3.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Análise AR-BEM-01, decisões D-BEM-01 a 09 aprovadas em 31/12/2026.
 --
 --  1. ilab.categorias_bem (nome, tipo de bem) e ilab.categorias_bem_manutencao (manutenções exigidas, da lista Tipo de manutenção).
