@@ -309,6 +309,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-plano-contas-locais.md',
   },
   {
+    id: 'rprf',
+    codigo: 'AR-PRF-01',
+    titulo: 'Requisitos de perfil por setor',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-perfil-por-setor.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
