@@ -284,6 +284,17 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 42: Listas simples, Principal fatia P1 (pronta, não aplicada)
+
+Análise: `docs/roadmap/requisitos-listas-simples.md` (AR-LST-01 v0.2). Arquivo: `banco/migracoes/20270111090000_listas_simples.sql`. Testes: `testes_listas.mjs` (41 verificações; banco com 2084 passando).
+
+- **`ilab.listas`** (catálogo do sistema, leitura para todos): escolaridade, tipo de funcionário, especificação, grau de contaminação, tipo de água, tipo de manutenção.
+- **`ilab.lista_valores`** (por empresa, RLS): código e nome únicos por lista e empresa (sem diferença de maiúsculas/espaços), ordem, situação, versão. **Nunca se exclui** (gatilho barra delete e truncate) e o **código não muda** depois de criado. Auditada por gatilho.
+- **Funções:** `listar_listas`, `listar_valores_lista`, `valores_ativos_da_lista` (para combos; traz também o valor já gravado, marcado inativo), `salvar_valor_lista`, `mudar_situacao_valor_lista` (motivo obrigatório), `exportar_valores_lista` (registrada na auditoria).
+- **Valores iniciais** por empresa (função `semear_listas`, gatilho em empresa nova e carga das existentes).
+- **Profissional** ganha `estado_civil` (opções fixas, conferidas pelo banco), `escolaridade_id` e `tipo_funcionario_id` (conferidos: existe, é da lista, da empresa, ativo; inativo só se já era o valor).
+- **Acesso:** função `cadastros.listas` (Administrador recebe tudo, menos excluir). Tela `Listas` em `cadastros/listas`.
+
 ## Migração 41: Amostragem, Onda 2b fatia 2 (aplicada em 31/12/2026)
 
 Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (decisões D-AGM-01 a 07 aprovadas em 31/12/2026).

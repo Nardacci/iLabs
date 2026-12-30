@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (21) · Claude · Principal P1: listas simples construídas (migração 42 pronta, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-LST-01 a 08). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270111090000_listas_simples.sql` (6 listas, valores por empresa, valores iniciais, profissional com estado civil, escolaridade e tipo de funcionário), `testes_listas.mjs` (banco: 2084 passam, 0 falham), tela **Listas** (`cadastros/listas`, menu Tabelas Compartilhadas) e três campos novos na aba Trabalho da ficha do profissional; front: 445 testes, lint, formatação e build verdes. Requisito AR-LST-01 passou a v0.2 aprovada.
+- **Decisão de detalhe:** o código de um valor não muda depois de criado (mais estrito que o proposto).
+- **Onde ver:** portal de estudo (AR-LST-01), `banco/modelo-de-dados.md` (Migração 42).
+- **Próximo:** autorizar a aplicação; depois P2 (ambientes e pontos de água).
+
 ## 2026-12-31 (20) · Claude · Análise AR-LST-01 (listas simples), Principal fatia P1
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

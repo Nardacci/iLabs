@@ -6,7 +6,7 @@
 >
 > **Por que importa:** o legado tem 87 listas de poucos campos (uma tabela e até três telas cada: lista, edição, relatório), repetidas entre módulos (tipo de função e especificação aparecem em três). Decisão do responsável (31/12/2026): estrutura única para listas realmente simples, no caminho da meta de **menos de 300 tabelas** ([diagnóstico](diagnostico-tabelas-e-cadastros-globais.md), [quadro do Principal](quadro-principal.md)). O legado também tem listas sem controle de repetição (`TBL_ESPECIFICACAO` e `TBL_BANCO` aceitam o mesmo texto duas vezes).
 
-> **Versão 0.1 de 31/12/2026.** Primeira fatia (P1) da implementação do Principal. Fontes: quadro do Principal; tabelas `TBL_ESCOLARIDADE`, `TBL_TIPO_FUNCIONARIO`, `TBL_GRAU_CONTAMINACAO`, `TBL_TIPO_AGUA`, `TBL_TIPO_MANUTENCAO_EQUIPAMENTO`, `TBL_ESPECIFICACAO`, `TBL_ESTADO_CIVIL` e `TBL_BANCO` do legado; migração das listas de referência do iLabs (países, UF, ocupações) e dos motivos já existentes.
+> **Versão 0.2 de 31/12/2026 (aprovada: D-LST-01 a 08).** Primeira fatia (P1) da implementação do Principal. Fontes: quadro do Principal; tabelas `TBL_ESCOLARIDADE`, `TBL_TIPO_FUNCIONARIO`, `TBL_GRAU_CONTAMINACAO`, `TBL_TIPO_AGUA`, `TBL_TIPO_MANUTENCAO_EQUIPAMENTO`, `TBL_ESPECIFICACAO`, `TBL_ESTADO_CIVIL` e `TBL_BANCO` do legado; migração das listas de referência do iLabs (países, UF, ocupações) e dos motivos já existentes.
 
 ## Ficha do documento
 
@@ -18,7 +18,7 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-LST-01 a 08 |
+| Situação | Aprovada em 31/12/2026 (D-LST-01 a 08); migração 42 pronta, aguardando autorização para aplicar |
 | Origem do pedido | Responsável, 31/12/2026: “Pode seguir” (implementar o Principal antes do Estoque) |
 
 ## 1. Escopo e limites
@@ -106,7 +106,7 @@ CT-LST-001 a 030: inclusão e recusas de código e nome repetidos; alteração (
 | D-LST-01 | Estrutura | **Dois objetos:** catálogo de listas (do sistema) e valores por empresa. Empresa não cria lista nova |
 | D-LST-02 | Quais listas entram agora | Escolaridade, tipo de funcionário, especificação, grau de contaminação, tipo de água e tipo de manutenção; **banco fica de fora** (sem uso conhecido) |
 | D-LST-03 | As listas que já existem como tabela própria no iLabs migram? | **Não agora**: têm regras e telas em uso. Se quiser reduzir mais tarde, é uma fatia à parte, com análise |
-| D-LST-04 | Valor se exclui? | **Nunca**, só inativa com motivo; código usado não muda |
+| D-LST-04 | Valor se exclui? | **Nunca**, só inativa com motivo; **o código não muda depois de criado** (na construção ficou mais estrito que "código usado não muda": mais simples e seguro; o nome e a ordem podem mudar, com motivo) |
 | D-LST-05 | Tela | **Uma tela “Listas” com seletor**, em vez de uma por lista; função de acesso `cadastros.listas` |
 | D-LST-06 | Estado civil | **Campo opcional no profissional, com opções fixas conferidas pelo banco** (sem tabela, como o responsável propôs) |
 | D-LST-07 | Escolaridade e tipo de funcionário no profissional | **Campos opcionais** ligados às listas, conferidos pelo banco (valor ativo, da lista e da empresa) |
