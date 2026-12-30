@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige controle de estoque por lote e rastreabilidade do que entrou, onde está e para onde foi. No legado o saldo era um número mexido por gatilho, sem registro próprio, e mover lote aprovado da quarentena **gravava a saída e não criava a entrada**: o saldo sumia (`DV-EST-044`, Alta).
 
-> **Versão 0.2 de 31/12/2026 (decisões D-MOV-01 a 10 aprovadas; construída na migração 48, ainda não aplicada).** Primeira fatia do Estoque ([quadro](quadro-estoque.md), decisão D-EST-07). Fontes: `fluxo-05-movimentacao-interna.md`; legado `TBL_MOVIMENTACAO`, `TBL_MOVIMENTACAO_ITEM`, `TBL_SAIDA`, `TBL_LOTE_ENDERECO`, `TBL_TIPO_MOVIMENTACAO`, `TBL_MOTIVO_MOVIMENTACAO`; telas de movimentação, saída e disponibilidade. Reaproveita `lote_pode_ser_usado` (AR-LOT-01) e os endereços (migração 29).
+> **Versão 0.2 de 31/12/2026 (decisões D-MOV-01 a 10 aprovadas; migração 48 aplicada em 31/12/2026).** Primeira fatia do Estoque ([quadro](quadro-estoque.md), decisão D-EST-07). Fontes: `fluxo-05-movimentacao-interna.md`; legado `TBL_MOVIMENTACAO`, `TBL_MOVIMENTACAO_ITEM`, `TBL_SAIDA`, `TBL_LOTE_ENDERECO`, `TBL_TIPO_MOVIMENTACAO`, `TBL_MOTIVO_MOVIMENTACAO`; telas de movimentação, saída e disponibilidade. Reaproveita `lote_pode_ser_usado` (AR-LOT-01) e os endereços (migração 29).
 
 ## Ficha do documento
 | Campo | Valor |

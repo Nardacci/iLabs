@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 48: Saldo e movimentação de estoque, Estoque fatia E1 (NÃO APLICADA)
+## Migração 48: Saldo e movimentação de estoque, Estoque fatia E1 (aplicada em 31/12/2026)
 
 - **Tabelas novas (4):** `motivos_movimentacao` (cadastro com natureza: consumo, descarte, devolução ao fornecedor, transferência, outra; seis motivos padrão para cada empresa, inclusive as novas), `movimentacoes` (código MOV-NNNNNN, tipo entrada, transferência, saída ou estorno; imutável), `movimentacao_itens` (linhas do movimento, com sentido entrada ou saída; imutável) e `saldos_estoque` (saldo por lote e endereço; só os gatilhos das linhas do movimento mexem, nunca fica negativo).
 - **Almoxarifado:** campo opcional `local_id` (nível da estrutura organizacional); com ele, só o perfil que tem esse setor enxerga e movimenta o almoxarifado.

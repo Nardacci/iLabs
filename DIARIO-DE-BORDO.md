@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (41) · Claude · Migração 48 (saldo e movimentação) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois dos testes de banco (2395, 0 falhas).
+- **Conferido no Supabase:** 4 tabelas com RLS, 8 funções, 5 gatilhos conferidos, 4 funções de acesso para o Administrador, coluna `local_id` no almoxarifado, 6 motivos padrão na empresa existente (nenhum recebimento endereçado ainda, então sem carga de saldo).
+- **Próximo:** E2 (solicitação, separação e atendimento), começando pela análise.
+
 ## 2026-12-31 (40) · Claude · Saldo e movimentação construídos (migração 48, não aplicada), Estoque fatia E1
 
 - **Autorizado:** "Aprovo todas" (D-MOV-01 a 10). A migração **não** foi aplicada: falta "Autorizo aplicar".

@@ -1,5 +1,5 @@
 -- Migração 48: Saldo e movimentação de estoque (Estoque, fatia E1; AR-EST-01 v0.2).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Saldo por lote e endereço mantido só por movimentos imutáveis (entrada, transferência, saída e estorno); motivos de
 -- movimentação; almoxarifado ligado à estrutura organizacional (perfil por setor); consultas de disponibilidade e histórico.
 -- O endereçamento do recebimento e da entrada avulsa passa a gerar o movimento de entrada (gatilho; as funções existentes não mudam).
