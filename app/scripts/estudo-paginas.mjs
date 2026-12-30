@@ -317,6 +317,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-perfil-por-setor.md',
   },
   {
+    id: 'rpjf',
+    codigo: 'AR-PJF-01',
+    titulo: 'Requisitos de filial e unidade própria da pessoa jurídica',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-filial-e-unidade-propria.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
