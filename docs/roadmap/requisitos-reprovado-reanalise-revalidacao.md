@@ -6,14 +6,14 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que material reprovado não volte ao uso e que material com prazo de reanálise vencido não seja usado. No legado a regra que bloqueava a reanálise vencida foi desligada no banco, e o reprovado ficava no refugo sem destino final registrado.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando as decisões D-REP-01 a 09).** Quarta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do lote (AR-LOT-01), da movimentação (AR-EST-01) e das devoluções (AR-EST-03). Fluxo de origem: [ficha 4](fluxo-04-reprovado-reanalise-revalidacao.md).
+> **Versão 0.2 de 31/12/2026 (decisões D-REP-01 a 09 aprovadas; construído na migração 51, ainda não aplicada).** Quarta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do lote (AR-LOT-01), da movimentação (AR-EST-01) e das devoluções (AR-EST-03). Fluxo de origem: [ficha 4](fluxo-04-reprovado-reanalise-revalidacao.md).
 
 ## Ficha do documento
 | Campo | Valor |
 |---|---|
 | Código | AR-EST-04 |
 | Telas | Agenda de reanálise; Revalidação de lote; Destruição de reprovado (variação da tela de devoluções) |
-| Versão | 0.1 (rascunho) |
+| Versão | 0.2 (decisões aprovadas) |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
@@ -79,3 +79,11 @@ Material com e sem intervalo; aprovação que calcula a data; agenda (dentro da 
 
 ## 8. Pronto para virar HU?
 Ainda não: faltam as decisões D-REP-01 a 09. Depois delas: migração 51, testes de banco, duas telas novas (Agenda de reanálise e Revalidação de lote) mais o modo "Destruição de reprovado" da tela de devoluções, o campo novo no cadastro do material, pipeline do front e pedido de autorização para aplicar.
+
+## 9. Ajustes feitos ao construir (v0.2)
+- **O intervalo de reanálise já existia** no cadastro do material (`prazo_reteste_dias`); não foi criada coluna nova. A data da próxima reanálise (`lotes.proxima_reanalise`) é calculada no banco quando o lote é criado aprovado ou passa de em análise para aprovado (laudo, reanálise ou revalidação concluídas).
+- **Parâmetros:** reaproveitados `dias_aviso_reteste` (a empresa precisa definir) e `dias_aviso_validade_lote` (padrão 30 dias, que também é a janela da revalidação, no lugar dos 60 propostos). Novos: `bloqueia_reanalise_vencida` (padrão ligado) e `dias_alerta_pedido_reanalise` (padrão 7).
+- **Destruição:** o número do termo fica na coluna `nota_devolucao`; só vale para lote reprovado em endereço de refugo; baixa pelo motivo `DESC-REPR`. Tela: Destruição de reprovado.
+- **Cancelar pedido** (não estava na análise): quem pediu, ou quem tem a ação "excluir" em `estoque.reanalise`, cancela com motivo e o lote volta a aprovado.
+- **Telas:** Agenda de reanálise e Revalidação de lote (uma tela, dois modos). A conclusão (`ilab_interno.concluir_pedido_reanalise`) não tem tela: o CQ a usará.
+- **Testes:** `banco/testes/testes_reanalise.mjs` (64 verificações); suíte de banco com 2567 passando.

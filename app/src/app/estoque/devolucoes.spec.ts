@@ -182,6 +182,45 @@ describe('Devoluções de estoque', () => {
     });
   });
 
+  it('destruição registra o termo e só lista lote reprovado', async () => {
+    const banco = preparar('destruicao', 'destruicao', 'registrada', ['estoque.devolucao']);
+    banco.respostas['registrar_devolucao'] = 'novo';
+    banco.respostas['listar_saldos'] = [
+      {
+        lote_id: 'l1',
+        endereco_id: 'e1',
+        material_codigo: 'M1',
+        numero_interno: 'L-1',
+        endereco: 'REF-01',
+        livre: 40,
+        situacao: 'reprovado',
+      },
+      {
+        lote_id: 'l2',
+        endereco_id: 'e2',
+        material_codigo: 'M2',
+        numero_interno: 'L-2',
+        endereco: 'A-01',
+        livre: 9,
+        situacao: 'aprovado',
+      },
+    ];
+    const { f, el } = await abrir();
+    botao(el, 'Nova devolução').click();
+    await esperar(f);
+    expect(el.textContent).toContain('Número do termo de destruição');
+    expect(el.textContent).toContain('L-1');
+    expect(el.textContent).not.toContain('lote L-2');
+    preencher(el, 'termo', 'TD-1');
+    preencher(el, 'Justificativa', 'Reprovado sem retorno');
+    botao(el, 'Registrar').click();
+    await esperar(f);
+    expect(banco.chamadas.find((c) => c.nome === 'registrar_devolucao')?.args).toMatchObject({
+      p_tipo: 'destruicao',
+      p_nota: 'TD-1',
+    });
+  });
+
   it('não tem violações de acessibilidade', async () => {
     preparar('fornecedor', 'fornecedor', 'aprovada', ['estoque.devolucao']);
     const { f } = await abrir();

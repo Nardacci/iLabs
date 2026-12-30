@@ -455,6 +455,45 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
   },
   {
+    path: 'estoque/destruicao-reprovado',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Destruição de reprovado',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'destruicao',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
+    path: 'estoque/agenda-reanalise',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Agenda de reanálise',
+        funcao: 'estoque.reanalise',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'reanalise',
+    },
+    loadComponent: () => import('./estoque/reanalise').then((m) => m.Reanalise),
+  },
+  {
+    path: 'estoque/revalidacao-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Revalidação de lote',
+        funcao: 'estoque.reanalise',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'revalidacao',
+    },
+    loadComponent: () => import('./estoque/reanalise').then((m) => m.Reanalise),
+  },
+  {
     path: 'estoque/devolucao-fornecedor',
     canActivate: [guardaPermissao],
     data: {

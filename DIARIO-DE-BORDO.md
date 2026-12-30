@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (49) · Claude · Reprovado, reanálise e revalidação construídas (migração 51, não aplicada), Estoque fatia E4
+
+- **Autorizado:** "Aprovo todas" (D-REP-01 a 09). Nada aplicado no Supabase.
+- **Feito:** migração `20270120090000_reprovado_reanalise_revalidacao.sql` (1 tabela, `pedidos_reanalise`; coluna `lotes.proxima_reanalise`; função de acesso `estoque.reanalise`; 2 parâmetros; 2 avisos na Central; destruição como novo tipo das devoluções). Reanálise vencida passa a impedir o uso do lote (corrige o legado). O CQ concluirá os pedidos pela função interna `concluir_pedido_reanalise`, já testada.
+- **Descoberta:** o material já tinha o intervalo de reanálise (`prazo_reteste_dias`) e dois parâmetros de aviso já existiam; reaproveitados em vez de criar de novo.
+- **Testes:** banco 2567 passaram, 0 falharam. Front: telas Agenda de reanálise, Revalidação de lote e Destruição de reprovado; 492 testes, lint, formato e build OK.
+- **Próximo:** autorização para aplicar a migração 51; depois E5 (inventário), com análise antes.
+
 ## 2026-12-31 (48) · Claude · Análise AR-EST-04 (reprovado, reanálise e revalidação), Estoque fatia E4
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

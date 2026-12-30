@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 51: Reprovado, reanálise e revalidação do lote, Estoque fatia E4 (NÃO APLICADA)
+
+- **Tabela nova (1):** `pedidos_reanalise` (código PRE-NNNNNN; tipo reanálise ou revalidação; situação aberto, concluído, cancelado; um só pedido aberto por lote). Só leitura por RLS; escrita pelas funções.
+- **Colunas e regras:** `lotes.proxima_reanalise` (calculada com o intervalo `prazo_reteste_dias` do material); a pergunta única `lote_impedimento` passa a recusar lote com reanálise vencida (parâmetro `bloqueia_reanalise_vencida`, padrão ligado); `devolucoes.tipo` ganha `destruicao`.
+- **Função de acesso nova:** `estoque.reanalise`. **Parâmetros novos:** `bloqueia_reanalise_vencida`, `dias_alerta_pedido_reanalise` (catálogo com 29).
+- **Funções:** `pedir_reanalise`, `cancelar_pedido_reanalise`, `agenda_de_reanalise`, `listar_pedidos_reanalise`, `exportar_pedidos_reanalise`; interna `concluir_pedido_reanalise` (para o CQ). `registrar_devolucao`, `concluir_devolucao` e `exportar_devolucoes` passam a aceitar a destruição.
+- **Avisos na Central:** reanálise de lote vencida ou a vencer; pedido parado.
+- Testes: `testes_reanalise.mjs` (suíte: 2567 passaram, 0 falharam). Telas: Agenda de reanálise, Revalidação de lote, Destruição de reprovado.
+
 ## Migração 50: Devolução da sobra e ao fornecedor, Estoque fatia E3 (aplicada em 31/12/2026)
 
 - **Tabelas novas (2):** `devolucoes` (código DEV-NNNNNN; tipo sobra da produção ou fornecedor; situações registrada, aprovada, concluída, recusada, cancelada; vínculo com a solicitação, o fornecedor, o movimento e a entrada) e `devolucao_itens` (lote, endereço e quantidade). Só leitura por RLS; a escrita é pelas funções.

@@ -16,7 +16,7 @@ import { SessaoService } from '../compartilhado/sessao/sessao.service';
 import { Campo, type OpcaoDeLista } from '../compartilhado/ui/campo';
 import { Janela } from '../compartilhado/ui/janela';
 
-export type ModoDeDevolucao = 'sobra' | 'fornecedor';
+export type ModoDeDevolucao = 'sobra' | 'fornecedor' | 'destruicao';
 
 interface Linha {
   id: string;
@@ -77,6 +77,7 @@ type Acao = 'recusar' | 'cancelar' | 'concluir';
 const TITULOS: Record<ModoDeDevolucao, string> = {
   sobra: 'Devolução da produção',
   fornecedor: 'Devolução ao fornecedor',
+  destruicao: 'Destruição de reprovado',
 };
 const ROTULO_SITUACAO: Record<string, string> = {
   registrada: 'Registrada',
@@ -87,7 +88,7 @@ const ROTULO_SITUACAO: Record<string, string> = {
 };
 
 /**
- * Devolução da sobra da produção e devolução ao fornecedor (AR-EST-03). Uma tela com dois modos (pela rota). Limites,
+ * Devolução da sobra da produção, devolução ao fornecedor e destruição de reprovado (AR-EST-03 e AR-EST-04). Uma tela com três modos (pela rota). Limites,
  * aprovação por outra pessoa e assinatura são conferidos pelo banco.
  */
 @Component({
@@ -141,6 +142,8 @@ const ROTULO_SITUACAO: Record<string, string> = {
                 <td>
                   @if (l.tipo === 'sobra') {
                     Solicitação {{ l.solicitacao }}
+                  } @else if (l.tipo === 'destruicao') {
+                    Termo {{ l.nota }}
                   } @else {
                     {{ l.fornecedor }} · nota {{ l.nota }}
                   }
@@ -165,6 +168,8 @@ const ROTULO_SITUACAO: Record<string, string> = {
         <p class="sub">
           @if (f.devolucao.tipo === 'sobra') {
             Sobra da solicitação {{ f.devolucao.solicitacao }}
+          } @else if (f.devolucao.tipo === 'destruicao') {
+            Destruição · termo {{ f.devolucao.nota_devolucao }}
           } @else {
             Devolução ao fornecedor {{ f.devolucao.fornecedor }} · nota
             {{ f.devolucao.nota_devolucao }}
@@ -294,15 +299,21 @@ const ROTULO_SITUACAO: Record<string, string> = {
             />
           }
         } @else {
+          @if (modo === 'fornecedor') {
+            <il-campo
+              rotulo="Fornecedor"
+              tipo="lista"
+              [opcoes]="fornecedores()"
+              [controle]="fFornecedor"
+              [obrigatorio]="true"
+            />
+          }
           <il-campo
-            rotulo="Fornecedor"
-            tipo="lista"
-            [opcoes]="fornecedores()"
-            [controle]="fFornecedor"
-            [obrigatorio]="true"
-          />
-          <il-campo
-            rotulo="Número da nota de devolução"
+            [rotulo]="
+              modo === 'destruicao'
+                ? 'Número do termo de destruição'
+                : 'Número da nota de devolução'
+            "
             [controle]="fNota"
             [maximo]="40"
             [obrigatorio]="true"
@@ -570,29 +581,39 @@ export class Devolucoes implements OnInit {
           })),
         );
       } else {
-        const pj = await this.consulta.linhas('pessoas_juridicas', 'id,razao_social,tipos', {
-          onde: { situacao: 'ativo' },
-          ordenarPor: 'razao_social',
-        });
-        this.fornecedores.set(
-          pj
-            .filter(
-              (x) => Array.isArray(x['tipos']) && (x['tipos'] as string[]).includes('fornecedor'),
-            )
-            .map((x) => ({ valor: x['id'] as string, rotulo: x['razao_social'] as string })),
-        );
+        if (this.modo === 'fornecedor') {
+          await this.carregarFornecedores();
+        }
         const s = await this.banco.rpc('listar_saldos', { p_limite: 500 });
         this.saldos.set(
-          s.map((x) => ({
-            valor: `${x.lote_id ?? ''}|${x.endereco_id ?? ''}`,
-            rotulo: `${x.material_codigo ?? ''} · lote ${x.numero_interno ?? ''} · ${x.endereco ?? ''} (livre ${x.livre ?? 0})`,
-          })),
+          s
+            .filter((x) => this.modo !== 'destruicao' || x.situacao === 'reprovado')
+            .map((x) => ({
+              valor: `${x.lote_id ?? ''}|${x.endereco_id ?? ''}`,
+              rotulo: `${x.material_codigo ?? ''} · lote ${x.numero_interno ?? ''} · ${x.endereco ?? ''} (livre ${x.livre ?? 0})`,
+            })),
         );
       }
     } catch (e) {
       this.erro.set(mensagemDeErro(e));
       return;
     }
+    this.reiniciarNovo();
+  }
+
+  private async carregarFornecedores(): Promise<void> {
+    const pj = await this.consulta.linhas('pessoas_juridicas', 'id,razao_social,tipos', {
+      onde: { situacao: 'ativo' },
+      ordenarPor: 'razao_social',
+    });
+    this.fornecedores.set(
+      pj
+        .filter((x) => Array.isArray(x['tipos']) && (x['tipos'] as string[]).includes('fornecedor'))
+        .map((x) => ({ valor: x['id'] as string, rotulo: x['razao_social'] as string })),
+    );
+  }
+
+  private reiniciarNovo(): void {
     for (const c of [
       this.fSolicitacao,
       this.fFornecedor,
@@ -673,7 +694,7 @@ export class Devolucoes implements OnInit {
           this.modo === 'sobra' ? this.fSolicitacao.value : (null as unknown as string),
         p_fornecedor:
           this.modo === 'fornecedor' ? this.fFornecedor.value : (null as unknown as string),
-        p_nota: this.modo === 'fornecedor' ? this.fNota.value : (null as unknown as string),
+        p_nota: this.modo === 'sobra' ? (null as unknown as string) : this.fNota.value,
         p_justificativa: this.fJustificativa.value,
         p_itens: itens,
       });
