@@ -6,7 +6,7 @@
 >
 > **Por que importa:** no legado a filial era uma tabela à parte (`TBL_PJ_FILIAL`) com CNPJ e endereço soltos, sem regra: qualquer CNPJ valia e nada ligava a filial a uma empresa de verdade. No iLabs a filial virou só um endereço, sem CNPJ, e não há como dizer quais pessoas jurídicas são da própria empresa. Aqui a filial passa a ter CNPJ da mesma raiz da matriz, e a unidade própria passa a ser uma marca, conferida pelo banco.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando decisões D-PJF-01 a 08).** Sexta e última fatia (P6) do Principal. Complementa AR-PJ-01 (`requisitos-pessoas-juridicas.md`), que já entregou papéis por marcação, vários contatos e endereços. Fontes (só leitura do legado): `TBL_PJ_FILIAL`, `GBL_PJ`, `GBL_PJ_TIPO_CADASTRO`.
+> **Versão 0.2 de 31/12/2026 (decisões D-PJF-01 a 08 aprovadas).** Sexta e última fatia (P6) do Principal. Complementa AR-PJ-01 (`requisitos-pessoas-juridicas.md`), que já entregou papéis por marcação, vários contatos e endereços. Fontes (só leitura do legado): `TBL_PJ_FILIAL`, `GBL_PJ`, `GBL_PJ_TIPO_CADASTRO`.
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-PJF-01 |
 | Telas | Pessoas jurídicas (campo "Matriz" e papel "Unidade própria"); Locais físicos (só unidades próprias) |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-PJF-01 a 08 |
+| Situação | Aprovada em 31/12/2026; migração 47 escrita e testada, aguardando autorização para aplicar |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P6 do Principal) |
 
 ## 1. Escopo e limites
@@ -63,3 +63,6 @@ Filial com raiz igual e diferente; matriz inexistente, inativa, de outra empresa
 
 ## 7. Efeito na meta de tabelas
 Nenhuma tabela nova; a `TBL_PJ_FILIAL` do legado some (1 tabela a menos que o legado, sem custo no iLabs). Corrige 3 falhas do legado: CNPJ de filial sem regra, filial solta sem vínculo conferido e código de filial paralelo ao da pessoa jurídica.
+
+## 8. Limite desta entrega
+O filtro "só filiais / só matrizes" existe na exportação (banco), mas ainda não como filtro da lista na tela. A coluna Matriz está na exportação. Locais físicos já existentes com unidade que não é unidade própria continuam gravados; a regra vale para novas gravações e para troca de unidade.

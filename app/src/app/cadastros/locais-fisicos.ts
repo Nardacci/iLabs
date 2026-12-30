@@ -30,8 +30,12 @@ export const locaisFisicos = definirCadastro({
       rotulo: 'Unidade',
       tipo: 'lista',
       obrigatorio: true,
-      referencia: { tabela: 'pessoas_juridicas', rotulo: 'razao_social' },
-      dica: 'A matriz ou filial a que o local pertence (pessoa jurídica cadastrada).',
+      referencia: {
+        tabela: 'pessoas_juridicas',
+        rotulo: 'razao_social',
+        onde: { coluna: 'tipos', valor: 'unidade_propria' },
+      },
+      dica: 'A matriz ou filial da própria empresa a que o local pertence (pessoa jurídica com o papel Unidade própria).',
     },
     {
       nome: 'centro_custo_id',

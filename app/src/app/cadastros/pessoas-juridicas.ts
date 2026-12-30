@@ -7,10 +7,11 @@ export const PAPEIS_DA_PESSOA_JURIDICA = [
   { valor: 'transportadora', rotulo: 'Transportadora' },
   { valor: 'cliente', rotulo: 'Cliente' },
   { valor: 'laboratorio', rotulo: 'Laboratório' },
+  { valor: 'unidade_propria', rotulo: 'Unidade própria' },
 ] as const;
 
 /**
- * Pessoas jurídicas: fornecedores, fabricantes, transportadoras, clientes e laboratórios, num só cadastro por empresa
+ * Pessoas jurídicas: fornecedores, fabricantes, transportadoras, clientes, laboratórios e unidades próprias, num só cadastro por empresa
  * (AR-PJ-01). O formulário é próprio (`pessoa-juridica/formulario-pessoa-juridica.ts`): vários papéis, endereços e
  * contatos. Os `campos` abaixo servem à lista, à busca, ao filtro por papel e às mensagens.
  */
@@ -33,6 +34,7 @@ export const pessoasJuridicas = definirCadastro({
       { chave: 'nome_fantasia', rotulo: 'Nome fantasia' },
       { chave: 'cnpj', rotulo: 'CNPJ' },
       { chave: 'papeis', rotulo: 'Papéis' },
+      { chave: 'matriz', rotulo: 'Matriz' },
       { chave: 'situacao', rotulo: 'Situação' },
     ],
   },

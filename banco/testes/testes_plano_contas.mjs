@@ -17,7 +17,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   };
 
   await dono();
-  const pj = async (emp, base, nome) => (await q(`insert into ilab.pessoas_juridicas (empresa_id, cnpj, razao_social, tipos) values ('${emp}', '${cnpj(base)}', '${nome}', array['cliente']) returning id`))[0].id;
+  const pj = async (emp, base, nome) => (await q(`insert into ilab.pessoas_juridicas (empresa_id, cnpj, razao_social, tipos) values ('${emp}', '${cnpj(base)}', '${nome}', array['cliente', 'unidade_propria']) returning id`))[0].id;
   const uni = await pj(eA, '940000010001', 'Matriz Exemplo SA');
   const uni2 = await pj(eA, '940000020002', 'Filial Exemplo SA');
   const uniB = await pj(eB, '940000030003', 'Unidade da B');

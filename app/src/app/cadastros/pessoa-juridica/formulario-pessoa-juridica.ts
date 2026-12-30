@@ -22,9 +22,10 @@ import { PAPEIS_DA_PESSOA_JURIDICA } from '../pessoas-juridicas';
 type Linha = Record<string, unknown>;
 type GrupoDeTexto = FormGroup<Record<string, FormControl<string>>>;
 
+/** A filial agora é pessoa jurídica própria (AR-PJF-01); o tipo "filial" só aparece se um endereço antigo o tiver. */
+const TIPO_FILIAL_ANTIGO: OpcaoDeLista = { valor: 'filial', rotulo: 'Filial (antigo)' };
 const TIPOS_DE_ENDERECO: readonly OpcaoDeLista[] = [
   { valor: 'matriz', rotulo: 'Matriz' },
-  { valor: 'filial', rotulo: 'Filial' },
   { valor: 'entrega', rotulo: 'Entrega' },
   { valor: 'cobranca', rotulo: 'Cobrança' },
 ];
@@ -78,6 +79,7 @@ const ROTULOS_DOS_DADOS: Record<string, string> = {
   inscricao_estadual: 'Inscrição estadual',
   inscricao_municipal: 'Inscrição municipal',
   site: 'Site',
+  matriz_id: 'Matriz',
 };
 
 function grupo(nomes: readonly string[], valores: Linha = {}): GrupoDeTexto {
@@ -184,6 +186,14 @@ function texto(v: unknown): string {
           />
           <il-campo
             class="largo"
+            rotulo="Matriz"
+            tipo="lista"
+            [opcoes]="matrizesPossiveis()"
+            dica="Preencha só se esta pessoa jurídica for filial: o CNPJ deve ter a mesma raiz (8 primeiros caracteres) do da matriz."
+            [controle]="c('matriz_id')"
+          />
+          <il-campo
+            class="largo"
             rotulo="Site"
             [maximo]="200"
             dica="Por exemplo, www.empresa.com.br"
@@ -204,7 +214,7 @@ function texto(v: unknown): string {
               <il-campo
                 rotulo="Tipo"
                 tipo="lista"
-                [opcoes]="tiposDeEndereco"
+                [opcoes]="tiposDeEndereco()"
                 [obrigatorio]="true"
                 [controle]="g(e, 'tipo')"
               />
@@ -344,7 +354,10 @@ export class FormularioPessoaJuridica implements OnInit {
   private readonly documento = inject(DOCUMENT);
 
   protected readonly papeisPossiveis = PAPEIS_DA_PESSOA_JURIDICA;
-  protected readonly tiposDeEndereco = TIPOS_DE_ENDERECO;
+  protected readonly tiposDeEndereco = signal<readonly OpcaoDeLista[]>(TIPOS_DE_ENDERECO);
+  protected readonly matrizesPossiveis = signal<readonly OpcaoDeLista[]>([
+    { valor: '', rotulo: 'Nenhuma (é matriz ou independente)' },
+  ]);
   protected readonly ufs = UFS;
 
   protected readonly formulario = new FormGroup({
@@ -354,6 +367,7 @@ export class FormularioPessoaJuridica implements OnInit {
     inscricao_estadual: new FormControl('', { nonNullable: true }),
     inscricao_municipal: new FormControl('', { nonNullable: true }),
     site: new FormControl('', { nonNullable: true }),
+    matriz_id: new FormControl('', { nonNullable: true }),
   });
   protected readonly enderecos = new FormArray<GrupoDeTexto>([]);
   protected readonly contatos = new FormArray<GrupoDeTexto>([]);
@@ -426,6 +440,9 @@ export class FormularioPessoaJuridica implements OnInit {
             ordenarPor: 'criado_em',
           }),
         ]);
+        if (ends.some((e) => e['tipo'] === 'filial')) {
+          this.tiposDeEndereco.set([...TIPOS_DE_ENDERECO, TIPO_FILIAL_ANTIGO]);
+        }
         for (const e of ends) this.enderecos.push(this.novoEndereco(e));
         for (const c of conts) this.contatos.push(this.novoContato(c));
       } catch (e) {
@@ -439,10 +456,37 @@ export class FormularioPessoaJuridica implements OnInit {
     } else {
       this.enderecos.push(this.novoEndereco({ tipo: 'matriz' }));
     }
+    await this.carregarMatrizes(texto(r?.['id']));
     this.inicial = JSON.stringify(this.fotografia());
     this.formulario.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
     this.enderecos.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
     this.contatos.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
+  }
+
+  /** As matrizes que se podem escolher: pessoas jurídicas ativas que não são filiais (o banco confere de novo). */
+  private async carregarMatrizes(propriaId: string): Promise<void> {
+    try {
+      const linhas = await this.consulta.linhas(
+        'pessoas_juridicas',
+        'id,razao_social,cnpj,matriz_id,situacao',
+        {
+          onde: { situacao: 'ativo' },
+          ordenarPor: 'razao_social',
+        },
+      );
+      const opcoes: OpcaoDeLista[] = linhas
+        .filter((l) => !l['matriz_id'] && texto(l['id']) !== propriaId)
+        .map((l) => ({
+          valor: texto(l['id']),
+          rotulo: `${texto(l['razao_social'])} (${texto(l['cnpj'])})`,
+        }));
+      this.matrizesPossiveis.set([
+        { valor: '', rotulo: 'Nenhuma (é matriz ou independente)' },
+        ...opcoes,
+      ]);
+    } catch {
+      // só conveniência: sem a lista a tela segue e o banco confere a gravação
+    }
   }
 
   protected c(nome: keyof typeof this.formulario.controls): FormControl<string> {
@@ -527,6 +571,7 @@ export class FormularioPessoaJuridica implements OnInit {
       inscricao_estadual: v('inscricao_estadual'),
       inscricao_municipal: v('inscricao_municipal'),
       site: v('site'),
+      matriz_id: v('matriz_id'),
       tipos: this.papeisEmOrdem(),
     };
   }

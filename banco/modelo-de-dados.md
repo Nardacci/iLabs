@@ -284,6 +284,16 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 47: Filial e unidade própria, Principal fatia P6 (NÃO APLICADA)
+
+Análise: `docs/roadmap/requisitos-filial-e-unidade-propria.md` (AR-PJF-01 v0.2). Arquivo: `banco/migracoes/20270116090000_filial_e_unidade_propria.sql`. Testes: `testes_filial_unidade.mjs`. Nenhuma tabela nova.
+
+- **`pessoas_juridicas.matriz_id`**: a filial aponta para a matriz (mesma empresa, ativa, que não seja filial); o CNPJ da filial tem a mesma raiz (8 primeiros caracteres). Matriz com filial ativa não se inativa; filial não reativa com a matriz inativa; quem já tem filiais não vira filial.
+- **Papel novo `unidade_propria`**: não se retira de quem tem local físico ativo.
+- **`locais_fisicos`**: a unidade passa a ser só pessoa jurídica ativa com o papel Unidade própria.
+- `salvar_pessoa_juridica` aceita `matriz_id`; `exportar_pessoas_juridicas` ganha a coluna `matriz` e o filtro `p_vinculo` (filiais ou matrizes).
+- Tela: campo Matriz no formulário da pessoa jurídica; papel Unidade própria; Locais físicos oferece só unidades próprias; a opção de endereço "Filial" sai (só aparece em endereço antigo que a tenha).
+
 ## Migração 46: Perfil por setor, Principal fatia P5 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-perfil-por-setor.md` (AR-PRF-01 v0.2). Arquivo: `banco/migracoes/20270115090000_perfil_por_setor.sql`. Testes: `testes_perfil_setor.mjs` (43 verificações)

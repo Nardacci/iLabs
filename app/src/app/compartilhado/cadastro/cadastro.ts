@@ -1064,7 +1064,12 @@ export class Cadastro {
         });
         const onde = c.referencia.onde;
         novas[c.nome] = (r.linhas as unknown as Linha[])
-          .filter((l) => !onde || l[onde.coluna] === onde.valor)
+          .filter(
+            (l) =>
+              !onde ||
+              l[onde.coluna] === onde.valor ||
+              (Array.isArray(l[onde.coluna]) && (l[onde.coluna] as unknown[]).includes(onde.valor)),
+          )
           .map((l) => ({
             valor: String(l['id']),
             rotulo: this.texto(l[c.referencia?.rotulo ?? 'id']),
