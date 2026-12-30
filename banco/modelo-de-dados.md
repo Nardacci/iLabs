@@ -284,6 +284,14 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 49: Solicitação, separação e atendimento de material, Estoque fatia E2 (NÃO APLICADA)
+
+- **Tabelas novas (4):** `solicitacoes_material` (código SOL-NNNNNN; tipo produção ou consumo interno; prioridade; almoxarifado de origem; centro de custo obrigatório; situações aberta, aprovada, em separação, separada, atendida, recusada, cancelada; aprovação e entrega com assinatura), `solicitacao_itens` (pedida, separada, entregue, não atendido), `separacoes` (uma ativa por solicitação) e `separacao_itens` (lote e endereço reservados, justificativa de não seguir o primeiro a vencer). Todas só leitura por RLS; a escrita é pelas funções.
+- **Regras no banco:** quem pediu não aprova nem recusa; aprovar e entregar exigem assinatura recente (aprovador e autor); separar só lote que pode ser usado, em endereço comum do almoxarifado; a reserva nunca passa do saldo e vale também para saídas e transferências da E1; entrega parcial exige justificativa; entrega aborta tudo se o banco recusar o movimento de saída.
+- **Parâmetro novo:** `separacao_exige_conferencia` (padrão desligado). Usa `fefo_exige_justificativa` (já existia).
+- **Funções:** `salvar_solicitacao`, `aprovar_solicitacao`, `recusar_solicitacao`, `cancelar_solicitacao`, `iniciar_separacao`, `sugerir_lotes`, `separar_item`, `remover_linha_da_separacao`, `confirmar_separacao`, `cancelar_separacao`, `entregar_solicitacao`, `listar_solicitacoes`, `ficha_da_solicitacao`, `exportar_solicitacoes`; `listar_saldos` ganha `reservado` e `livre`.
+- Testes: `testes_solicitacao_separacao.mjs` (suíte: 2456 passaram, 0 falharam). Telas: Solicitação de material, Aprovação, Separação e Atendimento.
+
 ## Migração 48: Saldo e movimentação de estoque, Estoque fatia E1 (aplicada em 31/12/2026)
 
 - **Tabelas novas (4):** `motivos_movimentacao` (cadastro com natureza: consumo, descarte, devolução ao fornecedor, transferência, outra; seis motivos padrão para cada empresa, inclusive as novas), `movimentacoes` (código MOV-NNNNNN, tipo entrada, transferência, saída ou estorno; imutável), `movimentacao_itens` (linhas do movimento, com sentido entrada ou saída; imutável) e `saldos_estoque` (saldo por lote e endereço; só os gatilhos das linhas do movimento mexem, nunca fica negativo).

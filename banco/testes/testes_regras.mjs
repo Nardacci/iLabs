@@ -260,5 +260,5 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   const tipos = (await q(`select count(*)::int n from ilab.notificacao_tipos where chave in ('regra_em_aprovacao', 'padrao_referencia')`))[0].n;
   registrar('os dois tipos de aviso estão cadastrados', tipos === 2, tipos);
   const par = (await q(`select count(*)::int n from ilab.parametros_catalogo`))[0].n;
-  registrar('catálogo de parâmetros tem 25', par === 25, par);
+  registrar('catálogo de parâmetros tem 26', par === 26, par);
 }

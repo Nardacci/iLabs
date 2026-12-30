@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (43) · Claude · Solicitação, separação e atendimento construídos (migração 49, não aplicada), Estoque fatia E2
+
+- **Autorizado:** "Aprovo todas" (D-SOL-01 a 10). Nada aplicado no Supabase.
+- **Feito:** migração `20270118090000_solicitacao_separacao_atendimento.sql` (4 tabelas: `solicitacoes_material`, `solicitacao_itens`, `separacoes`, `separacao_itens`; 4 funções de acesso; parâmetro novo `separacao_exige_conferencia`; 16 funções de pedir, aprovar, recusar, cancelar, separar, confirmar, entregar e consultar). A saída e a transferência da E1 passam a respeitar a reserva; `listar_saldos` ganha `reservado` e `livre`.
+- **Desvios do rascunho:** a justificativa do lote que não vence primeiro usa o parâmetro que já existia (`fefo_exige_justificativa`); o parâmetro `reserva_desde_aprovacao` não é usado (a reserva nasce na separação, D-SOL-06); a trava de pesagem fica para a E7 (o material ainda não tem o campo "exige pesagem"); a linha do tempo sai das colunas da solicitação, sem tabela de histórico.
+- **Testes:** `testes_solicitacao_separacao.mjs` (banco: 2456 passaram, 0 falharam). Front: telas Solicitação de material, Aprovação, Separação e Atendimento (um componente, quatro rotas no grupo Estoque) e Disponibilidade com reservado/livre (481 testes, lint, formato e build OK).
+- **Próximo:** autorização para aplicar a migração 49; depois E3 (devolução e saída).
+
 ## 2026-12-31 (42) · Claude · Análise AR-EST-02 (solicitação, separação e atendimento), Estoque fatia E2
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

@@ -390,6 +390,58 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/movimentacoes').then((m) => m.Movimentacoes),
   },
   {
+    path: 'estoque/solicitacao-material',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Solicitação de material',
+        funcao: 'estoque.solicitacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'pedir',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/aprovacao-solicitacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Aprovação de solicitação de material',
+        funcao: 'estoque.solicitacao_aprovar',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'aprovar',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/separacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Separação de material',
+        funcao: 'estoque.separacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'separar',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/atendimento',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Atendimento de solicitação',
+        funcao: 'estoque.atendimento',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'atender',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
     path: 'cadastros/motivos-movimentacao',
     canActivate: [guardaPermissao],
     data: {

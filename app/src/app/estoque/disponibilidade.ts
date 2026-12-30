@@ -23,6 +23,7 @@ interface Saldo {
   quantidade: number;
   unidade: string;
   podeUsar: boolean;
+  reservado: number;
 }
 interface Movimento {
   codigo: string;
@@ -127,7 +128,14 @@ const ROTULO_TIPO: Record<string, string> = {
                 </td>
                 <td>{{ s.validade ? (s.validade | date: 'dd/MM/yyyy') : '—' }}</td>
                 <td>{{ s.almoxarifado }} / {{ s.endereco }}</td>
-                <td>{{ s.quantidade }} {{ s.unidade }}</td>
+                <td>
+                  {{ s.quantidade }} {{ s.unidade }}
+                  @if (s.reservado > 0) {
+                    <br /><span class="sub"
+                      >{{ s.reservado }} reservados, {{ s.quantidade - s.reservado }} livres</span
+                    >
+                  }
+                </td>
                 <td class="acoes">
                   @if (sessao.pode('estoque.movimentacao', 'consultar_historico')) {
                     <button type="button" class="btn" (click)="abrirHistorico(s)">Histórico</button>
@@ -319,6 +327,7 @@ export class Disponibilidade implements OnInit {
           quantidade: l.quantidade ?? 0,
           unidade: l.unidade ?? '',
           podeUsar: l.pode_usar === true,
+          reservado: l.reservado ?? 0,
         })),
       );
     } catch (e) {
