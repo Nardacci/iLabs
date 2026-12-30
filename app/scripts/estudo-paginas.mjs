@@ -357,6 +357,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-devolucao-sobra-e-fornecedor.md',
   },
   {
+    id: 'rrep',
+    codigo: 'AR-EST-04',
+    titulo: 'Requisitos do reprovado, da reanálise e da revalidação do lote',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-reprovado-reanalise-revalidacao.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',

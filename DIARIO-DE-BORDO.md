@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (48) · Claude · Análise AR-EST-04 (reprovado, reanálise e revalidação), Estoque fatia E4
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-reprovado-reanalise-revalidacao.md` (rascunho v0.1: 10 requisitos, 9 regras, 9 mensagens, decisões D-REP-01 a 09). Entrada `rrep` no portal de estudo.
+- **Descoberta importante:** o laudo do CQ ainda não existe, então o Estoque só **pede** a reanálise e a revalidação; o CQ concluirá por funções internas que esta fatia deixa prontas e testadas. O lote reprovado só em refugo já é conferido (E1); a devolução ao fornecedor já existe (E3), então a destruição vira só um tipo novo das devoluções.
+- **Achados do legado corrigidos:** regra que bloqueava a reanálise vencida estava desligada no banco (agora bloqueia sozinho, por parâmetro); reprovado ficava no refugo sem destino final; reanálise sem justificativa; cadastro de classificação de reanálise vira só um campo (dias) no material.
+- **Efeito na meta:** 1 tabela nova (`pedidos_reanalise`).
+- **Próximo:** o responsável responde D-REP-01 a 09; depois migração 51, testes e telas.
+
 ## 2026-12-31 (47) · Claude · Migração 50 (devolução da sobra e ao fornecedor) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2503 passaram, 0 falharam).
