@@ -285,6 +285,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-analise.md',
   },
   {
+    id: 'rcom',
+    codigo: 'AR-MAT-02',
+    titulo: 'Requisitos da Composição do Material',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-composicao-do-material.md',
+  },
+  {
     id: 'rlst',
     codigo: 'AR-LST-01',
     titulo: 'Requisitos das listas simples',

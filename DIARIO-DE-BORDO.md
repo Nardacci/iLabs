@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (63) · Claude · Análise AR-MAT-02 (composição dentro do Material, rascunho)
+
+- **Autorizado:** "Sim, composição primeiro". Nada de banco nem de tela mudou.
+- **Feito:** `docs/roadmap/requisitos-composicao-do-material.md` v0.1: composição como aba do Material (acabado e intermediário), versão aprovada por assinatura, quantidade-base, perda por item, rendimento esperado, níveis sem ciclo, necessidade para uma quantidade e "onde é usado". 20 requisitos, 14 regras, 3 tabelas previstas, decisões D-COM-01 a 10. Página `rcom` no estudo.
+- **Fora, de propósito:** lote padrão, ordem e registro de lote (Produção), baixa de estoque, custo.
+- **Próximo:** aprovação das decisões D-COM-01 a 10; depois migração 55, testes e aba Composição. A Análise do CQ (AR-ANA-01) segue aguardando as suas decisões.
+
 ## 2026-12-31 (62) · Claude · Decisão: composição dentro do cadastro de Material
 
 - **Responsável:** "vamos ter apenas um cadastro de produto, com o tipo e, nele, a estrutura/composição quando for acabado ou semiacabado"; e voltou a perguntar se o Principal está fechado.
