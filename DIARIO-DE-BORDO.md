@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (62) · Claude · Decisão: composição dentro do cadastro de Material
+
+- **Responsável:** "vamos ter apenas um cadastro de produto, com o tipo e, nele, a estrutura/composição quando for acabado ou semiacabado"; e voltou a perguntar se o Principal está fechado.
+- **Registrado em** `docs/decisoes.md`. Nada de banco nem de tela mudou. Falta a análise AR-MAT-02 (composição versionada e aprovada).
+- **Principal:** P1 a P6 construídos e aplicados; restam pendências listadas na resposta do turno.
+
 ## 2026-12-31 (61) · Claude · Análise AR-ANA-01 (Análise do CQ, Onda 2b fatia 3, rascunho)
 
 - **Autorizado:** "Pode seguir" (CQ). Nada de banco nem de tela mudou.

@@ -62,6 +62,7 @@ O detalhe das decisões do banco está em `../banco/README.md` e `../banco/model
 | 18/11/2026 | **O iLabs é um sistema remodelado e COMPLETO (nove módulos), não uma versão do IVB** | Correção do responsável: o escopo de cinco módulos e o edital do IVB como limite não valem. Produção, Comercial, Rastreabilidade e OPE entram no roadmap. Prevalece sobre o roadmap de telas de 18/11 até ser refeito. |
 | 19/11/2026 | **Kits não existe mais no sistema** (6 telas e 5 relatórios do Estoque, mais o fluxo de Kits) | Decisão do responsável: o item foi retirado. Não entra em cadastros, fluxos nem roadmap. |
 | 31/12/2026 | **Fatia E8 (kit) do Estoque retirada** | Decisão do responsável ("Tirar a E8"), em coerência com a de 19/11/2026. O Estoque termina na E7 (pesagem). O parâmetro `validade_kit_dias` (kit de pesagem) já existe no catálogo e fica para a Produção reavaliar; não se mexe nele agora. |
+| 31/12/2026 | **Um só cadastro de produto, com a estrutura (composição) dentro dele** | Decisão do responsável: o Material (já único, com tipo: matéria-prima, embalagem, semiacabado, acabado, apoio) passa a guardar também a **composição** quando o tipo é acabado ou semiacabado. Falta a análise (AR-MAT-02): versão aprovada da composição, quantidade-base, perdas e a relação com o lote padrão da Produção. |
 
 ## Decisões do estudo do roadmap (22/11/2026)
 
