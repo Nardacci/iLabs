@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (42) · Claude · Análise AR-EST-02 (solicitação, separação e atendimento), Estoque fatia E2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-solicitacao-separacao-atendimento.md` (rascunho v0.1: 12 requisitos, 12 regras, 11 mensagens, decisões D-SOL-01 a 10, casos CT-SOL-001 a 040). Entrada `rsol` no portal de estudo.
+- **Achados do legado corrigidos:** lista de lotes sem ordem de validade (agora sugere o que vence primeiro e exige justificativa para outro); nada reservava o saldo (agora a separação reserva); situação da solicitação dependia de gatilho desligado (agora passagens conferidas no banco); lote com reanálise vencida aparecia na separação; quem pede podia aprovar.
+- **Efeito na meta:** 12 tabelas do legado viram 4 (`solicitacoes_material`, `solicitacao_itens`, `separacoes`, `separacao_itens`).
+- **Próximo:** o responsável responde D-SOL-01 a 10; depois migração 49, testes e telas.
+
 ## 2026-12-31 (41) · Claude · Migração 48 (saldo e movimentação) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada depois dos testes de banco (2395, 0 falhas).

@@ -341,6 +341,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-saldo-e-movimentacao.md',
   },
   {
+    id: 'rsol',
+    codigo: 'AR-EST-02',
+    titulo: 'Requisitos da solicitação, separação e atendimento de material',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-solicitacao-separacao-atendimento.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
