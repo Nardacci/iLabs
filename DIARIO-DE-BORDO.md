@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (50) · Claude · Migração 51 (reprovado, reanálise e revalidação) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2567 passaram, 0 falharam).
+- **Conferido no Supabase:** tabela `pedidos_reanalise` com RLS, coluna `lotes.proxima_reanalise`, 5 funções públicas e 4 internas, 2 gatilhos, função de acesso ligada ao Administrador, 2 avisos na Central, catálogo com 29 parâmetros.
+- **Próximo:** E5 (inventário), com análise e decisões antes.
+
 ## 2026-12-31 (49) · Claude · Reprovado, reanálise e revalidação construídas (migração 51, não aplicada), Estoque fatia E4
 
 - **Autorizado:** "Aprovo todas" (D-REP-01 a 09). Nada aplicado no Supabase.

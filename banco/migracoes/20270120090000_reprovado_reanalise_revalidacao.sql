@@ -1,5 +1,5 @@
 -- Migração 51: Reprovado, reanálise e revalidação do lote (Estoque, fatia E4; AR-EST-04 v0.2, D-REP-01 a 09 aprovadas).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Uma tabela (pedidos_reanalise), uma coluna (lotes.proxima_reanalise), 1 função de acesso (estoque.reanalise), 2 parâmetros
 -- (bloqueia_reanalise_vencida, dias_alerta_pedido_reanalise), 2 avisos na Central. O intervalo de reanálise é o campo que já existe
 -- no material (prazo_reteste_dias). Reanálise vencida passa a impedir o uso do lote (pergunta única lote_impedimento).

@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que material reprovado não volte ao uso e que material com prazo de reanálise vencido não seja usado. No legado a regra que bloqueava a reanálise vencida foi desligada no banco, e o reprovado ficava no refugo sem destino final registrado.
 
-> **Versão 0.2 de 31/12/2026 (decisões D-REP-01 a 09 aprovadas; construído na migração 51, ainda não aplicada).** Quarta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do lote (AR-LOT-01), da movimentação (AR-EST-01) e das devoluções (AR-EST-03). Fluxo de origem: [ficha 4](fluxo-04-reprovado-reanalise-revalidacao.md).
+> **Versão 0.2 de 31/12/2026 (decisões D-REP-01 a 09 aprovadas; migração 51 aplicada em 31/12/2026).** Quarta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do lote (AR-LOT-01), da movimentação (AR-EST-01) e das devoluções (AR-EST-03). Fluxo de origem: [ficha 4](fluxo-04-reprovado-reanalise-revalidacao.md).
 
 ## Ficha do documento
 | Campo | Valor |
