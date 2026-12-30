@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (57) · Claude · Análise da pesagem (E7), aguarda decisões
+
+- **Feito:** `docs/roadmap/requisitos-pesagem.md` (AR-EST-07 v0.1): escopo, 10 requisitos, 11 regras, mensagens, estresse, casos CT-PES-001 a 040 e decisões D-PES-01 a 10 com padrão proposto.
+- **Destaques:** 2 tabelas novas e 3 colunas; conferência por segunda pessoa com assinatura; diferença acima do limite não finaliza; entrega travada sem pesagem; corrige DV-EST-032, 067, 089 e 090 do legado.
+- **Ponto de atenção:** a calibração da balança ainda não existe (Produção); fica um parâmetro desligado como gancho (D-PES-04).
+- **Próximo:** responsável aprova as decisões; depois migração 54, testes, telas.
+
 ## 2026-12-31 (56) · Claude · Migração 53 (remessa) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada depois de 2678 testes de banco sem falha.
