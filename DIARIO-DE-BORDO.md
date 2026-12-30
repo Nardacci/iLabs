@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (60) · Claude · E8 (kit) retirada do Estoque
+
+- **Responsável:** "Tirar a E8". Coerente com a decisão de 19/11/2026 ("Kits não existe mais").
+- **Registrado em:** `docs/decisoes.md` e `docs/roadmap/quadro-estoque.md` (o Estoque termina na E7). Nenhuma migração nem tela mudou.
+- **Atenção:** o parâmetro `validade_kit_dias` continua no catálogo (obrigatório sem padrão); a Produção decide depois se o mantém.
+- **Próximo:** escolher o módulo seguinte (proposta: CQ, que ainda não tem o laudo).
+
 ## 2026-12-31 (59) · Claude · Migração 54 (pesagem) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada depois de 2742 testes de banco sem falha.

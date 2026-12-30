@@ -41,7 +41,7 @@ O Estoque tem **302 páginas** `.aspx`: 96 em `estoque` (movimento do dia a dia)
 | D-EST-04 | Planejamento de kits e análises por cliente entra? | **Não no Estoque**: analisar no Comercial. |
 | D-EST-05 | Quem acessa qual almoxarifado? | **Usar o perfil por setor (P5)**: o almoxarifado aponta para um nível da estrutura organizacional e `setor_permitido` decide. As tabelas `ITEM_ALMOXARIFADO` e `ITEM_LOCAL` somem (o material já tem almoxarifado padrão). |
 | D-EST-06 | Curva ABC, saldo e custo do dia deixam de ser tabelas e viram relatório calculado na hora? | **Sim** (o legado gravava um retrato por dia). |
-| D-EST-07 | Ordem de construção? | **E1** saldo e movimentação · **E2** solicitação, separação e atendimento · **E3** devolução e saída · **E4** reprovado, reanálise e revalidação (usa o lote e o CQ) · **E5** inventário · **E6** remessa · **E7** pesagem · **E8** kit. |
+| D-EST-07 | Ordem de construção? | **E1** saldo e movimentação · **E2** solicitação, separação e atendimento · **E3** devolução e saída · **E4** reprovado, reanálise e revalidação (usa o lote e o CQ) · **E5** inventário · **E6** remessa · **E7** pesagem. A **E8 (kit) foi retirada** em 31/12/2026, conforme a decisão de 19/11/2026 ("Kits não existe mais"); o Estoque termina na E7. |
 
 ## 5. O que já está feito e o que isso evita
 Recebimento, lote, entrada avulsa, etiqueta, amostras e qualificação já gravam o que o legado gravava em cerca de 50 tabelas. Falta o **saldo** (hoje o iLabs sabe onde cada entrada foi endereçada, mas ainda não tem o saldo vivo por endereço); ele é a primeira fatia (E1), porque tudo o mais (separação, inventário, remessa) lê ou muda o saldo.

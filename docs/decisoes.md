@@ -61,6 +61,7 @@ O detalhe das decisões do banco está em `../banco/README.md` e `../banco/model
 | 18/11/2026 | **Roadmap de telas por ondas e fatias ponta a ponta** (proposta, aguarda validação) | Em vez de um módulo inteiro por vez, ondas 0 a 7; Estoque e CQ juntos (recebimento ao laudo); situação única do lote e assinatura eletrônica como peças de base. Ver `docs/roadmap/roadmap-de-telas.md`. |
 | 18/11/2026 | **O iLabs é um sistema remodelado e COMPLETO (nove módulos), não uma versão do IVB** | Correção do responsável: o escopo de cinco módulos e o edital do IVB como limite não valem. Produção, Comercial, Rastreabilidade e OPE entram no roadmap. Prevalece sobre o roadmap de telas de 18/11 até ser refeito. |
 | 19/11/2026 | **Kits não existe mais no sistema** (6 telas e 5 relatórios do Estoque, mais o fluxo de Kits) | Decisão do responsável: o item foi retirado. Não entra em cadastros, fluxos nem roadmap. |
+| 31/12/2026 | **Fatia E8 (kit) do Estoque retirada** | Decisão do responsável ("Tirar a E8"), em coerência com a de 19/11/2026. O Estoque termina na E7 (pesagem). O parâmetro `validade_kit_dias` (kit de pesagem) já existe no catálogo e fica para a Produção reavaliar; não se mexe nele agora. |
 
 ## Decisões do estudo do roadmap (22/11/2026)
 
