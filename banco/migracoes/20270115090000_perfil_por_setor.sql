@@ -1,5 +1,5 @@
 -- Migração 46: Perfil por setor, Principal fatia P5.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Análise AR-PRF-01, decisões D-PRF-01 a 08 aprovadas em 31/12/2026.
 --
 --  1. ilab.perfis ganha a abrangência: 'todos' (padrão, como os perfis de hoje) ou 'setores' (só os escolhidos).

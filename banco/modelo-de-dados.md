@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 46: Perfil por setor, Principal fatia P5 (NÃO APLICADA)
+## Migração 46: Perfil por setor, Principal fatia P5 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-perfil-por-setor.md` (AR-PRF-01 v0.2). Arquivo: `banco/migracoes/20270115090000_perfil_por_setor.sql`. Testes: `testes_perfil_setor.mjs` (43 verificações)
 
