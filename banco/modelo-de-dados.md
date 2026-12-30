@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 53: Remessa de material, Estoque fatia E6 (NÃO APLICADA, aguarda autorização)
+## Migração 53: Remessa de material, Estoque fatia E6 (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `remessas` (REM-NNNNNN; aberta, liberada, cancelada, estornada) e `remessa_itens` (reservada, liberada, removida, cancelada, estornada). Só leitura por RLS; escrita só pelas funções.
 - **Funções de acesso (3):** `estoque.remessa` (montar e consultar), `estoque.remessa_liberar`, `estoque.remessa_estornar`.

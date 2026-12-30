@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (56) · Claude · Migração 53 (remessa) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2678 testes de banco sem falha.
+- **Conferido no Supabase:** 2 tabelas com RLS, 10 funções públicas, 3 funções de acesso, 31 parâmetros no catálogo, motivo `REMESSA`, reserva da remessa na conta do saldo livre.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md`.
+- **Pendente:** botão de exportar na tela; testar as telas novas (Remessa de material, Destinos do lote).
+- **Próximo:** E7 (pesagem), com análise antes.
+
 ## 2026-12-31 (55) · Claude · Construção da E6 (remessa), migração 53 pronta e NÃO aplicada
 
 - **Autorizado:** "Aprovo todas" (D-REM-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".

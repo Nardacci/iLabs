@@ -1,5 +1,5 @@
 -- Migração 53: Remessa de material (Estoque, fatia E6; AR-EST-06 v0.2, D-REM-01 a 10 aprovadas).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Duas tabelas (remessas, remessa_itens), 3 funções de acesso, 2 parâmetros (dias_estorno_remessa, remessa_exige_justificativa_fefo),
 -- motivo de movimentação REMESSA. O item montado reserva o saldo; liberar baixa tudo num só movimento assinado; estorno por outra
 -- pessoa, assinado e com prazo; consulta "destinos do lote" para recolhimento.
