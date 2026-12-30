@@ -442,6 +442,32 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
   },
   {
+    path: 'estoque/devolucao-producao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Devolução da produção',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'sobra',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
+    path: 'estoque/devolucao-fornecedor',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Devolução ao fornecedor',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'fornecedor',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
     path: 'cadastros/motivos-movimentacao',
     canActivate: [guardaPermissao],
     data: {

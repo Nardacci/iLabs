@@ -284,6 +284,14 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 50: Devolução da sobra e ao fornecedor, Estoque fatia E3 (NÃO APLICADA)
+
+- **Tabelas novas (2):** `devolucoes` (código DEV-NNNNNN; tipo sobra da produção ou fornecedor; situações registrada, aprovada, concluída, recusada, cancelada; vínculo com a solicitação, o fornecedor, o movimento e a entrada) e `devolucao_itens` (lote, endereço e quantidade). Só leitura por RLS; a escrita é pelas funções.
+- **Regras no banco:** sobra só de solicitação atendida e nunca acima do entregue menos o já devolvido; quem registrou não aprova; conclusão assinada; fornecedor ativo e nota obrigatória; saída respeita a reserva.
+- **Parâmetro novo:** `devolucao_sobra_direta` (padrão desligado: a sobra entra pela entrada de devolução, com análise do CQ).
+- **Funções:** `registrar_devolucao`, `aprovar_devolucao`, `recusar_devolucao`, `cancelar_devolucao`, `concluir_devolucao`, `sobras_da_solicitacao`, `listar_devolucoes`, `ficha_da_devolucao`, `exportar_devolucoes`.
+- Testes: `testes_devolucao.mjs` (suíte: 2503 passaram, 0 falharam). Telas: Devolução da produção e Devolução ao fornecedor.
+
 ## Migração 49: Solicitação, separação e atendimento de material, Estoque fatia E2 (aplicada em 31/12/2026)
 
 - **Tabelas novas (4):** `solicitacoes_material` (código SOL-NNNNNN; tipo produção ou consumo interno; prioridade; almoxarifado de origem; centro de custo obrigatório; situações aberta, aprovada, em separação, separada, atendida, recusada, cancelada; aprovação e entrega com assinatura), `solicitacao_itens` (pedida, separada, entregue, não atendido), `separacoes` (uma ativa por solicitação) e `separacao_itens` (lote e endereço reservados, justificativa de não seguir o primeiro a vencer). Todas só leitura por RLS; a escrita é pelas funções.

@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (46) · Claude · Devolução da sobra e ao fornecedor construídas (migração 50, não aplicada), Estoque fatia E3
+
+- **Autorizado:** "Aprovo todas" (D-DEV-01 a 08). Nada aplicado no Supabase.
+- **Feito:** migração `20270119090000_devolucao_de_sobra_e_ao_fornecedor.sql` (2 tabelas: `devolucoes`, `devolucao_itens`; 2 funções de acesso; parâmetro `devolucao_sobra_direta`, desligado; funções de registrar, aprovar, recusar, cancelar, concluir, listar, ficha e exportar). Sobra: só de solicitação atendida, limitada ao entregue menos o já devolvido; por padrão vira entrada de devolução com análise (lote `…-DEVn`); com o parâmetro ligado volta ao mesmo lote em endereço comum. Fornecedor: nota obrigatória, aprovação por outra pessoa, assinatura e saída com motivo DEV-FORN.
+- **Testes:** `testes_devolucao.mjs` (banco: 2503 passaram, 0 falharam). Front: telas Devolução da produção e Devolução ao fornecedor (um componente, duas rotas no grupo Estoque); 487 testes, lint, formato e build OK.
+- **Próximo:** autorização para aplicar a migração 50; depois E4 (reprovado, reanálise e revalidação), com análise antes.
+
 ## 2026-12-31 (45) · Claude · Análise AR-EST-03 (devolução de sobra e ao fornecedor), Estoque fatia E3
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
