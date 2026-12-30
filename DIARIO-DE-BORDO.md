@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (54) · Claude · Análise AR-EST-06 (remessa), Estoque fatia E6
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-remessa.md` (rascunho v0.1: 8 requisitos, 11 regras, 10 mensagens, decisões D-REM-01 a 10). Entrada `rrem` no portal de estudo.
+- **Proposta em resumo:** uma só remessa (guia GMM e nota viram motivo e número do documento); reserva ao montar; lote vencido ou impedido nunca sai; FEFO com justificativa; quem montou não libera; liberação assinada com baixa numa transação; estorno por outra pessoa, assinado e com prazo; consulta "destinos do lote" para recolhimento; 2 tabelas novas.
+- **Achados do legado corrigidos:** Finalizar com erro e sem rastro de quem liberou; saída sem destino no histórico; lote vencido possível; sem estorno.
+- **Próximo:** o responsável responde D-REM-01 a 10; depois migração 53, testes e telas.
+
 ## 2026-12-31 (53) · Claude · Migração 52 (inventário) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada depois de 2628 testes de banco sem falha.

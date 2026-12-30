@@ -373,6 +373,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-inventario.md',
   },
   {
+    id: 'rrem',
+    codigo: 'AR-EST-06',
+    titulo: 'Requisitos da remessa de material',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-remessa.md',
+  },
+  {
     id: 'formulariosavaliacao',
     codigo: '',
     titulo: 'Formulários de avaliação do cliente e medição',
