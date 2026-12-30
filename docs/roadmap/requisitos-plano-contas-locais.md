@@ -6,7 +6,7 @@
 >
 > **Por que importa:** o legado deixava a conta principal ser escolhida sem conferir o código, aceitava taxa e tipo incoerentes com o nível e mantinha três cadastros encadeados (conta gerencial, local físico, centro de custo) onde um deles só servia de pasta. Aqui as regras ficam no banco.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando decisões D-PLC-01 a 08).** Quarta fatia (P4) do Principal. Fontes (só leitura do legado): `TBL_CONTA_CONTABIL`, `TBL_CONTA_GERENCIAL`, `TBL_LOCAL_FISICO`, `TBL_CENTRO_CUSTO` (este já existe no iLabs: `centros_custo`); telas `conta_contabil_*`, `conta_gerencial_*`, `local_fisico_*`; regras lidas dos serviços `ContaContabilService`, `ContaGerencialService` e `LocalFisicoService` da versão nova do legado (só leitura). Decisão anterior (31/12/2026): o local físico fica **separado** da estrutura organizacional.
+> **Versão 0.2 de 31/12/2026 (decisões D-PLC-01 a 08 aprovadas).** Quarta fatia (P4) do Principal. Fontes (só leitura do legado): `TBL_CONTA_CONTABIL`, `TBL_CONTA_GERENCIAL`, `TBL_LOCAL_FISICO`, `TBL_CENTRO_CUSTO` (este já existe no iLabs: `centros_custo`); telas `conta_contabil_*`, `conta_gerencial_*`, `local_fisico_*`; regras lidas dos serviços `ContaContabilService`, `ContaGerencialService` e `LocalFisicoService` da versão nova do legado (só leitura). Decisão anterior (31/12/2026): o local físico fica **separado** da estrutura organizacional.
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-PLC-01 |
 | Telas | Plano de contas; Locais físicos |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-PLC-01 a 08 |
+| Situação | Aprovada em 31/12/2026; migração 45 escrita e testada, aguardando autorização para aplicar |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P4 do Principal) |
 
 ## 1. Escopo e limites

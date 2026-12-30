@@ -9,6 +9,8 @@ import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
 import { ambientes } from './cadastros/ambientes';
+import { locaisFisicos } from './cadastros/locais-fisicos';
+import { planoContas } from './cadastros/plano-contas';
 import {
   bensNosAmbientes,
   equipamentos,
@@ -176,6 +178,32 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: manutencoesDaCategoria,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/plano-contas',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Plano de contas',
+        funcao: 'cadastros.plano_contas',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: planoContas,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/locais-fisicos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Locais físicos',
+        funcao: 'cadastros.locais_fisicos',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: locaisFisicos,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },

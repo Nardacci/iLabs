@@ -2402,6 +2402,51 @@ export type Database = {
         }
         Relationships: []
       }
+      locais_fisicos: {
+        Row: {
+          id: string
+          empresa_id: string
+          nome: string
+          unidade_id: string
+          centro_custo_id: string | null
+          responsavel_id: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          nome: string
+          unidade_id: string
+          centro_custo_id?: string | null
+          responsavel_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          nome?: string
+          unidade_id?: string
+          centro_custo_id?: string | null
+          responsavel_id?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       logradouros: {
         Row: {
           id: number
@@ -3480,6 +3525,57 @@ export type Database = {
           inscricao_estadual?: string | null
           inscricao_municipal?: string | null
           site?: string | null
+        }
+        Relationships: []
+      }
+      plano_contas: {
+        Row: {
+          id: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          tipo: string
+          pai_id: string | null
+          operacao: string
+          taxa: number
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          codigo: string
+          nome: string
+          tipo: string
+          pai_id?: string | null
+          operacao?: string
+          taxa?: number
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          codigo?: string
+          nome?: string
+          tipo?: string
+          pai_id?: string | null
+          operacao?: string
+          taxa?: number
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
         }
         Relationships: []
       }
@@ -4643,10 +4739,12 @@ export type Database = {
       exportar_entradas: { Args: { p_situacao?: string }; Returns: { numero: string | null; tipo: string | null; motivo: string | null; ordem_producao: string | null; situacao: string | null; itens: string | null; registrado_em: string | null }[] }
       exportar_ficha_do_lote: { Args: { p_lote: string }; Returns: { secao: string | null; campo: string | null; valor: string | null }[] }
       exportar_inspecoes_veiculo: { Args: { p_parecer?: string }; Returns: { data_hora: string | null; placa: string | null; condutor: string | null; transportadora: string | null; modelo: string | null; parecer: string | null; ligada_a_recebimento: string | null }[] }
+      exportar_locais_fisicos: { Args: { p_busca?: string; p_situacoes?: string[]; p_unidade?: string }; Returns: { nome: string | null; unidade: string | null; centro_custo: string | null; responsavel: string | null; situacao: string | null }[] }
       exportar_lotes: { Args: { p_material?: string; p_situacao?: string }; Returns: { numero_interno: string | null; lote_fabricante: string | null; material_codigo: string | null; material_descricao: string | null; validade: string | null; quantidade: string | null; situacao: string | null; vencido: string | null }[] }
       exportar_materiais: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string; p_classificacao?: string }; Returns: { codigo: string | null; descricao: string | null; tipo: string | null; unidade: string | null; classificacao: string | null; ncm: string | null; controla_lote: string | null; controla_validade: string | null; refrigerado: string | null; condicao_armazenagem: string | null; situacao: string | null }[] }
       exportar_parametros: { Args: never; Returns: { aba: string | null; grupo: string | null; parametro: string | null; valor: string | null; padrao: string | null; situacao: string | null; usado_por: string | null }[] }
       exportar_pessoas_juridicas: { Args: { p_busca?: string; p_situacoes?: string[]; p_papel?: string }; Returns: { codigo: string | null; razao_social: string | null; nome_fantasia: string | null; cnpj: string | null; papeis: string | null; situacao: string | null }[] }
+      exportar_plano_contas: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string }; Returns: { codigo: string | null; nome: string | null; tipo: string | null; conta_principal: string | null; operacao: string | null; taxa: string | null; situacao: string | null }[] }
       exportar_pontos_agua: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; ambiente: string | null; tipo_agua: string | null; situacao: string | null }[] }
       exportar_profissionais: { Args: { p_busca?: string; p_situacoes?: string[]; p_grupo?: string; p_funcao?: string }; Returns: { codigo: string | null; nome: string | null; cpf_mascarado: string | null; cargo_principal: string | null; setor: string | null; grupo: string | null; cargo: string | null; matricula: string | null; situacao: string | null }[] }
       exportar_qualificacoes: { Args: { p_situacao?: string }; Returns: { material_codigo: string | null; material_descricao: string | null; fornecedor: string | null; papel: string | null; situacao: string | null; validade: string | null; restricoes: string | null }[] }

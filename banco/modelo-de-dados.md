@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 45: Plano de contas e Locais físicos, Principal fatia P4 (NÃO APLICADA)
+
+Análise: `docs/roadmap/requisitos-plano-contas-locais.md` (AR-PLC-01 v0.2). Arquivo: `banco/migracoes/20270114090000_plano_contas_e_locais_fisicos.sql`. Testes: `testes_plano_contas.mjs` (57 verificações)
+
+- **`ilab.plano_contas`**: código no formato 9.9.9.9.9.99.99 (único, imutável), nome, tipo (sintética ou analítica, imutável e coerente com o nível: o último nível é analítico), conta principal deduzida do código (`pai_id`, preenchida pelo gatilho; precisa existir e estar ativa), operação (depreciação ou amortização) e taxa (0 a 999,9999; só na analítica). Não se inativa conta com filhas ativas; não se reativa filha com a principal inativa.
+- **`ilab.locais_fisicos`**: nome (até 50, único por unidade), unidade (pessoa jurídica ativa), centro de custo e responsável opcionais (ativos na gravação nova). A conta gerencial do legado deixa de existir.
+- Exportações `exportar_plano_contas` e `exportar_locais_fisicos`; funções de acesso `cadastros.plano_contas` e `cadastros.locais_fisicos`.
+- Telas: Plano de contas (em árvore) e Locais físicos, no menu Tabelas Compartilhadas.
+
 ## Migração 44: Bens, categorias e ligação com ambientes, Principal fatia P3 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-bens.md` (AR-BEM-01 v0.2). Arquivo: `banco/migracoes/20270113090000_bens.sql`. Testes: `testes_bens.mjs` (66 verificações)
