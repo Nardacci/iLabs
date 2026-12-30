@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (52) · Claude · Construção da E5 (inventário), migração 52 pronta e NÃO aplicada
+
+- **Autorizado:** "Aprovo todas" (D-INV-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".
+- **Feito:** migração `20270121090000_inventario.sql` (3 tabelas, 4 funções de acesso, trava de endereços, 11 funções, motivo `AJ-INV`); testes `banco/testes/testes_inventario.mjs` (m52); três telas (Inventário, Contagem do inventário, Justificativa e apuração) em `app/src/app/estoque/inventario.ts`; modelo de dados; requisito v0.2 com a seção "Ajustes feitos ao construir".
+- **Testes:** banco 2628 passaram, 0 falharam (o teste dos motivos padrão agora espera sete); front 496 testes, lint, formatação, tipos e build em dia.
+- **Atenção:** o botão de exportar e a escolha de endereços ao abrir ainda não estão na tela (o banco já aceita).
+- **Onde ver:** menu Estoque > Inventário, Contagem do inventário, Justificativa e apuração (depois de aplicada).
+- **Próximo:** autorizar a migração 52; depois E6 (remessa).
+
 ## 2026-12-31 (51) · Claude · Análise AR-EST-05 (inventário), Estoque fatia E5
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

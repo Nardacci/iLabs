@@ -494,6 +494,45 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./estoque/reanalise').then((m) => m.Reanalise),
   },
   {
+    path: 'estoque/inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Inventário',
+        funcao: 'estoque.inventario',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'inventarios',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
+    path: 'estoque/contagem-inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Contagem do inventário',
+        funcao: 'estoque.inventario',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'contagem',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
+    path: 'estoque/apuracao-inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Justificativa e apuração do inventário',
+        funcao: 'estoque.inventario_justificar',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'apuracao',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
     path: 'estoque/devolucao-fornecedor',
     canActivate: [guardaPermissao],
     data: {

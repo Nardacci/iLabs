@@ -6,14 +6,14 @@
 >
 > **Por que importa:** o inventário é a única operação em que o saldo muda sem entrada nem saída de material. Sem segregação, a mesma pessoa pode contar, justificar e ajustar, o que abre espaço para erro ou fraude. A RDC 658/2022 exige rastreabilidade e controle de estoque; o Guia 33/2020 exige trilha de auditoria.
 
-> **Versão 0.1 de 31/12/2026 (rascunho, aguardando as decisões D-INV-01 a 10).** Quinta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo e da movimentação (AR-EST-01). Fluxo de origem: [ficha 10](fluxo-10-inventario.md).
+> **Versão 0.2 de 31/12/2026 (decisões D-INV-01 a 10 aprovadas; construído, migração 52 aguarda autorização).** Quinta fatia do Estoque ([quadro](quadro-estoque.md), D-EST-07), em cima do saldo e da movimentação (AR-EST-01). Fluxo de origem: [ficha 10](fluxo-10-inventario.md).
 
 ## Ficha do documento
 | Campo | Valor |
 |---|---|
 | Código | AR-EST-05 |
 | Telas | Inventário (abrir e acompanhar); Contagem; Justificativa e apuração |
-| Versão | 0.1 (rascunho) |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
@@ -75,3 +75,10 @@ Abrir com e sem reserva; endereço já em inventário; trava recusa entrada, sa�
 
 ## 8. Pronto para virar HU?
 Ainda não: faltam as decisões D-INV-01 a 10. Depois delas: migração 52 (3 tabelas, 3 funções de acesso, motivo `AJ-INV`, trava nos pontos de movimentação, funções de abrir, contar, justificar, apurar, reabrir, cancelar, listar, ficha e exportar), testes de banco, três telas (Inventário, Contagem, Justificativa e apuração), pipeline do front e pedido de autorização para aplicar.
+
+## 9. Ajustes feitos ao construir
+- **Quatro funções de acesso, não três:** a aprovação da Qualidade ganhou função própria, `estoque.inventario_aprovar`, com assinatura de aprovador (a segunda assinatura da RN-INV-008).
+- **Como o ajuste aparece:** o movimento é do tipo `transferencia` (o banco não tem tipo "ajuste"), com linhas de entrada e de saída, motivo `AJ-INV` e origem `inventarios`. Por isso a lista de motivos padrão passou de seis para sete.
+- **Quem lê o quê:** o contador não lê as tabelas de itens e contagens (só a lista cega); justificar e apurar veem o saldo.
+- **Divergência:** a soma das diferenças em módulo, em percentual do saldo total, é comparada com o limite. Quem aprova não pode ter contado nem justificado.
+- **Fica para depois:** botão de exportação na tela (a função `exportar_inventario` já existe e registra a emissão) e informar endereços escolhidos ao abrir (a função aceita; a tela abre o almoxarifado inteiro).

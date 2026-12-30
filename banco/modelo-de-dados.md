@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 52: Inventário do estoque, Estoque fatia E5 (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (3):** `inventarios` (INV-NNNNNN; aberto, processado, cancelado), `inventario_itens` (fotografia do saldo por lote e endereço; situações pendente, divergente, a_justificar, fechado, justificado), `inventario_contagens` (até 3 por rodada; imutável). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (4):** `estoque.inventario` (abrir, contar, consultar), `estoque.inventario_justificar`, `estoque.inventario_apurar` (apurar, reabrir, cancelar, exportar), `estoque.inventario_aprovar` (aprovação da Qualidade). Itens e contagens só são lidos por quem justifica ou apura (contagem cega).
+- **Trava:** `ilab_interno.endereco_em_inventario` + gatilhos em `movimentacao_itens` e `separacao_itens` recusam movimento e reserva em endereço de inventário aberto (a única exceção é o próprio ajuste do inventário).
+- **Ajuste:** um movimento só (`transferencia` com linhas de entrada e saída, origem `inventarios`, motivo novo `AJ-INV`), assinado pelo apurador; `assinatura_livre` passa a considerar também as assinaturas de inventário.
+- **Funções:** `abrir_inventario`, `itens_para_contar`, `contar_item`, `justificar_item`, `reabrir_item_inventario`, `cancelar_inventario`, `aprovar_divergencia_inventario`, `apurar_inventario`, `listar_inventarios`, `ficha_do_inventario`, `exportar_inventario`.
+- **Parâmetro usado:** `limite_divergencia_inventario_pct` (obrigatório, sem padrão: sem ele a apuração com diferença fica bloqueada).
+
 ## Migração 51: Reprovado, reanálise e revalidação do lote, Estoque fatia E4 (aplicada em 31/12/2026)
 
 - **Tabela nova (1):** `pedidos_reanalise` (código PRE-NNNNNN; tipo reanálise ou revalidação; situação aberto, concluído, cancelado; um só pedido aberto por lote). Só leitura por RLS; escrita pelas funções.
