@@ -9,6 +9,14 @@ import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
 import { ambientes } from './cadastros/ambientes';
+import {
+  bensNosAmbientes,
+  equipamentos,
+  instrumentos,
+  utensilios,
+  utilidades,
+} from './cadastros/bens';
+import { categoriasBem, manutencoesDaCategoria } from './cadastros/categorias-bem';
 import { pontosAgua } from './cadastros/pontos-agua';
 import { classificacoesMaterial } from './cadastros/classificacoes-material';
 import { materiais } from './cadastros/materiais';
@@ -77,6 +85,97 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: pontosAgua,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/equipamentos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Equipamentos',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: equipamentos,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/instrumentos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Instrumentos',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: instrumentos,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/utensilios',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Utensílios',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: utensilios,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/utilidades',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Utilidades',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: utilidades,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/bens-nos-ambientes',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Bens nos ambientes',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: bensNosAmbientes,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/categorias-bem',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Categorias de bens',
+        funcao: 'cadastros.categorias_bem',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: categoriasBem,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/manutencoes-categoria',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Manutenções por categoria',
+        funcao: 'cadastros.categorias_bem',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: manutencoesDaCategoria,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },

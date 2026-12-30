@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (27) · Claude · Bens construídos (migração 44, não aplicada), Principal fatia P3
+
+- **Autorizado:** "Aprovo todas" (D-BEM-01 a 09). A migração **não** foi aplicada: falta "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270113090000_bens.sql` (bens, categorias, manutenções por categoria, bens nos ambientes, regra nova ao inativar ambiente, exportações, funções de acesso); `testes_bens.mjs` (banco: 2196 passam, 0 falham); sete telas no menu Tabelas Compartilhadas (Equipamentos, Instrumentos, Utensílios, Utilidades, Bens nos ambientes, Categorias de bens, Manutenções por categoria); cadastro genérico com `valoresFixos`; AR-BEM-01 v0.2.
+- **Desvio registrado:** ligação com ambiente e manutenções por categoria viraram telas próprias.
+- **Front:** tipos, lint, formatação, 454 testes e build passam. Nenhuma tela foi vista no navegador por mim.
+- **Próximo:** autorização para aplicar a migração 44; depois P4 (plano de contas e locais físicos).
+
 ## 2026-12-31 (26) · Claude · Análise AR-BEM-01 (bens), Principal fatia P3
 
 - **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.

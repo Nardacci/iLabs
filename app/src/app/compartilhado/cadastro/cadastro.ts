@@ -1008,7 +1008,7 @@ export class Cadastro {
         tamanho: d.arvore ? 500 : TAMANHO_DA_PAGINA,
         ordenarPor: d.ordenarPor,
         situacoes: SITUACOES_DO_FILTRO[this.filtroSituacao.value],
-        filtros: this.valoresDosFiltros(),
+        filtros: { ...this.valoresDosFiltros(), ...(d.valoresFixos ?? {}) },
       });
       this.linhas.set(resultado.linhas);
       this.total.set(resultado.total);
@@ -1108,7 +1108,10 @@ export class Cadastro {
     };
     const busca = this.busca.value.trim();
     if (busca) em['busca'] = busca;
-    for (const [coluna, valor] of Object.entries(this.valoresDosFiltros()))
+    for (const [coluna, valor] of Object.entries({
+      ...this.valoresDosFiltros(),
+      ...(this.cadastro().valoresFixos ?? {}),
+    }))
       if (valor) em[coluna] = valor;
     return em;
   }
@@ -1642,7 +1645,10 @@ export class Cadastro {
           }
           await this.envio.criar(novos as unknown as DadosDoDocumento, escolhido);
         } else {
-          await this.consulta.incluir(this.cadastro().tabela, novos);
+          await this.consulta.incluir(this.cadastro().tabela, {
+            ...novos,
+            ...(this.cadastro().valoresFixos ?? {}),
+          });
         }
       }
       this.voltarParaLista();

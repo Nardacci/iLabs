@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a norma exige equipamentos identificados, em local conhecido e com manutenção e calibração controladas. No legado, quatro cadastros quase iguais (cada um com a sua tela de lista, edição e relatório) guardavam a mesma coisa; a identificação (TAG) podia ficar em branco e repetida, e o vínculo com a sala era feito dentro da tela da sala. Aqui, um cadastro só, com regras conferidas no banco.
 
-> **Versão 0.1 de 31/12/2026.** Terceira fatia (P3) da implementação do Principal. Fontes (só leitura do legado): `TBL_EQUIPAMENTO`, `TBL_INSTRUMENTO`, `TBL_UTENSILIO`, `TBL_UTILIDADE`, `TBL_CATEGORIA_EQUIPAMENTO`, `TBL_CATEGORIA_EQUIPAMENTO_TIPO_MANUTENCAO`, `TBL_EQUIPAMENTO_TIPO_MANUTENCAO`, as três ligações `*_AMBIENTE`; telas `equipamento_*`, `instrumento_*`, `utensilio_*`, `utilidade_*` e `categoria_equipamento_*`. Quadro do Principal: `quadro-principal.md`.
+> **Versão 0.2 de 31/12/2026 (decisões D-BEM-01 a 09 aprovadas).** Terceira fatia (P3) da implementação do Principal. Fontes (só leitura do legado): `TBL_EQUIPAMENTO`, `TBL_INSTRUMENTO`, `TBL_UTENSILIO`, `TBL_UTILIDADE`, `TBL_CATEGORIA_EQUIPAMENTO`, `TBL_CATEGORIA_EQUIPAMENTO_TIPO_MANUTENCAO`, `TBL_EQUIPAMENTO_TIPO_MANUTENCAO`, as três ligações `*_AMBIENTE`; telas `equipamento_*`, `instrumento_*`, `utensilio_*`, `utilidade_*` e `categoria_equipamento_*`. Quadro do Principal: `quadro-principal.md`.
 
 ## Ficha do documento
 
@@ -18,7 +18,8 @@
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-BEM-01 a 09 |
+| Situação | Aprovada em 31/12/2026; migração 44 escrita e testada, aguardando autorização para aplicar |
+| Desvio da construção | A ligação bem×ambiente e as manutenções exigidas por categoria ganharam **telas próprias** ("Bens nos ambientes" e "Manutenções por categoria"), em vez de ficarem dentro do formulário do bem. Mesmas regras; só muda o lugar da tela. Os quatro atalhos (Equipamentos, Instrumentos, Utensílios, Utilidades) abrem a mesma tabela `bens` filtrada pelo tipo. |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia P3 do Principal) |
 
 ## 1. Escopo e limites

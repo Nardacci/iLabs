@@ -816,6 +816,204 @@ export type Database = {
         }
         Relationships: []
       }
+      bem_ambientes: {
+        Row: {
+          id: string
+          empresa_id: string
+          bem_id: string
+          ambiente_id: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          bem_id: string
+          ambiente_id: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          bem_id?: string
+          ambiente_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      bens: {
+        Row: {
+          id: string
+          empresa_id: string
+          tipo: string
+          codigo: string
+          descricao: string
+          patrimonio: string | null
+          modelo: string | null
+          numero_serie: string | null
+          categoria_id: string | null
+          fabricante_id: string | null
+          fabricante_outro: string | null
+          fornecedor_id: string | null
+          local_id: string | null
+          mobilidade: string | null
+          capacidade_producao: string | null
+          data_fabricacao: string | null
+          data_inicio_operacao: string | null
+          data_fim_operacao: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          tipo: string
+          codigo: string
+          descricao: string
+          patrimonio?: string | null
+          modelo?: string | null
+          numero_serie?: string | null
+          categoria_id?: string | null
+          fabricante_id?: string | null
+          fabricante_outro?: string | null
+          fornecedor_id?: string | null
+          local_id?: string | null
+          mobilidade?: string | null
+          capacidade_producao?: string | null
+          data_fabricacao?: string | null
+          data_inicio_operacao?: string | null
+          data_fim_operacao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          tipo?: string
+          codigo?: string
+          descricao?: string
+          patrimonio?: string | null
+          modelo?: string | null
+          numero_serie?: string | null
+          categoria_id?: string | null
+          fabricante_id?: string | null
+          fabricante_outro?: string | null
+          fornecedor_id?: string | null
+          local_id?: string | null
+          mobilidade?: string | null
+          capacidade_producao?: string | null
+          data_fabricacao?: string | null
+          data_inicio_operacao?: string | null
+          data_fim_operacao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      categorias_bem: {
+        Row: {
+          id: string
+          empresa_id: string
+          nome: string
+          tipo_bem: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          nome: string
+          tipo_bem: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          nome?: string
+          tipo_bem?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      categorias_bem_manutencao: {
+        Row: {
+          id: string
+          empresa_id: string
+          categoria_id: string
+          tipo_manutencao_id: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          categoria_id: string
+          tipo_manutencao_id: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          categoria_id?: string
+          tipo_manutencao_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
       centros_custo: {
         Row: {
           id: string
@@ -4436,6 +4634,8 @@ export type Database = {
       exportar_ambientes: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; localizacao: string | null; grau_microbiologico: string | null; grau_ar: string | null; situacao: string | null }[] }
       exportar_amostragens: { Args: { p_situacao?: string }; Returns: { numero: string | null; lote: string | null; material: string | null; tipo_analise: string | null; responsavel: string | null; data_inicio: string | null; situacao: string | null; regra: string | null }[] }
       exportar_amostras: { Args: { p_situacao?: string }; Returns: { numero: string | null; lote: string | null; material: string | null; tipo: string | null; saldo: string | null; endereco: string | null; data_limite: string | null; situacao: string | null }[] }
+      exportar_bens: { Args: { p_busca?: string; p_situacoes?: string[]; p_tipo?: string; p_categoria?: string }; Returns: { tipo: string | null; codigo: string | null; descricao: string | null; patrimonio: string | null; modelo: string | null; numero_serie: string | null; categoria: string | null; fabricante: string | null; fornecedor: string | null; mobilidade: string | null; ambientes: string | null; sem_ambiente: string | null; situacao: string | null }[] }
+      exportar_categorias_bem: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { nome: string | null; tipo_bem: string | null; manutencoes: string | null; situacao: string | null }[] }
       exportar_classificacoes_material: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; dentro_de: string | null; situacao: string | null }[] }
       exportar_condicoes_armazenagem: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { codigo: string | null; nome: string | null; temperatura_min: string | null; temperatura_max: string | null; umidade_max: string | null; proteger_luz: string | null; situacao: string | null }[] }
       exportar_conversoes_unidade: { Args: { p_busca?: string; p_situacoes?: string[] }; Returns: { unidade_origem: string | null; unidade_destino: string | null; fator: string | null; material: string | null; situacao: string | null }[] }
@@ -4507,6 +4707,7 @@ export type Database = {
       listar_usuarios: { Args: never; Returns: { id: string | null; nome: string | null; email: string | null; ativo: boolean | null; senha_a_trocar: boolean | null; bloqueado: boolean | null; perfis: Json | null }[] }
       listar_valores_lista: { Args: { p_lista: string; p_situacao?: string }; Returns: { id: string | null; lista: string | null; codigo: string | null; nome: string | null; ordem: number | null; ativo: boolean | null; versao: number | null }[] }
       lote_pode_ser_usado: { Args: { p_lote: string }; Returns: { pode: boolean | null; motivo: string | null }[] }
+      manutencoes_exigidas_do_bem: { Args: { p_bem: string }; Returns: { id: string | null; codigo: string | null; nome: string | null }[] }
       marcar_aviso_lido: { Args: { p_aviso_id: string }; Returns: undefined }
       marcar_notificacao_lida: { Args: { p_tipo: string; p_referencia: string; p_versao: string }; Returns: undefined }
       marcar_notificacoes_lidas: { Args: { p_tipo?: string }; Returns: number }

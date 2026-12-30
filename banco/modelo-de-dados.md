@@ -284,6 +284,17 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 44: Bens, categorias e ligação com ambientes, Principal fatia P3 (NÃO APLICADA)
+
+Análise: `docs/roadmap/requisitos-bens.md` (AR-BEM-01 v0.2). Arquivo: `banco/migracoes/20270113090000_bens.sql`. Testes: `testes_bens.mjs` (66 verificações)
+
+- **`ilab.bens`**: um cadastro para equipamento, instrumento, utensílio e utilidade. Código (TAG) obrigatório, único por empresa sem diferença de caixa, imutável; tipo imutável. Fabricante é pessoa jurídica com papel de fabricante **ou** nome livre (nunca os dois); fornecedor é pessoa jurídica com papel de fornecedor. Móvel/fixo só em equipamento e instrumento (obrigatório); capacidade de produção só em equipamento. Datas não futuras e em ordem. Categoria ativa do mesmo tipo; localização ativa.
+- **`ilab.categorias_bem`** (nome único por tipo de bem; tipo imutável) e **`ilab.categorias_bem_manutencao`** (manutenções exigidas = valores da lista Tipo de manutenção; o bem herda da categoria; função `ilab.manutencoes_exigidas_do_bem`).
+- **`ilab.bem_ambientes`**: um bem em vários ambientes; liga, desliga (inativa, com motivo) e religa; histórico preservado; só ambiente e bem ativos; par único.
+- Inativar um **ambiente** passa a ser recusado também com bem ativo ligado (estende a regra da migração 43).
+- Exportações `exportar_bens` (com coluna de ambientes e destaque de bens sem ambiente) e `exportar_categorias_bem`. Funções de acesso `cadastros.bens` e `cadastros.categorias_bem`.
+- Telas: Equipamentos, Instrumentos, Utensílios, Utilidades, Bens nos ambientes, Categorias de bens e Manutenções por categoria, no menu Tabelas Compartilhadas. O cadastro genérico ganhou `valoresFixos` (o tipo vai junto na lista, na inclusão e na exportação).
+
 ## Migração 43: Ambientes e Pontos de água, Principal fatia P2 (aplicada em 31/12/2026)
 
 Análise: `docs/roadmap/requisitos-ambientes-pontos-agua.md` (AR-AMB-01 v0.2). Arquivo: `banco/migracoes/20270112090000_ambientes_e_pontos_agua.sql`. Testes: `testes_ambientes.mjs` (banco com 2130 passando).
