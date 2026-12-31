@@ -13,23 +13,28 @@ import {
 
 let proximoId = 0;
 
-/** Janela de diálogo acessível: foco entra ao abrir, Esc fecha, foco volta ao botão que abriu. */
+/** Tela cheia (sem janela flutuante, decisão do responsável, 31/12/2026), acessível: foco entra ao abrir, Esc fecha, foco volta ao botão que abriu. */
 @Component({
   selector: 'il-janela',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(keydown.escape)': 'fechar.emit()' },
   template: `
-    <div class="modal-fundo">
+    <div class="janela-fundo">
       <div
-        class="modal"
+        class="modal janela-tela"
         role="dialog"
         aria-modal="true"
         [attr.aria-labelledby]="idDoTitulo"
         tabindex="-1"
         #caixa
       >
-        <h2 [id]="idDoTitulo">{{ titulo() }}</h2>
-        <ng-content />
+        <div class="janela-topo">
+          <button type="button" class="btn" (click)="fechar.emit()">← Voltar</button>
+          <h2 [id]="idDoTitulo">{{ titulo() }}</h2>
+        </div>
+        <div class="janela-corpo">
+          <ng-content />
+        </div>
       </div>
     </div>
   `,

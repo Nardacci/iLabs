@@ -273,3 +273,173 @@ Arquivo `banco/migracoes/20270108090000_amostras_de_retencao.sql`; análise AR-A
 - **Pendência registrada:** o recebimento ainda aceita endereçar material de estoque comum num almoxarifado do tipo "amostra" (o saldo disponível é da Onda 3); revisar quando houver disponibilidade.
 - Testes: `testes_amostras.mjs` (suíte: 1897 passaram, 0 falharam).
 
+## Migração 40: Regras de amostragem e de análise com versão aprovada, Onda 2b fatia 1 (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; análise AR-REG-01 (decisões D-REG-01 a 06 aprovadas em 31/12/2026).
+
+- **Tabelas:** `regras_amostragem` e `regras_analise` (número RAM/RAN-NNNNNN, número de versão da regra, situação rascunho, em aprovação, vigente, substituída ou descartada, quem cadastrou, enviou e aprovou, versão de controle de gravação); `regra_historico` (imutável); `padroes_referencia` (código, lote, validade, fornecedor, material); `regra_sequencias`.
+- **Garantias no banco:** só uma regra vigente e só uma aberta (rascunho ou em aprovação) por material, tipo de análise e (na análise) ensaio; mínimo nunca maior que o máximo (inclusive com zero e negativos); quantidade maior que zero; tolerância percentual até 100; regra vigente nunca é alterada no mesmo registro; aprovação exige assinatura "aprovador" própria (até 10 min, posterior ao envio, não reutilizada), a função `qualidade.regras_aprovar` e pessoa diferente de quem cadastrou; aprovar a nova versão marca a anterior como substituída na mesma transação.
+- **Funções:** `salvar_regra_amostragem`, `salvar_regra_analise`, `enviar_regra`, `aprovar_regra`, `devolver_regra`, `descartar_regra`, `nova_versao_regra`, `listar_regras`, `detalhe_da_regra`, `historico_da_regra`, `regra_vigente` (a pergunta única que as fatias 2 e 3 usarão), `exportar_regras`, `salvar_padrao_referencia`, `listar_padroes_referencia`; internas `padrao_impedimento` (padrão vencido ou inativo não pode ser usado) e avisos.
+- **Funções de acesso:** `qualidade.regras`, `qualidade.regras_aprovar`, `qualidade.padroes_referencia`. **Parâmetros novos (agora 25):** `horas_aviso_regra_em_aprovacao` (48) e `dias_aviso_padrao_referencia` (30), na aba Estoque, grupo Qualidade. **Avisos:** `regra_em_aprovacao`, `padrao_referencia`.
+- **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
+- Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
+
+## Migração 57: Laudo do CQ, fatia 4 da Onda 2b (aplicada em 31/12/2026)
+
+- **Tabelas (2):** `laudos` (LAU-AAAA-NNNNNN; aprovado ou reprovado; vigente ou substituído; validade; assinatura; uma vigente por análise) e `laudo_historico` (imutável: emitido, reaberto, etiqueta impressa com cópias). Só leitura por RLS; escrita só pelas funções. A tabela `analises` ganha `pedido_id` (reanálise ou revalidação).
+- **Funções de acesso (2):** `qualidade.laudo` e `qualidade.etiqueta`.
+- **Parâmetros (2, catálogo 40 → 42):** `laudo_validade_padrao_dias` (365) e `laudo_dias_aviso_vencer` (30). **Aviso:** `laudo_a_vencer`.
+- **Regras:** só emite laudo de análise concluída; quem digitou ou concluiu ensaio não emite; resultado fora do limite só se reprova; reprovar exige motivo e aprovar exige validade futura; assinatura de aprovador; mesma transação muda o lote (`laudo`), a solicitação e o pedido de reanálise; lote só aprova com laudo aprovado em todos os tipos exigidos, e uma reprovação reprova; laudo emitido não se altera nem se cancela, só se reabre (justificativa e assinatura), e o lote volta a "em análise"; etiqueta só de laudo vigente, com cada impressão registrada.
+- **Substituídas:** `mudar_situacao_lote` (aceita reabrir: aprovado ou reprovado para em análise, origem laudo), `programar_analise` e `solicitacoes_para_analise` (aceitam a rodada de reanálise).
+- **Funções:** `emitir_laudo`, `reabrir_laudo`, `analises_para_laudo`, `ensaios_para_laudo`, `listar_laudos`, `historico_do_laudo`, `exportar_laudos`, `laudos_para_etiqueta`, `registrar_etiqueta`.
+
+## Migração 56: Análise do CQ, fatia 3 da Onda 2b (aplicada em 31/12/2026)
+
+- **Tabelas (3):** `analises` (ANA-AAAA-NNNNNN; programada, em_andamento, concluida, cancelada; uma ativa por solicitação e tipo; marca `tem_fora_limite`), `analise_ensaios` (copiados da regra de análise vigente na programação, com número e versão da regra, limites, resultado, classificação dentro ou fora, equipamento, padrão, cálculo, teor) e `analise_historico` (imutável, com o valor anterior das correções). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (3):** `qualidade.analise` (programar e consultar), `qualidade.analise_fq` e `qualidade.analise_micro` (o analista do tipo digita e conclui).
+- **Parâmetros (4, catálogo 36 → 40):** `analise_exige_treinamento`, `analise_exige_calibracao_valida` e `analise_exige_padrao` (desligados; ganchos `analista_treinado` e `equipamento_calibrado`) e `analise_dias_sem_laudo` (5).
+- **Regras:** só programa com amostragem concluída do tipo e regra de análise vigente; só o analista programado digita e conclui; resultado numérico nunca vira zero; limites incluídos; fora do limite exige observação; equipamento obrigatório (bem ativo, equipamento ou instrumento); padrão ativo e dentro da validade na data do ensaio; ensaio que exige teor exige o teor; correção só antes de concluir, com motivo; concluir exige todos os ensaios e a assinatura do analista (autor); concluída não muda nem cancela; o primeiro resultado leva o lote de quarentena a em análise (origem `analise`).
+- **Avisos (2):** `analise_atrasada` e `analise_sem_laudo`.
+- **Funções:** `programar_analise`, `reagendar_analise`, `cancelar_analise`, `registrar_resultado`, `concluir_analise`, `solicitacoes_para_analise`, `analistas`, `equipamentos_para_analise`, `padroes_para_analise`, `listar_analises`, `detalhe_da_analise`, `historico_da_analise`, `exportar_analises`.
+
+## Migração 55: Composição do material, com versão aprovada (aplicada em 31/12/2026)
+
+- **Tabelas (3):** `material_composicoes` (COM-NNNNNN; versão; rascunho, em_aprovacao, vigente, substituida, descartada; quantidade-base e rendimento esperado), `material_composicao_itens` (item, quantidade e perda de 0 a 50 %; só mudam em rascunho) e `material_composicao_historico` (imutável). Só leitura por RLS; escrita só pelas funções.
+- **Regras:** só produto acabado e produto intermediário têm composição; item de qualquer tipo, menos produto acabado, ativo, sem repetir e sem ciclo (mesmo em três níveis); uma só versão vigente e uma só aberta por material; aprova quem não elaborou nem enviou, com assinatura (aprovador); nova versão copia a vigente e guarda a versão de origem e o motivo; a aprovação substitui a anterior na mesma transação. Gatilho em `materiais`: tipo e unidade não mudam com composição nem como item de composição vigente.
+- **Funções de acesso (2):** `principal.composicao` (elaborar, consultar, exportar), `principal.composicao_aprovar` (aprovar e devolver).
+- **Parâmetro (1, catálogo 35 → 36):** `composicao_exige_mudanca` (padrão desligado; gancho para o Controle de Mudanças).
+- **Aviso (1):** `composicao_item_inativo` (composição vigente com item inativado).
+- **Funções:** `salvar_composicao`, `enviar_composicao`, `aprovar_composicao`, `devolver_composicao`, `descartar_composicao`, `nova_versao_composicao`, `listar_composicoes`, `detalhe_da_composicao`, `historico_da_composicao`, `composicao_vigente`, `necessidade_da_composicao` (níveis expandidos, com a perda), `onde_e_usado`, `exportar_composicoes`.
+
+## Migração 54: Pesagem de material, Estoque fatia E7 (aplicada em 31/12/2026)
+
+- **Tabelas (2):** `pesagens` (PES-NNNNNN; aberta, aguardando_conferencia, finalizada, anulada, cancelada; uma ativa por item separado) e `pesagem_volumes` (lacre, bruto, tara e líquido calculado pelo banco; ativo ou removido). Só leitura por RLS; escrita só pelas funções.
+- **Colunas novas (3):** `materiais.exige_pesagem`, `materiais.diferenca_pesagem_pct` (0 a 20; só com pesagem exigida; unidade de massa ou volume) e `categorias_bem.e_balanca` (só equipamento ou instrumento). A auditoria e o motivo na alteração das tabelas já valem.
+- **Funções de acesso (2):** `estoque.pesagem` (pesar e consultar), `estoque.pesagem_conferir` (conferir e anular).
+- **Parâmetros (4, catálogo 31 → 35):** `pesagem_diferenca_padrao_pct` (1%), `pesagem_exige_conferencia` (ligado), `pesagem_exige_calibracao_valida` (desligado; gancho `ilab_interno.balanca_calibrada`) e `exige_pesagem_antes_da_entrega` (ligado).
+- **Regras:** diferença entre o líquido pesado e o separado acima do limite não finaliza; quem pesou não confere; conferência assinada (autor); anular com motivo antes da entrega; separação desfeita cancela a pesagem (gatilho). A entrega (`entregar_solicitacao`, recriada) recusa item que exige pesagem sem pesagem finalizada.
+- **Funções:** `abrir_pesagem`, `lancar_volume_pesagem`, `remover_volume_pesagem`, `finalizar_pesagem`, `conferir_pesagem`, `anular_pesagem`, `fila_de_pesagem`, `listar_pesagens`, `ficha_da_pesagem`, `pesagens_do_lote`, `exportar_pesagens`. A lista de colunas editáveis do cadastro foi recriada com os campos novos.
+
+## Migração 53: Remessa de material, Estoque fatia E6 (aplicada em 31/12/2026)
+
+- **Tabelas (2):** `remessas` (REM-NNNNNN; aberta, liberada, cancelada, estornada) e `remessa_itens` (reservada, liberada, removida, cancelada, estornada). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (3):** `estoque.remessa` (montar e consultar), `estoque.remessa_liberar`, `estoque.remessa_estornar`.
+- **Parâmetros (2, catálogo 29 → 31):** `dias_estorno_remessa` (padrão 3) e `remessa_exige_justificativa_fefo` (padrão ligado).
+- **Reserva:** o item montado entra em `ilab_interno.reservado`; ninguém mais separa nem dá saída desse saldo. A assinatura de remessa é de uso único (`assinatura_livre`).
+- **Baixa e estorno:** liberar grava um movimento de saída (motivo `REMESSA`, assinado, origem `remessas`); estornar grava o movimento de estorno, por outra pessoa, assinado e dentro do prazo.
+- **Funções:** `criar_remessa`, `incluir_item_remessa`, `remover_item_remessa`, `liberar_remessa`, `cancelar_remessa`, `estornar_remessa`, `listar_remessas`, `ficha_da_remessa`, `destinos_do_lote`, `exportar_remessas`.
+
+## Migração 52: Inventário do estoque, Estoque fatia E5 (aplicada em 31/12/2026)
+
+- **Tabelas (3):** `inventarios` (INV-NNNNNN; aberto, processado, cancelado), `inventario_itens` (fotografia do saldo por lote e endereço; situações pendente, divergente, a_justificar, fechado, justificado), `inventario_contagens` (até 3 por rodada; imutável). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (4):** `estoque.inventario` (abrir, contar, consultar), `estoque.inventario_justificar`, `estoque.inventario_apurar` (apurar, reabrir, cancelar, exportar), `estoque.inventario_aprovar` (aprovação da Qualidade). Itens e contagens só são lidos por quem justifica ou apura (contagem cega).
+- **Trava:** `ilab_interno.endereco_em_inventario` + gatilhos em `movimentacao_itens` e `separacao_itens` recusam movimento e reserva em endereço de inventário aberto (a única exceção é o próprio ajuste do inventário).
+- **Ajuste:** um movimento só (`transferencia` com linhas de entrada e saída, origem `inventarios`, motivo novo `AJ-INV`), assinado pelo apurador; `assinatura_livre` passa a considerar também as assinaturas de inventário.
+- **Funções:** `abrir_inventario`, `itens_para_contar`, `contar_item`, `justificar_item`, `reabrir_item_inventario`, `cancelar_inventario`, `aprovar_divergencia_inventario`, `apurar_inventario`, `listar_inventarios`, `ficha_do_inventario`, `exportar_inventario`.
+- **Parâmetro usado:** `limite_divergencia_inventario_pct` (obrigatório, sem padrão: sem ele a apuração com diferença fica bloqueada).
+
+## Migração 51: Reprovado, reanálise e revalidação do lote, Estoque fatia E4 (aplicada em 31/12/2026)
+
+- **Tabela nova (1):** `pedidos_reanalise` (código PRE-NNNNNN; tipo reanálise ou revalidação; situação aberto, concluído, cancelado; um só pedido aberto por lote). Só leitura por RLS; escrita pelas funções.
+- **Colunas e regras:** `lotes.proxima_reanalise` (calculada com o intervalo `prazo_reteste_dias` do material); a pergunta única `lote_impedimento` passa a recusar lote com reanálise vencida (parâmetro `bloqueia_reanalise_vencida`, padrão ligado); `devolucoes.tipo` ganha `destruicao`.
+- **Função de acesso nova:** `estoque.reanalise`. **Parâmetros novos:** `bloqueia_reanalise_vencida`, `dias_alerta_pedido_reanalise` (catálogo com 29).
+- **Funções:** `pedir_reanalise`, `cancelar_pedido_reanalise`, `agenda_de_reanalise`, `listar_pedidos_reanalise`, `exportar_pedidos_reanalise`; interna `concluir_pedido_reanalise` (para o CQ). `registrar_devolucao`, `concluir_devolucao` e `exportar_devolucoes` passam a aceitar a destruição.
+- **Avisos na Central:** reanálise de lote vencida ou a vencer; pedido parado.
+- Testes: `testes_reanalise.mjs` (suíte: 2567 passaram, 0 falharam). Telas: Agenda de reanálise, Revalidação de lote, Destruição de reprovado.
+
+## Migração 50: Devolução da sobra e ao fornecedor, Estoque fatia E3 (aplicada em 31/12/2026)
+
+- **Tabelas novas (2):** `devolucoes` (código DEV-NNNNNN; tipo sobra da produção ou fornecedor; situações registrada, aprovada, concluída, recusada, cancelada; vínculo com a solicitação, o fornecedor, o movimento e a entrada) e `devolucao_itens` (lote, endereço e quantidade). Só leitura por RLS; a escrita é pelas funções.
+- **Regras no banco:** sobra só de solicitação atendida e nunca acima do entregue menos o já devolvido; quem registrou não aprova; conclusão assinada; fornecedor ativo e nota obrigatória; saída respeita a reserva.
+- **Parâmetro novo:** `devolucao_sobra_direta` (padrão desligado: a sobra entra pela entrada de devolução, com análise do CQ).
+- **Funções:** `registrar_devolucao`, `aprovar_devolucao`, `recusar_devolucao`, `cancelar_devolucao`, `concluir_devolucao`, `sobras_da_solicitacao`, `listar_devolucoes`, `ficha_da_devolucao`, `exportar_devolucoes`.
+- Testes: `testes_devolucao.mjs` (suíte: 2503 passaram, 0 falharam). Telas: Devolução da produção e Devolução ao fornecedor.
+
+## Migração 49: Solicitação, separação e atendimento de material, Estoque fatia E2 (aplicada em 31/12/2026)
+
+- **Tabelas novas (4):** `solicitacoes_material` (código SOL-NNNNNN; tipo produção ou consumo interno; prioridade; almoxarifado de origem; centro de custo obrigatório; situações aberta, aprovada, em separação, separada, atendida, recusada, cancelada; aprovação e entrega com assinatura), `solicitacao_itens` (pedida, separada, entregue, não atendido), `separacoes` (uma ativa por solicitação) e `separacao_itens` (lote e endereço reservados, justificativa de não seguir o primeiro a vencer). Todas só leitura por RLS; a escrita é pelas funções.
+- **Regras no banco:** quem pediu não aprova nem recusa; aprovar e entregar exigem assinatura recente (aprovador e autor); separar só lote que pode ser usado, em endereço comum do almoxarifado; a reserva nunca passa do saldo e vale também para saídas e transferências da E1; entrega parcial exige justificativa; entrega aborta tudo se o banco recusar o movimento de saída.
+- **Parâmetro novo:** `separacao_exige_conferencia` (padrão desligado). Usa `fefo_exige_justificativa` (já existia).
+- **Funções:** `salvar_solicitacao`, `aprovar_solicitacao`, `recusar_solicitacao`, `cancelar_solicitacao`, `iniciar_separacao`, `sugerir_lotes`, `separar_item`, `remover_linha_da_separacao`, `confirmar_separacao`, `cancelar_separacao`, `entregar_solicitacao`, `listar_solicitacoes`, `ficha_da_solicitacao`, `exportar_solicitacoes`; `listar_saldos` ganha `reservado` e `livre`.
+- Testes: `testes_solicitacao_separacao.mjs` (suíte: 2456 passaram, 0 falharam). Telas: Solicitação de material, Aprovação, Separação e Atendimento.
+
+## Migração 48: Saldo e movimentação de estoque, Estoque fatia E1 (aplicada em 31/12/2026)
+
+- **Tabelas novas (4):** `motivos_movimentacao` (cadastro com natureza: consumo, descarte, devolução ao fornecedor, transferência, outra; seis motivos padrão para cada empresa, inclusive as novas), `movimentacoes` (código MOV-NNNNNN, tipo entrada, transferência, saída ou estorno; imutável), `movimentacao_itens` (linhas do movimento, com sentido entrada ou saída; imutável) e `saldos_estoque` (saldo por lote e endereço; só os gatilhos das linhas do movimento mexem, nunca fica negativo).
+- **Almoxarifado:** campo opcional `local_id` (nível da estrutura organizacional); com ele, só o perfil que tem esse setor enxerga e movimenta o almoxarifado.
+- **Regras no banco:** lote em quarentena, em análise ou retido só em endereço de quarentena; aprovado só em endereço comum; reprovado em refugo ou quarentena; almoxarifado de amostras não recebe estoque comum; material refrigerado, controlado ou com limite de umidade exige endereço compatível; consumo só de lote que pode ser usado (aprovado e dentro da validade); descarte, devolução e outras saídas exigem assinatura (aprovador, sobre o lote); estorno exige motivo e assinatura (anulador, sobre o movimento; quem fez o movimento não o estorna), não se estorna estorno e só se o saldo permitir.
+- **Integração:** o endereçamento do recebimento e da entrada avulsa gera o movimento de entrada por gatilho (as funções já aplicadas não mudaram); as linhas já endereçadas viram movimentos na própria migração.
+- **Funções:** `transferir_estoque`, `registrar_saida_estoque`, `estornar_movimento`, `listar_saldos`, `historico_de_movimentos`, `conferir_saldos` (devolve só o que não bate com a soma dos movimentos), `exportar_disponibilidade`, `exportar_motivos_movimentacao`. Funções de acesso: `estoque.disponibilidade`, `estoque.movimentacao`, `estoque.movimentacao_estornar`, `cadastros.motivos_movimentacao`.
+- Testes: `testes_saldo_movimentacao.mjs` (suíte: 2395 passaram, 0 falharam). Telas: Disponibilidade de estoque, Movimentações de estoque e Motivos de movimentação.
+
+## Migração 47: Filial e unidade própria, Principal fatia P6 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-filial-e-unidade-propria.md` (AR-PJF-01 v0.2). Arquivo: `banco/migracoes/20270116090000_filial_e_unidade_propria.sql`. Testes: `testes_filial_unidade.mjs`. Nenhuma tabela nova.
+
+- **`pessoas_juridicas.matriz_id`**: a filial aponta para a matriz (mesma empresa, ativa, que não seja filial); o CNPJ da filial tem a mesma raiz (8 primeiros caracteres). Matriz com filial ativa não se inativa; filial não reativa com a matriz inativa; quem já tem filiais não vira filial.
+- **Papel novo `unidade_propria`**: não se retira de quem tem local físico ativo.
+- **`locais_fisicos`**: a unidade passa a ser só pessoa jurídica ativa com o papel Unidade própria.
+- `salvar_pessoa_juridica` aceita `matriz_id`; `exportar_pessoas_juridicas` ganha a coluna `matriz` e o filtro `p_vinculo` (filiais ou matrizes).
+- Tela: campo Matriz no formulário da pessoa jurídica; papel Unidade própria; Locais físicos oferece só unidades próprias; a opção de endereço "Filial" sai (só aparece em endereço antigo que a tenha).
+
+## Migração 46: Perfil por setor, Principal fatia P5 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-perfil-por-setor.md` (AR-PRF-01 v0.2). Arquivo: `banco/migracoes/20270115090000_perfil_por_setor.sql`. Testes: `testes_perfil_setor.mjs` (43 verificações)
+
+- **`ilab.perfis.abrangencia`**: `todos` (padrão, como os perfis de hoje) ou `setores`. Não se grava direto pela API; muda só por `ilab.definir_abrangencia_perfil` (exige `acesso.perfis` alterar e motivo; fica na auditoria).
+- **`ilab.perfil_locais`**: os nós da estrutura organizacional liberados a cada perfil, com situação (ativo ou inativo) para guardar o histórico; liga, desliga e religa a mesma linha; perfil e setor da ligação não mudam. Sem escrita direta pela API: só por `ilab.definir_setores_perfil` (recebe a lista completa; desliga o que saiu, liga ou religa o que entrou; só nó ativo da mesma empresa; tudo ou nada).
+- **`ilab.setores_do_perfil`** (para a tela) e **`ilab.setor_permitido(local)`**: a resposta que os módulos usam. Algum perfil ativo "todos" libera tudo; senão vale a soma dos perfis restritos, e um nó liberado ativo cobre ele mesmo e tudo que está abaixo; perfil restrito sem setor ativo não acessa nenhum; perfil ou usuário inativo não vale.
+- Tela: janela "Setores" na tela de Perfis (abrangência e árvore de níveis com os liberados marcados).
+
+## Migração 45: Plano de contas e Locais físicos, Principal fatia P4 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-plano-contas-locais.md` (AR-PLC-01 v0.2). Arquivo: `banco/migracoes/20270114090000_plano_contas_e_locais_fisicos.sql`. Testes: `testes_plano_contas.mjs` (57 verificações)
+
+- **`ilab.plano_contas`**: código no formato 9.9.9.9.9.99.99 (único, imutável), nome, tipo (sintética ou analítica, imutável e coerente com o nível: o último nível é analítico), conta principal deduzida do código (`pai_id`, preenchida pelo gatilho; precisa existir e estar ativa), operação (depreciação ou amortização) e taxa (0 a 999,9999; só na analítica). Não se inativa conta com filhas ativas; não se reativa filha com a principal inativa.
+- **`ilab.locais_fisicos`**: nome (até 50, único por unidade), unidade (pessoa jurídica ativa), centro de custo e responsável opcionais (ativos na gravação nova). A conta gerencial do legado deixa de existir.
+- Exportações `exportar_plano_contas` e `exportar_locais_fisicos`; funções de acesso `cadastros.plano_contas` e `cadastros.locais_fisicos`.
+- Telas: Plano de contas (em árvore) e Locais físicos, no menu Tabelas Compartilhadas.
+
+## Migração 44: Bens, categorias e ligação com ambientes, Principal fatia P3 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-bens.md` (AR-BEM-01 v0.2). Arquivo: `banco/migracoes/20270113090000_bens.sql`. Testes: `testes_bens.mjs` (66 verificações)
+
+- **`ilab.bens`**: um cadastro para equipamento, instrumento, utensílio e utilidade. Código (TAG) obrigatório, único por empresa sem diferença de caixa, imutável; tipo imutável. Fabricante é pessoa jurídica com papel de fabricante **ou** nome livre (nunca os dois); fornecedor é pessoa jurídica com papel de fornecedor. Móvel/fixo só em equipamento e instrumento (obrigatório); capacidade de produção só em equipamento. Datas não futuras e em ordem. Categoria ativa do mesmo tipo; localização ativa.
+- **`ilab.categorias_bem`** (nome único por tipo de bem; tipo imutável) e **`ilab.categorias_bem_manutencao`** (manutenções exigidas = valores da lista Tipo de manutenção; o bem herda da categoria; função `ilab.manutencoes_exigidas_do_bem`).
+- **`ilab.bem_ambientes`**: um bem em vários ambientes; liga, desliga (inativa, com motivo) e religa; histórico preservado; só ambiente e bem ativos; par único.
+- Inativar um **ambiente** passa a ser recusado também com bem ativo ligado (estende a regra da migração 43).
+- Exportações `exportar_bens` (com coluna de ambientes e destaque de bens sem ambiente) e `exportar_categorias_bem`. Funções de acesso `cadastros.bens` e `cadastros.categorias_bem`.
+- Telas: Equipamentos, Instrumentos, Utensílios, Utilidades, Bens nos ambientes, Categorias de bens e Manutenções por categoria, no menu Tabelas Compartilhadas. O cadastro genérico ganhou `valoresFixos` (o tipo vai junto na lista, na inclusão e na exportação).
+
+## Migração 43: Ambientes e Pontos de água, Principal fatia P2 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-ambientes-pontos-agua.md` (AR-AMB-01 v0.2). Arquivo: `banco/migracoes/20270112090000_ambientes_e_pontos_agua.sql`. Testes: `testes_ambientes.mjs` (banco com 2130 passando).
+
+- **`ilab.ambientes`**: código (maiúsculas, único por empresa, não muda), nome (único na mesma localização), localização obrigatória (nó ativo da estrutura organizacional), grau microbiológico e grau do ar (opcionais; valor da lista Grau de contaminação, ativo). Só se inativa, com motivo, e só sem ponto de água ativo.
+- **`ilab.pontos_agua`**: código (único, não muda), nome, ambiente (ativo) e tipo de água (lista Tipo de água), os dois obrigatórios. Só se inativa, com motivo; não se reativa ponto de ambiente inativo.
+- Mesmo padrão dos demais cadastros (situação em três valores, motivo na alteração, auditoria por gatilho, sem exclusão física). Funções de acesso `cadastros.ambientes` e `cadastros.pontos_agua` (Administrador: tudo, menos excluir). Exportações `exportar_ambientes` e `exportar_pontos_agua`.
+- **`ilab.lista_valores`**: a leitura passa a exigir só pertencer à empresa (antes exigia `cadastros.listas`), porque quem cadastra ambiente precisa ler os graus. A tela Listas e as funções de listagem continuam exigindo `cadastros.listas`.
+- Telas: Ambientes (`cadastros/ambientes`) e Pontos de água (`cadastros/pontos-agua`), no menu Tabelas Compartilhadas.
+
+## Migração 42: Listas simples, Principal fatia P1 (aplicada em 31/12/2026)
+
+Análise: `docs/roadmap/requisitos-listas-simples.md` (AR-LST-01 v0.2). Arquivo: `banco/migracoes/20270111090000_listas_simples.sql`. Testes: `testes_listas.mjs` (41 verificações; banco com 2084 passando).
+
+- **`ilab.listas`** (catálogo do sistema, leitura para todos): escolaridade, tipo de funcionário, especificação, grau de contaminação, tipo de água, tipo de manutenção.
+- **`ilab.lista_valores`** (por empresa, RLS): código e nome únicos por lista e empresa (sem diferença de maiúsculas/espaços), ordem, situação, versão. **Nunca se exclui** (gatilho barra delete e truncate) e o **código não muda** depois de criado. Auditada por gatilho.
+- **Funções:** `listar_listas`, `listar_valores_lista`, `valores_ativos_da_lista` (para combos; traz também o valor já gravado, marcado inativo), `salvar_valor_lista`, `mudar_situacao_valor_lista` (motivo obrigatório), `exportar_valores_lista` (registrada na auditoria).
+- **Valores iniciais** por empresa (função `semear_listas`, gatilho em empresa nova e carga das existentes).
+- **Profissional** ganha `estado_civil` (opções fixas, conferidas pelo banco), `escolaridade_id` e `tipo_funcionario_id` (conferidos: existe, é da lista, da empresa, ativo; inativo só se já era o valor).
+- **Acesso:** função `cadastros.listas` (Administrador recebe tudo, menos excluir). Tela `Listas` em `cadastros/listas`.
+
+## Migração 41: Amostragem, Onda 2b fatia 2 (aplicada em 31/12/2026)
+
+Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (decisões D-AGM-01 a 07 aprovadas em 31/12/2026).
+
+- **Tabelas:** `amostragens` (número AGM-AAAA-NNNNNN, solicitação, lote, tipo de análise, regra e versão da regra usadas, responsável, data de início, situação programada, amostrada, concluída ou cancelada, quantidades de análise, retenção, referência e estabilidade, amostrador e verificador), `amostragem_respostas` (checklist respondido, guardado com o texto da pergunta, imutável) e `amostragem_historico` (imutável). Todas com RLS por empresa.
+- **Garantias no banco:** uma amostragem por solicitação e tipo de análise (cancelada não conta); só programa com regra de amostragem vigente; o responsável precisa ter a função de amostrador; só o responsável registra, com assinatura de autor; outra pessoa verifica, com assinatura de revisor; quantidades nunca negativas, total maior que zero e dentro da quantidade do lote (a estabilidade entra na soma); retenção, referência e estabilidade só com a marca no material; checklist obrigatório respondido; fora da tolerância da regra exige observação; verificada ou cancelada não se altera.
+- **Funções:** `programar_amostragem`, `reagendar_amostragem`, `cancelar_amostragem`, `registrar_amostragem`, `verificar_amostragem`, `solicitacoes_para_amostragem`, `amostradores`, `listar_amostragens`, `detalhe_da_amostragem`, `historico_da_amostragem`, `exportar_amostragens`.
+- **Funções de acesso:** `qualidade.amostragem`, `qualidade.amostragem_registrar`, `qualidade.amostragem_verificar`. **Aviso novo:** amostragem atrasada (sem parâmetro novo).
+- **Fora desta fatia:** baixa de saldo e separação pelo Estoque (Onda 3); a tolerância só é conferida quando a regra é de quantidade fixa na mesma unidade do lote.
+- Testes: `testes_amostragem.mjs` (suíte: 2043 passaram, 0 falharam). Tela: Amostragens (`qualidade/amostragens`).
+

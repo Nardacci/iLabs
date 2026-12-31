@@ -2,6 +2,429 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (72) · Claude · Migração 57 (Laudo do CQ) aplicada
+
+- **Autorizado:** "Autorizo aplicar".
+- **Feito:** migração aplicada no Supabase. Conferido: 2 tabelas com RLS, 9 funções, 2 funções de acesso, 42 parâmetros, tipo de aviso `laudo_a_vencer`, coluna `analises.pedido_id`.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
+## 2026-12-31 (71) · Claude · Laudo do CQ construído (migração 57, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-LAU-01 a 10).
+- **Feito:** migração `20270201090000_laudo.sql` (2 tabelas, 9 funções novas e 3 substituídas, 2 funções de acesso, 2 parâmetros, 1 aviso), `banco/testes/testes_laudo.mjs` (suíte **3025 passaram, 0 falharam**), telas **Laudos** e **Etiquetas de aprovado e reprovado** (`app/src/app/qualidade/laudos.ts` e `etiquetas.ts`), seção da migração 57 em `banco/modelo-de-dados.md`, AR-LAU-01 v0.2 com "Ajustes feitos ao construir".
+- **Front:** tipos, lint, formatação, 542 testes e build sem erro. Telas não vistas no navegador.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
+## 2026-12-31 (70) · Claude · Laudo do CQ: análise AR-LAU-01 escrita, aguarda decisões
+
+- **Pedido:** "Pode seguir" (fatia 4 da Onda 2b).
+- **Feito:** `docs/roadmap/requisitos-laudo.md` (AR-LAU-01 v0.1), com decisões D-LAU-01 a 10 propostas e registrada no estudo (`rlau`). Nenhuma migração ainda.
+- **Próximo:** com a aprovação das decisões, construir a migração 57 (laudo, reabrir, etiqueta, ligação com a reanálise), testes e tela.
+
+## 2026-12-31 (69) · Claude · Migração 56 (Análise do CQ) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada em 31/12/2026 e conferida: 3 tabelas com RLS, 13 funções públicas, 3 funções de acesso, catálogo com 40 parâmetros, 2 tipos de aviso.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** fatia 4 do CQ (laudo, etiqueta e reanálise).
+
+## 2026-12-31 (68) · Claude · Análise do CQ construída (migração 56, não aplicada)
+
+- **Autorizado:** "Pode seguir" (fatia 3 da Onda 2b, com D-ANA-01 a 10 aprovadas).
+- **Feito:** migração `20270125090000_analise.sql` (3 tabelas, 13 funções, 3 funções de acesso, 4 parâmetros, 2 avisos), `banco/testes/testes_analise.mjs` (suíte **2947 passaram, 0 falharam**), tela **Análises** (`app/src/app/qualidade/analises.ts`, menu Qualidade), seção da migração 56 em `banco/modelo-de-dados.md`, AR-ANA-01 com "Ajustes feitos ao construir" (parâmetros são 4, não 3).
+- **Front:** tipos, lint, formatação, 533 testes e build sem erro. Tela não vista no navegador.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+- **Próximo:** fatia 4 (laudo, etiqueta e reanálise).
+
+## 2026-12-31 (67) · Claude · Menu por módulo
+
+- **Pedido do responsável:** "Montar menu por módulo."
+- **Feito:** serviço `ModuloAtualService` (lembra o módulo em que a pessoa está; abrir qualquer tela de um módulo já a coloca nele, inclusive por link direto). O menu lateral filtra os grupos pelo módulo (`MODULO_DO_GRUPO` em `compartilhado/modulos.ts`). Os cartões **Estoque** e **Controle da Qualidade** deixaram de dizer "Em breve" e levam à primeira tela do módulo.
+- **Mapa:** Principal = Governança de Acesso e Organizacional, Estrutura Física, Cadastros Corporativos e Farmacêuticos. Estoque = Estoque. Controle da Qualidade = Qualidade. **Em todos:** Início, Tabelas Compartilhadas, Central de Notificações, Configuração, Avaliação do sistema.
+- 523 testes, lint, formatação e build sem erro. Não visto no navegador.
+
+## 2026-12-31 (66) · Claude · Telas cheias no lugar das janelas flutuantes
+
+- **Pedido do responsável:** "Não quero esses modais no projeto, chama a tela toda."
+- **Feito:** o componente `il-janela` (usado por 27 telas) passou a abrir em **tela cheia** na área de conteúdo, com botão "Voltar"; o menu e a barra do alto continuam visíveis. Só o aviso de inatividade da sessão segue como caixa, por ser um alerta de segurança. 520 testes, lint e tipos sem erro. Não visto no navegador.
+- **Pergunta aberta:** o menu do Estoque ainda é um grupo do menu único; o cartão "Estoque" da página inicial diz "Em breve". Ver resposta ao responsável (menu por módulo).
+
+## 2026-12-31 (65) · Claude · Migração 55 aplicada no Supabase
+
+- **Autorizado pelo responsável** ("Autorizo aplicar"). Aplicada no projeto LabPharma e conferida: 3 tabelas com RLS, 13 funções públicas, 2 funções de acesso, parâmetro `composicao_exige_mudanca` (catálogo em 36), 1 tipo de aviso e o gatilho `materiais_protege_composicao`.
+- Cabeçalho da migração e seção em `banco/modelo-de-dados.md` marcados como aplicados.
+- **Próximo:** fatia 3 do CQ (Análise, migração 56), com AR-ANA-01 v0.2.
+
+## 2026-12-31 (64) · Claude · Composição do material construída (migração 55, não aplicada)
+
+- **Autorizado:** "1. OK" (D-COM-01 a 10) e "3. ok" (D-ANA-01 a 10). Ajuste do responsável: **não existe cadastro de item, só o produto**; os itens da composição são produtos do cadastro único.
+- **Feito:** migração `20270124090000_composicao_do_material.sql` (3 tabelas, 13 funções, 2 funções de acesso, 1 parâmetro, 1 aviso), `banco/testes/testes_composicao.mjs` (suíte 2855 passaram, 0 falharam), tela **Composição do produto** (`app/src/app/cadastros/composicoes.ts`, rota `cadastros/composicoes`), seção da migração 55 em `banco/modelo-de-dados.md`, AR-MAT-02 v0.2 com "Ajustes feitos ao construir".
+- **Verificações do front:** tipos, lint, formatação, 520 testes e build sem erro. A tela não foi vista no navegador.
+- **Desvio registrado:** a composição ficou em tela própria (não como aba dentro do formulário do Material). Ver seção 12 do AR-MAT-02.
+- **AR-ANA-01 v0.2:** decisões aprovadas; corrigido que os padrões de referência já existem (migração 40), então a análise prevê 3 tabelas novas.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
+## 2026-12-31 (63) · Claude · Análise AR-MAT-02 (composição dentro do Material, rascunho)
+
+- **Autorizado:** "Sim, composição primeiro". Nada de banco nem de tela mudou.
+- **Feito:** `docs/roadmap/requisitos-composicao-do-material.md` v0.1: composição como aba do Material (acabado e intermediário), versão aprovada por assinatura, quantidade-base, perda por item, rendimento esperado, níveis sem ciclo, necessidade para uma quantidade e "onde é usado". 20 requisitos, 14 regras, 3 tabelas previstas, decisões D-COM-01 a 10. Página `rcom` no estudo.
+- **Fora, de propósito:** lote padrão, ordem e registro de lote (Produção), baixa de estoque, custo.
+- **Próximo:** aprovação das decisões D-COM-01 a 10; depois migração 55, testes e aba Composição. A Análise do CQ (AR-ANA-01) segue aguardando as suas decisões.
+
+## 2026-12-31 (62) · Claude · Decisão: composição dentro do cadastro de Material
+
+- **Responsável:** "vamos ter apenas um cadastro de produto, com o tipo e, nele, a estrutura/composição quando for acabado ou semiacabado"; e voltou a perguntar se o Principal está fechado.
+- **Registrado em** `docs/decisoes.md`. Nada de banco nem de tela mudou. Falta a análise AR-MAT-02 (composição versionada e aprovada).
+- **Principal:** P1 a P6 construídos e aplicados; restam pendências listadas na resposta do turno.
+
+## 2026-12-31 (61) · Claude · Análise AR-ANA-01 (Análise do CQ, Onda 2b fatia 3, rascunho)
+
+- **Autorizado:** "Pode seguir" (CQ). Nada de banco nem de tela mudou.
+- **Feito:** `docs/roadmap/requisitos-analise.md` v0.1: programar a análise de amostra verificada, digitar ensaios (equipamento, padrão, cálculo), classificação dentro/fora do limite pelo banco, concluir com assinatura, padrões de referência. 25 requisitos, 18 regras, 4 tabelas previstas, decisões D-ANA-01 a 10 com padrão proposto. Página do estudo `rana` incluída em `app/scripts/estudo-paginas.mjs`.
+- **Fora, de propósito:** laudo e etiqueta (fatia 4), reanálise (junto com o laudo), investigação formal (GQ), água e ambiente.
+- **Próximo:** aprovação das decisões; depois migração 55, testes e tela Análises.
+
+## 2026-12-31 (60) · Claude · E8 (kit) retirada do Estoque
+
+- **Responsável:** "Tirar a E8". Coerente com a decisão de 19/11/2026 ("Kits não existe mais").
+- **Registrado em:** `docs/decisoes.md` e `docs/roadmap/quadro-estoque.md` (o Estoque termina na E7). Nenhuma migração nem tela mudou.
+- **Atenção:** o parâmetro `validade_kit_dias` continua no catálogo (obrigatório sem padrão); a Produção decide depois se o mantém.
+- **Próximo:** escolher o módulo seguinte (proposta: CQ, que ainda não tem o laudo).
+
+## 2026-12-31 (59) · Claude · Migração 54 (pesagem) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2742 testes de banco sem falha.
+- **Conferido no Supabase:** 2 tabelas com RLS, 11 funções públicas, 2 funções de acesso, 3 colunas novas, 35 parâmetros no catálogo e a trava de pesagem na entrega.
+- **Registros:** cabeçalho da migração, `banco/modelo-de-dados.md` e requisito AR-EST-07.
+- **Pendente:** testar as telas novas (Central de Pesagem, Pesagens do lote, campos no Material e na Categoria de bem); botão de exportar; calibração real.
+- **Próximo:** E8 (kit), com análise antes.
+
+## 2026-12-31 (58) · Claude · Pesagem (E7) construída, migração 54 aguarda autorização
+
+- **Aprovado:** "Aprovo todas" (D-PES-01 a 10).
+- **Banco:** `banco/migracoes/20270123090000_pesagem.sql` (2 tabelas, 3 colunas, 4 parâmetros, 2 funções de acesso, 11 funções, trava na entrega, gatilho que cancela a pesagem quando a separação é desfeita) e `banco/testes/testes_pesagem.mjs`. **2742 testes passam, 0 falham.**
+- **Front:** Central de Pesagem e Pesagens do lote (`app/src/app/estoque/pesagem.ts`), campos no Material e na Categoria de bem. **508 testes**, lint, formatação, tipos e build em dia.
+- **Registros:** `docs/roadmap/requisitos-pesagem.md` v0.2, `banco/modelo-de-dados.md` (Migração 54), página do portal `rpes`.
+- **Pendente:** autorização para aplicar a migração 54; botão de exportar na tela; calibração real da balança.
+- **Próximo:** E8 (kit), com análise antes.
+
+## 2026-12-31 (57) · Claude · Análise da pesagem (E7), aguarda decisões
+
+- **Feito:** `docs/roadmap/requisitos-pesagem.md` (AR-EST-07 v0.1): escopo, 10 requisitos, 11 regras, mensagens, estresse, casos CT-PES-001 a 040 e decisões D-PES-01 a 10 com padrão proposto.
+- **Destaques:** 2 tabelas novas e 3 colunas; conferência por segunda pessoa com assinatura; diferença acima do limite não finaliza; entrega travada sem pesagem; corrige DV-EST-032, 067, 089 e 090 do legado.
+- **Ponto de atenção:** a calibração da balança ainda não existe (Produção); fica um parâmetro desligado como gancho (D-PES-04).
+- **Próximo:** responsável aprova as decisões; depois migração 54, testes, telas.
+
+## 2026-12-31 (56) · Claude · Migração 53 (remessa) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2678 testes de banco sem falha.
+- **Conferido no Supabase:** 2 tabelas com RLS, 10 funções públicas, 3 funções de acesso, 31 parâmetros no catálogo, motivo `REMESSA`, reserva da remessa na conta do saldo livre.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md`.
+- **Pendente:** botão de exportar na tela; testar as telas novas (Remessa de material, Destinos do lote).
+- **Próximo:** E7 (pesagem), com análise antes.
+
+## 2026-12-31 (55) · Claude · Construção da E6 (remessa), migração 53 pronta e NÃO aplicada
+
+- **Autorizado:** "Aprovo todas" (D-REM-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".
+- **Feito:** migração `20270122090000_remessa_de_material.sql` (2 tabelas, 3 funções de acesso, 2 parâmetros, motivo `REMESSA`, reserva e assinatura, 10 funções); testes `banco/testes/testes_remessa.mjs` (m53); duas telas (Remessa de material, Destinos do lote) em `app/src/app/estoque/remessa.ts`; modelo de dados; requisito v0.2 com a seção "Ajustes feitos ao construir".
+- **Testes:** banco 2678 passaram, 0 falharam (contagens de parâmetros 31 e motivos padrão 8 nos testes antigos); front 501 testes, lint, formatação, tipos e build em dia.
+- **Atenção:** botão de exportar não está na tela (o banco já tem a função).
+- **Onde ver:** menu Estoque > Remessa de material e Destinos do lote (depois de aplicada).
+- **Próximo:** autorizar a migração 53; depois E7 (pesagem).
+
+## 2026-12-31 (54) · Claude · Análise AR-EST-06 (remessa), Estoque fatia E6
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-remessa.md` (rascunho v0.1: 8 requisitos, 11 regras, 10 mensagens, decisões D-REM-01 a 10). Entrada `rrem` no portal de estudo.
+- **Proposta em resumo:** uma só remessa (guia GMM e nota viram motivo e número do documento); reserva ao montar; lote vencido ou impedido nunca sai; FEFO com justificativa; quem montou não libera; liberação assinada com baixa numa transação; estorno por outra pessoa, assinado e com prazo; consulta "destinos do lote" para recolhimento; 2 tabelas novas.
+- **Achados do legado corrigidos:** Finalizar com erro e sem rastro de quem liberou; saída sem destino no histórico; lote vencido possível; sem estorno.
+- **Próximo:** o responsável responde D-REM-01 a 10; depois migração 53, testes e telas.
+
+## 2026-12-31 (53) · Claude · Migração 52 (inventário) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois de 2628 testes de banco sem falha.
+- **Conferido no Supabase:** 3 tabelas com RLS, 11 funções públicas, 6 internas, 4 funções de acesso, 2 travas (movimento e separação), motivo `AJ-INV`.
+- **Registros:** cabeçalho da migração, `banco/modelo-de-dados.md` (Migração 52 aplicada).
+- **Pendente:** botão de exportar e escolha de endereços na tela; testar as telas novas (Inventário, Contagem, Justificativa e apuração).
+- **Próximo:** E6 (remessa), com análise antes.
+
+## 2026-12-31 (52) · Claude · Construção da E5 (inventário), migração 52 pronta e NÃO aplicada
+
+- **Autorizado:** "Aprovo todas" (D-INV-01 a 10). **Não aplicado no Supabase:** aguarda "Autorizo aplicar".
+- **Feito:** migração `20270121090000_inventario.sql` (3 tabelas, 4 funções de acesso, trava de endereços, 11 funções, motivo `AJ-INV`); testes `banco/testes/testes_inventario.mjs` (m52); três telas (Inventário, Contagem do inventário, Justificativa e apuração) em `app/src/app/estoque/inventario.ts`; modelo de dados; requisito v0.2 com a seção "Ajustes feitos ao construir".
+- **Testes:** banco 2628 passaram, 0 falharam (o teste dos motivos padrão agora espera sete); front 496 testes, lint, formatação, tipos e build em dia.
+- **Atenção:** o botão de exportar e a escolha de endereços ao abrir ainda não estão na tela (o banco já aceita).
+- **Onde ver:** menu Estoque > Inventário, Contagem do inventário, Justificativa e apuração (depois de aplicada).
+- **Próximo:** autorizar a migração 52; depois E6 (remessa).
+
+## 2026-12-31 (51) · Claude · Análise AR-EST-05 (inventário), Estoque fatia E5
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-inventario.md` (rascunho v0.1: 9 requisitos, 10 regras, 10 mensagens, decisões D-INV-01 a 10). Entrada `rinv` no portal de estudo.
+- **Proposta em resumo:** abrir por almoxarifado, com fotografia do saldo e trava dos endereços; contagem cega, até três vezes, sempre por outra pessoa; justificativa da divergência; apuração por quem não contou nem justificou, num só movimento de ajuste assinado; divergência acima do limite da empresa exige segunda assinatura da Qualidade; reabrir e cancelar com motivo.
+- **Achados do legado corrigidos:** reabrir e cancelar sem motivo; apuração fora do log; relatório que deixava de fora itens sem custo; sem segregação de quem conta e quem apura.
+- **Efeito na meta:** 3 tabelas novas (o legado tinha 4 ou mais).
+- **Próximo:** o responsável responde D-INV-01 a 10; depois migração 52, testes e telas.
+
+## 2026-12-31 (50) · Claude · Migração 51 (reprovado, reanálise e revalidação) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2567 passaram, 0 falharam).
+- **Conferido no Supabase:** tabela `pedidos_reanalise` com RLS, coluna `lotes.proxima_reanalise`, 5 funções públicas e 4 internas, 2 gatilhos, função de acesso ligada ao Administrador, 2 avisos na Central, catálogo com 29 parâmetros.
+- **Próximo:** E5 (inventário), com análise e decisões antes.
+
+## 2026-12-31 (49) · Claude · Reprovado, reanálise e revalidação construídas (migração 51, não aplicada), Estoque fatia E4
+
+- **Autorizado:** "Aprovo todas" (D-REP-01 a 09). Nada aplicado no Supabase.
+- **Feito:** migração `20270120090000_reprovado_reanalise_revalidacao.sql` (1 tabela, `pedidos_reanalise`; coluna `lotes.proxima_reanalise`; função de acesso `estoque.reanalise`; 2 parâmetros; 2 avisos na Central; destruição como novo tipo das devoluções). Reanálise vencida passa a impedir o uso do lote (corrige o legado). O CQ concluirá os pedidos pela função interna `concluir_pedido_reanalise`, já testada.
+- **Descoberta:** o material já tinha o intervalo de reanálise (`prazo_reteste_dias`) e dois parâmetros de aviso já existiam; reaproveitados em vez de criar de novo.
+- **Testes:** banco 2567 passaram, 0 falharam. Front: telas Agenda de reanálise, Revalidação de lote e Destruição de reprovado; 492 testes, lint, formato e build OK.
+- **Próximo:** autorização para aplicar a migração 51; depois E5 (inventário), com análise antes.
+
+## 2026-12-31 (48) · Claude · Análise AR-EST-04 (reprovado, reanálise e revalidação), Estoque fatia E4
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-reprovado-reanalise-revalidacao.md` (rascunho v0.1: 10 requisitos, 9 regras, 9 mensagens, decisões D-REP-01 a 09). Entrada `rrep` no portal de estudo.
+- **Descoberta importante:** o laudo do CQ ainda não existe, então o Estoque só **pede** a reanálise e a revalidação; o CQ concluirá por funções internas que esta fatia deixa prontas e testadas. O lote reprovado só em refugo já é conferido (E1); a devolução ao fornecedor já existe (E3), então a destruição vira só um tipo novo das devoluções.
+- **Achados do legado corrigidos:** regra que bloqueava a reanálise vencida estava desligada no banco (agora bloqueia sozinho, por parâmetro); reprovado ficava no refugo sem destino final; reanálise sem justificativa; cadastro de classificação de reanálise vira só um campo (dias) no material.
+- **Efeito na meta:** 1 tabela nova (`pedidos_reanalise`).
+- **Próximo:** o responsável responde D-REP-01 a 09; depois migração 51, testes e telas.
+
+## 2026-12-31 (47) · Claude · Migração 50 (devolução da sobra e ao fornecedor) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2503 passaram, 0 falharam).
+- **Conferido no Supabase:** 2 tabelas com RLS, 9 funções novas, 2 gatilhos de auditoria, 2 vínculos de função de acesso ao Administrador, catálogo com 27 parâmetros.
+- **Próximo:** E4 (reprovado, reanálise e revalidação), com análise e decisões antes.
+
+## 2026-12-31 (46) · Claude · Devolução da sobra e ao fornecedor construídas (migração 50, não aplicada), Estoque fatia E3
+
+- **Autorizado:** "Aprovo todas" (D-DEV-01 a 08). Nada aplicado no Supabase.
+- **Feito:** migração `20270119090000_devolucao_de_sobra_e_ao_fornecedor.sql` (2 tabelas: `devolucoes`, `devolucao_itens`; 2 funções de acesso; parâmetro `devolucao_sobra_direta`, desligado; funções de registrar, aprovar, recusar, cancelar, concluir, listar, ficha e exportar). Sobra: só de solicitação atendida, limitada ao entregue menos o já devolvido; por padrão vira entrada de devolução com análise (lote `…-DEVn`); com o parâmetro ligado volta ao mesmo lote em endereço comum. Fornecedor: nota obrigatória, aprovação por outra pessoa, assinatura e saída com motivo DEV-FORN.
+- **Testes:** `testes_devolucao.mjs` (banco: 2503 passaram, 0 falharam). Front: telas Devolução da produção e Devolução ao fornecedor (um componente, duas rotas no grupo Estoque); 487 testes, lint, formato e build OK.
+- **Próximo:** autorização para aplicar a migração 50; depois E4 (reprovado, reanálise e revalidação), com análise antes.
+
+## 2026-12-31 (45) · Claude · Análise AR-EST-03 (devolução de sobra e ao fornecedor), Estoque fatia E3
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-devolucao-sobra-e-fornecedor.md` (rascunho v0.1: 7 requisitos, 8 regras, 9 mensagens, decisões D-DEV-01 a 08). Entrada `rdev` no portal de estudo.
+- **Descoberta importante:** a Entrada de material (migração 38) já cobre devolução de material, entrada avulsa e produto acabado, e a E1 já cobre a saída avulsa. Por isso a E3 ficou menor: só a **sobra ligada à solicitação atendida** (com limite pelo entregue) e a **devolução ao fornecedor** (aprovada e assinada). 2 tabelas novas (`devolucoes`, `devolucao_itens`).
+- **Achados do legado corrigidos:** devolução da produção sem vínculo nem limite, e sobra voltando direto ao saldo sem avaliação; devolução ao fornecedor sem aprovação.
+- **Próximo:** o responsável responde D-DEV-01 a 08; depois migração 50, testes e telas.
+
+## 2026-12-31 (44) · Claude · Migração 49 (solicitação, separação e atendimento) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada no projeto LabPharma depois dos testes de banco (2456 passaram, 0 falharam).
+- **Conferido no Supabase:** 4 tabelas com RLS, 14 funções novas, 3 gatilhos de auditoria, 4 vínculos de função de acesso ao Administrador, catálogo com 26 parâmetros.
+- **Próximo:** E3 (devolução e saída), com análise e decisões antes.
+
+## 2026-12-31 (43) · Claude · Solicitação, separação e atendimento construídos (migração 49, não aplicada), Estoque fatia E2
+
+- **Autorizado:** "Aprovo todas" (D-SOL-01 a 10). Nada aplicado no Supabase.
+- **Feito:** migração `20270118090000_solicitacao_separacao_atendimento.sql` (4 tabelas: `solicitacoes_material`, `solicitacao_itens`, `separacoes`, `separacao_itens`; 4 funções de acesso; parâmetro novo `separacao_exige_conferencia`; 16 funções de pedir, aprovar, recusar, cancelar, separar, confirmar, entregar e consultar). A saída e a transferência da E1 passam a respeitar a reserva; `listar_saldos` ganha `reservado` e `livre`.
+- **Desvios do rascunho:** a justificativa do lote que não vence primeiro usa o parâmetro que já existia (`fefo_exige_justificativa`); o parâmetro `reserva_desde_aprovacao` não é usado (a reserva nasce na separação, D-SOL-06); a trava de pesagem fica para a E7 (o material ainda não tem o campo "exige pesagem"); a linha do tempo sai das colunas da solicitação, sem tabela de histórico.
+- **Testes:** `testes_solicitacao_separacao.mjs` (banco: 2456 passaram, 0 falharam). Front: telas Solicitação de material, Aprovação, Separação e Atendimento (um componente, quatro rotas no grupo Estoque) e Disponibilidade com reservado/livre (481 testes, lint, formato e build OK).
+- **Próximo:** autorização para aplicar a migração 49; depois E3 (devolução e saída).
+
+## 2026-12-31 (42) · Claude · Análise AR-EST-02 (solicitação, separação e atendimento), Estoque fatia E2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-solicitacao-separacao-atendimento.md` (rascunho v0.1: 12 requisitos, 12 regras, 11 mensagens, decisões D-SOL-01 a 10, casos CT-SOL-001 a 040). Entrada `rsol` no portal de estudo.
+- **Achados do legado corrigidos:** lista de lotes sem ordem de validade (agora sugere o que vence primeiro e exige justificativa para outro); nada reservava o saldo (agora a separação reserva); situação da solicitação dependia de gatilho desligado (agora passagens conferidas no banco); lote com reanálise vencida aparecia na separação; quem pede podia aprovar.
+- **Efeito na meta:** 12 tabelas do legado viram 4 (`solicitacoes_material`, `solicitacao_itens`, `separacoes`, `separacao_itens`).
+- **Próximo:** o responsável responde D-SOL-01 a 10; depois migração 49, testes e telas.
+
+## 2026-12-31 (41) · Claude · Migração 48 (saldo e movimentação) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois dos testes de banco (2395, 0 falhas).
+- **Conferido no Supabase:** 4 tabelas com RLS, 8 funções, 5 gatilhos conferidos, 4 funções de acesso para o Administrador, coluna `local_id` no almoxarifado, 6 motivos padrão na empresa existente (nenhum recebimento endereçado ainda, então sem carga de saldo).
+- **Próximo:** E2 (solicitação, separação e atendimento), começando pela análise.
+
+## 2026-12-31 (40) · Claude · Saldo e movimentação construídos (migração 48, não aplicada), Estoque fatia E1
+
+- **Autorizado:** "Aprovo todas" (D-MOV-01 a 10). A migração **não** foi aplicada: falta "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270117090000_saldo_e_movimentacao.sql` (motivos de movimentação com natureza e seis motivos padrão; movimentos e linhas imutáveis; saldo por lote e endereço mantido só por gatilho dos movimentos; transferência, saída e estorno com as regras de lote × endereço, refrigerado, controlado, umidade, validade e assinatura; endereçamentos do recebimento e da entrada avulsa viram movimentos de entrada, com carga das linhas já existentes; almoxarifado ligado ao setor; disponibilidade, histórico, conferência do saldo e exportações; funções de acesso).
+- **Testes:** `testes_saldo_movimentacao.mjs` (banco: 2395 passam, 0 falham).
+- **Telas:** Disponibilidade de estoque (com transferir, dar saída e histórico), Movimentações de estoque (com estorno) e cadastro de Motivos de movimentação; campo Setor responsável no almoxarifado. Front: tipos, lint, formatação, 474 testes e build passam. Nenhuma tela foi vista no navegador por mim.
+- **Pendências:** capacidade do endereço adiada (D-MOV-08); ajuste só no inventário (E5); AR-EST-01 passa a v0.2.
+- **Próximo:** autorização para aplicar a migração 48; depois E2 (solicitação, separação e atendimento).
+- **Entrada reconstruída:** o arquivo do diário foi gravado vazio por engano no commit 7121cbf; ele foi restaurado do commit 130d7b5 e as entradas 29 a 39 foram refeitas em resumo, a partir do histórico do git e do trabalho feito.
+
+## 2026-12-31 (39) · Claude · Análise AR-EST-01 (saldo e movimentação), Estoque fatia E1
+
+- Só documentação: `docs/roadmap/requisitos-saldo-e-movimentacao.md` (rascunho v0.1, decisões D-MOV-01 a 10). Entrada `rmov` no portal de estudo.
+
+## 2026-12-31 (38) · Claude · Quadro do Estoque (AR-EST-00) aprovado
+
+- `docs/roadmap/quadro-estoque.md` e `.csv`: 165 tabelas do legado classificadas (53 já no iLabs, 15 plataforma, 22 listas, 30 novas viram 16, 10 de outro módulo, 11 a decidir, 24 descartar). Decisões D-EST-01 a 07 aprovadas. Entrada `rest0` no portal.
+
+## 2026-12-31 (37) · Claude · Migração 47 (filial e unidade própria) aplicada no Supabase
+
+- Autorizado: "Autorizo aplicar". Conferido: gatilho, coluna `matriz_id`, papel `unidade_propria`, exportação e colunas editáveis. Banco: 2326 passam, 0 falham.
+
+## 2026-12-31 (36) · Claude · Filial e unidade própria construídas (migração 47), Principal fatia P6
+
+- Decisões D-PJF-01 a 08 aprovadas. Matriz e filial na pessoa jurídica, papel Unidade própria, locais físicos só em unidade própria. Testes `testes_filial_unidade.mjs`.
+
+## 2026-12-31 (35) · Claude · Análise AR-PJF-01 (filial e unidade própria), Principal fatia P6
+
+- Só documentação: `docs/roadmap/requisitos-filial-e-unidade-propria.md`.
+
+## 2026-12-31 (34) · Claude · Migração 46 (perfil por setor) aplicada no Supabase
+
+- Autorizado: "Autorizo aplicar". Conferidas as tabelas, funções e abrangência do perfil.
+
+## 2026-12-31 (33) · Claude · Perfil por setor construído (migração 46), Principal fatia P5
+
+- Decisões D-PRF-01 a 08 aprovadas. Abrangência do perfil (todos os setores ou setores escolhidos), `setor_permitido(local)`, janela Setores na tela de Perfis. Testes `testes_perfil_setor.mjs`.
+
+## 2026-12-31 (32) · Claude · Análise AR-PRF-01 (perfil por setor), Principal fatia P5
+
+- Só documentação.
+
+## 2026-12-31 (31) · Claude · Migração 45 (plano de contas e locais físicos) aplicada no Supabase
+
+- Autorizado: "Autorizo aplicar". Conferido no Supabase.
+
+## 2026-12-31 (30) · Claude · Plano de contas e locais físicos construídos (migração 45), Principal fatia P4
+
+- Decisões D-PLC-01 a 08 aprovadas. Dois cadastros novos com telas, exportações e testes `testes_plano_contas.mjs`.
+
+## 2026-12-31 (29) · Claude · Análise AR-PLC-01 (plano de contas e locais físicos), Principal fatia P4
+
+- Só documentação.
+
+## 2026-12-31 (28) · Claude · Migração 44 (bens) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada depois dos testes de banco (2196, 0 falhas).
+- **Conferido no Supabase:** 4 tabelas com RLS, 24 gatilhos, 3 funções, 2 funções de acesso para o Administrador, funções genéricas reconhecem as tabelas novas.
+- **Próximo:** P4 (plano de contas e locais físicos), começando pela análise.
+
+## 2026-12-31 (27) · Claude · Bens construídos (migração 44, não aplicada), Principal fatia P3
+
+- **Autorizado:** "Aprovo todas" (D-BEM-01 a 09). A migração **não** foi aplicada: falta "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270113090000_bens.sql` (bens, categorias, manutenções por categoria, bens nos ambientes, regra nova ao inativar ambiente, exportações, funções de acesso); `testes_bens.mjs` (banco: 2196 passam, 0 falham); sete telas no menu Tabelas Compartilhadas (Equipamentos, Instrumentos, Utensílios, Utilidades, Bens nos ambientes, Categorias de bens, Manutenções por categoria); cadastro genérico com `valoresFixos`; AR-BEM-01 v0.2.
+- **Desvio registrado:** ligação com ambiente e manutenções por categoria viraram telas próprias.
+- **Front:** tipos, lint, formatação, 454 testes e build passam. Nenhuma tela foi vista no navegador por mim.
+- **Próximo:** autorização para aplicar a migração 44; depois P4 (plano de contas e locais físicos).
+
+## 2026-12-31 (26) · Claude · Análise AR-BEM-01 (bens), Principal fatia P3
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-bens.md` (rascunho v0.1: 14 requisitos, 4 regras, decisões D-BEM-01 a 09, mensagens e casos de teste). Entrada no portal de estudo.
+- **Efeito na meta:** 11 tabelas do legado viram 4 (`bens`, `categorias_bem`, `categorias_bem_manutencao`, `bem_ambientes`) e 15 páginas viram 2 telas.
+- **Achados do legado corrigidos:** TAG opcional e repetível; quatro cadastros duplicados; vínculo com ambiente escondido na tela da sala; categoria só para equipamento; capacidade de produção obrigatória para todo equipamento.
+- **Próximo:** o responsável responde D-BEM-01 a 09; depois migração, testes e telas.
+
+## 2026-12-31 (25) · Claude · Migração 43 (ambientes e pontos de água) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Testes do banco (2130/0) já tinham passado.
+- **Conferido no Supabase:** 2 tabelas com RLS, 12 gatilhos, 2 funções de exportação, 2 funções de acesso com 2 vínculos (Administrador), funções genéricas atualizadas e política única de leitura dos valores das listas.
+- **Onde testar:** menu Tabelas Compartilhadas, telas Ambientes e Pontos de água.
+- **Próximo:** P3 (bens: equipamento, instrumento, utensílio, utilidade), com análise e decisões antes.
+
+## 2026-12-31 (24) · Claude · Principal P2: ambientes e pontos de água construídos (migração 43 pronta, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-AMB-01 a 07). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270112090000_ambientes_e_pontos_agua.sql`, `testes_ambientes.mjs` (banco: 2130 passam, 0 falham; o teste que lista as tabelas graváveis passou de 24 para 26), telas **Ambientes** e **Pontos de água** (cadastro genérico, menu Tabelas Compartilhadas); front: 448 testes, lint, formatação e build verdes. AR-AMB-01 passou a v0.2 aprovada.
+- **Decisão de detalhe:** a localização do ambiente é obrigatória (a análise dizia "deve ser nó ativo"). Para o cadastro de ambiente poder ler os graus, a leitura dos valores das listas ficou aberta a qualquer usuário da empresa; a tela Listas continua exigindo a sua função.
+- **Onde ver:** portal de estudo (AR-AMB-01), `banco/modelo-de-dados.md` (Migração 43).
+- **Próximo:** autorizar a aplicação; depois P3 (bens: equipamento, instrumento, utensílio, utilidade).
+
+## 2026-12-31 (23) · Claude · Análise AR-AMB-01 (ambientes e pontos de água), Principal fatia P2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-ambientes-pontos-agua.md` (rascunho v0.1: 13 requisitos, 4 regras, decisões D-AMB-01 a 07, mensagens e casos de teste). Entrada no portal de estudo.
+- **Achados do legado corrigidos:** TAG do ambiente opcional e repetível; ponto de água sem ambiente; exclusão física do ponto de água.
+- **Ligação com bens:** fica na P3 (no legado ela mora na tela do ambiente).
+- **Próximo:** o responsável responde D-AMB-01 a 07; depois migração, testes e telas.
+
+## 2026-12-31 (22) · Claude · Migração 42 (listas simples) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Testes do banco (2084/0) já tinham passado.
+- **Conferido no Supabase:** 2 tabelas com RLS, 6 funções, 3 colunas novas no profissional, função de acesso `cadastros.listas` com 1 vínculo (Administrador), 6 listas e 22 valores iniciais para a 1 empresa existente.
+- **Onde testar:** tela Listas (`cadastros/listas`) e aba Trabalho da ficha do profissional.
+- **Próximo:** P2 (ambientes e pontos de água), com análise e decisões antes.
+
+## 2026-12-31 (21) · Claude · Principal P1: listas simples construídas (migração 42 pronta, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-LST-01 a 08). **Aplicar no Supabase ainda não:** aguarda "Autorizo aplicar".
+- **Feito:** `banco/migracoes/20270111090000_listas_simples.sql` (6 listas, valores por empresa, valores iniciais, profissional com estado civil, escolaridade e tipo de funcionário), `testes_listas.mjs` (banco: 2084 passam, 0 falham), tela **Listas** (`cadastros/listas`, menu Tabelas Compartilhadas) e três campos novos na aba Trabalho da ficha do profissional; front: 445 testes, lint, formatação e build verdes. Requisito AR-LST-01 passou a v0.2 aprovada.
+- **Decisão de detalhe:** o código de um valor não muda depois de criado (mais estrito que o proposto).
+- **Onde ver:** portal de estudo (AR-LST-01), `banco/modelo-de-dados.md` (Migração 42).
+- **Próximo:** autorizar a aplicação; depois P2 (ambientes e pontos de água).
+
+## 2026-12-31 (20) · Claude · Análise AR-LST-01 (listas simples), Principal fatia P1
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-listas-simples.md` (rascunho v0.1: 12 requisitos, 4 regras, decisões D-LST-01 a 08, valores iniciais sugeridos). Entrada no portal de estudo.
+- **Efeito na meta:** 6 listas do legado viram 2 tabelas e 1 tela.
+- **Próximo:** o responsável responde D-LST-01 a 08; depois migração, testes e tela.
+
+## 2026-12-31 (19) · Claude · Principal fechado no papel; implementar antes do Estoque
+
+- **Decisões:** perfil limitado por setor: levar; estado civil: sem tabela (combo de opções fixas, se o campo ficar); posto: descartar; local físico: separado. Quadro do Principal fechado (`docs/roadmap/quadro-principal.md`).
+- **Decisão nova:** implementar no iLabs as mudanças do Principal **antes** de passar ao Estoque.
+- **Plano em fatias (cada uma: análise, decisões, migração, testes, tela, "Autorizo aplicar"):** P1 listas simples em estrutura única; P2 ambientes e pontos de água; P3 bens (equipamento, instrumento, utensílio, utilidade) com categorias e manutenção; P4 plano de contas e locais físicos; P5 perfil por setor; P6 pessoa jurídica (papéis e filial).
+
+## 2026-12-31 (18) · Claude · Quadro de decisão do Principal (diagnóstico de tabelas, passo 1)
+
+- **Decisões do responsável:** critério global × módulo aceito; estrutura única para listas simples aceita; meta ideal abaixo de 300 tabelas, passo a passo; começar pelo Principal.
+- **Feito:** `docs/roadmap/quadro-principal.md` e `quadro-principal.csv` (83 tabelas, uma linha cada, com classe, destino e observação). Contagem de páginas do legado (cerca de 1.080).
+- **Resultado:** Principal de 83 tabelas para cerca de 35 (58%); 78 páginas para cerca de 35 telas.
+- **Pendente:** 4 decisões (`SIS_PERFIL_LOCAL`, estado civil, posto, local físico); depois Estoque. Só leitura; nada de código ou banco.
+
+## 2026-12-31 (17) · Claude · Diagnóstico das tabelas do legado e dos cadastros globais
+
+- **Pedido:** checagem geral de todos os módulos (global × do módulo), avaliar reduzir as ~500 tabelas e as telas, e fechar módulo a módulo (Principal, Estoque…). **A leitura é do legado e da versão nova dele**, não do iLabs.
+- **Feito:** `docs/roadmap/diagnostico-tabelas-e-cadastros-globais.md`; script `docs/roadmap/ferramentas/inventario_tabelas.py`; `inventario-tabelas.csv` (555 tabelas) e `resumo-inventario.json`. Só leitura; nada de código ou banco.
+- **Achados:** legado tem 555 tabelas (não 650); 60 repetem conceito entre módulos, 87 são listas pequenas, 19 são logs próprios, 2 temporárias; teto de 151 candidatas a reduzir. A versão nova reproduz o legado tabela a tabela onde já foi feita (GQ: 91 de 91).
+- **Pendente:** o responsável responde as 4 decisões do documento; depois quadro de decisão do Principal e contagem das telas do legado.
+
+## 2026-12-31 (16) · Claude · Migração 41 aplicada no Supabase (Onda 2b, fatia 2)
+
+- **Autorizado:** "Autorizo aplicar", depois de 2043 testes de banco sem falha.
+- **Feito:** migração 41 aplicada no projeto LabPharma. Conferido: 3 tabelas com RLS, 3 funções de acesso (e 3 vínculos no perfil Administrador), 11 funções `ilab`, 1 tipo de aviso. Cabeçalho da migração e `modelo-de-dados.md` marcados como aplicados.
+- **Não visto:** a tela Amostragens não foi aberta no navegador; depende da publicação do site.
+- **Próximo:** o responsável libera o site e testa; depois fatia 3 (Análise).
+
+## 2026-12-31 (15) · Claude · Migração 41 e tela de Amostragens escritas (Onda 2b, fatia 2)
+
+- **Autorizado:** "Aprovo todas" (D-AGM-01 a 07). **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+- **Feito:** AR-AGM-01 v0.2; `banco/migracoes/20270110090000_amostragem.sql`; `banco/testes/testes_amostragem.mjs` (suíte 2043 passaram, 0 falharam); tela Amostragens (`qualidade/amostragens`) com testes; seção da migração 41 em `banco/modelo-de-dados.md`.
+- **Verificações do front:** tipos, lint, formatação, 440 testes e build sem erro. A tela não foi vista no navegador.
+- **Limite conhecido:** a tolerância da regra só é conferida em regra de quantidade fixa na mesma unidade do lote.
+- **Próximo:** autorização para aplicar a migração 41; depois fatia 3 (Análise).
+
+## 2026-12-31 (14) · Claude · Análise AR-AGM-01 (Amostragem), Onda 2b fatia 2
+
+- **Autorizado:** "Pode seguir". Só documentação; nada de código ou banco.
+- **Feito:** `docs/roadmap/requisitos-amostragem.md` (rascunho v0.1: 20 requisitos, 16 regras, decisões D-AGM-01 a 07). Entrada no portal de estudo.
+- **Achados na leitura:** (1) o iLabs ainda não tem saldo de estoque, então a baixa do lote e a separação pelo Estoque ficam para a Onda 3 (D-AGM-05); (2) a retenção e a referência só podem nascer de lote aprovado, então aqui só se registra a quantidade separada; (3) a proposta previa um cadastro de motivos do CQ, mas para esta fatia ele não acrescenta controle (D-AGM-06 propõe texto livre).
+- **Próximo:** o responsável responde D-AGM-01 a 07; depois migração 41, testes e tela.
+
+## 2026-12-31 (13) · Claude · Migração 40 aplicada no Supabase (Onda 2b, fatia 1)
+
+- **Autorizado:** "Autorizo aplicar". Pré-checagem: nada da migração existia. Aplicada e conferida no banco: 5 tabelas com RLS, 3 funções de acesso (3 vínculos no perfil Administrador), 14 funções `ilab`, 2 tipos de aviso, 25 parâmetros.
+- **Próximo:** pedir a liberação do site (PR 139) para testar as telas e começar a fatia 2 (Amostragem), com análise AR-AMO-02 e decisões.
+
+## 2026-12-31 (12) · Claude · Onda 2b fatia 1 construída: migração 40 e telas de regras e padrões (aguarda "Autorizo aplicar")
+
+- **Autorizado:** "Aprovo todas" (D-REG-01 a 06). A aplicação no Supabase **não** foi feita: depende da autorização do responsável.
+- **Feito:** migração `20270109090000_regras_de_amostragem_e_analise.sql` (cabeçalho "NÃO APLICADA"), `banco/testes/testes_regras.mjs` (banco: 1979 passaram, 0 falharam), telas **Regras de amostragem e de análise** e **Padrões de referência** (`app/src/app/qualidade/`), rotas, `banco/modelo-de-dados.md`. Front: tipos, lint, formatação, 434 testes e build passam. Telas ainda não vistas no navegador.
+- **Achados na construção (corrigidos antes de aplicar):** editar o rascunho de uma nova versão era barrado pela regra vigente (a conferência de regra igual agora ignora as versões do mesmo número); a lista de padrões passou a devolver fornecedor e material para a edição não apagá-los.
+- **Decisão de implementação:** os dois parâmetros novos ficam na aba Estoque (a configuração só tem as abas Identidade e Estoque); o grupo se chama Qualidade.
+- **Próximo:** "Autorizo aplicar" da migração 40; depois pedir a liberação do site e começar a fatia 2 (Amostragem).
+
+## 2026-12-31 (11) · Claude · Análise AR-REG-01 (regras de amostragem e de análise com versão aprovada), Onda 2b fatia 1
+
+- **Autorizado:** "Aprovo todas" (proposta da Onda 2b e D-CQ-01 a 08).
+- **Feito:** `docs/roadmap/requisitos-regras-de-amostragem-e-analise.md` (rascunho v0.1: 17 requisitos, 12 regras, decisões D-REG-01 a 06). Entrada no portal de estudo. Nada de código ou banco.
+- **Próximo:** o responsável responde D-REG-01 a 06; depois migração 40, testes e telas.
+
+## 2026-12-31 (10) · Claude · Proposta da Onda 2b (CQ: regras, amostragem, análise e laudo)
+
+- **Pedido:** "pode seguir" (começar a Onda 2b). Aberto o PR 139 (ramo de trabalho para a main) para o responsável testar as telas da Onda 2a; mesclar e publicar é com o responsável.
+- **Feito:** `docs/roadmap/proposta-onda-2b.md`: quatro fatias (regras com versão aprovada; amostragem; análise; laudo assinado e etiqueta) e decisões D-CQ-01 a 08. Nada de código ou banco.
+- **Próximo:** o responsável aprova a proposta; depois análise da fatia 1 (AR-REG-01).
+
 ## 2026-12-31 (9) · Claude · Migração 39 aplicada (Amostras de retenção)
 
 - **Autorizado:** "Autorizo aplicar". Aplicada no Supabase; conferido: 5 tabelas novas com RLS, 3 funções de acesso (3 vínculos ao Administrador), 11 funções novas, aviso `amostra_prazo`, parâmetros agora 23, tipo "amostra" aceito em almoxarifados.

@@ -85,6 +85,9 @@ const CAMPOS = [
   'matricula',
   'especializacao',
   'grupo_id',
+  'estado_civil',
+  'escolaridade_id',
+  'tipo_funcionario_id',
 ] as const;
 type NomeDoCampo = (typeof CAMPOS)[number];
 
@@ -134,6 +137,9 @@ const ROTULOS: Record<NomeDoCampo, string> = {
   matricula: 'Matrícula',
   especializacao: 'Especialização',
   grupo_id: 'Grupo de usuários',
+  estado_civil: 'Estado civil',
+  escolaridade_id: 'Escolaridade',
+  tipo_funcionario_id: 'Tipo de funcionário',
 };
 
 /** As colunas que guardam número (código do IBGE, do órgão, da operadora ou do país). Vão ao banco como número. */
@@ -625,6 +631,27 @@ function formatarCpf(cpf: string): string {
               [controle]="c('setor_id')"
             />
             <il-campo
+              class="col-2"
+              rotulo="Estado civil"
+              tipo="lista"
+              [opcoes]="estadosCivis"
+              [controle]="c('estado_civil')"
+            />
+            <il-campo
+              class="col-2"
+              rotulo="Escolaridade"
+              tipo="lista"
+              [opcoes]="escolaridades()"
+              [controle]="c('escolaridade_id')"
+            />
+            <il-campo
+              class="col-2"
+              rotulo="Tipo de funcionário"
+              tipo="lista"
+              [opcoes]="tiposFuncionario()"
+              [controle]="c('tipo_funcionario_id')"
+            />
+            <il-campo
               class="col-3"
               rotulo="Grupo de usuários"
               tipo="lista"
@@ -842,6 +869,17 @@ export class FormularioProfissional implements OnInit {
   protected readonly operadoras = signal<Opcao[]>([]);
   protected readonly grupos = signal<Opcao[]>([]);
   protected readonly setores = signal<Opcao[]>([]);
+  protected readonly escolaridades = signal<Opcao[]>([]);
+  protected readonly tiposFuncionario = signal<Opcao[]>([]);
+  protected readonly estadosCivis: Opcao[] = [
+    { valor: '', rotulo: '(não informado)' },
+    { valor: 'solteiro', rotulo: 'Solteiro(a)' },
+    { valor: 'casado', rotulo: 'Casado(a)' },
+    { valor: 'uniao_estavel', rotulo: 'União estável' },
+    { valor: 'separado', rotulo: 'Separado(a)' },
+    { valor: 'divorciado', rotulo: 'Divorciado(a)' },
+    { valor: 'viuvo', rotulo: 'Viúvo(a)' },
+  ];
   protected readonly municipiosDaNaturalidade = signal<Opcao[]>([]);
   protected readonly municipiosDoEndereco = signal<Opcao[]>([]);
   protected readonly todasAsFuncoes = signal<Funcao[]>([]);
@@ -1158,6 +1196,29 @@ export class FormularioProfissional implements OnInit {
     }
   }
 
+  /** Valores ativos das listas simples; o valor já gravado reaparece mesmo se foi inativado depois (marcado). */
+  private async carregarListas(registro: Linha | null): Promise<void> {
+    const buscar = async (lista: string, gravado: string): Promise<Opcao[]> => {
+      const valores = await this.banco.rpc('valores_ativos_da_lista', {
+        p_lista: lista,
+        p_incluir: (gravado || null) as unknown as string,
+      });
+      return [
+        { valor: '', rotulo: '(não informado)' },
+        ...valores.map((v) => ({
+          valor: v.id ?? '',
+          rotulo: `${v.nome ?? ''}${v.ativo === false ? ' (inativo)' : ''}`,
+        })),
+      ];
+    };
+    const [escolaridades, tipos] = await Promise.all([
+      buscar('escolaridade', this.texto(registro?.['escolaridade_id'])),
+      buscar('tipo_funcionario', this.texto(registro?.['tipo_funcionario_id'])),
+    ]);
+    this.escolaridades.set(escolaridades);
+    this.tiposFuncionario.set(tipos);
+  }
+
   private async carregarMunicipios(
     uf: string,
     destino: { set: (o: Opcao[]) => void },
@@ -1191,6 +1252,7 @@ export class FormularioProfissional implements OnInit {
     this.operadoras.set(operadoras);
     this.grupos.set(grupos);
     this.setores.set(setores);
+    await this.carregarListas(registro);
     await Promise.all([
       this.carregarMunicipios(this.c('naturalidade_uf').value, this.municipiosDaNaturalidade),
       this.carregarMunicipios(this.c('uf').value, this.municipiosDoEndereco),

@@ -987,6 +987,53 @@ td {
   max-height: 90vh;
   overflow-y: auto;
 }
+/* Tela cheia: cobre a área de conteúdo, deixando o menu e a barra do alto visíveis (sem janela flutuante). */
+.janela-fundo {
+  position: fixed;
+  inset: 61px 0 0 284px;
+  z-index: 50;
+  background: var(--bg);
+  overflow-y: auto;
+  transition: left 0.18s ease;
+}
+.app.recolhido .janela-fundo {
+  left: 68px;
+}
+.modal.janela-tela {
+  max-width: 1240px;
+  max-height: none;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 0;
+  background: transparent;
+  padding: 24px 24px 64px;
+  outline: none;
+}
+.janela-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.janela-topo h2 {
+  margin: 0;
+}
+.janela-corpo {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+@media (max-width: 880px) {
+  .janela-fundo,
+  .app.recolhido .janela-fundo {
+    left: 0;
+  }
+}
 .modal h2 {
   margin: 0 0 8px;
   font-size: 22px;
@@ -2003,4 +2050,24 @@ td {
 .etiqueta-destaque {
   font-size: 1.25rem;
   letter-spacing: 0.02em;
+}
+
+/* Etiqueta de aprovado e reprovado do laudo (verde e vermelho com texto, nunca só cor) */
+.etiqueta-laudo {
+  border: 3px solid #1b6e3a;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  max-width: 420px;
+}
+.etiqueta-laudo.reprovado {
+  border-color: #a4262c;
+}
+.etiqueta-laudo-decisao {
+  display: block;
+  font-size: 1.8rem;
+  color: #1b6e3a;
+}
+.etiqueta-laudo.reprovado .etiqueta-laudo-decisao {
+  color: #a4262c;
 }

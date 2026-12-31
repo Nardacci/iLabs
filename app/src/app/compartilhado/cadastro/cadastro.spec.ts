@@ -564,7 +564,7 @@ describe('cadastro por metadados (profissionais, com listas vindas de outros cad
       p_tabela: 'profissionais',
       p_id: 'p1',
     });
-    const modal = el.querySelector('.modal')?.textContent ?? '';
+    const modal = [...el.querySelectorAll('.modal')].at(-1)?.textContent ?? '';
     expect(modal).toContain('É preciso entrar de novo');
     expect(modal).toContain('Carla Teste');
     expect(modal).toContain('Grupo de usuários');
@@ -573,7 +573,7 @@ describe('cadastro por metadados (profissionais, com listas vindas de outros cad
       [...el.querySelectorAll<HTMLButtonElement>('.modal button')].map((b) =>
         b.textContent?.trim(),
       ),
-    ).toEqual(['Entendi']);
+    ).toEqual(['← Voltar', 'Entendi']);
   });
 
   it('se a mudança é no próprio cadastro, oferece entrar de novo agora ou depois', async () => {
@@ -590,7 +590,7 @@ describe('cadastro por metadados (profissionais, com listas vindas de outros cad
       [...el.querySelectorAll<HTMLButtonElement>('.modal button')].map((b) =>
         b.textContent?.trim(),
       ),
-    ).toEqual(['Entrar de novo agora', 'Depois']);
+    ).toEqual(['← Voltar', 'Entrar de novo agora', 'Depois']);
     [...el.querySelectorAll<HTMLButtonElement>('.modal button')]
       .find((b) => b.textContent?.trim() === 'Depois')
       ?.click();

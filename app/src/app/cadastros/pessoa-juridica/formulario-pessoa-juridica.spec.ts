@@ -34,6 +34,11 @@ const CONTATOS = [
   { id: 'c1', nome: 'Rita Souza', funcao: 'Compras', email: 'rita@alfa.com.br', telefone: null },
 ];
 
+const MATRIZES = [
+  { id: 'm1', razao_social: 'Matriz Alfa SA', cnpj: '11222333000181', matriz_id: null },
+  { id: 'f1', razao_social: 'Filial Alfa', cnpj: '11222333000262', matriz_id: 'm1' },
+];
+
 function preparar() {
   const banco = comBancoFalso();
   banco.respostas['usos_pessoa_juridica'] = 2;
@@ -45,7 +50,9 @@ function preparar() {
           ? ENDERECOS
           : tabela === 'pessoa_juridica_contatos'
             ? CONTATOS
-            : [],
+            : tabela === 'pessoas_juridicas'
+              ? MATRIZES
+              : [],
       ),
     ),
   };
@@ -114,12 +121,19 @@ function marcarPapel(el: HTMLElement, nome: string): void {
 }
 
 describe('formulário da Pessoa jurídica', () => {
-  it('na inclusão mostra um endereço de matriz em branco e os cinco papéis', async () => {
+  it('na inclusão mostra um endereço de matriz em branco e os seis papéis', async () => {
     preparar();
     const { el } = await abrir();
     expect(
       [...el.querySelectorAll('fieldset.papeis label')].map((l) => l.textContent?.trim()),
-    ).toEqual(['Fornecedor', 'Fabricante', 'Transportadora', 'Cliente', 'Laboratório']);
+    ).toEqual([
+      'Fornecedor',
+      'Fabricante',
+      'Transportadora',
+      'Cliente',
+      'Laboratório',
+      'Unidade própria',
+    ]);
     expect(el.querySelectorAll('.item').length).toBe(1);
     expect(campo(el, 'Tipo').value).toBe('matriz');
   });
@@ -160,6 +174,32 @@ describe('formulário da Pessoa jurídica', () => {
       expect.objectContaining({ nome: 'Rita', telefone: '21999990001', email: '' }),
     ]);
     expect(aoSalvar).toHaveBeenCalledWith({ id: 'novo-id', alteracao: false });
+  });
+
+  it('oferece como matriz só quem não é filial e envia a escolhida ao banco', async () => {
+    const { banco } = preparar();
+    const { f, el } = await abrir();
+    const opcoes = [...campo(el, 'Matriz').querySelectorAll('option')].map((o) => o.textContent);
+    expect(opcoes.some((o) => o?.includes('Matriz Alfa SA'))).toBe(true);
+    expect(opcoes.some((o) => o?.includes('Filial Alfa'))).toBe(false);
+    const caixa = campo(el, 'Matriz') as unknown as HTMLSelectElement;
+    caixa.value = 'm1';
+    caixa.dispatchEvent(new Event('change'));
+    digitar(el, 'Razão social', 'Filial Beta');
+    digitar(el, 'CNPJ', '11.222.333/0003-43');
+    marcarPapel(el, 'Cliente');
+    digitar(el, 'CEP', '22631003');
+    digitar(el, 'Logradouro', 'Rua Um');
+    digitar(el, 'Número', '10');
+    digitar(el, 'Bairro', 'Centro');
+    digitar(el, 'Município', 'Rio de Janeiro');
+    digitar(el, 'UF', 'RJ');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const chamada = banco.chamadas.find((c) => c.nome === 'salvar_pessoa_juridica');
+    expect((chamada?.args as Record<string, unknown>)['p_dados']).toMatchObject({
+      matriz_id: 'm1',
+    });
   });
 
   it('mostra a recusa do banco em português, sem gravar nem fechar', async () => {

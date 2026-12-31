@@ -1,0 +1,84 @@
+tabela_legado;colunas;classe;destino_no_ilabs;ja_no_ilabs;observacao
+GBL_PJ;43;GLOBAL;pessoas_juridicas;sim;Cadastro único de fornecedor, fabricante, cliente e transportadora.
+GBL_PJ_CONTATO;34;GLOBAL;pessoa_juridica_contatos;sim;Contatos da pessoa jurídica.
+GBL_PJ_TIPO_CADASTRO;10;JUNTAR;pessoas_juridicas;parcial;Os papéis (fornecedor, cliente…) viram marcas na própria pessoa jurídica.
+GST_EVENTO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_EVENTO_CAMPO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_EVENTO_EMAIL;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_EVENTO_FUNCAO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_EVENTO_STATUS;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_EVENTO_USUARIO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_NOTIFICACAO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_NOTIFICACAO_EMAIL_USUARIO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_NOTIFICACAO_USUARIO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_TIPO_EVENTO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_TIPO_EVENTO_CAMPO;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_TIPO_EVENTO_VARIAVEL;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+GST_VARIAVEL;1;PLATAFORMA;notificacao_tipos;sim;Motor de eventos e avisos com 13 tabelas. O iLabs resolve com tipos de aviso + leitura (já feito). O script só leu 1 coluna destas tabelas: conferir a estrutura real na revisão.
+SIS_ACESSO;6;PLATAFORMA;acessos;sim;"Registro de acesso. No legado guarda a senha de entrada; no iLabs nunca."
+SIS_ATIVIDADE_USUARIO;6;JUNTAR;profissional_funcoes;sim;Ligação usuário × função profissional.
+SIS_CONFIGURACAO;19;PLATAFORMA;parametros_empresa;sim;Configuração (nome do cliente, logo, cidade padrão…). Existe também no Estoque e na Produção: uma só.
+SIS_FUNCAO;16;PLATAFORMA;funcoes;sim;Funções do sistema (base das permissões).
+SIS_LOCAL;18;GLOBAL;estrutura_organizacional;sim;Estrutura em árvore. O legado mistura campos de sala/leito/som e vídeo, que não servem ao iLabs.
+SIS_LOCAL_RESPONSAVEL;3;JUNTAR;estrutura_organizacional;não;Responsável do local vira coluna ou ligação simples.
+SIS_LOG_SCRIPT;4;DESCARTAR;;;Controle de versão de scripts do banco: as migrações do iLabs fazem isso.
+SIS_MODULO;8;DESCARTAR;;sim;Lista de módulos com versão e link: vira coluna “módulo” em `funcoes`.
+SIS_OCUPACAO_USUARIO;5;JUNTAR;profissional_ocupacoes;sim;Ligação usuário × ocupação.
+SIS_PERFIL;9;PLATAFORMA;perfis;sim;Perfis de acesso.
+SIS_PERFIL_FUNCAO;9;PLATAFORMA;perfil_funcoes;sim;Permissões do perfil.
+SIS_PERFIL_LOCAL;4;PLATAFORMA;perfil_locais;não;"Decidido (31/12/2026): levar. Limita o perfil a setores da estrutura organizacional (não a telas; telas já são perfil × função). A regra será conferida no banco em toda gravação e leitura."
+SIS_TIPO_FUNCAO;2;DESCARTAR;;sim;"Lista de 2 colunas repetida em 3 módulos; vira coluna de `funcoes`."
+SIS_USUARIO;73;GLOBAL;usuarios;sim;73 colunas misturam login, segurança e dados da pessoa. No iLabs já está dividido em usuário e profissional.
+SIS_USUARIO_PERFIL;5;PLATAFORMA;usuario_perfis;sim;Perfis do usuário.
+TBL_AMBIENTE;14;GLOBAL;ambientes;não;"Ambiente (sala) com grau de contaminação; usado por equipamentos e pontos de água."
+TBL_BAIRRO;5;DESCARTAR;;;Bairro e faixas de CEP: o logradouro já traz CEP e o bairro vai como texto no endereço.
+TBL_BAIRRO_FAIXA;3;DESCARTAR;;;Bairro e faixas de CEP: o logradouro já traz CEP e o bairro vai como texto no endereço.
+TBL_BANCO;2;LISTA;listas;não;Código e nome do banco (a confirmar se algum módulo usa).
+TBL_CATEGORIA_EQUIPAMENTO;11;GLOBAL;categorias_bem;não;Categoria do equipamento, com as manutenções exigidas.
+TBL_CATEGORIA_EQUIPAMENTO_TIPO_MANUTENCAO;3;JUNTAR;categorias_bem_manutencao;não;Duas ligações de manutenção (por categoria e por equipamento) viram uma, com o equipamento herdando da categoria.
+TBL_CENTRO_CUSTO;10;GLOBAL;centros_custo;sim;Já feita no iLabs (repetida no Estoque).
+TBL_CLIQUE;4;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.
+TBL_CONFIGURACAO_PLUGIN;3;DESCARTAR;;;"Liga/desliga plugins (nome e habilitado); vira parâmetro da empresa, se ainda existir plugin."
+TBL_CONTA_CONTABIL;15;JUNTAR;plano_contas;não;Duas contas (contábil em árvore, gerencial ligada à pessoa jurídica): um plano de contas com tipo.
+TBL_CONTA_GERENCIAL;11;JUNTAR;plano_contas;não;Duas contas (contábil em árvore, gerencial ligada à pessoa jurídica): um plano de contas com tipo.
+TBL_EQUIPAMENTO;27;JUNTAR;bens;não;Quatro tabelas de 20 a 27 colunas quase iguais (tag, patrimônio, modelo, série, fabricante, local, datas). Um cadastro com “tipo” (equipamento, instrumento, utensílio, utilidade). Existem também cópias mínimas no Estoque e na Rastreabilidade.
+TBL_EQUIPAMENTO_AMBIENTE;8;JUNTAR;bem_ambientes;não;Três ligações idênticas bem × ambiente viram uma.
+TBL_EQUIPAMENTO_TIPO_MANUTENCAO;3;JUNTAR;categorias_bem_manutencao;não;Duas ligações de manutenção (por categoria e por equipamento) viram uma, com o equipamento herdando da categoria.
+TBL_ESCOLARIDADE;2;LISTA;listas;não;Escolaridade do profissional (formação conta na qualificação).
+TBL_ESPECIFICACAO;7;LISTA;listas;não;"Código e descrição; repetida em 3 módulos."
+TBL_ESTADO_CIVIL;2;DESCARTAR;;;Decidido (31/12/2026): sem tabela. Se o campo for mantido, são opções fixas no cadastro da pessoa (combo), conferidas por regra no banco.
+TBL_FUNCAO_PROFISSIONAL;8;GLOBAL;funcoes_profissionais;sim;"Cargos; já feita no iLabs."
+TBL_GRAU_CONTAMINACAO;9;LISTA;listas;não;Lista de graus.
+TBL_GRUPO_USUARIO;12;GLOBAL;grupos_usuarios;sim;Já feita no iLabs.
+TBL_INSTRUMENTO;22;JUNTAR;bens;não;Quatro tabelas de 20 a 27 colunas quase iguais (tag, patrimônio, modelo, série, fabricante, local, datas). Um cadastro com “tipo” (equipamento, instrumento, utensílio, utilidade). Existem também cópias mínimas no Estoque e na Rastreabilidade.
+TBL_INSTRUMENTO_AMBIENTE;8;JUNTAR;bem_ambientes;não;Três ligações idênticas bem × ambiente viram uma.
+TBL_LEITURA;4;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.
+TBL_LOCAL_FISICO;13;GLOBAL;locais_fisicos;não;Decisão do responsável (31/12/2026): manter separado da estrutura organizacional. Local com conta gerencial, responsável e centro de custo.
+TBL_LOGRADOURO;11;GLOBAL;logradouros;sim;Referência de endereço com CEP.
+TBL_LOG_ALTERACAO;11;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
+TBL_LOG_ALTERACAO_2;7;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
+TBL_LOG_ALTERACAO_ITEM_2;5;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
+TBL_MUNICIPIO;6;GLOBAL;municipios;sim;Referência de endereço.
+TBL_MUNICIPIO_FAIXA;3;DESCARTAR;;;Bairro e faixas de CEP: o logradouro já traz CEP e o bairro vai como texto no endereço.
+TBL_NOTIFICACAO;9;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.
+TBL_NOTIFICACAO_PADRAO;6;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.
+TBL_OBJETOS_TELA;7;DESCARTAR;;;"Controla que campo aparece em cada tela por cliente. Regra de tela fora do banco; contraria “regra de negócio nunca no front”."
+TBL_OCUPACAO;2;JUNTAR;ocupacoes;parcial;Profissão e ocupação são o mesmo conceito.
+TBL_OPERADORA_TELEFONIA;3;GLOBAL;operadoras_telefonia;sim;Já feita no iLabs.
+TBL_ORGAO_EMISSOR;3;GLOBAL;orgaos_emissores;sim;Já feita no iLabs.
+TBL_PAIS;2;GLOBAL;paises;sim;Referência de endereço.
+TBL_PJ_FILIAL;20;JUNTAR;pessoas_juridicas;não;Filial é uma pessoa jurídica com “matriz”, não uma tabela de 20 campos repetidos.
+TBL_PONTOS_AGUA;13;GLOBAL;pontos_agua;não;Lugar fixo de coleta de água na fábrica (não é o ponto de amostragem do CQ).
+TBL_POSTO;2;DESCARTAR;;;"“Posto/Graduação” (patente militar) do cadastro de usuário; o campo está comentado na tela do Principal e do Estoque. Herança de sistema hospitalar/militar, sem uso numa fábrica de medicamentos."
+TBL_PROFISSAO;2;JUNTAR;ocupacoes;parcial;Profissão e ocupação são o mesmo conceito.
+TBL_RELIGIAO;2;DESCARTAR;;;Dado sensível (LGPD) sem uso na norma. Não levar.
+TBL_TIPO_AGUA;2;LISTA;listas;não;"Lista; existe outra com mesmo nome no CQ (a confirmar se é a mesma)."
+TBL_TIPO_ALTERACAO;4;DESCARTAR;;sim;Quatro tabelas de log próprio (e mais cópias em outros módulos): a trilha de auditoria única do iLabs substitui.
+TBL_TIPO_FUNCIONARIO;3;LISTA;listas;não;Lista de tipos de funcionário (referenciada por usuário).
+TBL_TIPO_LOGRADOURO;2;DESCARTAR;;;Rua, avenida…: coluna de texto no logradouro.
+TBL_TIPO_MANUTENCAO_EQUIPAMENTO;3;LISTA;listas;não;Lista de tipos de manutenção.
+TBL_UF;1;GLOBAL;ufs;sim;Referência de endereço.
+TBL_UTENSILIO;20;JUNTAR;bens;não;Quatro tabelas de 20 a 27 colunas quase iguais (tag, patrimônio, modelo, série, fabricante, local, datas). Um cadastro com “tipo” (equipamento, instrumento, utensílio, utilidade). Existem também cópias mínimas no Estoque e na Rastreabilidade.
+TBL_UTILIDADE;20;JUNTAR;bens;não;Quatro tabelas de 20 a 27 colunas quase iguais (tag, patrimônio, modelo, série, fabricante, local, datas). Um cadastro com “tipo” (equipamento, instrumento, utensílio, utilidade). Existem também cópias mínimas no Estoque e na Rastreabilidade.
+TBL_UTILIDADE_AMBIENTE;8;JUNTAR;bem_ambientes;não;Três ligações idênticas bem × ambiente viram uma.
+TBL_VALOR_GRUPO;3;PLATAFORMA;notificacao_leituras;sim;Segundo motor de avisos (cliques, leituras, valor por grupo). Junto ao anterior vira o aviso único.

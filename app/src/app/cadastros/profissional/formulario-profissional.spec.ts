@@ -59,6 +59,9 @@ const REGISTRO = {
 
 function preparar() {
   const banco = comBancoFalso();
+  banco.respostas['valores_ativos_da_lista'] = [
+    { id: 'esc1', codigo: 'SUP', nome: 'Superior', ativo: true },
+  ];
   const consulta = {
     linhas: vi.fn((tabela: string) => Promise.resolve(APOIO[tabela] ?? [])),
     buscarOcupacoes: vi.fn((termo: string) =>
@@ -423,8 +426,11 @@ describe('ficha do Profissional (cadastro completo)', () => {
 
     it('a mensagem de recusa do banco aparece no alto (a regra é dele, não da tela)', async () => {
       const { banco } = preparar();
-      vi.spyOn(banco, 'rpc').mockRejectedValue(
-        new ErroDoBanco('Preencha: Data de nascimento, Sexo.'),
+      const original = banco.rpc.bind(banco);
+      vi.spyOn(banco, 'rpc').mockImplementation((nome: string, args?: unknown) =>
+        nome === 'salvar_profissional'
+          ? Promise.reject(new ErroDoBanco('Preencha: Data de nascimento, Sexo.'))
+          : original(nome, args),
       );
       const x = await abrir();
       await buscarEEscolher(x, 'Adicionar função', 'resp');
@@ -502,7 +508,7 @@ describe('ficha do Profissional (cadastro completo)', () => {
       const x = await abrir();
       clicar(x.el, 'Cancelar');
       expect(x.aoCancelar).toHaveBeenCalled();
-      expect(banco.chamadas.length).toBe(0);
+      expect(banco.chamadas.some((c) => c.nome === 'salvar_profissional')).toBe(false);
     });
   });
 

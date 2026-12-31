@@ -8,6 +8,19 @@ import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
 import { almoxarifados } from './cadastros/almoxarifados';
+import { ambientes } from './cadastros/ambientes';
+import { locaisFisicos } from './cadastros/locais-fisicos';
+import { motivosMovimentacao } from './cadastros/motivos-movimentacao';
+import { planoContas } from './cadastros/plano-contas';
+import {
+  bensNosAmbientes,
+  equipamentos,
+  instrumentos,
+  utensilios,
+  utilidades,
+} from './cadastros/bens';
+import { categoriasBem, manutencoesDaCategoria } from './cadastros/categorias-bem';
+import { pontosAgua } from './cadastros/pontos-agua';
 import { classificacoesMaterial } from './cadastros/classificacoes-material';
 import { materiais } from './cadastros/materiais';
 import { enderecosEstoque } from './cadastros/enderecos-estoque';
@@ -39,6 +52,159 @@ export const rotasInternas: Routes = [
         menu: { grupo: 'Tabelas Compartilhadas' },
       }),
       cadastro: unidadesMedida,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/listas',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Listas',
+      funcao: 'cadastros.listas',
+      menu: { grupo: 'Tabelas Compartilhadas' },
+    }),
+    loadComponent: () => import('./cadastros/listas').then((m) => m.Listas),
+  },
+  {
+    path: 'cadastros/ambientes',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Ambientes',
+        funcao: 'cadastros.ambientes',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: ambientes,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/pontos-agua',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Pontos de água',
+        funcao: 'cadastros.pontos_agua',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: pontosAgua,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/equipamentos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Equipamentos',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: equipamentos,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/instrumentos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Instrumentos',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: instrumentos,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/utensilios',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Utensílios',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: utensilios,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/utilidades',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Utilidades',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: utilidades,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/bens-nos-ambientes',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Bens nos ambientes',
+        funcao: 'cadastros.bens',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: bensNosAmbientes,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/categorias-bem',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Categorias de bens',
+        funcao: 'cadastros.categorias_bem',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: categoriasBem,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/manutencoes-categoria',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Manutenções por categoria',
+        funcao: 'cadastros.categorias_bem',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: manutencoesDaCategoria,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/plano-contas',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Plano de contas',
+        funcao: 'cadastros.plano_contas',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: planoContas,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/locais-fisicos',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Locais físicos',
+        funcao: 'cadastros.locais_fisicos',
+        menu: { grupo: 'Tabelas Compartilhadas' },
+      }),
+      cadastro: locaisFisicos,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
@@ -80,6 +246,16 @@ export const rotasInternas: Routes = [
       cadastro: materiais,
     },
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    path: 'cadastros/composicoes',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Composição do produto',
+      funcao: 'principal.composicao',
+      menu: { grupo: 'Tabelas Compartilhadas' },
+    }),
+    loadComponent: () => import('./cadastros/composicoes').then((m) => m.Composicoes),
   },
   {
     path: 'cadastros/classificacoes-material',
@@ -204,6 +380,247 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./notificacoes/notificacoes').then((m) => m.Notificacoes),
   },
   {
+    path: 'estoque/disponibilidade',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Disponibilidade de estoque',
+      funcao: 'estoque.disponibilidade',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/disponibilidade').then((m) => m.Disponibilidade),
+  },
+  {
+    path: 'estoque/movimentacoes',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Movimentações de estoque',
+      funcao: 'estoque.movimentacao',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./estoque/movimentacoes').then((m) => m.Movimentacoes),
+  },
+  {
+    path: 'estoque/solicitacao-material',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Solicitação de material',
+        funcao: 'estoque.solicitacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'pedir',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/aprovacao-solicitacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Aprovação de solicitação de material',
+        funcao: 'estoque.solicitacao_aprovar',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'aprovar',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/separacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Separação de material',
+        funcao: 'estoque.separacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'separar',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/atendimento',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Atendimento de solicitação',
+        funcao: 'estoque.atendimento',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'atender',
+    },
+    loadComponent: () => import('./estoque/solicitacoes').then((m) => m.Solicitacoes),
+  },
+  {
+    path: 'estoque/devolucao-producao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Devolução da produção',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'sobra',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
+    path: 'estoque/destruicao-reprovado',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Destruição de reprovado',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'destruicao',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
+    path: 'estoque/agenda-reanalise',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Agenda de reanálise',
+        funcao: 'estoque.reanalise',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'reanalise',
+    },
+    loadComponent: () => import('./estoque/reanalise').then((m) => m.Reanalise),
+  },
+  {
+    path: 'estoque/revalidacao-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Revalidação de lote',
+        funcao: 'estoque.reanalise',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'revalidacao',
+    },
+    loadComponent: () => import('./estoque/reanalise').then((m) => m.Reanalise),
+  },
+  {
+    path: 'estoque/inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Inventário',
+        funcao: 'estoque.inventario',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'inventarios',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
+    path: 'estoque/contagem-inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Contagem do inventário',
+        funcao: 'estoque.inventario',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'contagem',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
+    path: 'estoque/apuracao-inventario',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Justificativa e apuração do inventário',
+        funcao: 'estoque.inventario_justificar',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'apuracao',
+    },
+    loadComponent: () => import('./estoque/inventario').then((m) => m.InventarioDoEstoque),
+  },
+  {
+    path: 'estoque/remessa-de-material',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Remessa de material',
+        funcao: 'estoque.remessa',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'remessas',
+    },
+    loadComponent: () => import('./estoque/remessa').then((m) => m.RemessaDeMaterial),
+  },
+  {
+    path: 'estoque/destinos-do-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Destinos do lote',
+        funcao: 'estoque.remessa',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'destinos',
+    },
+    loadComponent: () => import('./estoque/remessa').then((m) => m.RemessaDeMaterial),
+  },
+  {
+    path: 'estoque/central-de-pesagem',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Central de Pesagem',
+        funcao: 'estoque.pesagem',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'central',
+    },
+    loadComponent: () => import('./estoque/pesagem').then((m) => m.PesagemDeMaterial),
+  },
+  {
+    path: 'estoque/pesagens-do-lote',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Pesagens do lote',
+        funcao: 'estoque.pesagem',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'lote',
+    },
+    loadComponent: () => import('./estoque/pesagem').then((m) => m.PesagemDeMaterial),
+  },
+  {
+    path: 'estoque/devolucao-fornecedor',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Devolução ao fornecedor',
+        funcao: 'estoque.devolucao',
+        menu: { grupo: 'Estoque' },
+      }),
+      modo: 'fornecedor',
+    },
+    loadComponent: () => import('./estoque/devolucoes').then((m) => m.Devolucoes),
+  },
+  {
+    path: 'cadastros/motivos-movimentacao',
+    canActivate: [guardaPermissao],
+    data: {
+      ...dados({
+        titulo: 'Motivos de movimentação',
+        funcao: 'cadastros.motivos_movimentacao',
+        menu: { grupo: 'Estoque' },
+      }),
+      cadastro: motivosMovimentacao,
+    },
+    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
     path: 'estoque/lotes',
     canActivate: [guardaPermissao],
     data: dados({ titulo: 'Lotes', funcao: 'estoque.lotes', menu: { grupo: 'Estoque' } }),
@@ -258,6 +675,67 @@ export const rotasInternas: Routes = [
       menu: { grupo: 'Estoque' },
     }),
     loadComponent: () => import('./estoque/amostras').then((m) => m.Amostras),
+  },
+  {
+    path: 'qualidade/regras',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Regras de amostragem e de análise',
+      funcao: 'qualidade.regras',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/regras').then((m) => m.Regras),
+  },
+  {
+    path: 'qualidade/padroes-de-referencia',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Padrões de referência',
+      funcao: 'qualidade.padroes_referencia',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () =>
+      import('./qualidade/padroes-de-referencia').then((m) => m.PadroesDeReferencia),
+  },
+  {
+    path: 'qualidade/amostragens',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Amostragens',
+      funcao: 'qualidade.amostragem',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/amostragens').then((m) => m.Amostragens),
+  },
+  {
+    path: 'qualidade/analises',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Análises',
+      funcao: 'qualidade.analise',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/analises').then((m) => m.Analises),
+  },
+  {
+    path: 'qualidade/laudos',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Laudos',
+      funcao: 'qualidade.laudo',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/laudos').then((m) => m.Laudos),
+  },
+  {
+    path: 'qualidade/etiquetas',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Etiquetas de aprovado e reprovado',
+      funcao: 'qualidade.etiqueta',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/etiquetas').then((m) => m.Etiquetas),
   },
   {
     path: 'qualidade/qualificacao-fornecedor',

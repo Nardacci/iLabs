@@ -47,5 +47,13 @@ export const almoxarifados = definirCadastro({
       ],
       dica: 'Um local de quarentena só fica em almoxarifado de quarentena ou geral; refugo, em reprovado ou geral.',
     },
+    {
+      nome: 'local_id',
+      rotulo: 'Setor responsável',
+      tipo: 'lista',
+      referencia: { tabela: 'estrutura_organizacional', rotulo: 'nome' },
+      naLista: false,
+      dica: 'Opcional. Se informado, só quem tem esse setor no perfil enxerga e movimenta o estoque deste almoxarifado.',
+    },
   ],
 });

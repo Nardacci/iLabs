@@ -89,6 +89,13 @@ const CONTROLES: readonly CampoDoMaterial[] = [
   { nome: 'controle_policia_federal', rotulo: 'Controle da Polícia Federal', tipo: 'simnao' },
   { nome: 'controle_exercito', rotulo: 'Controle do Exército', tipo: 'simnao' },
   { nome: 'substancia_controlada', rotulo: 'Substância controlada', tipo: 'simnao' },
+  { nome: 'exige_pesagem', rotulo: 'Exige pesagem na saída', tipo: 'simnao' },
+  {
+    nome: 'diferenca_pesagem_pct',
+    rotulo: 'Diferença permitida na pesagem (%)',
+    tipo: 'numero',
+    dica: 'De 0 a 20. Vazio vale o padrão da empresa. Só para material que exige pesagem.',
+  },
 ];
 
 const ARMAZENAGEM: readonly CampoDoMaterial[] = [

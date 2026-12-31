@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ModuloAtualService } from '../compartilhado/modulo-atual';
 import { modulosParaOsCartoes } from '../compartilhado/modulos';
 import { SessaoService } from '../compartilhado/sessao/sessao.service';
 import { Icone } from '../compartilhado/ui/icone';
@@ -99,11 +100,12 @@ import { Icone } from '../compartilhado/ui/icone';
 })
 export class Inicio {
   protected readonly sessao = inject(SessaoService);
+  private readonly moduloAtual = inject(ModuloAtualService);
   /** Os outros módulos: o módulo em que a pessoa está não aparece. */
-  private readonly todosOsModulos = modulosParaOsCartoes();
+  private readonly todosOsModulos = computed(() => modulosParaOsCartoes(this.moduloAtual.chave()));
   /** Cartão com função só aparece para quem o banco deixa (a decisão final continua sendo do banco). */
   protected readonly modulos = computed(() =>
-    this.todosOsModulos.filter((m) => this.sessao.pode(m.funcao)),
+    this.todosOsModulos().filter((m) => this.sessao.pode(m.funcao)),
   );
   protected situacao(): string {
     return this.sessao.estado()?.situacao_empresa ?? '';

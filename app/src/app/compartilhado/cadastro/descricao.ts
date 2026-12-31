@@ -110,6 +110,11 @@ export interface DescricaoDeCadastro {
    * Cada um vira uma escolha "Todos" ou um dos registros do outro cadastro.
    */
   filtros?: readonly string[];
+  /**
+   * Valores que a tela mantém fixos (não aparecem no formulário nem na barra): filtram a lista, vão junto na inclusão e na
+   * exportação. Serve para telas que mostram uma parte de uma tabela, como "Equipamentos" dentro de "bens".
+   */
+  valoresFixos?: Readonly<Record<string, string>>;
 }
 
 /** Só confere o formato da descrição em tempo de compilação. */
