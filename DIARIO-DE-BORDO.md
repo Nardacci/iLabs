@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (66) · Claude · Telas cheias no lugar das janelas flutuantes
+
+- **Pedido do responsável:** "Não quero esses modais no projeto, chama a tela toda."
+- **Feito:** o componente `il-janela` (usado por 27 telas) passou a abrir em **tela cheia** na área de conteúdo, com botão "Voltar"; o menu e a barra do alto continuam visíveis. Só o aviso de inatividade da sessão segue como caixa, por ser um alerta de segurança. 520 testes, lint e tipos sem erro. Não visto no navegador.
+- **Pergunta aberta:** o menu do Estoque ainda é um grupo do menu único; o cartão "Estoque" da página inicial diz "Em breve". Ver resposta ao responsável (menu por módulo).
+
 ## 2026-12-31 (65) · Claude · Migração 55 aplicada no Supabase
 
 - **Autorizado pelo responsável** ("Autorizo aplicar"). Aplicada no projeto LabPharma e conferida: 3 tabelas com RLS, 13 funções públicas, 2 funções de acesso, parâmetro `composicao_exige_mudanca` (catálogo em 36), 1 tipo de aviso e o gatilho `materiais_protege_composicao`.
