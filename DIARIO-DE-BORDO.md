@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (76) · Claude · Migração 58 (grupos enxergam os almoxarifados) aplicada
+
+- **Autorizado:** "Autorizo aplicar".
+- **Feito:** migração aplicada no Supabase. Conferido: 2 tabelas com RLS, 6 funções novas, `almoxarifado_visivel`, 3 consultas do estoque e 2 funções de exigência de acesso já usando o grupo.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
 ## 2026-12-31 (75) · Claude · Migração 58 construída (grupos enxergam os almoxarifados, não aplicada)
 
 - **Autorizado:** "aprovo" (D-ALM-01 a 06 da AR-ALM-02).

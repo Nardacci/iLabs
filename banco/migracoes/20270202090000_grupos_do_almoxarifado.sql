@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 58: grupos de usuários enxergam os almoxarifados (AR-ALM-02, decisões D-ALM-01 a 06).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 -- O grupo da pessoa passa a decidir quais almoxarifados ela enxerga e movimenta (no lugar do setor do perfil).
 -- Almoxarifado sem grupo ligado é visível a todos; com grupo, só aos desses grupos. A pessoa tem um grupo principal
