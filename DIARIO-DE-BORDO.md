@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (78) · Claude · Diretrizes e ordem dos módulos; migração 59 (painel só com aceite assinado) construída
+
+- **Decisão do responsável (31/12/2026):** fechar o Principal; depois o Estoque; depois o Controle da Qualidade (a GQ fica para depois do CQ). O iLabs é o legado com as nossas melhorias, **enxuto** (o legado tem cerca de 500 tabelas: não repetir), moderno, fácil de usar e **dentro da ANVISA e das BPF**. Registrado em `docs/roadmap/diretrizes-e-ordem-dos-modulos.md` e no `CLAUDE.md`. Cada análise nova passa a dizer quantas tabelas e telas do legado ela substitui.
+- **D-EMP-01 a 03** (CNPJ não verificado até prova de posse; CNPJ da matriz termina em /0001; tipo da filial e AFE em ao menos uma fabril): tratadas como **aprovadas**, pelo "vamos fechar o Principal" em resposta à recomendação. Marcadas no AR-EMP-01. Falta construir (a tela do cadastro da empresa e a regra no banco): próxima fatia do Principal.
+- **Feito:** migração 59 (`20270203090000_painel_so_com_assinatura.sql`), que faz o painel de avaliações contar só o aceite de versão com assinatura de aprovador. Era a "migração 26" reservada no documento dos formulários (o número 26 já estava usado). **NÃO aplicada.** Testes novos em `testes_painel_assinado.mjs`; o teste da migração 25 passou a assinar os aceites. Banco: **3076 passaram, 0 falharam.**
+- **Falta no Principal:** construir o AR-EMP-01 (tipo e verificação do CNPJ na criação da empresa, vínculo com a matriz, termos); cinco parâmetros obrigatórios sem padrão ficam "não definidos" até a implantação.
+
 ## 2026-12-31 (77) · Claude · Pendências do Principal: filtro de vínculo, grupos adicionais e formulários A e D
 
 - **Feito (tudo só no front; nenhuma migração nova):**
