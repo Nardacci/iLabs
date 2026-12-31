@@ -37,14 +37,11 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
     ]);
     expect(menu[0]).toMatchObject({ direto: true, itens: [{ rota: '/inicio' }] });
     expect(menu.filter((g) => g.emBreve).map((g) => g.grupo)).toEqual([
-      'Estrutura Física',
-      'Cadastros Corporativos',
-      'Cadastros Farmacêuticos',
       'Central de Notificações',
       'Configuração da Plataforma',
     ]);
     expect(menu.find((g) => g.grupo === 'Tabelas Compartilhadas')?.itens[0]?.rota).toBe(
-      '/cadastros/unidades-medida',
+      '/cadastros/composicoes',
     );
   });
 
@@ -70,7 +67,7 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
   it('grupo com telas que a pessoa não pode abrir some; só o grupo sem tela nenhuma vira "em breve"', () => {
     const menu = menuDasRotas(rotasInternas, (f) => f === undefined);
     expect(menu.find((g) => g.grupo === 'Governança de Acesso')).toBeUndefined();
-    expect(menu.find((g) => g.grupo === 'Estrutura Física')?.emBreve).toBe(true);
+    expect(menu.find((g) => g.grupo === 'Configuração da Plataforma')?.emBreve).toBe(true);
   });
 
   it('cada tela aparece só para quem tem a função do banco', () => {

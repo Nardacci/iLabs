@@ -49,7 +49,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Unidades de medida',
         funcao: 'cadastros.unidades_medida',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Cadastros Corporativos' },
       }),
       cadastro: unidadesMedida,
     },
@@ -61,7 +61,7 @@ export const rotasInternas: Routes = [
     data: dados({
       titulo: 'Listas',
       funcao: 'cadastros.listas',
-      menu: { grupo: 'Tabelas Compartilhadas' },
+      menu: { grupo: 'Cadastros Corporativos' },
     }),
     loadComponent: () => import('./cadastros/listas').then((m) => m.Listas),
   },
@@ -72,7 +72,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Ambientes',
         funcao: 'cadastros.ambientes',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: ambientes,
     },
@@ -85,7 +85,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Pontos de água',
         funcao: 'cadastros.pontos_agua',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: pontosAgua,
     },
@@ -98,7 +98,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Equipamentos',
         funcao: 'cadastros.bens',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: equipamentos,
     },
@@ -111,7 +111,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Instrumentos',
         funcao: 'cadastros.bens',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: instrumentos,
     },
@@ -124,7 +124,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Utensílios',
         funcao: 'cadastros.bens',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: utensilios,
     },
@@ -137,7 +137,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Utilidades',
         funcao: 'cadastros.bens',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: utilidades,
     },
@@ -150,7 +150,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Bens nos ambientes',
         funcao: 'cadastros.bens',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: bensNosAmbientes,
     },
@@ -163,7 +163,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Categorias de bens',
         funcao: 'cadastros.categorias_bem',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: categoriasBem,
     },
@@ -176,7 +176,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Manutenções por categoria',
         funcao: 'cadastros.categorias_bem',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: manutencoesDaCategoria,
     },
@@ -189,7 +189,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Plano de contas',
         funcao: 'cadastros.plano_contas',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Cadastros Corporativos' },
       }),
       cadastro: planoContas,
     },
@@ -202,7 +202,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Locais físicos',
         funcao: 'cadastros.locais_fisicos',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estrutura Física' },
       }),
       cadastro: locaisFisicos,
     },
@@ -215,7 +215,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Almoxarifados',
         funcao: 'cadastros.almoxarifados',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estoque' },
       }),
       cadastro: almoxarifados,
     },
@@ -228,7 +228,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Endereços do estoque',
         funcao: 'cadastros.almoxarifados',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Estoque' },
       }),
       cadastro: enderecosEstoque,
     },
@@ -241,7 +241,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Material',
         funcao: 'cadastros.materiais',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Cadastros Farmacêuticos' },
       }),
       cadastro: materiais,
     },
@@ -303,7 +303,7 @@ export const rotasInternas: Routes = [
       ...dados({
         titulo: 'Pessoas jurídicas',
         funcao: 'cadastros.pessoas_juridicas',
-        menu: { grupo: 'Tabelas Compartilhadas' },
+        menu: { grupo: 'Cadastros Corporativos' },
       }),
       cadastro: pessoasJuridicas,
     },

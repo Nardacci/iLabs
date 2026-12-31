@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (73) · Claude · Menu do Principal redistribuído por grupo
+
+- **Responsável:** PR #140 mesclado; "o que for do Principal, já fazer as devidas alterações"; Estrutura Física nem toda é do Principal (parte é do Estoque); "só quero um cadastro de Produto".
+- **Feito (só menu, sem mudar banco nem permissões):** **Estrutura Física** = ambientes, pontos de água, locais físicos, equipamentos, instrumentos, utensílios, utilidades, bens nos ambientes, categorias de bens, manutenções por categoria. **Cadastros Corporativos** = pessoas jurídicas, plano de contas, unidades de medida, listas. **Cadastros Farmacêuticos** = Material (o cadastro único de produto). **Estoque** = almoxarifados e endereços do estoque (saíram do Principal).
+- **Fica em Tabelas Compartilhadas, a decidir:** composição do produto, classificação do material, condições de armazenagem, conversão de unidades (ver pergunta ao responsável).
+- 542 testes, lint, tipos e build sem erro. Não visto no navegador.
+
 ## 2026-12-31 (72) · Claude · Migração 57 (Laudo do CQ) aplicada
 
 - **Autorizado:** "Autorizo aplicar".
