@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (86) · Claude · Análise AR-ETB-01 (Estabilidade, CQ fatia E1, rascunho)
+
+- **Pedido:** "Aprovo todas" (D-CQ-09 a 13).
+- **Feito:** `docs/roadmap/requisitos-estabilidade.md`: 19 RF, 11 RN, 4 tabelas novas (protocolo, estudo, tempos, histórico), 2 funções de acesso, decisões D-ETB-01 a 08. Correção do quadro: a estabilidade tem 4 tabelas novas (não 3); CQ fica com 6 novas e cerca de 18 no total.
+- **Ponto de atenção:** o laudo reprovado deve reter o estudo, o que pede uma pequena alteração na função de emitir laudo (migração nova).
+- **Aguarda:** aprovação de D-ETB-01 a 08 antes de construir.
+
 ## 2026-12-31 (85) · Claude · Controle da Qualidade: quadro de decisão AR-CQ-00 (rascunho)
 
 - **Pedido:** "já mesclei. podemos continuar" (PR #146 mesclado). Início do CQ.
