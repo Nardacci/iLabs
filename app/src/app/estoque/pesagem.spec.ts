@@ -80,7 +80,9 @@ function preparar(modo: ModoDePesagem, funcoes: string[], situacao = 'aberta') {
   (
     TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
   )._permissoes.set(
-    funcoes.map((f) => permissao(f, { consultar: true, incluir: true, alterar: true })),
+    funcoes.map((f) =>
+      permissao(f, { consultar: true, incluir: true, alterar: true, imprimir: true }),
+    ),
   );
   return banco;
 }
@@ -105,6 +107,17 @@ function botao(el: HTMLElement, texto: string): HTMLButtonElement {
 }
 
 describe('Central de Pesagem', () => {
+  it('exportar a lista baixa pelo banco, a quem pode imprimir', async () => {
+    const banco = preparar('central', ['estoque.pesagem']);
+    banco.respostas['exportar_pesagens'] = [];
+    URL.createObjectURL = () => 'blob:x';
+    URL.revokeObjectURL = () => undefined;
+    const { f, el } = await abrir();
+    botao(el, 'Exportar lista').click();
+    await esperar(f);
+    expect(banco.chamadas.some((x) => x.nome === 'exportar_pesagens')).toBe(true);
+  });
+
   it('lista a fila e oferece "Pesar" só ao item sem pesagem', async () => {
     preparar('central', ['estoque.pesagem']);
     const { el } = await abrir();

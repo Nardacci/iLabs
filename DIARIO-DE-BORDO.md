@@ -2,6 +2,25 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (84) · Claude · Migração 61 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Conferido no banco real: função `avisos_remessa_parada` e tipo de aviso `remessa_parada` existem (1 cada). Cabeçalho da migração, `banco/modelo-de-dados.md` e requisitos da remessa atualizados.
+- **Estoque fechado** no que depende só dele; a calibração da balança espera o módulo Produção. Próximo: Controle da Qualidade.
+
+## 2026-12-31 (83) · Claude · Estoque: aviso de remessa parada (migração 61, não aplicada) e calibração da balança
+
+- **Pedido:** "Pode seguir".
+- **Feito:** aviso `remessa_parada` na Central (migração 61), com o mesmo prazo da entrada e do recebimento parados (parâmetro `horas_aviso_recebimento_parado`, 24 h): atenção acima do prazo, crítico acima do dobro. Banco: **3098 passaram, 0 falharam** (4 testes novos: recente não avisa, 60 h avisa crítico, sem a função não vê, outra empresa não vê).
+- **Calibração da balança: não construída, de propósito.** A calibração é cadastro do módulo Produção (ficha 14a), não do Estoque. A pesagem já guarda a balança usada e tem o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` (desligado) esperando por ela. Fica para quando o módulo Produção for analisado.
+- **Com isto o Estoque está fechado** no que depende só dele. Falta aplicar a migração 61 (aguarda "Autorizo aplicar").
+
+## 2026-12-31 (82) · Claude · Estoque: botão de exportar em Remessa, Pesagem e Inventário
+
+- **Pedido:** "vamos seguir" (pendências do Estoque).
+- **Feito (só front; as funções de exportação já existiam no banco):** "Exportar lista" na Central de Remessas e na Central de Pesagem, e "Exportar inventário" na ficha do Inventário. Só aparece a quem tem a permissão de imprimir da tela, e a exportação é registrada na auditoria pelo banco.
+- **Testes:** front 567 passaram; lint, formato e build sem erro. Nada visto no navegador.
+- **Falta no Estoque:** calibração da balança; aviso da Central para remessa aberta parada.
+
 ## 2026-12-31 (81) · Claude · Migração 60 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar".

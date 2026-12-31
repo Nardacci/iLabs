@@ -185,4 +185,20 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await como(B);
   t = await tenta(`select count(*)::int n from ilab.remessas`);
   registrar('outra empresa não enxerga as remessas', !t.erro && t.r.rows[0].n === 0, t.erro);
+
+  console.log('  aviso de remessa parada (migração 61)');
+  await como(U1);
+  t = await tenta(`select * from ilab.minhas_notificacoes('pendencias') where tipo = 'remessa_parada'`);
+  registrar('remessa aberta recente não gera aviso', !t.erro && t.r.rows.length === 0, t.erro);
+  await dono();
+  await db.exec(`alter table ilab.remessas disable trigger user; update ilab.remessas set atualizado_em = now() - interval '60 hours' where id = '${Rr}'; alter table ilab.remessas enable trigger user`);
+  await como(U1);
+  t = await tenta(`select * from ilab.minhas_notificacoes('pendencias') where tipo = 'remessa_parada'`);
+  registrar('remessa aberta há 60 h avisa como crítico', !t.erro && t.r.rows.length === 1 && t.r.rows[0].gravidade === 'critico' && /aberta e sem andamento/.test(t.r.rows[0].mensagem), t.erro ?? JSON.stringify(t.r?.rows));
+  await como(U5);
+  t = await tenta(`select * from ilab.minhas_notificacoes('pendencias') where tipo = 'remessa_parada'`);
+  registrar('quem não tem a função de remessa não vê o aviso', !t.erro && t.r.rows.length === 0, t.erro);
+  await como(B);
+  t = await tenta(`select * from ilab.minhas_notificacoes('pendencias') where tipo = 'remessa_parada'`);
+  registrar('a outra empresa não vê o aviso', !t.erro && t.r.rows.length === 0, t.erro);
 }
