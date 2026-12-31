@@ -59,6 +59,14 @@ export class ConsultaService {
     }
     for (const [coluna, valor] of Object.entries(p.filtros ?? {})) {
       if (!valor) continue;
+      // filtro virtual das pessoas jurídicas: filial = tem matriz; matriz = não tem (a regra mora no banco, matriz_id)
+      if (coluna === 'vinculo') {
+        consulta =
+          valor === 'filiais'
+            ? consulta.not('matriz_id' as never, 'is', null)
+            : consulta.is('matriz_id' as never, null);
+        continue;
+      }
       // colunas que guardam uma lista de valores (os papéis da pessoa jurídica): "contém", e não "é igual"
       consulta = COLUNAS_DE_LISTA.has(coluna)
         ? consulta.contains(coluna as never, [valor] as never)
@@ -81,6 +89,31 @@ export class ConsultaService {
 
   async incluir(tabela: NomeDaTabela, valores: Record<string, unknown>): Promise<void> {
     const { error } = await this.banco.cliente.from(tabela).insert(valores as never);
+    if (error) throw traduzir(error);
+  }
+
+  /** Muda colunas de um registro (o banco confere permissão e regras de cada coluna). */
+  async atualizar(
+    tabela: NomeDaTabela,
+    id: string,
+    valores: Record<string, unknown>,
+  ): Promise<void> {
+    const { error } = await this.banco.cliente
+      .from(tabela)
+      .update(valores as never)
+      .eq('id' as never, id);
+    if (error) throw traduzir(error);
+  }
+
+  /** Grava ou regrava linhas que se repetem por uma chave (por exemplo, a pergunta de uma avaliação). */
+  async gravarPorChave(
+    tabela: NomeDaTabela,
+    linhas: readonly Record<string, unknown>[],
+    chave: string,
+  ): Promise<void> {
+    const { error } = await this.banco.cliente
+      .from(tabela)
+      .upsert([...linhas] as never, { onConflict: chave });
     if (error) throw traduzir(error);
   }
 
