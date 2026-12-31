@@ -1,4 +1,5 @@
-import type { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, type Routes } from '@angular/router';
 import { guardaPermissao } from './compartilhado/guardas/guardas';
 import type { DadosDaRota } from './compartilhado/menu';
 import { documentos } from './cadastros/documentos';
@@ -7,7 +8,6 @@ import { estruturaOrganizacional } from './cadastros/estrutura-organizacional';
 import { funcoesProfissionais } from './cadastros/funcoes-profissionais';
 import { gruposUsuarios } from './cadastros/grupos-usuarios';
 import { condicoesArmazenagem } from './cadastros/condicoes-armazenagem';
-import { almoxarifados } from './cadastros/almoxarifados';
 import { ambientes } from './cadastros/ambientes';
 import { locaisFisicos } from './cadastros/locais-fisicos';
 import { motivosMovimentacao } from './cadastros/motivos-movimentacao';
@@ -23,7 +23,6 @@ import { categoriasBem, manutencoesDaCategoria } from './cadastros/categorias-be
 import { pontosAgua } from './cadastros/pontos-agua';
 import { classificacoesMaterial } from './cadastros/classificacoes-material';
 import { materiais } from './cadastros/materiais';
-import { enderecosEstoque } from './cadastros/enderecos-estoque';
 import { conversoesUnidade } from './cadastros/conversoes-unidade';
 import { pessoasJuridicas } from './cadastros/pessoas-juridicas';
 import { profissionais } from './cadastros/profissionais';
@@ -211,28 +210,17 @@ export const rotasInternas: Routes = [
   {
     path: 'cadastros/almoxarifados',
     canActivate: [guardaPermissao],
-    data: {
-      ...dados({
-        titulo: 'Almoxarifados',
-        funcao: 'cadastros.almoxarifados',
-        menu: { grupo: 'Estoque' },
-      }),
-      cadastro: almoxarifados,
-    },
-    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+    data: dados({
+      titulo: 'Almoxarifados',
+      funcao: 'cadastros.almoxarifados',
+      menu: { grupo: 'Estoque' },
+    }),
+    loadComponent: () => import('./cadastros/almoxarifados-abas').then((m) => m.AlmoxarifadosAbas),
   },
   {
+    // O endereço antigo continua valendo: abre a aba de locais do Almoxarifado.
     path: 'cadastros/enderecos-estoque',
-    canActivate: [guardaPermissao],
-    data: {
-      ...dados({
-        titulo: 'Endereços do estoque',
-        funcao: 'cadastros.almoxarifados',
-        menu: { grupo: 'Estoque' },
-      }),
-      cadastro: enderecosEstoque,
-    },
-    loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
+    redirectTo: () => inject(Router).parseUrl('/cadastros/almoxarifados?secao=locais'),
   },
   {
     path: 'cadastros/materiais',

@@ -1,7 +1,7 @@
 import { definirCadastro } from '../compartilhado/cadastro/descricao';
 
 /**
- * Almoxarifados (AR-AL-01): o depósito grande. Os endereços de dentro ficam em "Endereços do estoque".
+ * Almoxarifados (AR-AL-01): o depósito grande. Os locais de armazenagem de dentro ficam na aba "Locais de armazenagem" da mesma tela.
  * O tipo ajuda o banco a conferir a segregação (quarentena, aprovado, reprovado).
  */
 export const almoxarifados = definirCadastro({
@@ -53,7 +53,7 @@ export const almoxarifados = definirCadastro({
       tipo: 'lista',
       referencia: { tabela: 'estrutura_organizacional', rotulo: 'nome' },
       naLista: false,
-      dica: 'Opcional. Se informado, só quem tem esse setor no perfil enxerga e movimenta o estoque deste almoxarifado.',
+      dica: 'Opcional. Informa onde o almoxarifado fica na estrutura da empresa. Quem enxerga e movimenta o estoque dele é decidido pelos grupos de usuários (aba "Grupos que enxergam").',
     },
   ],
 });

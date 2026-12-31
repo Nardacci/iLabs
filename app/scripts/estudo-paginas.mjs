@@ -293,6 +293,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-laudo.md',
   },
   {
+    id: 'ralm2',
+    codigo: 'AR-ALM-02',
+    titulo: 'Almoxarifado, locais e grupos numa tela só',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-almoxarifado-unico.md',
+  },
+  {
     id: 'rcom',
     codigo: 'AR-MAT-02',
     titulo: 'Requisitos da Composição do Material',

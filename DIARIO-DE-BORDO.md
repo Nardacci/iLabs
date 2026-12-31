@@ -2,6 +2,26 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (76) · Claude · Migração 58 (grupos enxergam os almoxarifados) aplicada
+
+- **Autorizado:** "Autorizo aplicar".
+- **Feito:** migração aplicada no Supabase. Conferido: 2 tabelas com RLS, 6 funções novas, `almoxarifado_visivel`, 3 consultas do estoque e 2 funções de exigência de acesso já usando o grupo.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
+## 2026-12-31 (75) · Claude · Migração 58 construída (grupos enxergam os almoxarifados, não aplicada)
+
+- **Autorizado:** "aprovo" (D-ALM-01 a 06 da AR-ALM-02).
+- **Feito:** migração `20270202090000_grupos_do_almoxarifado.sql` (2 tabelas, 6 funções novas, 5 substituídas), `banco/testes/testes_grupos_almoxarifado.mjs` (suíte **3069 passaram, 0 falharam**), tela única **Almoxarifados** com três abas (dados, locais de armazenagem, grupos que enxergam) em `app/src/app/cadastros/almoxarifados-abas.ts` e `almoxarifado-grupos.ts`; "Endereços do estoque" saiu do menu (o endereço antigo abre a aba de locais). Front: 548 testes, lint, tipos e build sem erro. Não visto no navegador.
+- **Mudança em relação à proposta:** nenhum perfil escapa do grupo no estoque (RN-ALM-03), porque todo perfil nasce com abrangência "todos". Ver seção 7 da AR-ALM-02.
+- **Pendência:** a tela para adicionar **grupos adicionais** a uma pessoa ainda não existe (só o banco).
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
+## 2026-12-31 (74) · Claude · Análise AR-ALM-02 (almoxarifado, locais e grupos numa tela)
+
+- **Responsável:** manter os menus do Estoque; juntar Almoxarifado, Grupo usuário - Almoxarifado e Local de armazenagem numa tela; "vamos manter o grupo de usuários enxergando os almoxarifados".
+- **Feito:** `docs/roadmap/requisitos-almoxarifado-unico.md` (rascunho v0.1, decisões D-ALM-01 a 06 a aprovar). Nada de banco nem de tela mudou.
+- **Proposta:** uma tela com três abas (dados, locais, grupos que enxergam); o grupo passa a decidir o acesso, no lugar do setor, conferido no banco; almoxarifado sem grupo fica visível a todos; migração 58.
+
 ## 2026-12-31 (73) · Claude · Menu do Principal redistribuído por grupo
 
 - **Responsável:** PR #140 mesclado; "o que for do Principal, já fazer as devidas alterações"; Estrutura Física nem toda é do Principal (parte é do Estoque); "só quero um cadastro de Produto".

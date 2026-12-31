@@ -1,3 +1,4 @@
+import { OBR_COLS, OBR_VALS } from './_profissional_obrigatorio.mjs';
 // Testes da migração 48: Saldo e movimentação de estoque (E1).
 export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB }) {
   const q = async (sql) => (await db.query(sql)).rows;
@@ -197,29 +198,30 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await falha('linha de movimento nem pelo dono se apaga', await tenta(`delete from ilab.movimentacao_itens`), /não pode ser alterado/);
   await falha('saldo nunca fica negativo', await tenta(`update ilab.saldos_estoque set quantidade = -1`), /check/i);
 
-  // perfil restrito a setor
+  // o grupo da pessoa decide quais almoxarifados ela enxerga (migração 58)
   await dono();
-  const no = async (cod, nome, tipo, pai) => (await q(`insert into ilab.estrutura_organizacional (empresa_id, codigo, nome, tipo${pai ? ', pai_id' : ''}) values ('${eA}', '${cod}', '${nome}', '${tipo}'${pai ? `, '${pai}'` : ''}) returning id`))[0].id;
-  const pl1 = await no('MVP1', 'Planta Mov 1', 'planta'), st1 = await no('MVS1', 'Setor Mov 1', 'setor', pl1);
-  const pl2 = await no('MVP2', 'Planta Mov 2', 'planta');
-  const aS = await alx('MV-S', 'aprovado', st1); const eS = await end(aS, 'S-01');
+  const aS = await alx('MV-S', 'aprovado'); const eS = await end(aS, 'S-01');
+  const g1 = (await q(`insert into ilab.grupos_usuarios (empresa_id, codigo, nome) values ('${eA}', 'MVG1', 'Grupo Mov 1') returning id`))[0].id;
+  const g2 = (await q(`insert into ilab.grupos_usuarios (empresa_id, codigo, nome) values ('${eA}', 'MVG2', 'Grupo Mov 2') returning id`))[0].id;
+  const fp = (await q(`insert into ilab.funcoes_profissionais (empresa_id, codigo, descricao) values ('${eA}', 'MVF', 'Função Mov') returning id`))[0].id;
+  const pf = (await q(`insert into ilab.profissionais (empresa_id, ${OBR_COLS}, codigo, nome, cpf, funcao_profissional_id, grupo_id, usuario_id) values ('${eA}', ${OBR_VALS}, 'MVP', 'Pessoa Mov', '74018529694', '${fp}', '${g1}', '${U4}') returning id`))[0].id;
   await como(A);
-  t = await tenta(`select ilab.definir_abrangencia_perfil('${p4}', 'setores', 'Perfil restrito para o teste')`);
-  registrar('perfil passa a valer só para setores', !t.erro, t.erro);
-  t = await tenta(`select ilab.definir_setores_perfil('${p4}', array['${pl2}'::uuid], 'Só a planta 2')`);
-  registrar('setores do perfil definidos', !t.erro, t.erro);
+  t = await tenta(`select ilab.ligar_grupo_almoxarifado('${aS}', '${g2}', 'Só o grupo 2 enxerga')`);
+  registrar('grupo 2 ligado ao almoxarifado', !t.erro, t.erro);
   await como(U4);
-  await falha('perfil restrito não movimenta para almoxarifado de outro setor', await transf(L1, eC1, eS, 1), /acesso a este almoxarifado/);
+  await falha('quem não está no grupo não movimenta para o almoxarifado do grupo', await transf(L1, eC1, eS, 1), /acesso a este almoxarifado/);
   t = await tenta(`select count(*)::int n from ilab.listar_saldos()`);
-  registrar('perfil restrito vê os saldos dos almoxarifados sem setor', !t.erro && t.r.rows[0].n > 0, t.erro);
+  registrar('quem não está no grupo vê os saldos dos almoxarifados sem grupo', !t.erro && t.r.rows[0].n > 0, t.erro);
   await como(A);
-  await entrada(L1, eS, 3).catch(() => {});
   await dono(); await entrada(L1, eS, 3); await como(U4);
   t = await tenta(`select count(*)::int n from ilab.listar_saldos(null, null, '${aS}')`);
-  registrar('perfil restrito não vê o saldo do almoxarifado de outro setor', !t.erro && t.r.rows[0].n === 0, t.erro);
+  registrar('quem não está no grupo não vê o saldo do almoxarifado do grupo', !t.erro && t.r.rows[0].n === 0, t.erro);
   await como(A);
+  t = await tenta(`select ilab.adicionar_grupo_profissional('${pf}', '${g2}', 'Também atende o grupo 2')`);
+  registrar('grupo adicional da pessoa', !t.erro, t.erro);
+  await como(U4);
   t = await tenta(`select count(*)::int n from ilab.listar_saldos(null, null, '${aS}')`);
-  registrar('quem tem todos os setores vê esse saldo', !t.erro && t.r.rows[0].n === 1, t.erro);
+  registrar('com o grupo adicional a pessoa vê o saldo', !t.erro && t.r.rows[0].n === 1, t.erro);
 
   // outra empresa
   await como(B);
