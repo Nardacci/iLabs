@@ -1,5 +1,5 @@
 -- Migração 56: Análise do CQ (AR-ANA-01, decisões D-ANA-01 a 10 aprovadas em 31/12/2026).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 -- Programar a análise de uma amostragem concluída, digitar o resultado de cada ensaio (com equipamento, padrão
 -- e cálculo), o banco classifica dentro ou fora do limite, e concluir com a assinatura do analista.

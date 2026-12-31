@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 56: Análise do CQ, fatia 3 da Onda 2b (NÃO APLICADA, aguarda autorização)
+## Migração 56: Análise do CQ, fatia 3 da Onda 2b (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `analises` (ANA-AAAA-NNNNNN; programada, em_andamento, concluida, cancelada; uma ativa por solicitação e tipo; marca `tem_fora_limite`), `analise_ensaios` (copiados da regra de análise vigente na programação, com número e versão da regra, limites, resultado, classificação dentro ou fora, equipamento, padrão, cálculo, teor) e `analise_historico` (imutável, com o valor anterior das correções). Só leitura por RLS; escrita só pelas funções.
 - **Funções de acesso (3):** `qualidade.analise` (programar e consultar), `qualidade.analise_fq` e `qualidade.analise_micro` (o analista do tipo digita e conclui).

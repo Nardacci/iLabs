@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (69) · Claude · Migração 56 (Análise do CQ) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Aplicada em 31/12/2026 e conferida: 3 tabelas com RLS, 13 funções públicas, 3 funções de acesso, catálogo com 40 parâmetros, 2 tipos de aviso.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** fatia 4 do CQ (laudo, etiqueta e reanálise).
+
 ## 2026-12-31 (68) · Claude · Análise do CQ construída (migração 56, não aplicada)
 
 - **Autorizado:** "Pode seguir" (fatia 3 da Onda 2b, com D-ANA-01 a 10 aprovadas).
