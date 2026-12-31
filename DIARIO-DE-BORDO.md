@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (81) · Claude · Migração 60 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar".
+- **Conferido no banco real:** `aceites_termos` com RLS; função `criar_minha_empresa` única, com 21 parâmetros; 3 colunas novas em `empresas`; índice único da raiz do CNPJ; parâmetro `termos_versao` = 1.
+- **Atenção:** o assistente do site só usa a nova assinatura depois que o PR com o front for mesclado; até lá o site publicado chama a assinatura antiga, que deixou de existir. Quem tentar criar empresa no site atual verá erro até a publicação.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
 ## 2026-12-31 (80) · Claude · AR-EMP-01, fatia 1: regras da criação da empresa (migração 60, não aplicada)
 
 - **Pedido:** "Começar AR-EMP-01".

@@ -1,5 +1,5 @@
 -- Migração 60: da conta à empresa (AR-EMP-01, decisões D-EMP-01 a 03 aprovadas em 31/12/2026).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md). Testes: banco/testes/testes_criar_empresa.mjs.
+-- APLICADA em 31/12/2026, com autorização do responsável. Testes: banco/testes/testes_criar_empresa.mjs.
 --
 -- O que muda em ilab.criar_minha_empresa (a pessoa logada cria a própria empresa):
 --  - RN-EMP-002: o CNPJ é o da matriz (final /0001);

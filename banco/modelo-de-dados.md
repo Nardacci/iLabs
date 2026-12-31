@@ -454,7 +454,7 @@ Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (dec
 
 Arquivo: `banco/migracoes/20270203090000_painel_so_com_assinatura.sql`. Nenhuma tabela muda. A função `ilab.painel_avaliacoes()` (mesma assinatura) passa a calcular `versoes_avaliadas` e `aceite_sem_regressao` só sobre os aceites de versão que têm assinatura de **aprovador** (`assinaturas` com `tabela = 'aceites_versao'`). Antes contava toda decisão registrada. A regra "quem registrou não assina" continua em `ilab.assinar_registro`. Testes: `testes_painel_assinado.mjs` (7 verificações) e ajuste do teste da migração 25, que agora assina os aceites antes de conferir o painel.
 
-## Migração 60: da conta à empresa, regras da criação (NÃO APLICADA, aguarda autorização)
+## Migração 60: da conta à empresa, regras da criação (aplicada em 31/12/2026)
 
 Arquivo: `banco/migracoes/20270204090000_criar_empresa_regras.sql` (AR-EMP-01; D-EMP-01 a 03).
 
