@@ -285,6 +285,14 @@ const PAGINAS_SEM_ORDEM = [
     arquivo: 'requisitos-analise.md',
   },
   {
+    id: 'rlau',
+    codigo: 'AR-LAU-01',
+    titulo: 'Requisitos do Laudo do CQ',
+    modulo: 'Para começar',
+    tipo: 'Estudo',
+    arquivo: 'requisitos-laudo.md',
+  },
+  {
     id: 'rcom',
     codigo: 'AR-MAT-02',
     titulo: 'Requisitos da Composição do Material',

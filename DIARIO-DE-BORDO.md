@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (70) · Claude · Laudo do CQ: análise AR-LAU-01 escrita, aguarda decisões
+
+- **Pedido:** "Pode seguir" (fatia 4 da Onda 2b).
+- **Feito:** `docs/roadmap/requisitos-laudo.md` (AR-LAU-01 v0.1), com decisões D-LAU-01 a 10 propostas e registrada no estudo (`rlau`). Nenhuma migração ainda.
+- **Próximo:** com a aprovação das decisões, construir a migração 57 (laudo, reabrir, etiqueta, ligação com a reanálise), testes e tela.
+
 ## 2026-12-31 (69) · Claude · Migração 56 (Análise do CQ) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Aplicada em 31/12/2026 e conferida: 3 tabelas com RLS, 13 funções públicas, 3 funções de acesso, catálogo com 40 parâmetros, 2 tipos de aviso.
