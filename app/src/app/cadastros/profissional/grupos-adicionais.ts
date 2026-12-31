@@ -57,7 +57,7 @@ function texto(v: unknown): string {
         [opcoes]="paraAdicionar()"
         [controle]="novo"
       />
-      <il-campo rotulo="Motivo" [controle]="motivo" />
+      <il-campo rotulo="Por que adicionar este grupo?" [controle]="motivo" />
       <div class="acoes">
         <button type="button" class="btn" [disabled]="trabalhando()" (click)="adicionar()">
           Adicionar grupo
@@ -69,7 +69,7 @@ function texto(v: unknown): string {
         @if (erroDaJanela(); as msg) {
           <p class="msg bad" role="alert">{{ msg }}</p>
         }
-        <il-campo rotulo="Motivo" [controle]="motivoRetirar" />
+        <il-campo rotulo="Por que retirar este grupo?" [controle]="motivoRetirar" />
         <div class="acoes">
           <button type="button" class="btn primary" [disabled]="trabalhando()" (click)="retirar()">
             Retirar
