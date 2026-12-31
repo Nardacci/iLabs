@@ -480,9 +480,9 @@ Os pontos que ainda dependem do responsável estão na tabela abaixo. Três dele
 
 | Código | Pergunta | Recomendação | Resposta do responsável | Data |
 |---|---|---|---|---|
-| D-EMP-01 | A empresa nasce "não verificada" e só ativa com prova de posse do CNPJ, com contestação manual nossa quando alguém tenta o mesmo CNPJ? | Sim | Aguardando | |
-| D-EMP-02 | O CNPJ da matriz deve terminar em /0001? | Sim (é regra da Receita; o banco confere) | Aguardando | |
-| D-EMP-03 | A filial/matriz tem **tipo** (fabril, administrativa, distribuição) e a ativação exige AFE em ao menos uma fabril? | Sim | Aguardando | |
+| D-EMP-01 | A empresa nasce "não verificada" e só ativa com prova de posse do CNPJ, com contestação manual nossa quando alguém tenta o mesmo CNPJ? | Sim | Aprovada em 31/12/2026 | |
+| D-EMP-02 | O CNPJ da matriz deve terminar em /0001? | Sim (é regra da Receita; o banco confere) | Aprovada em 31/12/2026 | |
+| D-EMP-03 | A filial/matriz tem **tipo** (fabril, administrativa, distribuição) e a ativação exige AFE em ao menos uma fabril? | Sim | Aprovada em 31/12/2026 | |
 | D-EMP-04 | Limite de criação de empresas por endereço de rede (valor) e reenvio de confirmação (intervalo) | 5 por dia por endereço; reenvio a cada 60 segundos | Aguardando | |
 | D-EMP-05 | A caixa "aceito" que hoje existe na tela de cadastro da **conta** (e não é gravada) sai, e o aceite passa a ser gravado só no passo "Combinados"? | Sim (um aceite só, gravado no banco) | Aguardando | |
 | D-EMP-06 | O responsável técnico, hoje só nome e CRF, vira depois vínculo com um usuário? | Sim, no módulo de assinatura; por ora só texto | Aguardando | |

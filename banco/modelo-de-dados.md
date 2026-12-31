@@ -450,3 +450,17 @@ Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (dec
 - **Fora desta fatia:** baixa de saldo e separação pelo Estoque (Onda 3); a tolerância só é conferida quando a regra é de quantidade fixa na mesma unidade do lote.
 - Testes: `testes_amostragem.mjs` (suíte: 2043 passaram, 0 falharam). Tela: Amostragens (`qualidade/amostragens`).
 
+## Migração 59: painel de avaliações só conta o aceite de versão assinado (aplicada em 31/12/2026)
+
+Arquivo: `banco/migracoes/20270203090000_painel_so_com_assinatura.sql`. Nenhuma tabela muda. A função `ilab.painel_avaliacoes()` (mesma assinatura) passa a calcular `versoes_avaliadas` e `aceite_sem_regressao` só sobre os aceites de versão que têm assinatura de **aprovador** (`assinaturas` com `tabela = 'aceites_versao'`). Antes contava toda decisão registrada. A regra "quem registrou não assina" continua em `ilab.assinar_registro`. Testes: `testes_painel_assinado.mjs` (7 verificações) e ajuste do teste da migração 25, que agora assina os aceites antes de conferir o painel.
+
+## Migração 60: da conta à empresa, regras da criação (aplicada em 31/12/2026)
+
+Arquivo: `banco/migracoes/20270204090000_criar_empresa_regras.sql` (AR-EMP-01; D-EMP-01 a 03).
+
+- **`empresas`:** colunas novas `cnpj_raiz` (8 primeiros dígitos, gerada, única), `cnpj_verificado` (nasce falso; a prova de posse e a ativação são o AR-EMP-04) e `tipo_estabelecimento` (fabril, administrativa ou distribuição).
+- **Tabela nova `aceites_termos`** (RLS por empresa, só leitura para quem usa, imutável, auditada): versão dos termos, quem aceitou, quando, e os três aceites (termos, LGPD, declaração de poderes). A versão vigente é o parâmetro de plataforma `termos_versao` (valor 1, provisório).
+- **`ilab.criar_minha_empresa`** (nova assinatura, 21 parâmetros): o CNPJ tem de ser o da matriz (/0001); CNPJ ou raiz já em uso dá uma só mensagem, sem dizer de quem é; tipo do estabelecimento obrigatório; cargo, telefone do administrador e cidade conferidos no banco; telefone e e-mail da empresa, se informados, com formato válido; aceite só vale na versão vigente. Cria também a **matriz como a primeira unidade própria** no cadastro de pessoas jurídicas (o mesmo das filiais).
+- **Fica para depois:** limite de criação por endereço de rede (RN-EMP-014, do servidor de borda); verificação do CNPJ e ativação (AR-EMP-04); cadastro das outras filiais (AR-EMP-03).
+- **Tabelas e telas do legado que isto substitui:** a empresa, a matriz e os termos não ganharam tabela por filial nem tela nova: a matriz é uma linha do cadastro de pessoas jurídicas já existente; só `aceites_termos` é tabela nova.
+

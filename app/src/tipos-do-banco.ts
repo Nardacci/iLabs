@@ -6,6 +6,39 @@ export type Json = string | number | boolean | null | { [chave: string]: Json | 
 export type Database = {
   ilab: {
     Tables: {
+      aceites_termos: {
+        Row: {
+          id: string
+          empresa_id: string
+          usuario_id: string
+          versao: number
+          termos: boolean
+          lgpd: boolean
+          poderes: boolean
+          aceito_em: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          usuario_id: string
+          versao: number
+          termos: boolean
+          lgpd: boolean
+          poderes: boolean
+          aceito_em?: string
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          usuario_id?: string
+          versao?: number
+          termos?: boolean
+          lgpd?: boolean
+          poderes?: boolean
+          aceito_em?: string
+        }
+        Relationships: []
+      }
       aceites_versao: {
         Row: {
           id: string
@@ -1705,6 +1738,9 @@ export type Database = {
           responsavel_cargo: string | null
           responsavel_telefone: string | null
           usa_estoque: boolean
+          cnpj_raiz: string | null
+          cnpj_verificado: boolean
+          tipo_estabelecimento: string | null
         }
         Insert: {
           id?: string
@@ -1731,6 +1767,9 @@ export type Database = {
           responsavel_cargo?: string | null
           responsavel_telefone?: string | null
           usa_estoque?: boolean
+          cnpj_raiz?: string | null
+          cnpj_verificado?: boolean
+          tipo_estabelecimento?: string | null
         }
         Update: {
           id?: string
@@ -1757,6 +1796,9 @@ export type Database = {
           responsavel_cargo?: string | null
           responsavel_telefone?: string | null
           usa_estoque?: boolean
+          cnpj_raiz?: string | null
+          cnpj_verificado?: boolean
+          tipo_estabelecimento?: string | null
         }
         Relationships: []
       }
@@ -6189,7 +6231,7 @@ export type Database = {
       converter_quantidade: { Args: { p_quantidade: number; p_origem: string; p_destino: string; p_material?: string }; Returns: number }
       criar_conta_usuario: { Args: { p_profissional_id: string; p_email: string; p_perfil_ids: string[]; p_valida_de?: string; p_valida_ate?: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
       criar_convite: { Args: { p_email: string; p_nome: string; p_perfil_id: string }; Returns: { convite_id: string | null; token: string | null; expira_em: string | null }[] }
-      criar_minha_empresa: { Args: { p_responsavel_cargo: string; p_responsavel_telefone: string; p_razao_social: string; p_nome_fantasia: string; p_cnpj: string; p_telefone: string; p_email_contato: string; p_cep: string; p_logradouro: string; p_numero: string; p_complemento: string; p_cidade: string; p_uf: string; p_afe: string; p_responsavel_tecnico_nome: string; p_responsavel_tecnico_crf: string }; Returns: string }
+      criar_minha_empresa: { Args: { p_responsavel_cargo: string; p_responsavel_telefone: string; p_razao_social: string; p_nome_fantasia: string; p_cnpj: string; p_telefone: string; p_email_contato: string; p_cep: string; p_logradouro: string; p_numero: string; p_complemento: string; p_cidade: string; p_uf: string; p_tipo_estabelecimento: string; p_afe: string; p_responsavel_tecnico_nome: string; p_responsavel_tecnico_crf: string; p_termos_versao: number; p_aceita_termos: boolean; p_aceita_lgpd: boolean; p_declara_poderes: boolean }; Returns: string }
       criar_remessa: { Args: { p_almoxarifado: string; p_destino: string; p_transportadora: string; p_motivo: string; p_local_entrega: string; p_documento?: string; p_observacao?: string }; Returns: string }
       dar_saida_amostra: { Args: { p_amostra: string; p_versao: number; p_quantidade: number; p_motivo: string; p_justificativa?: string }; Returns: undefined }
       decidir_qualificacao: { Args: { p_qualificacao: string; p_decisao: string; p_validade?: string; p_restricoes?: string; p_justificativa?: string; p_avaliacao_esperada?: number }; Returns: undefined }

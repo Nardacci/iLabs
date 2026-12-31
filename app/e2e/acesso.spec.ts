@@ -164,6 +164,7 @@ test.describe('Cadastro da empresa em 4 etapas', () => {
     await simularSupabase(page, {
       chamadas,
       rpc: { meu_estado: [], minhas_permissoes: [], criar_minha_empresa: 'e-novo' },
+      tabelas: { parametros_plataforma: { linhas: [{ valor_inteiro: 1 }] } },
     });
     await page.goto('/inicio');
     await expect(page).toHaveURL(/\/empresa$/);
@@ -180,14 +181,18 @@ test.describe('Cadastro da empresa em 4 etapas', () => {
     await page.getByLabel('CNPJ').fill('11.222.333/0001-81');
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByLabel('Cidade').fill('São Paulo');
-    await page.locator('select').selectOption('SP');
+    await page.getByLabel(/^UF/).selectOption('SP');
+    await page.getByLabel('Tipo do estabelecimento').selectOption('fabril');
     await page.getByLabel('Responsável técnico (nome completo)').fill('Carla Dias Souza');
     await page.getByLabel(/CRF do responsável/).fill('SP 12345');
     await page.getByRole('button', { name: 'Continuar' }).click();
     await expect(page.getByRole('heading', { name: 'Revise e crie a empresa' })).toBeVisible();
     await conferirAcessibilidade(page, 'empresa revisão');
     await expect(page.getByRole('button', { name: 'Criar empresa' })).toBeDisabled();
-    await page.getByLabel(/Confirmo que as informações/).check();
+    await page.getByLabel(/Li e aceito os termos de uso/).check();
+    await expect(page.getByRole('button', { name: 'Criar empresa' })).toBeDisabled();
+    await page.getByLabel(/Autorizo o tratamento dos dados/).check();
+    await page.getByLabel(/Declaro que tenho poderes/).check();
     await page.getByRole('button', { name: 'Criar empresa' }).click();
     await expect(page.getByRole('heading', { name: 'Empresa criada' })).toBeVisible();
     const args = chamadas?.find((c) => c.alvo === 'rpc:criar_minha_empresa')?.corpo as Record<
@@ -196,6 +201,11 @@ test.describe('Cadastro da empresa em 4 etapas', () => {
     >;
     expect(args['p_cnpj']).toBe('11.222.333/0001-81');
     expect(args['p_responsavel_tecnico_crf']).toBe('SP 12345');
+    expect(args['p_tipo_estabelecimento']).toBe('fabril');
+    expect(args['p_termos_versao']).toBe(1);
+    expect(args['p_aceita_termos']).toBe(true);
+    expect(args['p_aceita_lgpd']).toBe(true);
+    expect(args['p_declara_poderes']).toBe(true);
   });
 
   test('o rascunho volta depois de recarregar a página', async ({ page }) => {

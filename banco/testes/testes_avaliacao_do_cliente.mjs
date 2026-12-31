@@ -90,6 +90,11 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   registrar('grava pedindo revalidação com o motivo', !t.erro, t.erro);
 
   console.log('  E: painel');
+  // desde a migração 59 o painel só conta aceite com assinatura de aprovador: assina os quatro aceites deste teste
+  await dono();
+  await db.exec(`insert into ilab.assinaturas (empresa_id, usuario_id, significado, tabela, registro_id, motivo)
+    select empresa_id, criado_por, 'aprovador', 'aceites_versao', id::text, 'Aprovação de teste' from ilab.aceites_versao where empresa_id = '${eA}'`);
+  await como(A);
   const painel = async () => Object.fromEntries((await q('select indicador, valor from ilab.painel_avaliacoes()')).map((r) => [r.indicador, r.valor === null ? null : Number(r.valor)]));
   let p = await painel();
   // A1 atende (2) + A2 em parte(1) + A3 não atende(0)... pelos notas[i%4]: i=2 não atende... recalcula abaixo
