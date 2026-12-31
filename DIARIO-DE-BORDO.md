@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (68) · Claude · Análise do CQ construída (migração 56, não aplicada)
+
+- **Autorizado:** "Pode seguir" (fatia 3 da Onda 2b, com D-ANA-01 a 10 aprovadas).
+- **Feito:** migração `20270125090000_analise.sql` (3 tabelas, 13 funções, 3 funções de acesso, 4 parâmetros, 2 avisos), `banco/testes/testes_analise.mjs` (suíte **2947 passaram, 0 falharam**), tela **Análises** (`app/src/app/qualidade/analises.ts`, menu Qualidade), seção da migração 56 em `banco/modelo-de-dados.md`, AR-ANA-01 com "Ajustes feitos ao construir" (parâmetros são 4, não 3).
+- **Front:** tipos, lint, formatação, 533 testes e build sem erro. Tela não vista no navegador.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+- **Próximo:** fatia 4 (laudo, etiqueta e reanálise).
+
 ## 2026-12-31 (67) · Claude · Menu por módulo
 
 - **Pedido do responsável:** "Montar menu por módulo."

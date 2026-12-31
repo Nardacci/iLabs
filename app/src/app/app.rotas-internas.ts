@@ -708,6 +708,16 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./qualidade/amostragens').then((m) => m.Amostragens),
   },
   {
+    path: 'qualidade/analises',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Análises',
+      funcao: 'qualidade.analise',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () => import('./qualidade/analises').then((m) => m.Analises),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({

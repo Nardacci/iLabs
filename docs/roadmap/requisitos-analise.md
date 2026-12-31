@@ -195,3 +195,12 @@ CT-ANA-001 a 050: programar (cada recusa de RN-ANA-001 a 006); reagendar com e s
 ## 11. Pronto para virar HU?
 
 Depende de D-ANA-01 a 10. A construção reaproveita regra vigente (`regra_vigente`), assinatura, bens, auditoria, exportação, avisos e `mudar_situacao_lote`. A migração é de tamanho médio (3 tabelas, cerca de 14 funções, 3 funções de acesso, 3 parâmetros). **Limite conhecido:** a regra de análise guarda **um ensaio por registro**; a análise junta os vigentes do material e do tipo. Se a empresa precisar de **especificação com vários ensaios que mudam juntos** (uma "versão da monografia"), isso é um acréscimo futuro à regra, não a esta fatia.
+
+## 12. Ajustes feitos ao construir
+- **Parâmetros:** são **4**, não 3 (catálogo de 36 para 40): `analise_exige_treinamento`, `analise_exige_calibracao_valida`, `analise_exige_padrao` (todos desligados) e `analise_dias_sem_laudo` (padrão 5).
+- **Regra de análise:** a regra guarda um ensaio por registro; cada ensaio da análise guarda o **número e a versão da sua própria regra**, além dos limites copiados.
+- **Funções de acesso:** três (`qualidade.analise`, `qualidade.analise_fq`, `qualidade.analise_micro`). O analista precisa também de `qualidade.analise` (consultar) para abrir a tela.
+- **Reagendar** só vale enquanto a análise não recebeu nenhum resultado.
+- **Aviso "sem laudo":** hoje vale para toda análise concluída há mais de N dias; a fatia 4 passa a excluir as que já têm laudo.
+- **Telas:** uma só, **Análises** (menu Qualidade). Padrões de referência continuam na tela da migração 40.
+

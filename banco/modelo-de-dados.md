@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 56: Análise do CQ, fatia 3 da Onda 2b (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (3):** `analises` (ANA-AAAA-NNNNNN; programada, em_andamento, concluida, cancelada; uma ativa por solicitação e tipo; marca `tem_fora_limite`), `analise_ensaios` (copiados da regra de análise vigente na programação, com número e versão da regra, limites, resultado, classificação dentro ou fora, equipamento, padrão, cálculo, teor) e `analise_historico` (imutável, com o valor anterior das correções). Só leitura por RLS; escrita só pelas funções.
+- **Funções de acesso (3):** `qualidade.analise` (programar e consultar), `qualidade.analise_fq` e `qualidade.analise_micro` (o analista do tipo digita e conclui).
+- **Parâmetros (4, catálogo 36 → 40):** `analise_exige_treinamento`, `analise_exige_calibracao_valida` e `analise_exige_padrao` (desligados; ganchos `analista_treinado` e `equipamento_calibrado`) e `analise_dias_sem_laudo` (5).
+- **Regras:** só programa com amostragem concluída do tipo e regra de análise vigente; só o analista programado digita e conclui; resultado numérico nunca vira zero; limites incluídos; fora do limite exige observação; equipamento obrigatório (bem ativo, equipamento ou instrumento); padrão ativo e dentro da validade na data do ensaio; ensaio que exige teor exige o teor; correção só antes de concluir, com motivo; concluir exige todos os ensaios e a assinatura do analista (autor); concluída não muda nem cancela; o primeiro resultado leva o lote de quarentena a em análise (origem `analise`).
+- **Avisos (2):** `analise_atrasada` e `analise_sem_laudo`.
+- **Funções:** `programar_analise`, `reagendar_analise`, `cancelar_analise`, `registrar_resultado`, `concluir_analise`, `solicitacoes_para_analise`, `analistas`, `equipamentos_para_analise`, `padroes_para_analise`, `listar_analises`, `detalhe_da_analise`, `historico_da_analise`, `exportar_analises`.
+
 ## Migração 55: Composição do material, com versão aprovada (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `material_composicoes` (COM-NNNNNN; versão; rascunho, em_aprovacao, vigente, substituida, descartada; quantidade-base e rendimento esperado), `material_composicao_itens` (item, quantidade e perda de 0 a 50 %; só mudam em rascunho) e `material_composicao_historico` (imutável). Só leitura por RLS; escrita só pelas funções.
