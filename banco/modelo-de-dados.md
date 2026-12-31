@@ -464,7 +464,7 @@ Arquivo: `banco/migracoes/20270204090000_criar_empresa_regras.sql` (AR-EMP-01; D
 - **Fica para depois:** limite de criação por endereço de rede (RN-EMP-014, do servidor de borda); verificação do CNPJ e ativação (AR-EMP-04); cadastro das outras filiais (AR-EMP-03).
 - **Tabelas e telas do legado que isto substitui:** a empresa, a matriz e os termos não ganharam tabela por filial nem tela nova: a matriz é uma linha do cadastro de pessoas jurídicas já existente; só `aceites_termos` é tabela nova.
 
-## Migração 61: aviso de remessa aberta parada (NÃO APLICADA, aguarda autorização)
+## Migração 61: aviso de remessa aberta parada (aplicada em 31/12/2026)
 
 Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 

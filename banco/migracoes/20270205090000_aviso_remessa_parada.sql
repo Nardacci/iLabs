@@ -1,4 +1,4 @@
--- NÃO APLICADA (aguarda "Autorizo aplicar" do responsável).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Migração 61: aviso da Central de Notificações para remessa aberta parada (Estoque, E6).
 -- Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados:
 -- um só prazo para "fila do Estoque que não anda", em vez de um parâmetro por tela. Nenhuma tabela nova.

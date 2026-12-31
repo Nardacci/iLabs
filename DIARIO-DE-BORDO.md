@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (84) · Claude · Migração 61 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Conferido no banco real: função `avisos_remessa_parada` e tipo de aviso `remessa_parada` existem (1 cada). Cabeçalho da migração, `banco/modelo-de-dados.md` e requisitos da remessa atualizados.
+- **Estoque fechado** no que depende só dele; a calibração da balança espera o módulo Produção. Próximo: Controle da Qualidade.
+
 ## 2026-12-31 (83) · Claude · Estoque: aviso de remessa parada (migração 61, não aplicada) e calibração da balança
 
 - **Pedido:** "Pode seguir".
