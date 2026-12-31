@@ -181,7 +181,7 @@ test.describe('Cadastro da empresa em 4 etapas', () => {
     await page.getByLabel('CNPJ').fill('11.222.333/0001-81');
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByLabel('Cidade').fill('São Paulo');
-    await page.getByLabel('UF', { exact: true }).selectOption('SP');
+    await page.getByLabel(/^UF/).selectOption('SP');
     await page.getByLabel('Tipo do estabelecimento').selectOption('fabril');
     await page.getByLabel('Responsável técnico (nome completo)').fill('Carla Dias Souza');
     await page.getByLabel(/CRF do responsável/).fill('SP 12345');
