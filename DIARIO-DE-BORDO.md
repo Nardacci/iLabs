@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (72) · Claude · Migração 57 (Laudo do CQ) aplicada
+
+- **Autorizado:** "Autorizo aplicar".
+- **Feito:** migração aplicada no Supabase. Conferido: 2 tabelas com RLS, 9 funções, 2 funções de acesso, 42 parâmetros, tipo de aviso `laudo_a_vencer`, coluna `analises.pedido_id`.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
 ## 2026-12-31 (71) · Claude · Laudo do CQ construído (migração 57, não aplicada)
 
 - **Autorizado:** "Aprovo todas" (D-LAU-01 a 10).

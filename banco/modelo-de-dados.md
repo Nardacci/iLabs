@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 57: Laudo do CQ, fatia 4 da Onda 2b (NÃO APLICADA, aguarda autorização)
+## Migração 57: Laudo do CQ, fatia 4 da Onda 2b (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `laudos` (LAU-AAAA-NNNNNN; aprovado ou reprovado; vigente ou substituído; validade; assinatura; uma vigente por análise) e `laudo_historico` (imutável: emitido, reaberto, etiqueta impressa com cópias). Só leitura por RLS; escrita só pelas funções. A tabela `analises` ganha `pedido_id` (reanálise ou revalidação).
 - **Funções de acesso (2):** `qualidade.laudo` e `qualidade.etiqueta`.

@@ -1,5 +1,5 @@
 -- Migração 57: Laudo do CQ (AR-LAU-01, decisões D-LAU-01 a 10 aprovadas em 31/12/2026).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 -- Emitir o laudo (aprovado ou reprovado) de uma análise concluída, com assinatura do chefe do CQ, segregação de
 -- funções e trava de resultado fora do limite; o lote muda de situação na mesma transação. Reabrir o laudo com
