@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (80) · Claude · AR-EMP-01, fatia 1: regras da criação da empresa (migração 60, não aplicada)
+
+- **Pedido:** "Começar AR-EMP-01".
+- **Feito no banco (migração 60, `20270204090000_criar_empresa_regras.sql`):** CNPJ da matriz (/0001) e raiz única, com mensagem que não revela de quem é; CNPJ nasce **não verificado** (D-EMP-01); **tipo do estabelecimento** (D-EMP-03); cargo, telefone e cidade conferidos pelo banco; formato do telefone e e-mail da empresa; **aceite dos termos, da LGPD e da declaração de poderes gravado e imutável** (tabela `aceites_termos`, versão vigente em parâmetro); a **matriz** é criada como primeira unidade própria no cadastro de pessoas jurídicas. Testes: banco **3094 passaram, 0 falharam**.
+- **Feito no front:** o assistente ganhou o campo "Tipo do estabelecimento", a versão dos termos e três caixas de aceite na revisão; a revisão mostra o rótulo da lista. O teste de ponta a ponta do assistente foi atualizado.
+- **Não verificado:** o teste de ponta a ponta não roda neste ambiente (navegador de versão diferente); quem confere é a verificação do GitHub. Nada visto no navegador contra o banco real.
+- **Tabelas e telas:** nenhuma tela nova; uma tabela nova (`aceites_termos`); a matriz reaproveita o cadastro de pessoas jurídicas.
+- **Falta no AR-EMP-01:** limite por endereço de rede (RN-EMP-014, borda), reenvio da confirmação do e-mail (RF-EMP-005), lista de primeiros passos (RF-EMP-019), verificação do CNPJ e ativação (AR-EMP-04), outras filiais (AR-EMP-03).
+
 ## 2026-12-31 (79) · Claude · Migração 59 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar".
