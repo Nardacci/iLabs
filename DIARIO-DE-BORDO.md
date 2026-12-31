@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (79) · Claude · Migração 59 aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar".
+- **Conferido no banco real:** a função `painel_avaliacoes()` agora só considera aceites com assinatura de aprovador, continua sem privilégio elevado (`security invoker`) e vale só para a empresa de quem consulta. Há 0 aceites cadastrados, então nenhum número de painel mudou.
+- **Registros:** cabeçalho da migração e `banco/modelo-de-dados.md` marcados como aplicados.
+
 ## 2026-12-31 (78) · Claude · Diretrizes e ordem dos módulos; migração 59 (painel só com aceite assinado) construída
 
 - **Decisão do responsável (31/12/2026):** fechar o Principal; depois o Estoque; depois o Controle da Qualidade (a GQ fica para depois do CQ). O iLabs é o legado com as nossas melhorias, **enxuto** (o legado tem cerca de 500 tabelas: não repetir), moderno, fácil de usar e **dentro da ANVISA e das BPF**. Registrado em `docs/roadmap/diretrizes-e-ordem-dos-modulos.md` e no `CLAUDE.md`. Cada análise nova passa a dizer quantas tabelas e telas do legado ela substitui.

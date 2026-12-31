@@ -1,5 +1,5 @@
 -- Migração 59: painel de avaliações conta só o aceite de versão assinado (pendência "migração 26" do documento dos formulários).
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 -- Painel de avaliações: o aceite de versão só vale com a assinatura de aprovador de outra pessoa (formulário C).
 -- Até aqui o painel contava toda decisão registrada, assinada ou não. A partir daqui as contas "versões avaliadas" e
 -- "aceite sem regressão" só consideram os aceites que têm assinatura de aprovador. A regra "quem registrou não assina"

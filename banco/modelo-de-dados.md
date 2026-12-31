@@ -450,6 +450,6 @@ Arquivo `banco/migracoes/20270110090000_amostragem.sql`; análise AR-AGM-01 (dec
 - **Fora desta fatia:** baixa de saldo e separação pelo Estoque (Onda 3); a tolerância só é conferida quando a regra é de quantidade fixa na mesma unidade do lote.
 - Testes: `testes_amostragem.mjs` (suíte: 2043 passaram, 0 falharam). Tela: Amostragens (`qualidade/amostragens`).
 
-## Migração 59: painel de avaliações só conta o aceite de versão assinado (NÃO APLICADA, aguarda autorização)
+## Migração 59: painel de avaliações só conta o aceite de versão assinado (aplicada em 31/12/2026)
 
 Arquivo: `banco/migracoes/20270203090000_painel_so_com_assinatura.sql`. Nenhuma tabela muda. A função `ilab.painel_avaliacoes()` (mesma assinatura) passa a calcular `versoes_avaliadas` e `aceite_sem_regressao` só sobre os aceites de versão que têm assinatura de **aprovador** (`assinaturas` com `tabela = 'aceites_versao'`). Antes contava toda decisão registrada. A regra "quem registrou não assina" continua em `ilab.assinar_registro`. Testes: `testes_painel_assinado.mjs` (7 verificações) e ajuste do teste da migração 25, que agora assina os aceites antes de conferir o painel.
