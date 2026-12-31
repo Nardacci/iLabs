@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BancoService } from '../compartilhado/dados/banco';
 import { ConsultaService } from '../compartilhado/dados/consulta';
+import { baixarArquivo, gerarCsv } from '../compartilhado/dados/csv';
 import { mensagemDeErro } from '../compartilhado/dados/mensagem';
 import { SessaoService } from '../compartilhado/sessao/sessao.service';
 import { Campo } from '../compartilhado/ui/campo';
@@ -97,6 +98,16 @@ const SITUACAO: Record<string, string> = {
   template: `
     <div class="barra">
       <h1>{{ titulo }}</h1>
+      @if (modo === 'central' && sessao.pode('estoque.pesagem', 'imprimir')) {
+        <button
+          type="button"
+          class="btn nao-imprimir"
+          [disabled]="exportando()"
+          (click)="exportar()"
+        >
+          Exportar lista
+        </button>
+      }
     </div>
     <section class="panel">
       @if (aviso(); as texto) {
@@ -403,6 +414,7 @@ export class PesagemDeMaterial implements OnInit {
   protected readonly balancas = signal<Opcao[]>([]);
   protected readonly carregando = signal(true);
   protected readonly trabalhando = signal(false);
+  protected readonly exportando = signal(false);
   protected readonly erro = signal<string | null>(null);
   protected readonly aviso = signal<string | null>(null);
   protected readonly erroDaJanela = signal<string | null>(null);
@@ -639,6 +651,45 @@ export class PesagemDeMaterial implements OnInit {
       else this.erro.set(mensagemDeErro(e));
     } finally {
       this.trabalhando.set(false);
+    }
+  }
+
+  protected async exportar(): Promise<void> {
+    if (this.exportando()) return;
+    this.exportando.set(true);
+    this.erro.set(null);
+    this.aviso.set(null);
+    try {
+      const linhas = await this.banco.rpc('exportar_pesagens', {});
+      const hoje = new Date().toISOString().slice(0, 10);
+      baixarArquivo(
+        `pesagens-${hoje}.csv`,
+        gerarCsv(
+          [
+            { chave: 'pesagem', rotulo: 'Pesagem' },
+            { chave: 'situacao', rotulo: 'Situação' },
+            { chave: 'solicitacao', rotulo: 'Solicitação' },
+            { chave: 'material', rotulo: 'Material' },
+            { chave: 'lote', rotulo: 'Lote' },
+            { chave: 'balanca', rotulo: 'Balança' },
+            { chave: 'volume', rotulo: 'Volume' },
+            { chave: 'lacre', rotulo: 'Lacre' },
+            { chave: 'bruto', rotulo: 'Bruto' },
+            { chave: 'tara', rotulo: 'Tara' },
+            { chave: 'liquido', rotulo: 'Líquido' },
+            { chave: 'quantidade_separada', rotulo: 'Quantidade separada' },
+            { chave: 'diferenca_pct', rotulo: 'Diferença (%)' },
+            { chave: 'pesado_por', rotulo: 'Pesado por' },
+            { chave: 'conferido_por', rotulo: 'Conferido por' },
+          ],
+          linhas,
+        ),
+      );
+      this.aviso.set(`Lista exportada (${linhas.length} linha(s)) e registrada na auditoria.`);
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    } finally {
+      this.exportando.set(false);
     }
   }
 }

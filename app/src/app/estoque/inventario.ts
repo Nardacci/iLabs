@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BancoService } from '../compartilhado/dados/banco';
 import { ConsultaService } from '../compartilhado/dados/consulta';
+import { baixarArquivo, gerarCsv } from '../compartilhado/dados/csv';
 import { mensagemDeErro } from '../compartilhado/dados/mensagem';
 import { SessaoService } from '../compartilhado/sessao/sessao.service';
 import { Campo } from '../compartilhado/ui/campo';
@@ -199,6 +200,16 @@ const ESTADO_ITEM: Record<string, string> = {
 
       @if (ficha(); as f) {
         <h2>Ficha do {{ f.inventario.codigo }}</h2>
+        @if (sessao.pode('estoque.inventario_apurar', 'imprimir')) {
+          <button
+            type="button"
+            class="btn nao-imprimir"
+            [disabled]="exportando()"
+            (click)="exportar(f.inventario.id, f.inventario.codigo)"
+          >
+            Exportar inventário
+          </button>
+        }
         @if (f.inventario.divergencia_pct !== null) {
           <p class="sub">
             Divergência: {{ f.inventario.divergencia_pct }}% ·
@@ -364,6 +375,7 @@ export class InventarioDoEstoque implements OnInit {
   protected readonly ficha = signal<Ficha | null>(null);
   protected readonly carregando = signal(true);
   protected readonly trabalhando = signal(false);
+  protected readonly exportando = signal(false);
   protected readonly erro = signal<string | null>(null);
   protected readonly aviso = signal<string | null>(null);
   protected readonly erroDaJanela = signal<string | null>(null);
@@ -632,6 +644,37 @@ export class InventarioDoEstoque implements OnInit {
       else this.erro.set(mensagemDeErro(e));
     } finally {
       this.trabalhando.set(false);
+    }
+  }
+
+  protected async exportar(id: string, codigo: string): Promise<void> {
+    if (this.exportando()) return;
+    this.exportando.set(true);
+    this.erro.set(null);
+    this.aviso.set(null);
+    try {
+      const linhas = await this.banco.rpc('exportar_inventario', { p_id: id });
+      baixarArquivo(
+        `${codigo}.csv`,
+        gerarCsv(
+          [
+            { chave: 'lote', rotulo: 'Lote' },
+            { chave: 'material', rotulo: 'Material' },
+            { chave: 'endereco', rotulo: 'Endereço' },
+            { chave: 'saldo_sistema', rotulo: 'Saldo do sistema' },
+            { chave: 'quantidade_contada', rotulo: 'Quantidade contada' },
+            { chave: 'diferenca', rotulo: 'Diferença' },
+            { chave: 'situacao', rotulo: 'Situação' },
+            { chave: 'justificativa', rotulo: 'Justificativa' },
+          ],
+          linhas,
+        ),
+      );
+      this.aviso.set(`Inventário exportado (${linhas.length} linha(s)) e registrado na auditoria.`);
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    } finally {
+      this.exportando.set(false);
     }
   }
 }

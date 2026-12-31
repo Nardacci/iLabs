@@ -61,7 +61,9 @@ function preparar(modo: ModoDeInventario, funcoes: string[]) {
   (
     TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
   )._permissoes.set(
-    funcoes.map((f) => permissao(f, { consultar: true, incluir: true, alterar: true })),
+    funcoes.map((f) =>
+      permissao(f, { consultar: true, incluir: true, alterar: true, imprimir: true }),
+    ),
   );
   return banco;
 }
@@ -122,6 +124,19 @@ describe('Inventário do estoque', () => {
     await esperar(f);
     expect(el.textContent).toContain('Saldo do sistema');
     expect(botao(el, 'Justificar')).toBeTruthy();
+  });
+
+  it('exportar o inventário baixa pelo banco, a quem pode imprimir', async () => {
+    const banco = preparar('apuracao', ['estoque.inventario', 'estoque.inventario_apurar']);
+    banco.respostas['exportar_inventario'] = [];
+    URL.createObjectURL = () => 'blob:x';
+    URL.revokeObjectURL = () => undefined;
+    const { f, el } = await abrir();
+    botao(el, 'Abrir ficha').click();
+    await esperar(f);
+    botao(el, 'Exportar inventário').click();
+    await esperar(f);
+    expect(banco.chamadas.some((x) => x.nome === 'exportar_inventario')).toBe(true);
   });
 
   it('não tem violações de acessibilidade', async () => {

@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BancoService } from '../compartilhado/dados/banco';
 import { ConsultaService } from '../compartilhado/dados/consulta';
+import { baixarArquivo, gerarCsv } from '../compartilhado/dados/csv';
 import { mensagemDeErro } from '../compartilhado/dados/mensagem';
 import { SessaoService } from '../compartilhado/sessao/sessao.service';
 import { Campo } from '../compartilhado/ui/campo';
@@ -94,6 +95,16 @@ const SITUACAO: Record<string, string> = {
       @if (modo === 'remessas' && sessao.pode('estoque.remessa', 'incluir')) {
         <button type="button" class="btn primary" (click)="abrirJanela('nova')">
           Nova remessa
+        </button>
+      }
+      @if (modo === 'remessas' && sessao.pode('estoque.remessa', 'imprimir')) {
+        <button
+          type="button"
+          class="btn nao-imprimir"
+          [disabled]="exportando()"
+          (click)="exportar()"
+        >
+          Exportar lista
         </button>
       }
     </div>
@@ -397,6 +408,7 @@ export class RemessaDeMaterial implements OnInit {
   protected readonly saldos = signal<Opcao[]>([]);
   protected readonly carregando = signal(true);
   protected readonly trabalhando = signal(false);
+  protected readonly exportando = signal(false);
   protected readonly erro = signal<string | null>(null);
   protected readonly aviso = signal<string | null>(null);
   protected readonly erroDaJanela = signal<string | null>(null);
@@ -683,6 +695,42 @@ export class RemessaDeMaterial implements OnInit {
       else this.erro.set(mensagemDeErro(e));
     } finally {
       this.trabalhando.set(false);
+    }
+  }
+
+  protected async exportar(): Promise<void> {
+    if (this.exportando()) return;
+    this.exportando.set(true);
+    this.erro.set(null);
+    this.aviso.set(null);
+    try {
+      const linhas = await this.banco.rpc('exportar_remessas', {});
+      const hoje = new Date().toISOString().slice(0, 10);
+      baixarArquivo(
+        `remessas-${hoje}.csv`,
+        gerarCsv(
+          [
+            { chave: 'remessa', rotulo: 'Remessa' },
+            { chave: 'situacao', rotulo: 'Situação' },
+            { chave: 'destino', rotulo: 'Destino' },
+            { chave: 'transportadora', rotulo: 'Transportadora' },
+            { chave: 'motivo', rotulo: 'Motivo' },
+            { chave: 'documento', rotulo: 'Documento' },
+            { chave: 'lote', rotulo: 'Lote' },
+            { chave: 'material', rotulo: 'Material' },
+            { chave: 'endereco', rotulo: 'Endereço' },
+            { chave: 'quantidade', rotulo: 'Quantidade' },
+            { chave: 'valor_unitario', rotulo: 'Valor unitário' },
+            { chave: 'liberado_em', rotulo: 'Liberado em' },
+          ],
+          linhas,
+        ),
+      );
+      this.aviso.set(`Lista exportada (${linhas.length} linha(s)) e registrada na auditoria.`);
+    } catch (e) {
+      this.erro.set(mensagemDeErro(e));
+    } finally {
+      this.exportando.set(false);
     }
   }
 }

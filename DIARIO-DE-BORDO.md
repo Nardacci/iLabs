@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (82) · Claude · Estoque: botão de exportar em Remessa, Pesagem e Inventário
+
+- **Pedido:** "vamos seguir" (pendências do Estoque).
+- **Feito (só front; as funções de exportação já existiam no banco):** "Exportar lista" na Central de Remessas e na Central de Pesagem, e "Exportar inventário" na ficha do Inventário. Só aparece a quem tem a permissão de imprimir da tela, e a exportação é registrada na auditoria pelo banco.
+- **Testes:** front 567 passaram; lint, formato e build sem erro. Nada visto no navegador.
+- **Falta no Estoque:** calibração da balança; aviso da Central para remessa aberta parada.
+
 ## 2026-12-31 (81) · Claude · Migração 60 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar".

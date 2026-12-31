@@ -64,7 +64,9 @@ function preparar(modo: ModoDeRemessa, funcoes: string[], situacao = 'aberta') {
   (
     TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
   )._permissoes.set(
-    funcoes.map((f) => permissao(f, { consultar: true, incluir: true, alterar: true })),
+    funcoes.map((f) =>
+      permissao(f, { consultar: true, incluir: true, alterar: true, imprimir: true }),
+    ),
   );
   return banco;
 }
@@ -89,6 +91,17 @@ function botao(el: HTMLElement, texto: string): HTMLButtonElement {
 }
 
 describe('Remessa de material', () => {
+  it('exportar a lista baixa pelo banco, a quem pode imprimir', async () => {
+    const banco = preparar('remessas', ['estoque.remessa']);
+    banco.respostas['exportar_remessas'] = [];
+    URL.createObjectURL = () => 'blob:x';
+    URL.revokeObjectURL = () => undefined;
+    const { f, el } = await abrir();
+    botao(el, 'Exportar lista').click();
+    await esperar(f);
+    expect(banco.chamadas.some((x) => x.nome === 'exportar_remessas')).toBe(true);
+  });
+
   it('lista as remessas e só mostra "Nova remessa" a quem pode incluir', async () => {
     preparar('remessas', ['estoque.remessa']);
     const { el } = await abrir();
