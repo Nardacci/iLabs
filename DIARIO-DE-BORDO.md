@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (85) · Claude · Controle da Qualidade: quadro de decisão AR-CQ-00 (rascunho)
+
+- **Pedido:** "já mesclei. podemos continuar" (PR #146 mesclado). Início do CQ.
+- **Feito:** `docs/roadmap/quadro-cq.md`: 36 tabelas do legado contra o que o iLabs já tem. Conclusão: 22 já construídas, 5 viram lista, **5 tabelas novas** em duas fatias (Estabilidade; Monitoramento de água e ambiente), 1 a confirmar. De 36 para cerca de 17. Decisões D-CQ-09 a 13 aguardam o responsável.
+- **Limite:** contei por nome de arquivo; não li o código das tabelas "a confirmar".
+
 ## 2026-12-31 (84) · Claude · Migração 61 aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Conferido no banco real: função `avisos_remessa_parada` e tipo de aviso `remessa_parada` existem (1 cada). Cabeçalho da migração, `banco/modelo-de-dados.md` e requisitos da remessa atualizados.
