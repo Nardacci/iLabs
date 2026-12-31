@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (75) · Claude · Migração 58 construída (grupos enxergam os almoxarifados, não aplicada)
+
+- **Autorizado:** "aprovo" (D-ALM-01 a 06 da AR-ALM-02).
+- **Feito:** migração `20270202090000_grupos_do_almoxarifado.sql` (2 tabelas, 6 funções novas, 5 substituídas), `banco/testes/testes_grupos_almoxarifado.mjs` (suíte **3069 passaram, 0 falharam**), tela única **Almoxarifados** com três abas (dados, locais de armazenagem, grupos que enxergam) em `app/src/app/cadastros/almoxarifados-abas.ts` e `almoxarifado-grupos.ts`; "Endereços do estoque" saiu do menu (o endereço antigo abre a aba de locais). Front: 548 testes, lint, tipos e build sem erro. Não visto no navegador.
+- **Mudança em relação à proposta:** nenhum perfil escapa do grupo no estoque (RN-ALM-03), porque todo perfil nasce com abrangência "todos". Ver seção 7 da AR-ALM-02.
+- **Pendência:** a tela para adicionar **grupos adicionais** a uma pessoa ainda não existe (só o banco).
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
 ## 2026-12-31 (74) · Claude · Análise AR-ALM-02 (almoxarifado, locais e grupos numa tela)
 
 - **Responsável:** manter os menus do Estoque; juntar Almoxarifado, Grupo usuário - Almoxarifado e Local de armazenagem numa tela; "vamos manter o grupo de usuários enxergando os almoxarifados".

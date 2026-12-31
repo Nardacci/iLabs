@@ -284,6 +284,13 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 58: grupos de usuários enxergam os almoxarifados (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (2):** `almoxarifado_grupos` (almoxarifado × grupo, ativo ou inativo, auditada) e `profissional_grupos` (grupos adicionais da pessoa; o principal segue em `profissionais.grupo_id`). Só leitura por RLS; escrita só pelas funções.
+- **Regra:** almoxarifado sem grupo ativo ligado é visível a todos; com grupo, só a quem pertence a um deles (nenhum perfil escapa no estoque). O grupo inativo não conta. Desligar o último grupo de um almoxarifado com saldo é recusado.
+- **Funções novas:** `ligar_grupo_almoxarifado`, `desligar_grupo_almoxarifado`, `adicionar_grupo_profissional`, `retirar_grupo_profissional`, `grupos_do_almoxarifado`, `grupos_para_ligar`; interna `almoxarifado_visivel`.
+- **Substituídas (mesmas assinaturas):** `exigir_acesso_almoxarifado`, `exigir_acesso_endereco`, `listar_saldos`, `historico_de_movimentos`, `listar_solicitacoes` (trocam o setor pelo grupo). Sem função de acesso nova (usa `cadastros.almoxarifados` e `acesso.profissionais`).
+
 ## Migração 57: Laudo do CQ, fatia 4 da Onda 2b (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `laudos` (LAU-AAAA-NNNNNN; aprovado ou reprovado; vigente ou substituído; validade; assinatura; uma vigente por análise) e `laudo_historico` (imutável: emitido, reaberto, etiqueta impressa com cópias). Só leitura por RLS; escrita só pelas funções. A tabela `analises` ganha `pedido_id` (reanálise ou revalidação).

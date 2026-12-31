@@ -262,5 +262,7 @@ await m56.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 const m57 = await import('./testes_laudo.mjs');
 await m57.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 
+const m58 = await import('./testes_grupos_almoxarifado.mjs');
+await m58.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

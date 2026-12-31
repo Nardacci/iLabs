@@ -6,7 +6,7 @@
 >
 > **Por que importa:** hoje o acesso ao almoxarifado depende do **setor** do perfil, o que prende o estoque ao organograma. O legado já separava "quem pode fazer" (perfil) de "onde pode fazer" (grupo); a decisão de 06/11/2026 manteve essa divisão.
 
-> **Versão 0.1 de 31/12/2026, rascunho para aprovação das decisões D-ALM-01 a 06.**
+> **Versão 0.2 de 31/12/2026: decisões D-ALM-01 a 06 aprovadas pelo responsável ("aprovo").**
 
 ## Ficha do documento
 
@@ -14,10 +14,10 @@
 |---|---|
 | Código | AR-ALM-02 |
 | Telas | Almoxarifados (substitui "Almoxarifados" e "Endereços do estoque") |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
-| Situação | Aguarda aprovação das decisões |
+| Situação | Decisões aprovadas em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: "Vamos manter o grupo de usuários enxergando os almoxarifados" |
 | Fonte no legado | `TBL_GRUPO_USUARIO_ALMOXARIFADO` (D-EST-05), telas Almoxarifado e Local de armazenagem; CT-EST-014 |
 
@@ -69,3 +69,12 @@
 ## 6. O que não muda
 
 Código único do almoxarifado, tipos, segregação de quarentena e refugo, inativar de baixo para cima, árvore de quatro níveis e todas as regras do Estoque que já passaram nos testes.
+
+## 7. Ajustes feitos ao construir
+- **RN-ALM-03 mudou (nenhum perfil escapa).** A proposta dizia que o perfil com abrangência "todos" enxerga todos os almoxarifados. Como **todo perfil nasce com abrangência "todos"**, isso anularia o grupo. Na construção, **ninguém escapa no estoque**: nem o administrador enxerga um almoxarifado com grupo se não pertencer a um deles. A abrangência do perfil continua valendo nas demais telas. Os **cadastros** (lista de almoxarifados e de locais) seguem visíveis a quem tem a função de cadastro.
+- **Grupo inativo não conta.** Se todos os grupos ligados a um almoxarifado forem inativados, ele volta a ficar sem grupo ativo e, pela RN-ALM-01, **visível a todos**. A recusa de desligar o último grupo com saldo (RN-ALM-06) vale para o desligamento da ligação, não para a inativação do grupo em si.
+- **Grupos adicionais da pessoa:** tabela `profissional_grupos` e funções `adicionar_grupo_profissional` e `retirar_grupo_profissional`. **A tela para adicionar grupos adicionais ainda não existe** (hoje só o banco); o grupo principal continua sendo escolhido no cadastro do Profissional.
+- **Abas:** "Dados" e "Locais de armazenagem" reaproveitam as telas que já existiam; só a aba "Grupos que enxergam" é nova. O endereço antigo `cadastros/enderecos-estoque` continua valendo e abre a aba de locais.
+- **Campo "Setor responsável" do almoxarifado** continua existindo, mas **não decide mais o acesso** (só informa onde o almoxarifado fica).
+- **Mexeu em:** `exigir_acesso_almoxarifado`, `exigir_acesso_endereco`, `listar_saldos`, `historico_de_movimentos` e `listar_solicitacoes` (mesmas assinaturas). Um teste antigo da migração 48 (acesso por setor) foi trocado por um teste de acesso por grupo, porque a regra mudou (D-ALM-01).
+
