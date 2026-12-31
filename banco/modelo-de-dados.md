@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 57: Laudo do CQ, fatia 4 da Onda 2b (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (2):** `laudos` (LAU-AAAA-NNNNNN; aprovado ou reprovado; vigente ou substituído; validade; assinatura; uma vigente por análise) e `laudo_historico` (imutável: emitido, reaberto, etiqueta impressa com cópias). Só leitura por RLS; escrita só pelas funções. A tabela `analises` ganha `pedido_id` (reanálise ou revalidação).
+- **Funções de acesso (2):** `qualidade.laudo` e `qualidade.etiqueta`.
+- **Parâmetros (2, catálogo 40 → 42):** `laudo_validade_padrao_dias` (365) e `laudo_dias_aviso_vencer` (30). **Aviso:** `laudo_a_vencer`.
+- **Regras:** só emite laudo de análise concluída; quem digitou ou concluiu ensaio não emite; resultado fora do limite só se reprova; reprovar exige motivo e aprovar exige validade futura; assinatura de aprovador; mesma transação muda o lote (`laudo`), a solicitação e o pedido de reanálise; lote só aprova com laudo aprovado em todos os tipos exigidos, e uma reprovação reprova; laudo emitido não se altera nem se cancela, só se reabre (justificativa e assinatura), e o lote volta a "em análise"; etiqueta só de laudo vigente, com cada impressão registrada.
+- **Substituídas:** `mudar_situacao_lote` (aceita reabrir: aprovado ou reprovado para em análise, origem laudo), `programar_analise` e `solicitacoes_para_analise` (aceitam a rodada de reanálise).
+- **Funções:** `emitir_laudo`, `reabrir_laudo`, `analises_para_laudo`, `ensaios_para_laudo`, `listar_laudos`, `historico_do_laudo`, `exportar_laudos`, `laudos_para_etiqueta`, `registrar_etiqueta`.
+
 ## Migração 56: Análise do CQ, fatia 3 da Onda 2b (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `analises` (ANA-AAAA-NNNNNN; programada, em_andamento, concluida, cancelada; uma ativa por solicitação e tipo; marca `tem_fora_limite`), `analise_ensaios` (copiados da regra de análise vigente na programação, com número e versão da regra, limites, resultado, classificação dentro ou fora, equipamento, padrão, cálculo, teor) e `analise_historico` (imutável, com o valor anterior das correções). Só leitura por RLS; escrita só pelas funções.

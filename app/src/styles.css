@@ -2051,3 +2051,23 @@ td {
   font-size: 1.25rem;
   letter-spacing: 0.02em;
 }
+
+/* Etiqueta de aprovado e reprovado do laudo (verde e vermelho com texto, nunca só cor) */
+.etiqueta-laudo {
+  border: 3px solid #1b6e3a;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  max-width: 420px;
+}
+.etiqueta-laudo.reprovado {
+  border-color: #a4262c;
+}
+.etiqueta-laudo-decisao {
+  display: block;
+  font-size: 1.8rem;
+  color: #1b6e3a;
+}
+.etiqueta-laudo.reprovado .etiqueta-laudo-decisao {
+  color: #a4262c;
+}

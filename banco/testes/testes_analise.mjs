@@ -336,7 +336,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   const s1 = (await q(`select count(*)::int n from ilab_interno.avisos_analise_sem_laudo('${eA}')`))[0].n;
   registrar('aviso de análise concluída sem laudo há mais de 5 dias', s1 === 1, s1);
   const nPar = (await q(`select count(*)::int n from ilab.parametros_catalogo`))[0].n;
-  registrar('catálogo de parâmetros com 40', nPar === 40, nPar);
+  registrar('catálogo de parâmetros com 42', nPar === 42, nPar);
   await como(B);
   t = await tenta(`select * from ilab.listar_analises()`);
   registrar('outra empresa não vê análises', !t.erro && t.r.rows.length === 0, t.erro || t.r?.rows.length);

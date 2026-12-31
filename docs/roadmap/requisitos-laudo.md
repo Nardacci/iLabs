@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a liberação do material seja uma decisão da Qualidade, rastreável e assinada. No legado, quem aprovava podia ser a mesma pessoa que digitou os ensaios (DV-CQ-003), reprovar não exigia motivo (DV-CQ-005), o laudo podia ser cancelado depois de liberado (DV-CQ-007), o resultado do laudo liberado podia ser alterado (DV-CQ-052) e a etiqueta saía de qualquer análise (DV-CQ).
 
-> **Versão 0.1 de 31/12/2026, rascunho para aprovação das decisões D-LAU-01 a 10.** Fatia 4 da Onda 2b ([proposta](proposta-onda-2b.md)). **Fontes:** [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (B6 a B8), [AR-ANA-01](requisitos-analise.md), [reprovado, reanálise e revalidação](requisitos-reprovado-reanalise-revalidacao.md), [lote e situação](requisitos-lote-e-situacao.md); decisões já aprovadas D-CQ-03, D-CQ-05 e D-CQ-06.
+> **Versão 0.2 de 31/12/2026: decisões D-LAU-01 a 10 aprovadas pelo responsável ("Aprovo todas").** Fatia 4 da Onda 2b ([proposta](proposta-onda-2b.md)). **Fontes:** [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (B6 a B8), [AR-ANA-01](requisitos-analise.md), [reprovado, reanálise e revalidação](requisitos-reprovado-reanalise-revalidacao.md), [lote e situação](requisitos-lote-e-situacao.md); decisões já aprovadas D-CQ-03, D-CQ-05 e D-CQ-06.
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-LAU-01 |
 | Telas | Laudos (fila, emitir, consultar, reabrir) e Etiqueta |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Aguarda aprovação das decisões |
+| Situação | Decisões aprovadas em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (fatia 4 da Onda 2b) |
 | Fonte no legado | Fluxo "Solicitação, análise e laudo"; achados DV-CQ-003, 005, 007, 052 |
 
@@ -168,3 +168,13 @@ CT-LAU-001 a 045: emitir aprovado e reprovado; cada recusa de RN-LAU-001 a 012; 
 ## 11. Pronto para virar HU?
 
 Depende de D-LAU-01 a 10. A construção reaproveita assinatura, `mudar_situacao_lote`, `concluir_pedido_reanalise`, auditoria, exportação e avisos. Migração de tamanho médio (3 tabelas, cerca de 12 funções, 2 funções de acesso, 2 parâmetros, 1 aviso novo). **Limite conhecido:** a validade do lote não muda com o laudo, salvo na revalidação aprovada.
+
+## 12. Ajustes feitos ao construir
+- **Tabelas: 2, não 3.** `laudos` e `laudo_historico`. As impressões de etiqueta ficam no histórico do laudo (passo "etiqueta", com o número de cópias), em vez de uma tabela à parte.
+- **Parâmetros: 2** (`laudo_validade_padrao_dias`, `laudo_dias_aviso_vencer`; catálogo de 40 para 42). A sugestão de 365 dias fica no parâmetro; a tela ainda não pré-preenche a data (a regra de prazo não mora no front).
+- **Assinatura:** o laudo e a reabertura são assinados como **aprovador sobre a análise**, porque a regra de segregação da plataforma impede quem criou um registro de assiná-lo como aprovador (quem emite o laudo criaria o laudo).
+- **Lote já reprovado:** ainda aceita laudo das outras análises da mesma solicitação (sem mudar o lote), para que uma análise em curso não fique sem laudo.
+- **Reanálise e revalidação:** a análise ganhou o campo `pedido_id`; com pedido aberto, a solicitação já concluída volta à fila de programação (a amostragem concluída é reaproveitada). O laudo dela conclui o pedido; na revalidação aprovada, a validade do laudo vira a nova validade do lote. O laudo de reanálise **não se reabre** (faz-se novo pedido).
+- **Funções de acesso:** `qualidade.laudo` e `qualidade.etiqueta`. O chefe do CQ também precisa de `assinatura.aprovador`.
+- **Telas:** Laudos (fila, emitir, consultar, reabrir) e Etiquetas de aprovado e reprovado, no menu Qualidade.
+

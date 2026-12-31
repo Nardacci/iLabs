@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (71) · Claude · Laudo do CQ construído (migração 57, não aplicada)
+
+- **Autorizado:** "Aprovo todas" (D-LAU-01 a 10).
+- **Feito:** migração `20270201090000_laudo.sql` (2 tabelas, 9 funções novas e 3 substituídas, 2 funções de acesso, 2 parâmetros, 1 aviso), `banco/testes/testes_laudo.mjs` (suíte **3025 passaram, 0 falharam**), telas **Laudos** e **Etiquetas de aprovado e reprovado** (`app/src/app/qualidade/laudos.ts` e `etiquetas.ts`), seção da migração 57 em `banco/modelo-de-dados.md`, AR-LAU-01 v0.2 com "Ajustes feitos ao construir".
+- **Front:** tipos, lint, formatação, 542 testes e build sem erro. Telas não vistas no navegador.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
 ## 2026-12-31 (70) · Claude · Laudo do CQ: análise AR-LAU-01 escrita, aguarda decisões
 
 - **Pedido:** "Pode seguir" (fatia 4 da Onda 2b).
