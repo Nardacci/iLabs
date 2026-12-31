@@ -284,7 +284,7 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
-## Migração 55: Composição do material, com versão aprovada (NÃO APLICADA, aguarda autorização)
+## Migração 55: Composição do material, com versão aprovada (aplicada em 31/12/2026)
 
 - **Tabelas (3):** `material_composicoes` (COM-NNNNNN; versão; rascunho, em_aprovacao, vigente, substituida, descartada; quantidade-base e rendimento esperado), `material_composicao_itens` (item, quantidade e perda de 0 a 50 %; só mudam em rascunho) e `material_composicao_historico` (imutável). Só leitura por RLS; escrita só pelas funções.
 - **Regras:** só produto acabado e produto intermediário têm composição; item de qualquer tipo, menos produto acabado, ativo, sem repetir e sem ciclo (mesmo em três níveis); uma só versão vigente e uma só aberta por material; aprova quem não elaborou nem enviou, com assinatura (aprovador); nova versão copia a vigente e guarda a versão de origem e o motivo; a aprovação substitui a anterior na mesma transação. Gatilho em `materiais`: tipo e unidade não mudam com composição nem como item de composição vigente.

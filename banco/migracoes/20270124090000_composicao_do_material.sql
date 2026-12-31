@@ -1,5 +1,5 @@
 -- Migração 55: Composição do Material, com versão aprovada (AR-MAT-02). Decisões D-COM-01 a 10 aprovadas em 31/12/2026.
--- NÃO APLICADA: depende da autorização do responsável (CLAUDE.md).
+-- APLICADA em 31/12/2026, com autorização do responsável.
 --
 --  1. material_composicoes (versões), material_composicao_itens e material_composicao_historico (imutável).
 --  2. Só produto acabado e produto intermediário têm composição; item de qualquer tipo, menos produto acabado; sem ciclo.

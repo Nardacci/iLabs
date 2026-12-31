@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (65) · Claude · Migração 55 aplicada no Supabase
+
+- **Autorizado pelo responsável** ("Autorizo aplicar"). Aplicada no projeto LabPharma e conferida: 3 tabelas com RLS, 13 funções públicas, 2 funções de acesso, parâmetro `composicao_exige_mudanca` (catálogo em 36), 1 tipo de aviso e o gatilho `materiais_protege_composicao`.
+- Cabeçalho da migração e seção em `banco/modelo-de-dados.md` marcados como aplicados.
+- **Próximo:** fatia 3 do CQ (Análise, migração 56), com AR-ANA-01 v0.2.
+
 ## 2026-12-31 (64) · Claude · Composição do material construída (migração 55, não aplicada)
 
 - **Autorizado:** "1. OK" (D-COM-01 a 10) e "3. ok" (D-ANA-01 a 10). Ajuste do responsável: **não existe cadastro de item, só o produto**; os itens da composição são produtos do cadastro único.
