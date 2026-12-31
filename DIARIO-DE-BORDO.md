@@ -2,6 +2,17 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (77) · Claude · Pendências do Principal: filtro de vínculo, grupos adicionais e formulários A e D
+
+- **Feito (tudo só no front; nenhuma migração nova):**
+  1. **Lista de pessoas jurídicas:** novo filtro "Vínculo" (só filiais / só matrizes), igual ao da exportação (RF-PJF-008). A conta é feita pela coluna `matriz_id` na consulta; o banco continua dono dos dados.
+  2. **Grupos adicionais da pessoa:** dentro do cadastro do Profissional, seção "Trabalho", lista com adicionar e retirar (motivo obrigatório; chama `adicionar_grupo_profissional` e `retirar_grupo_profissional` da migração 58).
+  3. **Formulário D, "Avaliação periódica do sistema"** (menu Avaliação do sistema): período, adequação, incidentes (resolvidos não passam do total, conferido no banco), satisfação, recomendação, revalidar. Depois de registrada, não se altera.
+  4. **Formulário A, "Avaliação do fornecedor"** (mesmo menu): abre uma avaliação, responde as 12 perguntas (resposta, prova e avaliação da Qualidade), salva e conclui; o banco recusa concluir com pergunta sem avaliação e não deixa mudar depois de concluída. A tela ganhou duas funções genéricas de gravação (`atualizar` e `gravarPorChave`).
+- **Conferido:** os locais físicos no banco real foram revalidados depois da migração 47: não há nenhum local cadastrado (0), então nenhum está com unidade fora do papel.
+- **Testes:** front 564 (69 arquivos), lint, formatação, tipos e build sem erro.
+- **Atenção:** nada disso foi visto no navegador contra o banco real. No formulário D, o número de incidentes é digitado (o documento diz que o sistema preencheria; falta a fonte dos incidentes). As decisões D-EMP-01 a 03 e a migração 26 (assinatura no painel do aceite) continuam aguardando você.
+
 ## 2026-12-31 (76) · Claude · Migração 58 (grupos enxergam os almoxarifados) aplicada
 
 - **Autorizado:** "Autorizo aplicar".

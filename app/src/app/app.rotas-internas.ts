@@ -856,5 +856,27 @@ export const rotasInternas: Routes = [
     loadComponent: () =>
       import('./aceite-de-versao/aceite-de-versao').then((m) => m.AceiteDeVersao),
   },
+  {
+    path: 'avaliacao-periodica',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Avaliação periódica do sistema',
+      funcao: 'avaliacao.periodica',
+      menu: { grupo: 'Avaliação do sistema' },
+    }),
+    loadComponent: () =>
+      import('./avaliacao-periodica/avaliacao-periodica').then((m) => m.AvaliacaoPeriodica),
+  },
+  {
+    path: 'avaliacao-fornecedor',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Avaliação do fornecedor',
+      funcao: 'avaliacao.fornecedor',
+      menu: { grupo: 'Avaliação do sistema' },
+    }),
+    loadComponent: () =>
+      import('./avaliacao-fornecedor/avaliacao-fornecedor').then((m) => m.AvaliacaoFornecedor),
+  },
   // <novas-telas> (o gerador `npm run nova-tela` acrescenta acima desta linha)
 ];

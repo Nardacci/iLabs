@@ -65,4 +65,4 @@ Filial com raiz igual e diferente; matriz inexistente, inativa, de outra empresa
 Nenhuma tabela nova; a `TBL_PJ_FILIAL` do legado some (1 tabela a menos que o legado, sem custo no iLabs). Corrige 3 falhas do legado: CNPJ de filial sem regra, filial solta sem vínculo conferido e código de filial paralelo ao da pessoa jurídica.
 
 ## 8. Limite desta entrega
-O filtro "só filiais / só matrizes" existe na exportação (banco), mas ainda não como filtro da lista na tela. A coluna Matriz está na exportação. Locais físicos já existentes com unidade que não é unidade própria continuam gravados; a regra vale para novas gravações e para troca de unidade.
+O filtro "só filiais / só matrizes" existe na exportação (banco) e, desde 31/12/2026, também na lista da tela (campo "Vínculo"). Os locais físicos foram revalidados no banco em 31/12/2026: não há local cadastrado, então nenhum está com unidade fora do papel "unidade própria". A coluna Matriz está na exportação. Locais físicos já existentes com unidade que não é unidade própria continuam gravados; a regra vale para novas gravações e para troca de unidade.

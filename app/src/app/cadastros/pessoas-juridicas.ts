@@ -23,11 +23,11 @@ export const pessoasJuridicas = definirCadastro({
   identificador: 'razao_social',
   busca: ['codigo', 'razao_social', 'nome_fantasia', 'cnpj'],
   ordenarPor: 'razao_social',
-  filtros: ['tipos'],
+  filtros: ['tipos', 'vinculo'],
   exportacao: {
     funcaoDoBanco: 'exportar_pessoas_juridicas',
     arquivo: 'pessoas-juridicas',
-    filtros: { tipos: 'p_papel' },
+    filtros: { tipos: 'p_papel', vinculo: 'p_vinculo' },
     colunas: [
       { chave: 'codigo', rotulo: 'Código' },
       { chave: 'razao_social', rotulo: 'Razão social' },
@@ -51,6 +51,18 @@ export const pessoasJuridicas = definirCadastro({
       tipo: 'lista',
       opcoes: PAPEIS_DA_PESSOA_JURIDICA,
       obrigatorio: true,
+    },
+    // Filtro da lista (não é coluna): só filiais ou só matrizes. A conta é do banco/consulta (matriz_id).
+    {
+      nome: 'vinculo',
+      rotulo: 'Vínculo',
+      tipo: 'lista',
+      opcoes: [
+        { valor: 'filiais', rotulo: 'Só filiais' },
+        { valor: 'matrizes', rotulo: 'Só matrizes' },
+      ],
+      somenteLista: true,
+      naLista: false,
     },
   ],
 });

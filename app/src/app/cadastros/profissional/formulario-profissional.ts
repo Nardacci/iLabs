@@ -20,6 +20,7 @@ import { Campo, type OpcaoDeLista } from '../../compartilhado/ui/campo';
 import { Combobox, type OpcaoDeBusca } from '../../compartilhado/ui/combobox';
 import { Icone, type NomeDeIcone } from '../../compartilhado/ui/icone';
 import { Janela } from '../../compartilhado/ui/janela';
+import { GruposAdicionais } from './grupos-adicionais';
 import { iniciais, mascaraCep, mascaraCpf, matizDoNome, soDigitos } from './mascaras';
 
 type Linha = Record<string, unknown>;
@@ -218,7 +219,7 @@ function formatarCpf(cpf: string): string {
  */
 @Component({
   selector: 'il-formulario-profissional',
-  imports: [ReactiveFormsModule, Campo, Combobox, Icone, Janela],
+  imports: [ReactiveFormsModule, Campo, Combobox, GruposAdicionais, Icone, Janela],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown)': 'aoTeclar($event)' },
   template: `
@@ -674,6 +675,9 @@ function formatarCpf(cpf: string): string {
               [controle]="c('especializacao')"
             />
           </div>
+          @if (registro()?.['id']; as profissionalId) {
+            <il-grupos-adicionais [profissionalId]="'' + profissionalId" />
+          }
         </section>
 
         <section class="cartao" id="sec-ocupacoes-funcoes" aria-labelledby="h-ocupacoes-funcoes">
