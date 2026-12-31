@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (74) · Claude · Análise AR-ALM-02 (almoxarifado, locais e grupos numa tela)
+
+- **Responsável:** manter os menus do Estoque; juntar Almoxarifado, Grupo usuário - Almoxarifado e Local de armazenagem numa tela; "vamos manter o grupo de usuários enxergando os almoxarifados".
+- **Feito:** `docs/roadmap/requisitos-almoxarifado-unico.md` (rascunho v0.1, decisões D-ALM-01 a 06 a aprovar). Nada de banco nem de tela mudou.
+- **Proposta:** uma tela com três abas (dados, locais, grupos que enxergam); o grupo passa a decidir o acesso, no lugar do setor, conferido no banco; almoxarifado sem grupo fica visível a todos; migração 58.
+
 ## 2026-12-31 (73) · Claude · Menu do Principal redistribuído por grupo
 
 - **Responsável:** PR #140 mesclado; "o que for do Principal, já fazer as devidas alterações"; Estrutura Física nem toda é do Principal (parte é do Estoque); "só quero um cadastro de Produto".
