@@ -80,4 +80,4 @@ Ainda não: faltam as decisões D-REM-01 a 10. Depois delas: migração 53 (2 ta
 - **Destino:** qualquer pessoa jurídica ativa (não só cliente), porque consignatário, outra unidade e doação não têm um tipo próprio no cadastro; a transportadora precisa ter o tipo transportadora.
 - **Quem estorna:** além de outra pessoa, precisa da função própria `estoque.remessa_estornar`; quem liberou é recusado mesmo se tiver a função.
 - **Remover item:** o item sai da remessa aberta marcado como "removido" (sem apagar), e a reserva some.
-- **Fica para depois:** botão de exportar na tela (a função `exportar_remessas` já existe e registra a emissão); aviso da Central para remessa aberta parada.
+- **Fica para depois:** botão de exportar na tela (a função `exportar_remessas` já existe e registra a emissão); aviso da Central para remessa aberta parada (feito na migração 61, aguarda aplicação).

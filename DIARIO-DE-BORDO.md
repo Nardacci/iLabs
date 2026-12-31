@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (83) · Claude · Estoque: aviso de remessa parada (migração 61, não aplicada) e calibração da balança
+
+- **Pedido:** "Pode seguir".
+- **Feito:** aviso `remessa_parada` na Central (migração 61), com o mesmo prazo da entrada e do recebimento parados (parâmetro `horas_aviso_recebimento_parado`, 24 h): atenção acima do prazo, crítico acima do dobro. Banco: **3098 passaram, 0 falharam** (4 testes novos: recente não avisa, 60 h avisa crítico, sem a função não vê, outra empresa não vê).
+- **Calibração da balança: não construída, de propósito.** A calibração é cadastro do módulo Produção (ficha 14a), não do Estoque. A pesagem já guarda a balança usada e tem o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` (desligado) esperando por ela. Fica para quando o módulo Produção for analisado.
+- **Com isto o Estoque está fechado** no que depende só dele. Falta aplicar a migração 61 (aguarda "Autorizo aplicar").
+
 ## 2026-12-31 (82) · Claude · Estoque: botão de exportar em Remessa, Pesagem e Inventário
 
 - **Pedido:** "vamos seguir" (pendências do Estoque).
