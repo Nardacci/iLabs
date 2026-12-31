@@ -15,6 +15,8 @@ import { filter, map } from 'rxjs';
 import { rotasInternas } from '../../app.rotas-internas';
 import { NotificacoesService } from '../../notificacoes/notificacoes.service';
 import { menuDasRotas } from '../menu';
+import { ModuloAtualService } from '../modulo-atual';
+import { MODULO_DO_GRUPO } from '../modulos';
 import { InatividadeService } from '../sessao/inatividade.service';
 import { SessaoService } from '../sessao/sessao.service';
 import { AcoesRapidas } from '../ui/acoes-rapidas';
@@ -248,6 +250,7 @@ export class Layout implements OnInit, OnDestroy {
   protected readonly inatividade = inject(InatividadeService);
   protected readonly notificacoes = inject(NotificacoesService);
   private readonly router = inject(Router);
+  private readonly moduloAtual = inject(ModuloAtualService);
   private readonly elemento = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Menu só com ícones (preferência de quem usa, guardada no navegador). */
@@ -265,7 +268,13 @@ export class Layout implements OnInit, OnDestroy {
   });
   protected readonly menu = computed(() => menuDasRotas(rotasInternas, (f) => this.sessao.pode(f)));
   /** O que aparece na barra lateral (a segurança da conta abre pelo menu da pessoa, mas entra na pesquisa). */
-  protected readonly menuLateral = computed(() => this.menu().filter((g) => g.lateral !== false));
+  protected readonly menuLateral = computed(() =>
+    this.menu().filter((g) => {
+      if (g.lateral === false) return false;
+      const modulo = MODULO_DO_GRUPO[g.grupo];
+      return !modulo || modulo === this.moduloAtual.chave();
+    }),
+  );
   protected readonly itensDeBusca = computed<ItemDeBusca[]>(() =>
     this.menu().flatMap((g) =>
       g.itens.map((i) => ({ rotulo: i.rotulo, grupo: g.grupo, rota: i.rota })),
@@ -294,6 +303,7 @@ export class Layout implements OnInit, OnDestroy {
       this.url();
       void this.notificacoes.atualizar();
     });
+    effect(() => this.moduloAtual.entrarPeloGrupo(this.grupoAtivo()));
   }
 
   /** O grupo da tela aberta fica sempre aberto no menu. */

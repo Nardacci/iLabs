@@ -40,14 +40,18 @@ export const MODULOS: readonly ModuloDoSistema[] = [
     nome: 'Estoque',
     resumo: 'Recebimento, armazenamento, movimentações e inventário.',
     icone: 'estoque',
-    pronto: false,
+    pronto: true,
+    rota: '/estoque/disponibilidade',
+    funcao: 'estoque.disponibilidade',
   },
   {
     chave: 'controle-qualidade',
     nome: 'Controle da Qualidade',
     resumo: 'Ensaios, resultados, especificações e laudos.',
     icone: 'controleQualidade',
-    pronto: false,
+    pronto: true,
+    rota: '/qualidade/regras',
+    funcao: 'qualidade.regras',
   },
   {
     chave: 'garantia-qualidade',
@@ -93,8 +97,22 @@ export const MODULOS: readonly ModuloDoSistema[] = [
   },
 ];
 
-/** Hoje todas as telas do sistema são do Principal. */
+/** O módulo em que a pessoa começa (e onde ficam os cadastros de acesso, estrutura e corporativos). */
 export const MODULO_ATUAL = 'principal';
+
+/**
+ * A que módulo pertence cada grupo do menu. Grupo que não está aqui (Início, Tabelas Compartilhadas,
+ * Central de Notificações, Avaliação etc.) aparece em todos os módulos (decisão do responsável, 31/12/2026).
+ */
+export const MODULO_DO_GRUPO: Readonly<Record<string, string>> = {
+  'Governança de Acesso': 'principal',
+  'Governança Organizacional': 'principal',
+  'Estrutura Física': 'principal',
+  'Cadastros Corporativos': 'principal',
+  'Cadastros Farmacêuticos': 'principal',
+  Estoque: 'estoque',
+  Qualidade: 'controle-qualidade',
+};
 
 export function modulosParaOsCartoes(atual: string = MODULO_ATUAL): readonly ModuloDoSistema[] {
   return MODULOS.filter((m) => m.chave !== atual);

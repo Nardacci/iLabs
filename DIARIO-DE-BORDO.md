@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (67) · Claude · Menu por módulo
+
+- **Pedido do responsável:** "Montar menu por módulo."
+- **Feito:** serviço `ModuloAtualService` (lembra o módulo em que a pessoa está; abrir qualquer tela de um módulo já a coloca nele, inclusive por link direto). O menu lateral filtra os grupos pelo módulo (`MODULO_DO_GRUPO` em `compartilhado/modulos.ts`). Os cartões **Estoque** e **Controle da Qualidade** deixaram de dizer "Em breve" e levam à primeira tela do módulo.
+- **Mapa:** Principal = Governança de Acesso e Organizacional, Estrutura Física, Cadastros Corporativos e Farmacêuticos. Estoque = Estoque. Controle da Qualidade = Qualidade. **Em todos:** Início, Tabelas Compartilhadas, Central de Notificações, Configuração, Avaliação do sistema.
+- 523 testes, lint, formatação e build sem erro. Não visto no navegador.
+
 ## 2026-12-31 (66) · Claude · Telas cheias no lugar das janelas flutuantes
 
 - **Pedido do responsável:** "Não quero esses modais no projeto, chama a tela toda."
