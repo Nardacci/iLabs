@@ -6,19 +6,19 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a análise siga método aprovado, seja feita por pessoa autorizada e que cada resultado fique registrado com o equipamento e o padrão usados (arts. 253 e 255). No legado, qualquer usuário digitava, o resultado de laudo liberado podia ser alterado (DV-CQ-052), o equipamento e o cálculo não eram guardados e, em água e ambiente, a tela dizia "sucesso" sem gravar (DV-CQ-009).
 
-> **Versão 0.1 de 31/12/2026, rascunho aguardando as decisões D-ANA-01 a 10.** Fatia 3 da Onda 2b ([proposta](proposta-onda-2b.md)). **Fontes:** [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (etapas B4 e B5), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (a regra de análise vigente), [AR-AGM-01](requisitos-amostragem.md) (a amostragem que antecede), decisões já aprovadas D-CQ-02, D-CQ-03, D-CQ-04 e D-CQ-08.
+> **Versão 0.2 de 31/12/2026: decisões D-ANA-01 a 10 aprovadas pelo responsável ("3. ok").** Fatia 3 da Onda 2b ([proposta](proposta-onda-2b.md)). **Fontes:** [fluxo 3](fluxo-03-regras-analise-e-laudo.md) (etapas B4 e B5), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (a regra de análise vigente), [AR-AGM-01](requisitos-amostragem.md) (a amostragem que antecede), decisões já aprovadas D-CQ-02, D-CQ-03, D-CQ-04 e D-CQ-08.
 
 ## Ficha do documento
 
 | Campo | Valor |
 |---|---|
 | Código do documento | AR-ANA-01 |
-| Telas | Análises (fila, programar, digitar, concluir); Padrões de referência (cadastro simples) |
-| Versão | 0.1 |
+| Telas | Análises (fila, programar, digitar, concluir) |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-ANA-01 a 10 |
+| Situação | Decisões aprovadas em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026: "Pode seguir" (CQ, fatia 3 da Onda 2b) |
 | Fonte no legado | Fluxo "Solicitação, análise e laudo"; achados DV-CQ-009, 038, 052 |
 
@@ -30,7 +30,7 @@
 - **Digitar o resultado de cada ensaio:** valor (ou conforme / não conforme), data, **equipamento** usado, **padrão de referência** (quando houver), cálculo e observação. O banco **classifica** cada resultado: dentro ou fora do limite.
 - **Concluir** a análise: todos os ensaios preenchidos e **assinatura do analista**. A análise fica "concluída, aguardando laudo".
 - **Corrigir** um resultado antes de concluir (com histórico do valor anterior); **cancelar** com motivo.
-- **Cadastro simples de padrões de referência** (código, nome, lote, validade), já aprovado em D-CQ-08.
+- **Padrões de referência** (código, nome, lote, validade): o cadastro **já existe** (migração 40); a análise só o usa.
 - Consulta, histórico imutável, exportação e avisos (análise atrasada e análise concluída sem laudo).
 
 **Fora desta fatia (e por quê):**
@@ -91,7 +91,7 @@ stateDiagram-v2
 | RF-ANA-021 | Histórico imutável de cada passo (programar, reagendar, digitar, corrigir, concluir, cancelar) | Banco | RDC 658/2022 |
 | RF-ANA-022 | Lista com filtros (situação, tipo, material, analista, atrasadas, com fora do limite), detalhe com ensaios e histórico, exportação registrada | Banco | Padrão de exportação |
 | RF-ANA-023 | Avisos na Central: análise **programada com a data vencida** e análise **concluída há mais de N dias sem laudo** | Banco | Fluxo 3, seção 4 |
-| RF-ANA-024 | **Padrões de referência:** cadastrar, editar e inativar (sem exclusão), com lote e validade; padrão em uso não perde o lote nem a validade | Banco | D-CQ-08 |
+| RF-ANA-024 | **Padrões de referência:** reaproveita o cadastro existente (migração 40); a análise só aceita padrão ativo e dentro da validade | Banco | D-CQ-08 |
 | RF-ANA-025 | Tudo por empresa | Banco | RLS |
 
 ## 4. Regras de negócio
@@ -123,7 +123,7 @@ stateDiagram-v2
 - **Ensaios da análise** (um por ensaio da regra, copiados na programação): ensaio, método, tipo de resultado, mínimo, máximo, unidade, exige teor, **resultado** (número ou conforme), **classificação** (dentro, fora), data do ensaio, equipamento, padrão, cálculo, teor, observação, quem digitou e quando.
 - **Histórico da análise** (imutável): passo, de, para, motivo, valor anterior quando correção, assinatura, quem, quando.
 - **Padrões de referência:** código, nome, lote do padrão, validade, fabricante (texto), situação (ativo, inativo).
-- **Tabelas novas: 4** (`analises`, `analise_ensaios`, `analise_historico`, `padroes_referencia`). O legado usava mais de 10 entre análise, resultado, programação e apoio.
+- **Tabelas novas: 3** (`analises`, `analise_ensaios`, `analise_historico`); o cadastro de **padrões de referência** já existe desde a migração 40 e só é reaproveitado. O legado usava mais de 10 entre análise, resultado, programação e apoio.
 
 ## 6. Mensagens
 
@@ -194,4 +194,4 @@ CT-ANA-001 a 050: programar (cada recusa de RN-ANA-001 a 006); reagendar com e s
 
 ## 11. Pronto para virar HU?
 
-Depende de D-ANA-01 a 10. A construção reaproveita regra vigente (`regra_vigente`), assinatura, bens, auditoria, exportação, avisos e `mudar_situacao_lote`. A migração é de tamanho médio (4 tabelas, cerca de 14 funções, 3 funções de acesso, 3 parâmetros). **Limite conhecido:** a regra de análise guarda **um ensaio por registro**; a análise junta os vigentes do material e do tipo. Se a empresa precisar de **especificação com vários ensaios que mudam juntos** (uma "versão da monografia"), isso é um acréscimo futuro à regra, não a esta fatia.
+Depende de D-ANA-01 a 10. A construção reaproveita regra vigente (`regra_vigente`), assinatura, bens, auditoria, exportação, avisos e `mudar_situacao_lote`. A migração é de tamanho médio (3 tabelas, cerca de 14 funções, 3 funções de acesso, 3 parâmetros). **Limite conhecido:** a regra de análise guarda **um ensaio por registro**; a análise junta os vigentes do material e do tipo. Se a empresa precisar de **especificação com vários ensaios que mudam juntos** (uma "versão da monografia"), isso é um acréscimo futuro à regra, não a esta fatia.

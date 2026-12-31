@@ -10,7 +10,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await como(A);
   console.log('  leitura');
   let p = await lista();
-  registrar('a lista traz os 35 parâmetros do catálogo', Object.keys(p).length === 35, String(Object.keys(p).length));
+  registrar('a lista traz os 36 parâmetros do catálogo', Object.keys(p).length === 36, String(Object.keys(p).length));
   registrar('obrigatório sem padrão aparece como não definido', p.prazo_estorno_horas.definido === false && p.prazo_estorno_horas.valor === null);
   registrar('parâmetro com padrão aparece definido pelo padrão', p.dias_aviso_registro_anvisa.definido === true && p.dias_aviso_registro_anvisa.padrao === '90');
   registrar('sem valor próprio não é "diferente do padrão"', p.fefo_exige_justificativa.diferente_do_padrao === false);
@@ -90,7 +90,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
 
   console.log('  exportação');
   t = await tenta('select * from ilab.exportar_parametros()');
-  registrar('exporta todos os parâmetros', !t.erro && t.r.rows.length === 35, t.erro);
+  registrar('exporta todos os parâmetros', !t.erro && t.r.rows.length === 36, t.erro);
   const ex = t.r?.rows ?? [];
   registrar('mostra Sim/Não em palavras e a situação', ex.some((r) => r.parametro.startsWith('Exigir justificativa') && r.valor === 'Sim') && ex.some((r) => r.situacao === 'Não definido') && ex.some((r) => r.situacao === 'Diferente do padrão'));
   registrar('a exportação ficou na auditoria', (await q(`select count(*)::int n from ilab.auditoria where tabela = 'parametros_empresa' and acao = 'X'`))[0].n === 1);

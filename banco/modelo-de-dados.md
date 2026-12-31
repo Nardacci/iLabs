@@ -284,6 +284,15 @@ Arquivo `banco/migracoes/20270109090000_regras_de_amostragem_e_analise.sql`; an�
 - **Fora desta fatia:** nada trava ainda por falta de regra vigente; a trava entra na fatia 2 (amostragem), onde a regra é usada.
 - Testes: `testes_regras.mjs` (suíte: 1979 passaram, 0 falharam). Telas: Regras de amostragem e de análise (`qualidade/regras`) e Padrões de referência (`qualidade/padroes-de-referencia`).
 
+## Migração 55: Composição do material, com versão aprovada (NÃO APLICADA, aguarda autorização)
+
+- **Tabelas (3):** `material_composicoes` (COM-NNNNNN; versão; rascunho, em_aprovacao, vigente, substituida, descartada; quantidade-base e rendimento esperado), `material_composicao_itens` (item, quantidade e perda de 0 a 50 %; só mudam em rascunho) e `material_composicao_historico` (imutável). Só leitura por RLS; escrita só pelas funções.
+- **Regras:** só produto acabado e produto intermediário têm composição; item de qualquer tipo, menos produto acabado, ativo, sem repetir e sem ciclo (mesmo em três níveis); uma só versão vigente e uma só aberta por material; aprova quem não elaborou nem enviou, com assinatura (aprovador); nova versão copia a vigente e guarda a versão de origem e o motivo; a aprovação substitui a anterior na mesma transação. Gatilho em `materiais`: tipo e unidade não mudam com composição nem como item de composição vigente.
+- **Funções de acesso (2):** `principal.composicao` (elaborar, consultar, exportar), `principal.composicao_aprovar` (aprovar e devolver).
+- **Parâmetro (1, catálogo 35 → 36):** `composicao_exige_mudanca` (padrão desligado; gancho para o Controle de Mudanças).
+- **Aviso (1):** `composicao_item_inativo` (composição vigente com item inativado).
+- **Funções:** `salvar_composicao`, `enviar_composicao`, `aprovar_composicao`, `devolver_composicao`, `descartar_composicao`, `nova_versao_composicao`, `listar_composicoes`, `detalhe_da_composicao`, `historico_da_composicao`, `composicao_vigente`, `necessidade_da_composicao` (níveis expandidos, com a perda), `onde_e_usado`, `exportar_composicoes`.
+
 ## Migração 54: Pesagem de material, Estoque fatia E7 (aplicada em 31/12/2026)
 
 - **Tabelas (2):** `pesagens` (PES-NNNNNN; aberta, aguardando_conferencia, finalizada, anulada, cancelada; uma ativa por item separado) e `pesagem_volumes` (lacre, bruto, tara e líquido calculado pelo banco; ativo ou removido). Só leitura por RLS; escrita só pelas funções.

@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2026-12-31 (64) · Claude · Composição do material construída (migração 55, não aplicada)
+
+- **Autorizado:** "1. OK" (D-COM-01 a 10) e "3. ok" (D-ANA-01 a 10). Ajuste do responsável: **não existe cadastro de item, só o produto**; os itens da composição são produtos do cadastro único.
+- **Feito:** migração `20270124090000_composicao_do_material.sql` (3 tabelas, 13 funções, 2 funções de acesso, 1 parâmetro, 1 aviso), `banco/testes/testes_composicao.mjs` (suíte 2855 passaram, 0 falharam), tela **Composição do produto** (`app/src/app/cadastros/composicoes.ts`, rota `cadastros/composicoes`), seção da migração 55 em `banco/modelo-de-dados.md`, AR-MAT-02 v0.2 com "Ajustes feitos ao construir".
+- **Verificações do front:** tipos, lint, formatação, 520 testes e build sem erro. A tela não foi vista no navegador.
+- **Desvio registrado:** a composição ficou em tela própria (não como aba dentro do formulário do Material). Ver seção 12 do AR-MAT-02.
+- **AR-ANA-01 v0.2:** decisões aprovadas; corrigido que os padrões de referência já existem (migração 40), então a análise prevê 3 tabelas novas.
+- **Não aplicada no Supabase:** falta o "Autorizo aplicar".
+
 ## 2026-12-31 (63) · Claude · Análise AR-MAT-02 (composição dentro do Material, rascunho)
 
 - **Autorizado:** "Sim, composição primeiro". Nada de banco nem de tela mudou.

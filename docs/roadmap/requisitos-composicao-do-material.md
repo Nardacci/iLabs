@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 pede a fórmula mestra com nome, forma, concentração, tamanho do lote, matérias-primas, quantidades e rendimento esperado, aprovada e controlada. No legado a fórmula **não tinha versão nem aprovação** (RN008), o produto com lote padrão se destravava na configuração "em migração" (RN011) e "Duplicar" **não guardava de qual produto veio** (RN012). Um material, uma composição vigente, com histórico: é o que permite provar, depois, com que receita cada lote foi feito.
 
-> **Versão 0.1 de 31/12/2026, rascunho aguardando as decisões D-COM-01 a 10.** Decisão do responsável (31/12/2026): *um só cadastro de produto, com a estrutura dentro dele*. **Fontes:** [cadastro único de material](cadastro-unico-de-material.md), [AR-MAT-01](requisitos-material-e-classificacao.md) (o Material já construído), [fluxo 14b](fluxo-14b-produto-formula-ordem.md) (produto, fórmula, lote padrão e ordem, etapas 3 e 5), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (mesmo padrão de versão aprovada).
+> **Versão 0.2 de 31/12/2026: decisões D-COM-01 a 10 aprovadas pelo responsável ("1. OK"), com um ajuste: não existe cadastro de "item" separado; os itens da composição são **produtos do mesmo cadastro único** (no banco e no código a tabela continua se chamando `materiais`).** Decisão do responsável (31/12/2026): *um só cadastro de produto, com a estrutura dentro dele*. **Fontes:** [cadastro único de material](cadastro-unico-de-material.md), [AR-MAT-01](requisitos-material-e-classificacao.md) (o Material já construído), [fluxo 14b](fluxo-14b-produto-formula-ordem.md) (produto, fórmula, lote padrão e ordem, etapas 3 e 5), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md) (mesmo padrão de versão aprovada).
 
 ## Ficha do documento
 
@@ -14,11 +14,11 @@
 |---|---|
 | Código do documento | AR-MAT-02 |
 | Telas | Composição, como **aba do Material** (só aparece nos tipos acabado e intermediário); consulta "Onde é usado" |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Data | 31/12/2026 |
 | Autor | Claude (rascunho) |
 | Revisor | Responsável pelo projeto |
-| Situação | Rascunho, aguardando decisões D-COM-01 a 10 |
+| Situação | Decisões aprovadas em 31/12/2026 |
 | Origem do pedido | Responsável, 31/12/2026 |
 | Fonte no legado | Fluxo 14b (etapas 3 e 5); `RN008`, `RN010`, `RN011`, `RN012`; arts. 133 e 176 da RDC 658/2022 |
 
@@ -180,3 +180,9 @@ CT-COM-001 a 055: tipos aceitos e recusados; cada limite de quantidade-base, qua
 ## 11. Pronto para virar HU?
 
 Depende de D-COM-01 a 10. A construção reaproveita o padrão de versão aprovada das regras de amostragem e de análise (enviar, aprovar, devolver, descartar, nova versão), assinatura, auditoria, exportação, Central de Notificações e o Material já construído. A migração é de tamanho médio (3 tabelas, cerca de 14 funções, 2 funções de acesso, 1 parâmetro). **Limite conhecido:** a necessidade usa a **unidade de cada item** como cadastrada; se a Produção precisar de conversão entre unidades dentro da composição (kg e g), isso usa a tabela de conversões existente e deve ser confirmado na análise da Produção.
+
+## 12. Ajustes feitos ao construir
+- **Tela:** a composição abre em uma tela própria, **Composição do produto** (menu Tabelas Compartilhadas), e não como aba dentro do formulário do Material: o formulário genérico do Material não comporta lista de itens com versão. O vínculo com o produto é o mesmo (a tela só oferece produto acabado e intermediário). Se o responsável preferir a aba dentro do Material, é um ajuste só de tela.
+- **Aviso:** "composição com item inativo" entra na Central de Notificações (D-COM-08).
+- **Itens:** um produto intermediário em rascunho que usa um acabado é barrado também no gatilho do material.
+

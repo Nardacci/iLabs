@@ -248,6 +248,16 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./compartilhado/cadastro/cadastro').then((m) => m.Cadastro),
   },
   {
+    path: 'cadastros/composicoes',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Composição do produto',
+      funcao: 'principal.composicao',
+      menu: { grupo: 'Tabelas Compartilhadas' },
+    }),
+    loadComponent: () => import('./cadastros/composicoes').then((m) => m.Composicoes),
+  },
+  {
     path: 'cadastros/classificacoes-material',
     canActivate: [guardaPermissao],
     data: {
