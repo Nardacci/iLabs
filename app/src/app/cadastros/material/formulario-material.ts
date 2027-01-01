@@ -473,6 +473,16 @@ function extensaoDoTipo(tipo: string): {
         @if (aba() === 'formula') {
           @if (comFormula()) {
             <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
+          } @else if (!tipoComFormula()) {
+            <p class="msg">
+              @if (tipoAtual()) {
+                Este tipo de produto não tem estrutura e fórmula. Só o produto acabado e o produto a
+                granel ou intermediário (semiacabado) têm.
+              } @else {
+                Escolha o tipo na aba Geral. O produto acabado e o produto a granel ou intermediário
+                (semiacabado) têm estrutura e fórmula: os itens e as quantidades para produzi-lo.
+              }
+            </p>
           } @else if (!editando()) {
             <p class="msg">
               A estrutura do produto (os itens e as quantidades para produzi-lo) é cadastrada depois
@@ -711,6 +721,8 @@ export class FormularioMaterial implements OnInit {
   });
 
   private readonly tipo = signal('');
+  protected readonly tipoAtual = this.tipo.asReadonly();
+  protected readonly tipoComFormula = computed(() => COM_FORMULA.has(this.tipo()));
   private readonly opcoesDeApoio = signal<Record<string, OpcaoDeLista[]>>({});
   private readonly pessoas = signal<{ id: string; nome: string; tipos: string[] }[]>([]);
   private readonly versao = signal(0);
@@ -729,11 +741,9 @@ export class FormularioMaterial implements OnInit {
     return r ? texto(r['id']) : null;
   });
   protected readonly abasVisiveis = computed(() =>
-    ABAS.filter((a) =>
-      a.id === 'extensao'
-        ? this.extensao() !== null
-        : a.id !== 'formula' || COM_FORMULA.has(this.tipo()),
-    ).map((a) => (a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a)),
+    ABAS.filter((a) => (a.id === 'extensao' ? this.extensao() !== null : true)).map((a) =>
+      a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a,
+    ),
   );
   protected readonly camposDaAba = computed<readonly CampoDoMaterial[]>(() => {
     switch (this.aba()) {

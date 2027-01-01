@@ -91,9 +91,9 @@
 |---|---|---|
 | Semiacabado com estrutura (art. 134, IV) | Já existe: tipo granel ou intermediário tem composição e entra como item do acabado | Só ajustar o texto da tela, para deixar claro que vale para os dois tipos |
 | Fórmula "por tamanho de lote" (art. 133) | A composição tem quantidade base, e cada versão vale para uma base | Manter; decidir com a Qualidade se o sistema recalcula para outro tamanho ou se exige uma fórmula por tamanho |
-| Substância que desaparece no processo (art. 134, III) | **Falta** marcar no item da fórmula | Acrescentar a marca "perde-se no processo" (solvente, água), para a fórmula e o rendimento fazerem sentido |
+| Substância que desaparece no processo (art. 134, III) | Feito na migração 67: marca "perde-se no processo" no item da fórmula | Aplicar e validar com a Qualidade |
 | Rendimento de intermediários (art. 134, IV) | Há rendimento mínimo e máximo só do produto | Confirmar se basta o do produto; o do intermediário fica no próprio granel |
-| Correção por teor e excesso | Hoje o item tem quantidade, percentual, concentração e parte; **não há correção por teor nem excesso** | Discutir com a Qualidade; se for usar, entram como campos da fórmula, com justificativa obrigatória |
+| Correção por teor e excesso | Feito na migração 67: excesso com justificativa obrigatória (parâmetro por empresa) e correção por teor no cálculo | Validar o padrão com a Qualidade; guardar o teor de cada lote é passo futuro |
 | Instruções de processo e de embalagem (arts. 135 e 136) | **Fora do Produto**; são do módulo de Produção (roteiro, equipamentos, controles em processo) | Desenhar na Produção, ligadas à composição aprovada |
 | Registro do lote (arts. 137 e 139) | Módulo de Produção, ainda não feito | Modelo desta seção 3 como base |
 | Pesagem verificada de forma independente (art. 193) | A migração de pesagem já trata da conferência | Conferir se cobre a verificação registrada por segunda pessoa |

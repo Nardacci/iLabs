@@ -221,7 +221,7 @@ Conta pela função `ilab.converter_quantidade` (recusa se não há conversão c
 
 Gravação pela função `ilab.salvar_pessoa_juridica` (uma transação só); leitura direta por RLS.
 
-## Migração 25: avaliação do iLabs pelo cliente (não aplicada)
+## Migração 25: avaliação do iLabs pelo cliente (aplicada em 01/01/2027)
 
 Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arquivo: `banco/migracoes/20261209090000_avaliacao_do_cliente.sql`; testes em `banco/testes/testes_avaliacao_do_cliente.mjs`.
 
@@ -470,6 +470,17 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
+
+## Migração 67: Produto completo, 5ª fatia: perda no processo, excesso e correção por teor (aplicada em 01/01/2027)
+
+Arquivo: `banco/migracoes/20270211090000_formula_perda_excesso_teor.sql` (PRD-5; origem: `docs/roadmap/conhecimento-fabril-medicamentos.md`, RDC 658/2022 art. 134, III). Teste: `banco/testes/testes_formula_perda_excesso.mjs`.
+
+- **Item da fórmula (`material_composicao_itens`):** `perde_no_processo` (solvente ou água que evapora), `excesso_pct` (0 a 50, só insumo ativo, com justificativa de 10 a 300 caracteres) e `corrige_por_teor` (só insumo ativo).
+- **Regras no banco:** o item que se perde no processo não tem excesso, correção por teor nem concentração e **não entra na soma dos percentuais** do produto final; a nova versão copia tudo.
+- **Parâmetro novo (agora 45):** `composicao_permite_excesso` (padrão: sim, com justificativa). Desligado, o banco recusa excesso.
+- **`necessidade_da_composicao(produto, quantidade, teores)`:** aplica perda, excesso e correção (quantidade × 100 ÷ teor); sem teor informado, considera 100 % e avisa.
+- **Tela:** quatro campos novos por item, coluna "Ajustes" no detalhe e campo de teor no cálculo da necessidade.
+- **Falta:** o sistema ainda não guarda o teor de cada lote (quem calcula informa o teor, igual para todos os itens corrigidos); a exportação continua com as colunas antigas.
 
 ## Migração 66: Produto completo, 4ª fatia: duplicar e pendências (aplicada em 01/01/2027)
 

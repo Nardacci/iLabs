@@ -101,12 +101,17 @@ function interceptarDownload() {
   let ultimoBlob: Blob | null = null;
   Object.defineProperty(URL, 'createObjectURL', {
     configurable: true,
+    writable: true,
     value: vi.fn((b: Blob) => {
       ultimoBlob = b;
       return 'blob:teste';
     }),
   });
-  Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+  Object.defineProperty(URL, 'revokeObjectURL', {
+    configurable: true,
+    writable: true,
+    value: vi.fn(),
+  });
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
     this: HTMLAnchorElement,
   ) {

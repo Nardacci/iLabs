@@ -3963,6 +3963,10 @@ export type Database = {
           concentracao_unidade_id: string | null
           percentual: number | null
           parte: string
+          perde_no_processo: boolean
+          excesso_pct: number
+          justificativa_excesso: string | null
+          corrige_por_teor: boolean
         }
         Insert: {
           id?: string
@@ -3977,6 +3981,10 @@ export type Database = {
           concentracao_unidade_id?: string | null
           percentual?: number | null
           parte?: string
+          perde_no_processo?: boolean
+          excesso_pct?: number
+          justificativa_excesso?: string | null
+          corrige_por_teor?: boolean
         }
         Update: {
           id?: string
@@ -3991,6 +3999,10 @@ export type Database = {
           concentracao_unidade_id?: string | null
           percentual?: number | null
           parte?: string
+          perde_no_processo?: boolean
+          excesso_pct?: number
+          justificativa_excesso?: string | null
+          corrige_por_teor?: boolean
         }
         Relationships: []
       }
@@ -6870,7 +6882,7 @@ export type Database = {
       mudar_situacao: { Args: { p_tabela: string; p_id: string; p_situacao: string; p_motivo: string }; Returns: undefined }
       mudar_situacao_cadastro: { Args: { p_tabela: string; p_id: string; p_ativo: boolean; p_motivo: string }; Returns: undefined }
       mudar_situacao_valor_lista: { Args: { p_id: string; p_versao: number; p_ativo: boolean; p_motivo: string }; Returns: undefined }
-      necessidade_da_composicao: { Args: { p_material: string; p_quantidade: number }; Returns: { material_id: string | null; material: string | null; tipo: string | null; unidade: string | null; quantidade: number | null }[] }
+      necessidade_da_composicao: { Args: { p_material: string; p_quantidade: number; p_teores?: Json }; Returns: { material_id: string | null; material: string | null; tipo: string | null; unidade: string | null; quantidade: number | null; aviso: string | null }[] }
       nova_versao_composicao: { Args: { p_id: string; p_motivo: string; p_referencia?: string }; Returns: string }
       nova_versao_protocolo: { Args: { p_protocolo: string; p_versao: number; p_motivo: string }; Returns: string }
       nova_versao_regra: { Args: { p_tabela: string; p_regra: string }; Returns: string }

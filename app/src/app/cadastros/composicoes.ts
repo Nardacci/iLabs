@@ -11,6 +11,10 @@ import { Janela } from '../compartilhado/ui/janela';
 
 const TAMANHO = 20;
 const COM_COMPOSICAO = new Set(['produto_acabado', 'produto_intermediario']);
+const SIM_NAO: readonly OpcaoDeLista[] = [
+  { valor: 'false', rotulo: 'Não' },
+  { valor: 'true', rotulo: 'Sim' },
+];
 
 interface Composicao {
   id: string;
@@ -40,6 +44,10 @@ interface ItemDaLista {
   concentracao: string;
   percentual: string;
   parte: string;
+  perdeNoProcesso: boolean;
+  excesso: number;
+  corrigePorTeor: boolean;
+  itemId: string;
 }
 interface Conferencia {
   usaPercentual: boolean;
@@ -57,11 +65,16 @@ interface LinhaDoForm {
   unidadeConcentracao: FormControl<string>;
   percentual: FormControl<string>;
   parte: FormControl<string>;
+  perdeNoProcesso: FormControl<string>;
+  excesso: FormControl<string>;
+  justificativaExcesso: FormControl<string>;
+  corrigePorTeor: FormControl<string>;
 }
 interface Necessidade {
   material: string;
   unidade: string;
   quantidade: number;
+  aviso: string;
 }
 interface Uso {
   numero: string;
@@ -278,6 +291,29 @@ function numero(texto: string): number {
               [opcoes]="unidades()"
               [controle]="l.unidadeConcentracao"
             />
+            <il-campo
+              rotulo="Perde-se no processo (solvente, água que evapora)"
+              tipo="lista"
+              [opcoes]="simNao"
+              [controle]="l.perdeNoProcesso"
+            />
+            <il-campo
+              rotulo="Excesso do ativo (%)"
+              modo="decimal"
+              [controle]="l.excesso"
+              dica="Quantidade extra para compensar perda prevista até o fim da validade. Exige justificativa."
+            />
+            <il-campo
+              rotulo="Justificativa do excesso"
+              [controle]="l.justificativaExcesso"
+              [maximo]="300"
+            />
+            <il-campo
+              rotulo="Corrigir pelo teor do ativo"
+              tipo="lista"
+              [opcoes]="simNao"
+              [controle]="l.corrigePorTeor"
+            />
             <il-campo rotulo="Observação" [controle]="l.observacao" [maximo]="200" />
             <button type="button" class="btn" (click)="removerItem(l.chave)">Remover item</button>
           </fieldset>
@@ -334,6 +370,7 @@ function numero(texto: string): number {
               <th scope="col">Parte</th>
               <th scope="col">Percentual (%)</th>
               <th scope="col">Concentração</th>
+              <th scope="col">Ajustes</th>
             </tr>
           </thead>
           <tbody>
@@ -351,6 +388,7 @@ function numero(texto: string): number {
                 <td>{{ rotuloParte(i.parte) }}</td>
                 <td>{{ i.percentual || '—' }}</td>
                 <td>{{ i.concentracao || '—' }}</td>
+                <td>{{ ajustes(i) }}</td>
               </tr>
             }
           </tbody>
@@ -477,6 +515,12 @@ function numero(texto: string): number {
             modo="decimal"
             [controle]="qtdDesejada"
           />
+          <il-campo
+            rotulo="Teor do insumo ativo (%), para os itens corrigidos pelo teor"
+            modo="decimal"
+            [controle]="teorDoAtivo"
+            dica="Deixe em branco para considerar 100%."
+          />
           <div class="acoes">
             <button type="button" class="btn" [disabled]="trabalhando()" (click)="calcular()">
               Calcular
@@ -497,7 +541,12 @@ function numero(texto: string): number {
                 @for (n of necessidade(); track n.material) {
                   <tr>
                     <td>{{ n.material }}</td>
-                    <td>{{ n.quantidade }} {{ n.unidade }}</td>
+                    <td>
+                      {{ n.quantidade }} {{ n.unidade }}
+                      @if (n.aviso) {
+                        <span class="pill warn">{{ n.aviso }}</span>
+                      }
+                    </td>
                   </tr>
                 }
               </tbody>
@@ -548,6 +597,7 @@ export class Composicoes implements OnInit {
   protected readonly tamanho = TAMANHO;
   protected readonly situacoes = SITUACOES;
   protected readonly partes = PARTES;
+  protected readonly simNao = SIM_NAO;
   protected readonly unidades = signal<OpcaoDeLista[]>([]);
   protected readonly conferencia = signal<Conferencia | null>(null);
   protected readonly justificativa = new FormControl('', { nonNullable: true });
@@ -584,6 +634,7 @@ export class Composicoes implements OnInit {
   protected readonly motivo = new FormControl('', { nonNullable: true });
   protected readonly codigo = new FormControl('', { nonNullable: true });
   protected readonly qtdDesejada = new FormControl('', { nonNullable: true });
+  protected readonly teorDoAtivo = new FormControl('', { nonNullable: true });
   private chave = 0;
 
   ngOnInit(): void {
@@ -666,7 +717,17 @@ export class Composicoes implements OnInit {
     perda = '',
     observacao = '',
     extra: Partial<
-      Record<'concentracao' | 'unidadeConcentracao' | 'percentual' | 'parte', string>
+      Record<
+        | 'concentracao'
+        | 'unidadeConcentracao'
+        | 'percentual'
+        | 'parte'
+        | 'perdeNoProcesso'
+        | 'excesso'
+        | 'justificativaExcesso'
+        | 'corrigePorTeor',
+        string
+      >
     > = {},
   ): LinhaDoForm {
     return {
@@ -674,6 +735,12 @@ export class Composicoes implements OnInit {
       unidadeConcentracao: new FormControl(extra.unidadeConcentracao ?? '', { nonNullable: true }),
       percentual: new FormControl(extra.percentual ?? '', { nonNullable: true }),
       parte: new FormControl(extra.parte ?? 'nucleo', { nonNullable: true }),
+      perdeNoProcesso: new FormControl(extra.perdeNoProcesso ?? 'false', { nonNullable: true }),
+      excesso: new FormControl(extra.excesso ?? '', { nonNullable: true }),
+      justificativaExcesso: new FormControl(extra.justificativaExcesso ?? '', {
+        nonNullable: true,
+      }),
+      corrigePorTeor: new FormControl(extra.corrigePorTeor ?? 'false', { nonNullable: true }),
       chave: ++this.chave,
       item: new FormControl(item, { nonNullable: true }),
       quantidade: new FormControl(quantidade, { nonNullable: true }),
@@ -720,6 +787,10 @@ export class Composicoes implements OnInit {
                 unidadeConcentracao: texto(i['concentracao_unidade_id']),
                 percentual: texto(i['percentual']),
                 parte: texto(i['parte']) || 'nucleo',
+                perdeNoProcesso: i['perde_no_processo'] === true ? 'true' : 'false',
+                excesso: Number(i['excesso_pct'] ?? 0) > 0 ? texto(i['excesso_pct']) : '',
+                justificativaExcesso: texto(i['justificativa_excesso']),
+                corrigePorTeor: i['corrige_por_teor'] === true ? 'true' : 'false',
               },
             ),
           ),
@@ -756,6 +827,10 @@ export class Composicoes implements OnInit {
           concentracao_unidade: l.unidadeConcentracao.value,
           percentual: numero(l.percentual.value),
           parte: l.parte.value,
+          perde_no_processo: l.perdeNoProcesso.value === 'true',
+          excesso: numero(l.excesso.value),
+          justificativa_excesso: l.justificativaExcesso.value,
+          corrige_por_teor: l.corrigePorTeor.value === 'true',
         })),
       });
       this.formAberto.set(false);
@@ -773,7 +848,8 @@ export class Composicoes implements OnInit {
   protected async abrirDetalhe(c: Composicao): Promise<void> {
     this.erroDaJanela.set(null);
     this.pedirCodigo.set(false);
-    for (const x of [this.senha, this.motivo, this.codigo, this.qtdDesejada]) x.reset('');
+    for (const x of [this.senha, this.motivo, this.codigo, this.qtdDesejada, this.teorDoAtivo])
+      x.reset('');
     this.referencia.reset('');
     this.necessidade.set([]);
     await this.recarregarDetalhe(c);
@@ -797,6 +873,10 @@ export class Composicoes implements OnInit {
             : '',
           percentual: texto(i['percentual']),
           parte: texto(i['parte']),
+          perdeNoProcesso: i['perde_no_processo'] === true,
+          excesso: Number(i['excesso_pct'] ?? 0),
+          corrigePorTeor: i['corrige_por_teor'] === true,
+          itemId: texto(i['item_id']),
         })),
       );
       const cf = (d['conferencia'] ?? {}) as Record<string, unknown>;
@@ -969,6 +1049,23 @@ export class Composicoes implements OnInit {
     }
   }
 
+  protected ajustes(i: ItemDaLista): string {
+    const partes: string[] = [];
+    if (i.perdeNoProcesso) partes.push('perde-se no processo');
+    if (i.excesso > 0) partes.push(`excesso de ${i.excesso}%`);
+    if (i.corrigePorTeor) partes.push('corrigido pelo teor');
+    return partes.length > 0 ? partes.join(', ') : '—';
+  }
+
+  // o teor informado vale para todos os insumos marcados para correção
+  private teoresInformados(): Record<string, number> {
+    const teor = numero(this.teorDoAtivo.value);
+    if (!teor) return {};
+    const r: Record<string, number> = {};
+    for (const i of this.itensDoDetalhe()) if (i.corrigePorTeor) r[i.itemId] = teor;
+    return r;
+  }
+
   protected async calcular(): Promise<void> {
     const c = this.aberta();
     if (!c || this.trabalhando()) return;
@@ -978,12 +1075,14 @@ export class Composicoes implements OnInit {
       const linhas = await this.banco.rpc('necessidade_da_composicao', {
         p_material: c.materialId,
         p_quantidade: numero(this.qtdDesejada.value),
+        p_teores: this.teoresInformados(),
       });
       this.necessidade.set(
         linhas.map((n): Necessidade => ({
           material: n.material ?? '',
           unidade: n.unidade ?? '',
           quantidade: n.quantidade ?? 0,
+          aviso: n.aviso ?? '',
         })),
       );
     } catch (e) {

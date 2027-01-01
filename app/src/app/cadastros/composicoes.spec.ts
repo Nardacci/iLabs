@@ -264,8 +264,27 @@ describe('Composição do produto', () => {
         concentracao_unidade: '',
         percentual: null,
         parte: 'nucleo',
+        perde_no_processo: false,
+        excesso: null,
+        justificativa_excesso: '',
+        corrige_por_teor: false,
       },
     ]);
+  });
+
+  it('o teor informado vai ao cálculo só para os itens corrigidos pelo teor', async () => {
+    const banco = preparar();
+    const { f, el } = await abrir();
+    clicar(el, 'Abrir', 2);
+    await esperar(f);
+    const campo = Array.from(el.querySelectorAll('label')).find((l) =>
+      l.textContent.includes('Teor do insumo ativo'),
+    );
+    expect(campo).toBeTruthy();
+    clicar(el, 'Calcular');
+    await esperar(f);
+    const n = banco.chamadas.find((x) => x.nome === 'necessidade_da_composicao');
+    expect((n?.args as Record<string, unknown>)['p_teores']).toEqual({});
   });
 
   it('dentro do Produto mostra só a fórmula dele, sem filtros nem exportação', async () => {

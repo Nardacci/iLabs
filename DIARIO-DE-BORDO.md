@@ -2,6 +2,20 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (100) · Claude · Aba "Estrutura e fórmula" sempre visível; teste instável corrigido
+
+- **Problema:** o responsável abriu "Novo produto" e não viu a estrutura: a aba só aparecia depois de escolher o tipo (acabado ou intermediário).
+- **Feito:** a aba agora aparece sempre no cadastro de Produto; dentro dela, a tela explica se falta escolher o tipo, se o tipo não tem estrutura (só acabado e granel/intermediário têm) ou se falta gravar o produto.
+- **CI:** os testes de exportação falhavam de vez em quando porque um teste deixava `URL.revokeObjectURL` somente leitura; corrigido (`writable: true`). 589 testes passaram em 3 rodadas seguidas.
+
+## 2027-01-01 (99) · Claude · PRD-5: perda no processo, excesso e correção por teor
+
+- **Pedido:** "os dois itens" (marca "perde-se no processo" e excesso/correção por teor).
+- **Feito:** migração 67 (`20270211090000_formula_perda_excesso_teor.sql`, **aplicada em 01/01/2027**) com os campos no item da fórmula, o parâmetro `composicao_permite_excesso` (padrão sim, com justificativa) e o cálculo da necessidade com excesso e teor; tela com os campos, coluna "Ajustes" e teor no cálculo. Detalhe em `banco/modelo-de-dados.md`.
+- **Testes:** banco 3325 passaram, 0 falharam; front 589 testes, lint, formatação e build verdes.
+- **Decisões a confirmar com a Qualidade:** padrão do excesso (permitido com justificativa); o teor é informado por quem calcula, pois o lote ainda não guarda teor.
+- **Aplicada** no Supabase em 01/01/2027 e conferida no banco real. **Falta:** PR.
+
 ## 2027-01-01 (98) · Claude · Estudo do conhecimento fabril
 
 - **Pedido:** estudar e reunir o maior conhecimento possível sobre fabricação de medicamentos; o responsável também lembrou que o produto semiacabado tem estrutura.
