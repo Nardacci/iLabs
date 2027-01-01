@@ -5,11 +5,11 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 ## 2027-01-01 (95) · Claude · Produto completo, fatia PRD-3: dados do Item
 
 - **Pedido:** "Começar PRD-3" (AR-PRD-01): trazer para o único cadastro de Produto os dados do Item do legado.
-- **Feito no banco:** migração `20270209090000_produto_item_dados.sql` (**NÃO aplicada**): GTIN para todos os tipos, custo inicial, peso, medidas, empilhamento, dias de reposição, pesagem na entrada, grau de pureza, tipo de substância (Portaria 344, lista nova) e comercializado; almoxarifados permitidos e códigos externos em tabelas próprias; regras: teor exige grau de pureza, substância controlada exige tipo, padrão entre os permitidos. Testes de banco: 3280 passam, 0 falham (ajustados os que tratavam o GTIN no medicamento).
+- **Feito no banco:** migração `20270209090000_produto_item_dados.sql` (**aplicada no Supabase em 01/01/2027, com autorização; conferida no banco real: 12 colunas, 2 tabelas, 15 listas**): GTIN para todos os tipos, custo inicial, peso, medidas, empilhamento, dias de reposição, pesagem na entrada, grau de pureza, tipo de substância (Portaria 344, lista nova) e comercializado; almoxarifados permitidos e códigos externos em tabelas próprias; regras: teor exige grau de pureza, substância controlada exige tipo, padrão entre os permitidos. Testes de banco: 3280 passam, 0 falham (ajustados os que tratavam o GTIN no medicamento).
 - **Feito na tela:** novos campos nas abas Geral, Controles e Armazenagem, escolha múltipla dos almoxarifados permitidos e aba "Códigos externos". 586 testes do front, lint, formatação e build verdes.
 - **Onde ver:** `banco/modelo-de-dados.md` (Migração 65).
 - **Não fiz:** não vi a tela no navegador; o Estoque ainda não confere almoxarifados permitidos nem o "cabe no endereço".
-- **Próximo:** aplicar a migração 65 (aguarda "Autorizo aplicar"); depois PRD-4 (duplicar produto, rótulo "Produto" no menu, pendências).
+- **Próximo:** PRD-4 (duplicar produto, rótulo "Produto" no menu, pendências).
 
 ## 2027-01-01 (94) · Claude · Migração 64 aplicada no Supabase
 

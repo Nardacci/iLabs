@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 65: Produto completo, 3ª fatia (AR-PRD-01, PRD-3): dados do Item (físicos, armazenagem, controles e códigos).
--- NÃO APLICADA (aguarda autorização do responsável; CLAUDE.md). Testes: banco/testes/testes_produto_item.mjs.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_produto_item.mjs (3280 verificações do banco passaram).
 --
 -- Origem: docs/roadmap/analise-produto-item-legado.md (tabela do Item, pontos 3, 4, 10, 19, 20, 28, 30, 31, 32, 34; D-PRD-04, 08, 10).
 --
