@@ -22,6 +22,12 @@ import { Composicoes } from '../composicoes';
 import { TIPOS_DE_MATERIAL } from '../materiais';
 
 type Linha = Record<string, unknown>;
+interface ItemPesquisado {
+  id: string;
+  codigo: string;
+  descricao: string;
+  unidade: string;
+}
 interface ItemDaEstrutura {
   item: string;
   rotulo: string;
@@ -378,6 +384,35 @@ function extensaoDoTipo(tipo: string): {
   imports: [ReactiveFormsModule, Campo, Janela, Composicoes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .linha-estrutura {
+      display: grid;
+      gap: 4px 16px;
+      align-items: end;
+      margin: 0 0 10px;
+    }
+    .linha-estrutura.busca {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    }
+    .linha-estrutura.inclusao {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+    .linha-estrutura.lote {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .linha-estrutura .escolhido {
+      margin: 0 0 14px;
+    }
+    .sub {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+    }
+    @media (max-width: 760px) {
+      .linha-estrutura.busca,
+      .linha-estrutura.inclusao,
+      .linha-estrutura.lote {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     .abas {
       display: flex;
       flex-wrap: wrap;
@@ -493,51 +528,80 @@ function extensaoDoTipo(tipo: string): {
                 produto a granel ou intermediário têm; o sistema vai recusar a estrutura ao salvar.
               </p>
             }
-            <div class="estrutura-nova">
-              <div class="grade-campos">
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Quantidade-base do produto"
-                  modo="decimal"
-                  [controle]="estBase"
-                />
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Rendimento mínimo (%)"
-                  modo="decimal"
-                  [controle]="estRendMin"
-                />
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Rendimento máximo (%)"
-                  modo="decimal"
-                  [controle]="estRendMax"
-                />
-              </div>
-              <div class="grade-campos">
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Item da estrutura"
-                  tipo="lista"
-                  [opcoes]="opcoesDeItem()"
-                  [controle]="novoItem"
-                />
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Quantidade do item"
-                  modo="decimal"
-                  [controle]="novaQtd"
-                />
-                <il-campo
-                  (keydown.enter)="impedirEnvio($event)"
-                  rotulo="Perda prevista (%)"
-                  modo="decimal"
-                  [controle]="novaPerda"
-                />
-              </div>
+            <h3 class="sub">1. Item que compõe o produto</h3>
+            <div class="linha-estrutura busca">
+              <il-campo
+                (keydown.enter)="pesquisarItem($event)"
+                rotulo="Código do item"
+                [controle]="buscaCodigo"
+              />
+              <il-campo
+                (keydown.enter)="pesquisarItem($event)"
+                rotulo="Descrição do item"
+                [controle]="buscaDescricao"
+              />
+              <button type="button" class="btn" (click)="pesquisarItem()">Pesquisar</button>
             </div>
-            <div class="acoes">
-              <button type="button" class="btn" (click)="incluirItemDaEstrutura()">
+            @if (listaAberta()) {
+              @if (resultadosDaBusca().itens.length > 0) {
+                <table class="tabela">
+                  <caption class="visually-hidden">
+                    Itens encontrados
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Código</th>
+                      <th scope="col">Descrição</th>
+                      <th scope="col">Unidade</th>
+                      <th scope="col">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of resultadosDaBusca().itens; track r.id) {
+                      <tr>
+                        <td>{{ r.codigo }}</td>
+                        <td>{{ r.descricao }}</td>
+                        <td>{{ r.unidade }}</td>
+                        <td>
+                          <button type="button" class="btn" (click)="escolherItem(r)">Usar</button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+                @if (resultadosDaBusca().total > resultadosDaBusca().itens.length) {
+                  <p class="dica">
+                    Mostrando {{ resultadosDaBusca().itens.length }} de
+                    {{ resultadosDaBusca().total }}. Refine o código ou a descrição.
+                  </p>
+                }
+              } @else {
+                <p class="msg">Nenhum item encontrado.</p>
+              }
+            }
+            <div class="linha-estrutura inclusao">
+              <p class="escolhido" role="status">
+                @if (itemEscolhido(); as e) {
+                  Item escolhido: <strong>{{ e.codigo }} · {{ e.descricao }}</strong> ({{
+                    e.unidade
+                  }})
+                } @else {
+                  Nenhum item escolhido. Pesquise e clique em Usar.
+                }
+              </p>
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Quantidade do item"
+                modo="decimal"
+                [controle]="novaQtd"
+              />
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Perda prevista (%)"
+                modo="decimal"
+                [controle]="novaPerda"
+              />
+              <button type="button" class="btn primary" (click)="incluirItemDaEstrutura()">
                 Incluir item
               </button>
             </div>
@@ -574,6 +638,27 @@ function extensaoDoTipo(tipo: string): {
             } @else {
               <p class="msg">Nenhum item incluído ainda.</p>
             }
+            <h3 class="sub">2. Dados do lote</h3>
+            <div class="linha-estrutura lote">
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Quantidade-base do produto"
+                modo="decimal"
+                [controle]="estBase"
+              />
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Rendimento mínimo (%)"
+                modo="decimal"
+                [controle]="estRendMin"
+              />
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Rendimento máximo (%)"
+                modo="decimal"
+                [controle]="estRendMax"
+              />
+            </div>
           } @else if (!tipoComFormula()) {
             <p class="msg">
               @if (tipoAtual()) {
@@ -799,12 +884,24 @@ export class FormularioMaterial implements OnInit {
   protected readonly estBase = new FormControl('', { nonNullable: true });
   protected readonly estRendMin = new FormControl('', { nonNullable: true });
   protected readonly estRendMax = new FormControl('', { nonNullable: true });
-  protected readonly novoItem = new FormControl('', { nonNullable: true });
+  protected readonly buscaCodigo = new FormControl('', { nonNullable: true });
+  protected readonly buscaDescricao = new FormControl('', { nonNullable: true });
   protected readonly novaQtd = new FormControl('', { nonNullable: true });
   protected readonly novaPerda = new FormControl('', { nonNullable: true });
   protected readonly estrutura = signal<readonly ItemDaEstrutura[]>([]);
-  protected readonly opcoesDeItem = signal<readonly OpcaoDeLista[]>([]);
-  private readonly unidadeDoItem = new Map<string, string>();
+  private readonly itensCadastrados = signal<readonly ItemPesquisado[]>([]);
+  protected readonly itemEscolhido = signal<ItemPesquisado | null>(null);
+  protected readonly listaAberta = signal(false);
+  private readonly termos = signal(0);
+  protected readonly resultadosDaBusca = computed(() => {
+    this.termos();
+    const cod = this.buscaCodigo.value.trim().toLowerCase();
+    const desc = this.buscaDescricao.value.trim().toLowerCase();
+    const todos = this.itensCadastrados().filter(
+      (i) => i.codigo.toLowerCase().includes(cod) && i.descricao.toLowerCase().includes(desc),
+    );
+    return { itens: todos.slice(0, 8), total: todos.length };
+  });
   protected readonly motivo = new FormControl('', { nonNullable: true });
   protected readonly formMotivo = new FormGroup({ motivo: this.motivo });
 
@@ -901,6 +998,13 @@ export class FormularioMaterial implements OnInit {
     }
     void this.carregar();
     void this.carregarItensDaEstrutura();
+    // a lista aparece e se atualiza enquanto digita
+    for (const c of [this.buscaCodigo, this.buscaDescricao]) {
+      c.valueChanges.subscribe(() => {
+        this.listaAberta.set(true);
+        this.termos.update((v) => v + 1);
+      });
+    }
   }
 
   private async carregarItensDaEstrutura(): Promise<void> {
@@ -913,40 +1017,55 @@ export class FormularioMaterial implements OnInit {
         this.consulta.linhas('unidades_medida', 'id,sigla', { onde: { situacao: 'ativo' } }),
       ]);
       const sigla = new Map(unidades.map((u) => [texto(u['id']), texto(u['sigla'])]));
-      // só conveniência da lista: quem confere os tipos é o banco
-      const lista = mats.filter((m) => m['tipo'] !== 'produto_acabado');
-      for (const m of lista)
-        this.unidadeDoItem.set(texto(m['id']), sigla.get(texto(m['unidade_id'])) ?? '');
-      this.opcoesDeItem.set(
-        lista.map((m) => ({
-          valor: texto(m['id']),
-          rotulo: `${texto(m['codigo'])} · ${texto(m['descricao'])}`,
-        })),
+      // só conveniência da busca: quem confere os tipos é o banco
+      this.itensCadastrados.set(
+        mats
+          .filter((m) => m['tipo'] !== 'produto_acabado')
+          .map((m) => ({
+            id: texto(m['id']),
+            codigo: texto(m['codigo']),
+            descricao: texto(m['descricao']),
+            unidade: sigla.get(texto(m['unidade_id'])) ?? '',
+          })),
       );
     } catch {
-      this.opcoesDeItem.set([]);
+      this.itensCadastrados.set([]);
     }
   }
 
+  /** Mostra a lista de itens que combinam com o código e a descrição digitados (Enter também pesquisa). */
+  protected pesquisarItem(evento?: Event): void {
+    evento?.preventDefault();
+    this.listaAberta.set(true);
+    this.termos.update((v) => v + 1);
+  }
+
+  protected escolherItem(item: ItemPesquisado): void {
+    this.itemEscolhido.set(item);
+    this.erroDaJanela.set(null);
+  }
+
   protected incluirItemDaEstrutura(): void {
-    const item = this.novoItem.value;
-    if (!item || !this.novaQtd.value.trim()) {
-      this.erroDaJanela.set('Escolha o item e informe a quantidade.');
+    const escolhido = this.itemEscolhido();
+    if (!escolhido || !this.novaQtd.value.trim()) {
+      this.erroDaJanela.set('Escolha o item na pesquisa e informe a quantidade.');
       return;
     }
     this.erroDaJanela.set(null);
-    const rotulo = this.opcoesDeItem().find((o) => o.valor === item)?.rotulo ?? item;
     this.estrutura.update((l) => [
       ...l,
       {
-        item,
-        rotulo,
-        unidade: this.unidadeDoItem.get(item) ?? '',
+        item: escolhido.id,
+        rotulo: `${escolhido.codigo} · ${escolhido.descricao}`,
+        unidade: escolhido.unidade,
         quantidade: this.novaQtd.value.trim(),
         perda: this.novaPerda.value.trim(),
       },
     ]);
-    for (const c of [this.novoItem, this.novaQtd, this.novaPerda]) c.setValue('');
+    this.itemEscolhido.set(null);
+    for (const c of [this.buscaCodigo, this.buscaDescricao, this.novaQtd, this.novaPerda])
+      c.setValue('');
+    this.listaAberta.set(false);
   }
 
   protected tirarItemDaEstrutura(indice: number): void {
