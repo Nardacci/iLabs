@@ -5,12 +5,12 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 ## 2027-01-01 (96) · Claude · Produto completo, fatia PRD-4: duplicar e pendências
 
 - **Pedido:** "Começar PRD-4" (AR-PRD-01).
-- **Feito no banco:** migração `20270210090000_produto_duplicar_e_pendencias.sql` (**NÃO aplicada**): duplicar produto com rastro da origem (cópia nasce inativa, sem registro ANVISA, GTIN e fórmula); uma regra única do que falta para o material estar ativo, agora também exigida ao **ativar**; função de pendências. Testes de banco: 3305 passam, 0 falham (ajustados dois testes antigos: fixture de embalagem sem dados e texto da recusa da DCB).
+- **Feito no banco:** migração `20270210090000_produto_duplicar_e_pendencias.sql` (**aplicada no Supabase em 01/01/2027, com autorização; conferida no banco real**): duplicar produto com rastro da origem (cópia nasce inativa, sem registro ANVISA, GTIN e fórmula); uma regra única do que falta para o material estar ativo, agora também exigida ao **ativar**; função de pendências. Testes de banco: 3305 passam, 0 falham (ajustados dois testes antigos: fixture de embalagem sem dados e texto da recusa da DCB).
 - **Feito na tela:** menu e título passam a "Produto"; no cadastro aparecem a origem, o que falta para ativar, os avisos e o botão "Duplicar produto". 588 testes do front, lint, formatação e build verdes.
 - **Efeito a saber:** um material inativo incompleto não pode mais ser reativado até ser completado.
 - **Onde ver:** `banco/modelo-de-dados.md` (Migração 66).
 - **Não fiz:** não vi a tela no navegador; a fórmula e os códigos externos não são copiados.
-- **Próximo:** aplicar a migração 66 (aguarda "Autorizo aplicar").
+- **Próximo:** ver o cadastro de Produto no navegador; depois os itens do Principal e do Estoque em aberto.
 
 ## 2027-01-01 (95) · Claude · Produto completo, fatia PRD-3: dados do Item
 

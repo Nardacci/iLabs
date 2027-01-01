@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 66: Produto completo, 4ª fatia (AR-PRD-01, PRD-4): duplicar produto e pendências do produto.
--- NÃO APLICADA (aguarda autorização do responsável; CLAUDE.md). Testes: banco/testes/testes_produto_duplicar.mjs.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_produto_duplicar.mjs (3305 verificações do banco passaram).
 --
 -- Origem: docs/roadmap/analise-produto-item-legado.md (ponto 4 e 34; D-PRD-09).
 --
