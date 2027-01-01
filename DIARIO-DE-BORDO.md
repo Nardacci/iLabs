@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (100) · Claude · Aba "Estrutura e fórmula" sempre visível; teste instável corrigido
+
+- **Problema:** o responsável abriu "Novo produto" e não viu a estrutura: a aba só aparecia depois de escolher o tipo (acabado ou intermediário).
+- **Feito:** a aba agora aparece sempre no cadastro de Produto; dentro dela, a tela explica se falta escolher o tipo, se o tipo não tem estrutura (só acabado e granel/intermediário têm) ou se falta gravar o produto.
+- **CI:** os testes de exportação falhavam de vez em quando porque um teste deixava `URL.revokeObjectURL` somente leitura; corrigido (`writable: true`). 589 testes passaram em 3 rodadas seguidas.
+
 ## 2027-01-01 (99) · Claude · PRD-5: perda no processo, excesso e correção por teor
 
 - **Pedido:** "os dois itens" (marca "perde-se no processo" e excesso/correção por teor).

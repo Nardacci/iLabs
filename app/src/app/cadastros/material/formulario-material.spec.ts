@@ -124,6 +124,7 @@ describe('formulário do Material', () => {
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
+      'Estrutura e fórmula',
     ]);
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
@@ -142,6 +143,7 @@ describe('formulário do Material', () => {
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
+      'Estrutura e fórmula',
     ]);
   });
 
@@ -291,6 +293,15 @@ describe('formulário do Material', () => {
     ]);
     const comPermissao = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
     expect(abas(comPermissao.el)).toContain('Estrutura e fórmula');
+    const semTipo = await abrir();
+    expect(abas(semTipo.el)).toContain('Estrutura e fórmula');
+    clicar(semTipo.el, 'Estrutura e fórmula');
+    await esperar(semTipo.f);
+    expect(semTipo.el.textContent).toContain('Escolha o tipo na aba Geral');
+    const insumo = await abrir({ ...REGISTRO, tipo: 'insumo_ativo' });
+    clicar(insumo.el, 'Estrutura e fórmula');
+    await esperar(insumo.f);
+    expect(insumo.el.textContent).toContain('Este tipo de produto não tem estrutura e fórmula');
     const nova = await abrir();
     digitar(nova.el, 'Tipo', 'produto_acabado');
     await esperar(nova.f);
