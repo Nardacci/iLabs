@@ -34,7 +34,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   registrar('lote de material com quarentena nasce em quarentena', (await sit(l1)) === 'quarentena');
   registrar('lote de material sem quarentena nasce aprovado', (await sit(l2)) === 'aprovado');
   const nums = await q(`select numero_interno from ilab.lotes where id in ('${l1}','${l2}') order by numero_interno`);
-  const ano = new Date().getFullYear();
+  const ano = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric' }).format(new Date());
   registrar('número interno AAAA-NNNNNN, sequencial', /^\d{4}-\d{6}$/.test(nums[0].numero_interno) && nums[0].numero_interno.startsWith(`${ano}-`) && Number(nums[1].numero_interno.slice(5)) === Number(nums[0].numero_interno.slice(5)) + 1, JSON.stringify(nums));
   registrar('o histórico registra a criação', (await q(`select count(*)::int n from ilab.lote_historico where lote_id = '${l1}' and de is null and para = 'quarentena' and origem = 'criacao'`))[0].n === 1);
   r = await criar(A, matQ, 'F-001', 365);

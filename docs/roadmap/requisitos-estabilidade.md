@@ -6,7 +6,7 @@
 >
 > **Por que importa:** a RDC 658/2022 exige que a validade impressa na caixa tenha prova, e o Guia 33/2020 exige assinatura e trilha. No legado, o estudo podia ser concluído como aprovado com laudo reprovado (RN003 da finalização), a interrupção só era conferida na tela, a função de estabilidade nem existia no cadastro (DV-CQ-022), tempo atrasado não avisava ninguém e nenhum estudo chegou a abrir nos testes (DV-EST-071, 074).
 
-> **Versão 0.1 de 31/12/2026, rascunho.** Fatia E1 do CQ ([quadro AR-CQ-00](quadro-cq.md); D-CQ-09 a 13 aprovadas em 31/12/2026). **Fontes:** [fluxo 11b](fluxo-11b-estabilidade.md), [AR-ANA-01](requisitos-analise.md), [AR-LAU-01](requisitos-laudo.md), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md), [lote e situação](requisitos-lote-e-situacao.md). **O que não fiz:** não li as telas do legado em funcionamento; os pontos que dependem da empresa estão em "Decisões".
+> **Versão 0.2 de 31/12/2026: decisões D-ETB-01 a 08 aprovadas ("Aprovo todas"); banco construído (migração 62, não aplicada).** Correções feitas ao construir: (1) a coleta de cada tempo **não reaproveita a análise do CQ** (ela exige solicitação e mexe na situação do lote, que aqui já está aprovado): cada tempo guarda os próprios resultados, o que fez de **4 para 5 tabelas**; (2) o tempo fora da especificação **nunca vira conforme**: depois da investigação o estudo só pode ser **concluído como reprovado**; (3) os avisos são 2 (tempo próximo ou atrasado; estudo retido), e não 3; (4) o tempo é concluído por quem **não digitou** os resultados, com assinatura; (5) **não alterei a função de emitir laudo**: o laudo do lote não entra no estudo. Antes disso, v0.1. Fatia E1 do CQ ([quadro AR-CQ-00](quadro-cq.md); D-CQ-09 a 13 aprovadas em 31/12/2026). **Fontes:** [fluxo 11b](fluxo-11b-estabilidade.md), [AR-ANA-01](requisitos-analise.md), [AR-LAU-01](requisitos-laudo.md), [AR-REG-01](requisitos-regras-de-amostragem-e-analise.md), [lote e situação](requisitos-lote-e-situacao.md). **O que não fiz:** não li as telas do legado em funcionamento; os pontos que dependem da empresa estão em "Decisões".
 
 ## Ficha do documento
 
@@ -91,16 +91,17 @@
 | RN-ETB-010 | Estudo concluído ou interrompido não se altera nem se reabre | M-10 |
 | RN-ETB-011 | Duas pessoas agindo ao mesmo tempo: só uma passa (versão da ficha) | M-11 |
 
-## 5. Dados (4 tabelas novas, com RLS por empresa)
+## 5. Dados (5 tabelas novas, com RLS por empresa)
 
 | Tabela | Para quê | Substitui (legado) |
 |---|---|---|
 | `protocolos_estabilidade` | Protocolo versionado; os tempos ficam numa lista ordenada de dias dentro dele | `REGRA_ESTABILIDADE`, `REGRA_ESTABILIDADE_DETALHE` |
 | `estudos_estabilidade` | O estudo: lote, protocolo, câmara, quantidade, início, situação, conclusão | `ACOMPANHAMENTO_ESTABILIDADE` |
 | `estudo_tempos` | Cada tempo: dia, data prevista, análise gerada, situação, justificativa de atraso | `ACOMPANHAMENTO_ESTABILIDADE_DET` |
-| `estudo_historico` | Histórico imutável do estudo | log próprio do legado |
+| `estudo_resultados` | Resultado de cada ensaio em cada tempo, classificado pelo banco | `VERIFICACAO`-like do estudo |
+| `estabilidade_historico` | Histórico imutável do protocolo e do estudo | log próprio do legado |
 
-**Correção do quadro AR-CQ-00:** lá eu contei 3 tabelas novas para a estabilidade. Com o histórico imutável, são 4. O CQ passa a **6 tabelas novas e cerca de 18 no total** (contra 36).
+**Correção do quadro AR-CQ-00:** lá eu contei 3 tabelas novas para a estabilidade; na construção são **5**. O CQ passa a **7 tabelas novas e cerca de 19 no total** (contra 36).
 
 Duas funções de acesso novas: `qualidade.estabilidade` (abrir, gerar análises, interromper) e `qualidade.estabilidade_aprovar` (aprovar protocolo, liberar estudo retido, concluir). Parâmetros novos: `estabilidade_janela_dias` (quantos dias antes da data a análise já pode ser gerada; padrão 7) e `estabilidade_dias_aviso` (padrão 15).
 
@@ -148,4 +149,4 @@ CT-ETB-001 a 040: protocolo (tempos, vigência, aprovação, nova versão); abri
 | D-ETB-08 | Interrupção | Qualquer caso (produto retirado, lote descartado) com justificativa e assinatura; sem lista fixa de motivos |
 
 ## 11. Pronto para virar HU?
-Depende de D-ETB-01 a 08. Reaproveita análise, laudo, assinatura, auditoria, exportação e avisos. Migração média (4 tabelas, cerca de 14 funções, 2 funções de acesso, 2 parâmetros, 3 avisos). **Limite conhecido:** a retenção do estudo por laudo reprovado exige uma pequena alteração na função que emite o laudo (migração nova, sem editar a antiga).
+Depende de D-ETB-01 a 08. Reaproveita análise, laudo, assinatura, auditoria, exportação e avisos. Construída: migração 62 (5 tabelas, 18 funções, 2 funções de acesso, 2 parâmetros, 2 avisos). **Limite conhecido:** cobertura anual (D-ETB-07) e a tela ficam para a segunda parte da fatia.

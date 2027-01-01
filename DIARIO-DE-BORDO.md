@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (87) · Claude · Estabilidade construída no banco (migração 62, não aplicada)
+
+- **Pedido:** "Aprovo todas" (D-ETB-01 a 08).
+- **Feito:** migração 62 (`20270206090000_estabilidade.sql`): 5 tabelas, 18 funções, 2 funções de acesso, 2 parâmetros e 2 avisos. Teste novo `testes_estabilidade.mjs` (83 verificações). Banco: **3183 passaram, 0 falharam**. `tipos-do-banco.ts` regerado.
+- **Mudanças em relação à análise (registradas no AR-ETB-01 v0.2):** a coleta de cada tempo **não usa a análise do CQ** (ela mexeria na situação do lote, que já está aprovado), então são **5 tabelas**, não 4; tempo fora da especificação nunca vira conforme, e o estudo só conclui como reprovado; avisos são 2; **não alterei a função de laudo**.
+- **Testes antigos ajustados:** contagens do catálogo de parâmetros (42 para 44) e um teste de ano que dependia do fuso (o ano mudou em 01/01/2027 e o banco usa o horário de São Paulo).
+- **Falta:** a tela (protocolos, estudos, ficha) e o aviso de cobertura anual. Migração 62 aguarda "Autorizo aplicar".
+
 ## 2026-12-31 (86) · Claude · Análise AR-ETB-01 (Estabilidade, CQ fatia E1, rascunho)
 
 - **Pedido:** "Aprovo todas" (D-CQ-09 a 13).

@@ -9,11 +9,11 @@
 |---|---|---|
 | **Já no iLabs** | 22 | Regras de amostragem e de análise, amostragem, análise, laudo, padrão de referência, solicitação de análise e as listas de apoio (situações, tipos). Nada a construir. |
 | **Lista (estrutura única)** | 5 | Tipos e situações entram na tabela única de listas, sem tabela nova. |
-| **Novo: Estabilidade** | 4 | Estudo de estabilidade do produto acabado (fluxo 11b): vira **4 tabelas novas** (protocolo, estudo, tempos e histórico; corrigido na análise AR-ETB-01). |
+| **Novo: Estabilidade** | 4 | Estudo de estabilidade do produto acabado (fluxo 11b): vira **5 tabelas novas** (protocolo, estudo, tempos, resultados e histórico; corrigido na construção). |
 | **Novo: Monitoramento de água e ambiente** | 4 | Programação de coleta e verificação (fluxo 11a): vira **2 tabelas novas**, usando os ambientes e pontos de água que já existem. |
 | **A confirmar** | 1 | `TBL_AGRUPAMENTO_SOLICITACAO_ANALISE` (agrupar solicitações): ler o código antes de decidir. |
 
-**De 36 tabelas para 6 novas** (4 de estabilidade, 2 de monitoramento). Somadas ao que já existe do CQ no iLabs (cerca de 12 tabelas), o módulo fica perto de **18**, contra 36 no legado.
+**De 36 tabelas para 7 novas** (5 de estabilidade, 2 de monitoramento). Somadas ao que já existe do CQ no iLabs (cerca de 12 tabelas), o módulo fica perto de **19**, contra 36 no legado.
 
 ## 2. Tabela por tabela (o que o legado tem e onde está no iLabs)
 | Legado | Destino no iLabs | Situação |
