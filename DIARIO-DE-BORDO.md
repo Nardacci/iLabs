@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (89) · Claude · Telas da Estabilidade (protocolos e estudos)
+
+- **Feito:** duas telas no menu Qualidade, ligadas às funções já aplicadas (migração 62): **Protocolos de estabilidade** (criar/editar rascunho, enviar, aprovar com assinatura, devolver, descartar, nova versão, histórico) e **Estudos de estabilidade** (abrir estudo de lote liberado, ficha com os tempos, gerar coleta, digitar resultados, concluir tempo com assinatura, liberar estudo retido, interromper, concluir, exportar lista). O front só coleta e mostra: toda regra (ordem dos tempos, janela, fora da especificação, segregação, assinatura) é do banco.
+- **Conferido:** 581 testes (14 novos), lint, formatação, tipos e build. Não visto no navegador; o teste de tela (e2e) fica com o CI.
+- **Onde ver:** `app/src/app/qualidade/estabilidade-protocolos.ts` e `estabilidade-estudos.ts`; rotas em `app/src/app/app.rotas-internas.ts`.
+- **Falta:** aviso de cobertura anual (D-ETB-07) e o Monitoramento de água e ambiente (fatia E2).
+
 ## 2027-01-01 (88) · Claude · Migração 62 (Estabilidade) aplicada no Supabase
 
 - **Autorizado:** "Autorizo aplicar". Conferido no banco real: 5 tabelas com RLS, 20 funções, 2 funções de acesso, 2 parâmetros e 2 tipos de aviso. Cabeçalho da migração e `banco/modelo-de-dados.md` atualizados (a entrada 87 dizia 18 funções; são 20).
