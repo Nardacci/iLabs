@@ -3497,6 +3497,7 @@ export type Database = {
           grau_pureza_pct: number | null
           tipo_substancia_id: string | null
           comercializado: boolean
+          origem_id: string | null
         }
         Insert: {
           id?: string
@@ -3548,6 +3549,7 @@ export type Database = {
           grau_pureza_pct?: number | null
           tipo_substancia_id?: string | null
           comercializado?: boolean
+          origem_id?: string | null
         }
         Update: {
           id?: string
@@ -3599,6 +3601,7 @@ export type Database = {
           grau_pureza_pct?: number | null
           tipo_substancia_id?: string | null
           comercializado?: boolean
+          origem_id?: string | null
         }
         Relationships: []
       }
@@ -6711,6 +6714,7 @@ export type Database = {
       devolver_composicao: { Args: { p_id: string; p_versao: number; p_motivo: string }; Returns: undefined }
       devolver_protocolo: { Args: { p_protocolo: string; p_versao: number; p_motivo: string }; Returns: undefined }
       devolver_regra: { Args: { p_tabela: string; p_regra: string; p_versao: number; p_motivo: string }; Returns: undefined }
+      duplicar_material: { Args: { p_origem: string; p_codigo: string; p_descricao: string }; Returns: string }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
       emitir_etiqueta_lote: { Args: { p_lote: string; p_motivo?: string; p_somente_aprovado?: boolean }; Returns: { via: number | null; numero_interno: string | null; lote_fabricante: string | null; material: string | null; validade: string | null; quantidade: number | null; unidade: string | null; situacao: string | null; destaque: string | null; emitida_em: string | null; emitida_por: string | null }[] }
       emitir_laudo: { Args: { p_analise: string; p_versao: number; p_decisao: string; p_motivo: string; p_validade: string }; Returns: string }
@@ -6876,6 +6880,7 @@ export type Database = {
       pedidos_da_amostra: { Args: { p_amostra: string }; Returns: { id: string | null; quantidade: number | null; motivo: string | null; justificativa: string | null; situacao: string | null; pedido_por: string | null; pedido_em: string | null; decidido_por: string | null; motivo_recusa: string | null }[] }
       pedir_reanalise: { Args: { p_lote: string; p_tipo: string; p_justificativa: string; p_nova_validade?: string }; Returns: string }
       pedir_saida_antecipada: { Args: { p_amostra: string; p_versao: number; p_quantidade: number; p_motivo: string; p_justificativa: string }; Returns: string }
+      pendencias_do_produto: { Args: { p_id: string }; Returns: Json }
       pesagens_do_lote: { Args: { p_lote: string }; Returns: { pesagem_id: string | null; codigo: string | null; situacao: string | null; solicitacao: string | null; balanca: string | null; volumes: number | null; quantidade_separada: number | null; liquido_total: number | null; diferenca_pct: number | null; pesado_por: string | null; pesado_em: string | null; conferido_por: string | null }[] }
       programar_amostragem: { Args: { p_solicitacao: string; p_tipo: string; p_responsavel: string; p_data: string }; Returns: string }
       programar_analise: { Args: { p_solicitacao: string; p_tipo: string; p_analista: string; p_data: string }; Returns: string }

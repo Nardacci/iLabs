@@ -92,7 +92,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   t = await novo(`insert into ilab.materiais_insumo (material_id, importado) values ('${mi.id}', true)`);
   registrar('excipiente grava os dados de insumo sem DCB', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id) values ('${m1.id}')`);
-  registrar('insumo ATIVO sem DCB é recusado', !!t.erro && /precisa da DCB/.test(t.erro), t.erro);
+  registrar('insumo ATIVO sem DCB é recusado', !!t.erro && /DCB/.test(t.erro), t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id, dcb) values ('${m1.id}', 'Amoxicilina')`);
   registrar('insumo ativo com DCB grava', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id, dcb) values ('${m1.id}', 'Amoxicilina 2')`);

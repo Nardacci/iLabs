@@ -471,6 +471,16 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 66: Produto completo, 4ª fatia: duplicar e pendências (NÃO aplicada, aguarda autorização)
+
+Arquivo: `banco/migracoes/20270210090000_produto_duplicar_e_pendencias.sql` (AR-PRD-01, fatia PRD-4; D-PRD-09). Teste: `banco/testes/testes_produto_duplicar.mjs`.
+
+- **`materiais.origem_id`:** de qual produto este foi duplicado.
+- **Duplicar (`ilab.duplicar_material`):** copia os dados do produto, do medicamento (sem registro na ANVISA), do insumo, da embalagem, os fornecedores e os almoxarifados permitidos. Não copia GTIN, códigos externos nem a fórmula. A cópia nasce **inativa** (o "rascunho": todo cadastro nasce ativo e só o material completo pode ser ativado).
+- **Uma regra só para "está completo" (`faltas_do_material`):** vale ao salvar um material ativo e agora também ao **ativar** (antes só valia ao salvar). Produto ativo sem registro na ANVISA (e sem notificação simplificada) é recusado por gatilho; a restrição da tabela passou a aceitar o registro ainda não informado.
+- **Pendências (`ilab.pendencias_do_produto`):** o que falta para ativar e os avisos (sem composição vigente, comercializado sem GTIN, sem almoxarifado padrão, sem fornecedor), mais a origem da cópia.
+- **Falta:** copiar a fórmula (tem versão e aprovação próprias) e os códigos externos.
+
 ## Migração 65: Produto completo, 3ª fatia: dados do Item (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270209090000_produto_item_dados.sql` (AR-PRD-01, fatia PRD-3; D-PRD-04, 08, 10). Teste: `banco/testes/testes_produto_item.mjs` (40 verificações).

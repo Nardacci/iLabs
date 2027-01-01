@@ -329,6 +329,47 @@ describe('formulário do Material', () => {
     });
   });
 
+  it('mostra as pendências do produto e a origem da cópia', async () => {
+    const { banco } = preparar();
+    banco.respostas['pendencias_do_produto'] = {
+      bloqueiam: ['registro na ANVISA e validade do registro'],
+      avisos: ['Sem composição vigente: cadastre a fórmula e leve à aprovação.'],
+      origem: { id: 'o1', codigo: 'PA-1', descricao: 'Produto de origem' },
+    };
+    const { el } = await abrir(REGISTRO);
+    expect(el.textContent).toContain('Para ativar este produto faltam');
+    expect(el.textContent).toContain('registro na ANVISA e validade do registro');
+    expect(el.textContent).toContain('Sem composição vigente');
+    expect(el.textContent).toContain('duplicado de PA-1');
+  });
+
+  it('duplica o produto pedindo o código e a descrição novos', async () => {
+    const { banco } = preparar();
+    banco.respostas['duplicar_material'] = 'copia-id';
+    TestBed.inject(SessaoService);
+    (
+      TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+    )._permissoes.set([
+      permissao('cadastros.materiais', {
+        incluir: true,
+        alterar: true,
+        imprimir: true,
+        consultar_historico: true,
+      }),
+    ]);
+    const { f, el, aoSalvar } = await abrir(REGISTRO);
+    clicar(el, 'Duplicar produto');
+    await esperar(f);
+    const janela = document.querySelector<HTMLElement>('il-janela')!;
+    digitar(janela, 'Código do novo produto', 'MP-COPIA');
+    digitar(janela, 'Descrição do novo produto', 'Dipirona cópia');
+    clicar(janela, 'Duplicar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'duplicar_material')?.args;
+    expect(args).toEqual({ p_origem: 'm1', p_codigo: 'MP-COPIA', p_descricao: 'Dipirona cópia' });
+    expect(aoSalvar).toHaveBeenCalledWith({ id: 'copia-id', alteracao: false });
+  });
+
   it('não tem violações de acessibilidade', async () => {
     preparar();
     const { f } = await abrir(REGISTRO);

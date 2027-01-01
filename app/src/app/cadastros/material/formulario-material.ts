@@ -48,6 +48,12 @@ interface CampoDoMaterial {
   lista?: string;
 }
 
+interface PendenciasDoProduto {
+  bloqueiam: string[];
+  avisos: string[];
+  origem: { id: string; codigo: string; descricao: string } | null;
+}
+
 type Aba =
   'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores' | 'codigos' | 'formula';
 
@@ -415,11 +421,39 @@ function extensaoDoTipo(tipo: string): {
       }
       @if (editando()) {
         <p class="dica">
-          Material <strong>{{ registro()?.['codigo'] }}</strong>
+          Produto <strong>{{ registro()?.['codigo'] }}</strong>
+          @if (pendencias()?.origem; as o) {
+            · duplicado de <strong>{{ o.codigo }}</strong> ({{ o.descricao }})
+          }
+          @if (podeDuplicar()) {
+            <button type="button" class="btn" (click)="abrirDuplicar()">Duplicar produto</button>
+          }
         </p>
+        @if (pendencias(); as pend) {
+          @if (pend.bloqueiam.length > 0) {
+            <div class="msg bad" role="status">
+              <strong>Para ativar este produto faltam:</strong>
+              <ul>
+                @for (f of pend.bloqueiam; track f) {
+                  <li>{{ f }}</li>
+                }
+              </ul>
+            </div>
+          }
+          @if (pend.avisos.length > 0) {
+            <div class="msg" role="status">
+              <strong>Pendências do produto:</strong>
+              <ul>
+                @for (a of pend.avisos; track a) {
+                  <li>{{ a }}</li>
+                }
+              </ul>
+            </div>
+          }
+        }
       }
 
-      <div class="abas" role="tablist" aria-label="Partes do cadastro do material">
+      <div class="abas" role="tablist" aria-label="Partes do cadastro do produto">
         @for (a of abasVisiveis(); track a.id) {
           <button
             type="button"
@@ -565,6 +599,37 @@ function extensaoDoTipo(tipo: string): {
       </div>
     </form>
 
+    @if (duplicando()) {
+      <il-janela titulo="Duplicar produto" (fechar)="fecharDuplicar()">
+        @if (erroDaJanela(); as texto) {
+          <p class="msg bad" role="alert">{{ texto }}</p>
+        }
+        <form [formGroup]="formDuplicar" (ngSubmit)="duplicar()" novalidate>
+          <p>
+            A cópia leva os dados do produto, do medicamento (sem o registro na ANVISA), os
+            fornecedores e os almoxarifados permitidos. Não leva o GTIN, os códigos externos nem a
+            fórmula. Ela nasce inativa, até ser completada.
+          </p>
+          <il-campo
+            rotulo="Código do novo produto"
+            [obrigatorio]="true"
+            [maximo]="30"
+            [controle]="codigoNovo"
+          />
+          <il-campo
+            rotulo="Descrição do novo produto"
+            [obrigatorio]="true"
+            [maximo]="200"
+            [controle]="descricaoNova"
+          />
+          <div class="acoes">
+            <button type="submit" class="btn primary" [disabled]="trabalhando()">Duplicar</button>
+            <button type="button" class="btn" (click)="fecharDuplicar()">Voltar</button>
+          </div>
+        </form>
+      </il-janela>
+    }
+
     @if (confirmando()) {
       <il-janela titulo="Confirmar as alterações" (fechar)="fecharConfirmacao()">
         @if (erroDaJanela(); as texto) {
@@ -620,6 +685,17 @@ export class FormularioMaterial implements OnInit {
   protected readonly trabalhando = signal(false);
   protected readonly confirmando = signal(false);
   protected readonly editando = computed(() => this.registro() !== null);
+  protected readonly duplicando = signal(false);
+  protected readonly pendencias = signal<PendenciasDoProduto | null>(null);
+  protected readonly podeDuplicar = computed(
+    () => this.editando() && this.sessao.pode('cadastros.materiais', 'incluir'),
+  );
+  protected readonly codigoNovo = new FormControl('', { nonNullable: true });
+  protected readonly descricaoNova = new FormControl('', { nonNullable: true });
+  protected readonly formDuplicar = new FormGroup({
+    codigo: this.codigoNovo,
+    descricao: this.descricaoNova,
+  });
 
   private readonly tipo = signal('');
   private readonly opcoesDeApoio = signal<Record<string, OpcaoDeLista[]>>({});
@@ -741,6 +817,7 @@ export class FormularioMaterial implements OnInit {
       }
     }
     if (!r) await this.carregarListasDeApoio(this.todosOsCampos(), {});
+    if (r) void this.carregarPendencias(texto(r['id']));
     this.c('tipo').valueChanges.subscribe((v) => this.tipo.set(v));
     this.inicial = JSON.stringify(this.fotografia());
     this.formulario.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
@@ -816,6 +893,52 @@ export class FormularioMaterial implements OnInit {
       }
     }
     this.opcoesDeApoio.set(mapa);
+  }
+
+  private async carregarPendencias(id: string): Promise<void> {
+    try {
+      const r = (await this.banco.rpc('pendencias_do_produto', {
+        p_id: id,
+      })) as unknown as Partial<PendenciasDoProduto> | null;
+      this.pendencias.set({
+        bloqueiam: r?.bloqueiam ?? [],
+        avisos: r?.avisos ?? [],
+        origem: r?.origem ?? null,
+      });
+    } catch {
+      this.pendencias.set(null); // o aviso é só uma ajuda: a falta dele não impede o cadastro
+    }
+  }
+
+  protected abrirDuplicar(): void {
+    this.codigoNovo.setValue('');
+    this.descricaoNova.setValue('');
+    this.erroDaJanela.set(null);
+    this.duplicando.set(true);
+  }
+
+  protected fecharDuplicar(): void {
+    this.duplicando.set(false);
+  }
+
+  protected async duplicar(): Promise<void> {
+    const atual = this.registro();
+    if (!atual || this.trabalhando()) return;
+    this.trabalhando.set(true);
+    this.erroDaJanela.set(null);
+    try {
+      const id = await this.banco.rpc('duplicar_material', {
+        p_origem: texto(atual['id']),
+        p_codigo: this.codigoNovo.value,
+        p_descricao: this.descricaoNova.value,
+      });
+      this.duplicando.set(false);
+      this.aoSalvar()({ id: texto(id), alteracao: false });
+    } catch (e) {
+      this.erroDaJanela.set(mensagemDeErro(e));
+    } finally {
+      this.trabalhando.set(false);
+    }
   }
 
   /** Enter num campo da fórmula não pode gravar o cadastro do produto (o botão continua funcionando). */
