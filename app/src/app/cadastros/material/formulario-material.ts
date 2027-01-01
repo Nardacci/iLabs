@@ -16,6 +16,8 @@ import { ConsultaService } from '../../compartilhado/dados/consulta';
 import { mensagemDeErro } from '../../compartilhado/dados/mensagem';
 import { Campo, type OpcaoDeLista } from '../../compartilhado/ui/campo';
 import { Janela } from '../../compartilhado/ui/janela';
+import { SessaoService } from '../../compartilhado/sessao/sessao.service';
+import { Composicoes } from '../composicoes';
 import { TIPOS_DE_MATERIAL } from '../materiais';
 
 type Linha = Record<string, unknown>;
@@ -46,7 +48,9 @@ interface CampoDoMaterial {
   lista?: string;
 }
 
-type Aba = 'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores';
+type Aba = 'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores' | 'formula';
+
+const COM_FORMULA = new Set(['produto_acabado', 'produto_intermediario']);
 
 const GERAL: readonly CampoDoMaterial[] = [
   {
@@ -273,6 +277,7 @@ const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'armazenagem', rotulo: 'Armazenagem' },
   { id: 'extensao', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
+  { id: 'formula', rotulo: 'Estrutura e fórmula' },
 ];
 
 /** Valor do banco para o controle (texto): lista de valores vira ids separados por vírgula. */
@@ -310,7 +315,7 @@ function extensaoDoTipo(tipo: string): {
  */
 @Component({
   selector: 'il-formulario-material',
-  imports: [ReactiveFormsModule, Campo, Janela],
+  imports: [ReactiveFormsModule, Campo, Janela, Composicoes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .abas {
@@ -385,7 +390,9 @@ function extensaoDoTipo(tipo: string): {
       </div>
 
       <div id="painel-material" role="tabpanel" [attr.aria-labelledby]="'aba-material-' + aba()">
-        @if (aba() === 'fornecedores') {
+        @if (aba() === 'formula') {
+          <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
+        } @else if (aba() === 'fornecedores') {
           <p class="dica">
             Pessoas jurídicas que fornecem ou fabricam este material. O papel precisa estar marcado
             no cadastro da pessoa jurídica.
@@ -466,10 +473,14 @@ function extensaoDoTipo(tipo: string): {
       </div>
 
       <div class="acoes">
-        <button type="submit" class="btn primary" [disabled]="trabalhando()">
-          {{ trabalhando() ? 'Salvando…' : 'Salvar' }}
+        @if (aba() !== 'formula') {
+          <button type="submit" class="btn primary" [disabled]="trabalhando()">
+            {{ trabalhando() ? 'Salvando…' : 'Salvar' }}
+          </button>
+        }
+        <button type="button" class="btn" (click)="aoCancelar()()">
+          {{ aba() === 'formula' ? 'Fechar' : 'Cancelar' }}
         </button>
-        <button type="button" class="btn" (click)="aoCancelar()()">Cancelar</button>
       </div>
     </form>
 
@@ -511,6 +522,7 @@ export class FormularioMaterial implements OnInit {
   private readonly banco = inject(BancoService);
   private readonly consulta = inject(ConsultaService);
   private readonly documento = inject(DOCUMENT);
+  private readonly sessao = inject(SessaoService);
 
   protected readonly papeis = PAPEIS_DO_FORNECEDOR;
   protected readonly aba = signal<Aba>('geral');
@@ -534,10 +546,21 @@ export class FormularioMaterial implements OnInit {
   private inicial = '';
 
   protected readonly extensao = computed(() => extensaoDoTipo(this.tipo()));
+  /** A fórmula só existe depois do produto gravado (ela precisa do código do produto) e para quem pode consultá-la. */
+  protected readonly comFormula = computed(
+    () =>
+      this.editando() &&
+      COM_FORMULA.has(this.tipo()) &&
+      this.sessao.pode('principal.composicao', 'consultar'),
+  );
+  protected readonly idDoProduto = computed(() => {
+    const r = this.registro();
+    return r ? texto(r['id']) : null;
+  });
   protected readonly abasVisiveis = computed(() =>
-    ABAS.filter((a) => a.id !== 'extensao' || this.extensao() !== null).map((a) =>
-      a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a,
-    ),
+    ABAS.filter((a) =>
+      a.id === 'extensao' ? this.extensao() !== null : a.id !== 'formula' || this.comFormula(),
+    ).map((a) => (a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a)),
   );
   protected readonly camposDaAba = computed<readonly CampoDoMaterial[]>(() => {
     switch (this.aba()) {
@@ -695,6 +718,11 @@ export class FormularioMaterial implements OnInit {
       }
     }
     this.opcoesDeApoio.set(mapa);
+  }
+
+  /** Enter num campo da fórmula não pode gravar o cadastro do produto (o botão continua funcionando). */
+  protected impedirEnvio(evento: Event): void {
+    if ((evento.target as HTMLElement).tagName === 'INPUT') evento.preventDefault();
   }
 
   protected marcado(nome: string, valor: string): boolean {

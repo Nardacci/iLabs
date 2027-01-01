@@ -270,5 +270,7 @@ const m62 = await import('./testes_estabilidade.mjs');
 await m62.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 const m63 = await import('./testes_produto_medicamento.mjs');
 await m63.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+const m64 = await import('./testes_formula_concentracao.mjs');
+await m64.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

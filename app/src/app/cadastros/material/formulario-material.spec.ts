@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { comBancoFalso, violacoesDeAcessibilidade } from '../../../testing/apoio';
+import { comBancoFalso, permissao, violacoesDeAcessibilidade } from '../../../testing/apoio';
 import { ErroDoBanco } from '../../compartilhado/dados/banco';
 import { ConsultaService } from '../../compartilhado/dados/consulta';
+import { SessaoService } from '../../compartilhado/sessao/sessao.service';
 import { FormularioMaterial } from './formulario-material';
 
 const REGISTRO = {
@@ -255,6 +256,30 @@ describe('formulário do Material', () => {
       data_registro: null,
       via_administracao_id: null,
     });
+  });
+
+  it('no produto já gravado mostra a aba Estrutura e fórmula só a quem pode consultá-la', async () => {
+    preparar();
+    const { el } = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
+    expect(abas(el)).not.toContain('Estrutura e fórmula');
+    TestBed.resetTestingModule();
+    preparar();
+    (
+      TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+    )._permissoes.set([
+      permissao('principal.composicao', {
+        incluir: true,
+        alterar: true,
+        imprimir: true,
+        consultar_historico: true,
+      }),
+    ]);
+    const comPermissao = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
+    expect(abas(comPermissao.el)).toContain('Estrutura e fórmula');
+    const nova = await abrir();
+    digitar(nova.el, 'Tipo', 'produto_acabado');
+    await esperar(nova.f);
+    expect(abas(nova.el)).not.toContain('Estrutura e fórmula'); // produto novo ainda não tem fórmula
   });
 
   it('não tem violações de acessibilidade', async () => {

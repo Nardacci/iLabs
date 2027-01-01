@@ -3842,6 +3842,10 @@ export type Database = {
           quantidade: number
           perda_pct: number
           observacao: string | null
+          concentracao_valor: number | null
+          concentracao_unidade_id: string | null
+          percentual: number | null
+          parte: string
         }
         Insert: {
           id?: string
@@ -3852,6 +3856,10 @@ export type Database = {
           quantidade: number
           perda_pct?: number
           observacao?: string | null
+          concentracao_valor?: number | null
+          concentracao_unidade_id?: string | null
+          percentual?: number | null
+          parte?: string
         }
         Update: {
           id?: string
@@ -3862,6 +3870,10 @@ export type Database = {
           quantidade?: number
           perda_pct?: number
           observacao?: string | null
+          concentracao_valor?: number | null
+          concentracao_unidade_id?: string | null
+          percentual?: number | null
+          parte?: string
         }
         Relationships: []
       }
@@ -3890,6 +3902,7 @@ export type Database = {
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          justificativa_soma: string | null
         }
         Insert: {
           id?: string
@@ -3915,6 +3928,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          justificativa_soma?: string | null
         }
         Update: {
           id?: string
@@ -3940,6 +3954,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          justificativa_soma?: string | null
         }
         Relationships: []
       }
@@ -6548,6 +6563,7 @@ export type Database = {
       concluir_devolucao: { Args: { p_id: string; p_versao: number; p_destinos?: Json }; Returns: string }
       concluir_estudo: { Args: { p_estudo: string; p_versao: number; p_resultado: string; p_temperatura: number; p_conclusao: string }; Returns: undefined }
       concluir_tempo: { Args: { p_estudo: string; p_versao: number; p_tempo: string }; Returns: string }
+      conferencia_da_composicao: { Args: { p_id: string }; Returns: Json }
       conferir_pesagem: { Args: { p_id: string; p_versao: number }; Returns: undefined }
       conferir_recebimento: { Args: { p_recebimento: string; p_versao: number; p_conferencias: Json }; Returns: undefined }
       conferir_saldos: { Args: never; Returns: { lote_id: string | null; endereco_id: string | null; guardado: number | null; soma: number | null }[] }
@@ -6666,6 +6682,7 @@ export type Database = {
       itens_do_recebimento: { Args: { p_recebimento: string }; Returns: { item_id: string | null; ordem: number | null; material_codigo: string | null; material_descricao: string | null; exige_analise: boolean | null; fabricante: string | null; lote_fabricante: string | null; validade: string | null; quantidade: number | null; quantidade_conferida: number | null; justificativa_divergencia: string | null; lote_numero: string | null; lote_situacao: string | null; endereco: string | null; solicitacao_analise: string | null }[] }
       itens_para_contar: { Args: { p_inventario: string }; Returns: { item_id: string | null; lote: string | null; material: string | null; unidade: string | null; endereco: string | null; contagem_numero: number | null; estado: string | null; pode_contar: boolean | null }[] }
       justificar_item: { Args: { p_item: string; p_justificativa: string }; Returns: undefined }
+      justificar_soma_composicao: { Args: { p_id: string; p_versao: number; p_texto: string }; Returns: undefined }
       kb_arquivo_ja_existe: { Args: { p_checksum: string }; Returns: { documento_id: string | null; titulo: string | null; numero: number | null }[] }
       kb_buscar: { Args: { p_consulta: string; p_tipos?: string[]; p_fonte_id?: string; p_limite?: number; p_modulo?: string }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; fonte_nome: string | null; caminho: string | null; secao: string | null; pagina: number | null; trecho: string | null; relevancia: number | null; repetido_em: number | null; tipo_arquivo: string | null; modulo: string | null; legenda: string | null }[] }
       kb_buscar_para_ia: { Args: { p_consulta: string; p_limite?: number }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; identificacao_oficial: string | null; consultado_em: string | null; situacao_lida: string | null; secao: string | null; pagina: number | null; texto: string | null; relevancia: number | null }[] }

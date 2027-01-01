@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BancoService } from '../compartilhado/dados/banco';
 import { ConsultaService } from '../compartilhado/dados/consulta';
@@ -37,6 +37,15 @@ interface ItemDaLista {
   quantidade: number;
   perdaPct: number;
   inativo: boolean;
+  concentracao: string;
+  percentual: string;
+  parte: string;
+}
+interface Conferencia {
+  usaPercentual: boolean;
+  soma: number;
+  dentroDaFaixa: boolean;
+  justificativa: string;
 }
 interface LinhaDoForm {
   chave: number;
@@ -44,6 +53,10 @@ interface LinhaDoForm {
   quantidade: FormControl<string>;
   perda: FormControl<string>;
   observacao: FormControl<string>;
+  concentracao: FormControl<string>;
+  unidadeConcentracao: FormControl<string>;
+  percentual: FormControl<string>;
+  parte: FormControl<string>;
 }
 interface Necessidade {
   material: string;
@@ -67,6 +80,12 @@ const SITUACOES: readonly OpcaoDeLista[] = [
   { valor: 'substituida', rotulo: 'Substituída' },
   { valor: 'descartada', rotulo: 'Descartada' },
 ];
+const PARTES: readonly OpcaoDeLista[] = [
+  { valor: 'nucleo', rotulo: 'Núcleo' },
+  { valor: 'revestimento', rotulo: 'Revestimento' },
+];
+const ROTULO_PARTE = new Map(PARTES.map((p) => [p.valor, p.rotulo]));
+
 const ROTULO_SITUACAO = new Map(SITUACOES.map((s) => [s.valor, s.rotulo]));
 
 function texto(v: unknown): string {
@@ -89,11 +108,15 @@ function numero(texto: string): number {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="barra">
-      <h1>Composição do produto</h1>
+      @if (produtoId()) {
+        <h2>Estrutura e fórmula</h2>
+      } @else {
+        <h1>Composição do produto</h1>
+      }
       @if (sessao.pode('principal.composicao', 'incluir')) {
         <button type="button" class="btn primary" (click)="abrirForm(null)">Nova composição</button>
       }
-      @if (sessao.pode('principal.composicao', 'imprimir')) {
+      @if (!produtoId() && sessao.pode('principal.composicao', 'imprimir')) {
         <button
           type="button"
           class="btn nao-imprimir"
@@ -110,10 +133,17 @@ function numero(texto: string): number {
         quantidade, com que perda. Só vale depois de aprovada com assinatura por outra pessoa. Para
         mudar uma composição em vigor, crie uma nova versão: a anterior fica guardada.
       </p>
-      <div class="barra">
-        <il-campo rotulo="Situação" tipo="lista" [opcoes]="situacoes" [controle]="filtroSituacao" />
-        <il-campo rotulo="Buscar (produto, número)" [controle]="busca" />
-      </div>
+      @if (!produtoId()) {
+        <div class="barra">
+          <il-campo
+            rotulo="Situação"
+            tipo="lista"
+            [opcoes]="situacoes"
+            [controle]="filtroSituacao"
+          />
+          <il-campo rotulo="Buscar (produto, número)" [controle]="busca" />
+        </div>
+      }
       @if (aviso(); as texto) {
         <p class="msg ok" role="status">{{ texto }}</p>
       }
@@ -185,7 +215,7 @@ function numero(texto: string): number {
         [titulo]="editando() ? 'Editar composição em rascunho' : 'Nova composição'"
         (fechar)="formAberto.set(false)"
       >
-        @if (!editando()) {
+        @if (!editando() && !produtoId()) {
           <il-campo
             rotulo="Produto (acabado ou intermediário)"
             tipo="lista"
@@ -235,6 +265,19 @@ function numero(texto: string): number {
               [obrigatorio]="true"
             />
             <il-campo rotulo="Perda prevista (%)" modo="decimal" [controle]="l.perda" />
+            <il-campo rotulo="Parte" tipo="lista" [opcoes]="partes" [controle]="l.parte" />
+            <il-campo rotulo="Percentual (%)" modo="decimal" [controle]="l.percentual" />
+            <il-campo
+              rotulo="Concentração do ativo (valor)"
+              modo="decimal"
+              [controle]="l.concentracao"
+            />
+            <il-campo
+              rotulo="Unidade da concentração"
+              tipo="lista"
+              [opcoes]="unidades()"
+              [controle]="l.unidadeConcentracao"
+            />
             <il-campo rotulo="Observação" [controle]="l.observacao" [maximo]="200" />
             <button type="button" class="btn" (click)="removerItem(l.chave)">Remover item</button>
           </fieldset>
@@ -288,6 +331,9 @@ function numero(texto: string): number {
               <th scope="col">Item</th>
               <th scope="col">Quantidade</th>
               <th scope="col">Perda (%)</th>
+              <th scope="col">Parte</th>
+              <th scope="col">Percentual (%)</th>
+              <th scope="col">Concentração</th>
             </tr>
           </thead>
           <tbody>
@@ -302,10 +348,49 @@ function numero(texto: string): number {
                 </td>
                 <td>{{ i.quantidade }} {{ i.unidade }}</td>
                 <td>{{ i.perdaPct }}</td>
+                <td>{{ rotuloParte(i.parte) }}</td>
+                <td>{{ i.percentual || '—' }}</td>
+                <td>{{ i.concentracao || '—' }}</td>
               </tr>
             }
           </tbody>
         </table>
+        @if (conferencia(); as cf) {
+          @if (cf.usaPercentual) {
+            <p class="msg" [class.bad]="!cf.dentroDaFaixa" role="status">
+              Soma dos percentuais: <strong>{{ cf.soma }} %</strong>
+              @if (cf.dentroDaFaixa) {
+                (dentro da faixa de 98 a 102 %).
+              } @else {
+                (fora da faixa de 98 a 102 %: para enviar, corrija os percentuais ou justifique).
+              }
+              @if (cf.justificativa) {
+                Justificativa: {{ cf.justificativa }}
+              }
+            </p>
+            @if (
+              c.situacao === 'rascunho' &&
+              !cf.dentroDaFaixa &&
+              sessao.pode('principal.composicao', 'alterar')
+            ) {
+              <il-campo
+                rotulo="Justificativa da soma (de 10 a 500 caracteres)"
+                [controle]="justificativa"
+                [maximo]="500"
+              />
+              <div class="acoes">
+                <button
+                  type="button"
+                  class="btn"
+                  [disabled]="trabalhando()"
+                  (click)="justificarSoma()"
+                >
+                  Registrar justificativa
+                </button>
+              </div>
+            }
+          }
+        }
         @if (erroDaJanela(); as texto) {
           <p class="msg bad" role="alert">{{ texto }}</p>
         }
@@ -453,12 +538,19 @@ function numero(texto: string): number {
   `,
 })
 export class Composicoes implements OnInit {
+  /** Quando preenchido, a tela abre de dentro do cadastro do Produto e mostra só a fórmula dele. */
+  readonly produtoId = input<string | null>(null);
+
   private readonly banco = inject(BancoService);
   private readonly consulta = inject(ConsultaService);
   protected readonly sessao = inject(SessaoService);
 
   protected readonly tamanho = TAMANHO;
   protected readonly situacoes = SITUACOES;
+  protected readonly partes = PARTES;
+  protected readonly unidades = signal<OpcaoDeLista[]>([]);
+  protected readonly conferencia = signal<Conferencia | null>(null);
+  protected readonly justificativa = new FormControl('', { nonNullable: true });
   protected readonly linhas = signal<Composicao[]>([]);
   protected readonly total = signal(0);
   protected readonly pagina = signal(0);
@@ -501,6 +593,10 @@ export class Composicoes implements OnInit {
     void this.carregar(0);
   }
 
+  protected rotuloParte(p: string): string {
+    return ROTULO_PARTE.get(p) ?? p;
+  }
+
   protected rotuloSituacao(s: string): string {
     return ROTULO_SITUACAO.get(s) ?? s;
   }
@@ -515,14 +611,16 @@ export class Composicoes implements OnInit {
     try {
       const linhas = await this.banco.rpc('listar_composicoes', {
         p_situacao: this.filtroSituacao.value || undefined,
-        p_busca: this.busca.value.trim() || undefined,
-        p_limite: TAMANHO,
+        p_busca: this.produtoId() ? undefined : this.busca.value.trim() || undefined,
+        p_limite: this.produtoId() ? 100 : TAMANHO,
         p_deslocamento: pagina * TAMANHO,
       });
       this.pagina.set(pagina);
-      this.total.set(linhas[0]?.total ?? 0);
+      const doProduto = this.produtoId();
+      const vistas = doProduto ? linhas.filter((l) => l.material_id === doProduto) : linhas;
+      this.total.set(doProduto ? vistas.length : (linhas[0]?.total ?? 0));
       this.linhas.set(
-        linhas.map((l): Composicao => ({
+        vistas.map((l): Composicao => ({
           id: l.id ?? '',
           numero: l.numero ?? '',
           versaoComposicao: l.versao_composicao ?? 1,
@@ -550,13 +648,32 @@ export class Composicoes implements OnInit {
       valor: m['id'] as string,
       rotulo: `${m['codigo'] as string} · ${m['descricao'] as string}`,
     });
+    const unidades = await this.consulta.linhas('unidades_medida', 'id,sigla', {
+      onde: { situacao: 'ativo' },
+      ordenarPor: 'sigla',
+    });
+    this.unidades.set(
+      unidades.map((u) => ({ valor: u['id'] as string, rotulo: u['sigla'] as string })),
+    );
     // só conveniência da lista: quem confere os tipos é o banco
     this.produtos.set(mats.filter((m) => COM_COMPOSICAO.has(m['tipo'] as string)).map(opcao));
     this.itensPossiveis.set(mats.filter((m) => m['tipo'] !== 'produto_acabado').map(opcao));
   }
 
-  private novaLinha(item = '', quantidade = '', perda = '', observacao = ''): LinhaDoForm {
+  private novaLinha(
+    item = '',
+    quantidade = '',
+    perda = '',
+    observacao = '',
+    extra: Partial<
+      Record<'concentracao' | 'unidadeConcentracao' | 'percentual' | 'parte', string>
+    > = {},
+  ): LinhaDoForm {
     return {
+      concentracao: new FormControl(extra.concentracao ?? '', { nonNullable: true }),
+      unidadeConcentracao: new FormControl(extra.unidadeConcentracao ?? '', { nonNullable: true }),
+      percentual: new FormControl(extra.percentual ?? '', { nonNullable: true }),
+      parte: new FormControl(extra.parte ?? 'nucleo', { nonNullable: true }),
       chave: ++this.chave,
       item: new FormControl(item, { nonNullable: true }),
       quantidade: new FormControl(quantidade, { nonNullable: true }),
@@ -581,6 +698,7 @@ export class Composicoes implements OnInit {
     }
     this.referencia.reset('');
     this.itensDoForm.set([]);
+    if (!c && this.produtoId()) this.produto.setValue(this.produtoId() ?? '');
     if (c) {
       try {
         const d = (await this.banco.rpc('detalhe_da_composicao', { p_id: c.id })) as Detalhe;
@@ -597,6 +715,12 @@ export class Composicoes implements OnInit {
               texto(i['quantidade']),
               texto(i['perda_pct']),
               (i['observacao'] as string | null) ?? '',
+              {
+                concentracao: texto(i['concentracao_valor']),
+                unidadeConcentracao: texto(i['concentracao_unidade_id']),
+                percentual: texto(i['percentual']),
+                parte: texto(i['parte']) || 'nucleo',
+              },
             ),
           ),
         );
@@ -628,6 +752,10 @@ export class Composicoes implements OnInit {
           quantidade: numero(l.quantidade.value),
           perda: numero(l.perda.value),
           observacao: l.observacao.value,
+          concentracao: numero(l.concentracao.value),
+          concentracao_unidade: l.unidadeConcentracao.value,
+          percentual: numero(l.percentual.value),
+          parte: l.parte.value,
         })),
       });
       this.formAberto.set(false);
@@ -664,8 +792,21 @@ export class Composicoes implements OnInit {
           quantidade: i['quantidade'] as number,
           perdaPct: i['perda_pct'] as number,
           inativo: i['situacao_item'] !== 'ativo',
+          concentracao: i['concentracao_valor']
+            ? `${texto(i['concentracao_valor'])} ${texto(i['concentracao_unidade'])}`
+            : '',
+          percentual: texto(i['percentual']),
+          parte: texto(i['parte']),
         })),
       );
+      const cf = (d['conferencia'] ?? {}) as Record<string, unknown>;
+      this.conferencia.set({
+        usaPercentual: cf['usa_percentual'] === true,
+        soma: Number(cf['soma_percentual'] ?? 0),
+        dentroDaFaixa: cf['dentro_da_faixa'] === true,
+        justificativa: texto(cf['justificativa_soma']),
+      });
+      this.justificativa.reset('');
     } catch (e) {
       this.erroDaJanela.set(mensagemDeErro(e));
     }
@@ -720,6 +861,16 @@ export class Composicoes implements OnInit {
     } finally {
       this.trabalhando.set(false);
     }
+  }
+
+  protected justificarSoma(): Promise<void> {
+    return this.passo('Justificativa da soma registrada.', async (c) => {
+      await this.banco.rpc('justificar_soma_composicao', {
+        p_id: c.id,
+        p_versao: c.versao,
+        p_texto: this.justificativa.value,
+      });
+    });
   }
 
   protected enviar(): Promise<void> {

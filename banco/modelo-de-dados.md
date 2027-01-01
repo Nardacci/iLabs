@@ -471,6 +471,17 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 64: Produto completo, 2ª fatia: fórmula com concentração e percentual (NÃO aplicada, aguarda autorização)
+
+Arquivo: `banco/migracoes/20270208090000_formula_com_concentracao.sql` (AR-PRD-01, fatia PRD-2; D-PRD-06 e 07). Teste: `banco/testes/testes_formula_concentracao.mjs` (22 verificações).
+
+- **`material_composicao_itens`:** `concentracao_valor` + `concentracao_unidade_id` (juntos; só para insumo ativo), `percentual` (maior que 0 e até 100) e `parte` (núcleo ou revestimento).
+- **`material_composicoes`:** `justificativa_soma` (10 a 500 caracteres), apagada quando a fórmula é alterada.
+- **Regra no envio para aprovação:** se algum item tem percentual, todos precisam ter; a soma tem de ficar entre 98 e 102 ou haver justificativa. O legado só avisava e deixava passar; aqui o banco recusa.
+- **Funções novas:** `conferencia_da_composicao` (soma e situação) e `justificar_soma_composicao`. **Atualizadas:** `salvar_composicao`, `nova_versao_composicao` (copia os campos novos), `enviar_composicao` e `detalhe_da_composicao`.
+- **Tela:** a composição passou a abrir de dentro do Produto, na aba "Estrutura e fórmula" (produto acabado ou intermediário já gravado, para quem pode consultar composições). A tela própria `cadastros/composicoes` continua existindo para a lista geral.
+- **Limite:** a exportação da lista de composições continua com as colunas antigas.
+
 ## Migração 63: Produto completo, 1ª fatia: medicamento e embalagem (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270207090000_produto_medicamento_completo.sql` (AR-PRD-01, fatia PRD-1; D-PRD-01 a 11). Teste: `banco/testes/testes_produto_medicamento.mjs` (37 verificações; apoio em `apoio_produto.mjs`).

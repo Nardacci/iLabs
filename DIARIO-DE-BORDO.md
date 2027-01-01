@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (93) · Claude · Produto completo, fatia PRD-2: fórmula com concentração e aba dentro do Produto
+
+- **Pedido:** "Começar PRD-2" (AR-PRD-01): a estrutura e a fórmula passam a ser uma aba do único cadastro de Produto, com concentração, percentual e parte.
+- **Feito no banco:** migração `20270208090000_formula_com_concentracao.sql` (**NÃO aplicada**): concentração (valor e unidade, só insumo ativo), percentual e parte (núcleo ou revestimento) em cada item; no envio para aprovação a soma dos percentuais precisa ficar entre 98 e 102, ou ter justificativa (o legado só avisava). Testes de banco: 3244 passam, 0 falham.
+- **Feito na tela:** aba "Estrutura e fórmula" no Produto (produto acabado ou intermediário já gravado, para quem pode consultar composições); formulário da fórmula com os campos novos, soma dos percentuais e campo de justificativa. 585 testes do front, lint, formatação e build verdes.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 64).
+- **Não fiz:** não vi a tela no navegador (e2e só no CI); a exportação da lista de composições não traz os campos novos.
+- **Próximo:** aplicar a migração 64 (aguarda "Autorizo aplicar"); depois PRD-3 (Item).
+
 ## 2027-01-01 (92) · Claude · Migração 63 aplicada no Supabase
 
 - **Feito:** o responsável autorizou; a migração `20270207090000_produto_medicamento_completo.sql` foi aplicada e conferida no banco: 14 listas, 81 valores novos da carga inicial, colunas novas no medicamento e na embalagem, colunas antigas removidas. Cabeçalho e `banco/modelo-de-dados.md` marcados como aplicada.
