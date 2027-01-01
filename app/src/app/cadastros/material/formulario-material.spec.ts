@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { comBancoFalso, violacoesDeAcessibilidade } from '../../../testing/apoio';
+import { comBancoFalso, permissao, violacoesDeAcessibilidade } from '../../../testing/apoio';
 import { ErroDoBanco } from '../../compartilhado/dados/banco';
 import { ConsultaService } from '../../compartilhado/dados/consulta';
+import { SessaoService } from '../../compartilhado/sessao/sessao.service';
 import { FormularioMaterial } from './formulario-material';
 
 const REGISTRO = {
@@ -117,7 +118,13 @@ describe('formulário do Material', () => {
   it('mostra a aba dos dados do tipo só quando o tipo pede', async () => {
     preparar();
     const { f, el } = await abrir();
-    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+    expect(abas(el)).toEqual([
+      'Geral',
+      'Controles',
+      'Armazenagem',
+      'Fornecedores',
+      'Códigos externos',
+    ]);
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
     expect(abas(el)).toContain('Medicamento');
@@ -129,7 +136,13 @@ describe('formulário do Material', () => {
     expect(abas(el)).toContain('Embalagem');
     digitar(el, 'Tipo', 'material_apoio');
     await esperar(f);
-    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+    expect(abas(el)).toEqual([
+      'Geral',
+      'Controles',
+      'Armazenagem',
+      'Fornecedores',
+      'Códigos externos',
+    ]);
   });
 
   it('na inclusão envia material, dados do tipo e fornecedores numa chamada só', async () => {
@@ -212,6 +225,149 @@ describe('formulário do Material', () => {
     expect(args['p_id']).toBe('m1');
     expect(args['p_motivo']).toBe('Nome completo da substância');
     expect(aoSalvar).toHaveBeenCalledWith({ id: 'novo-id', alteracao: true });
+  });
+
+  it('no produto acabado usa as listas de apoio, escolhas múltiplas, validade e faixa etária', async () => {
+    const { banco } = preparar();
+    banco.respostas['valores_ativos_da_lista'] = [
+      { id: 'v1', codigo: 'A', nome: 'Valor 1', ativo: true },
+      { id: 'v2', codigo: 'B', nome: 'Valor 2', ativo: true },
+    ];
+    const { f, el } = await abrir();
+    digitar(el, 'Código', 'PA-100');
+    digitar(el, 'Descrição', 'Comprimido teste');
+    digitar(el, 'Tipo', 'produto_acabado');
+    digitar(el, 'Unidade de medida', 'u1');
+    await esperar(f);
+    clicar(el, 'Medicamento');
+    await esperar(f);
+    digitar(el, 'Classe terapêutica', 'v1');
+    digitar(el, 'Forma farmacêutica', 'v2');
+    digitar(el, 'Validade do produto', '24');
+    digitar(el, 'Unidade da validade', 'meses');
+    digitar(el, 'Idade mínima (anos)', '12');
+    const caixas = [...el.querySelectorAll<HTMLInputElement>('fieldset input[type="checkbox"]')];
+    expect(caixas.length).toBeGreaterThanOrEqual(4); // destinação e cuidados, dois valores cada
+    caixas[0]?.click();
+    caixas[1]?.click();
+    await esperar(f);
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_extensao']).toMatchObject({
+      classe_terapeutica_id: 'v1',
+      forma_farmaceutica_id: 'v2',
+      validade_produto_valor: 24,
+      validade_produto_unidade: 'meses',
+      idade_minima_anos: 12,
+      destinacoes: ['v1', 'v2'],
+      cuidados_conservacao: [],
+      data_registro: null,
+      via_administracao_id: null,
+    });
+  });
+
+  it('no produto já gravado mostra a aba Estrutura e fórmula só a quem pode consultá-la', async () => {
+    preparar();
+    const { el } = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
+    expect(abas(el)).not.toContain('Estrutura e fórmula');
+    TestBed.resetTestingModule();
+    preparar();
+    (
+      TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+    )._permissoes.set([
+      permissao('principal.composicao', {
+        incluir: true,
+        alterar: true,
+        imprimir: true,
+        consultar_historico: true,
+      }),
+    ]);
+    const comPermissao = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
+    expect(abas(comPermissao.el)).toContain('Estrutura e fórmula');
+    const nova = await abrir();
+    digitar(nova.el, 'Tipo', 'produto_acabado');
+    await esperar(nova.f);
+    expect(abas(nova.el)).not.toContain('Estrutura e fórmula'); // produto novo ainda não tem fórmula
+  });
+
+  it('envia os dados do Item, os almoxarifados permitidos e os códigos externos junto', async () => {
+    const { banco } = preparar();
+    const { f, el } = await abrir();
+    digitar(el, 'Código', 'MP-200');
+    digitar(el, 'Descrição', 'Talco');
+    digitar(el, 'Tipo', 'excipiente');
+    digitar(el, 'Unidade de medida', 'u1');
+    digitar(el, 'GTIN (código de barras)', '7891000100103');
+    clicar(el, 'Armazenagem');
+    await esperar(f);
+    digitar(el, 'Peso (kg)', '25,5');
+    digitar(el, 'Empilhamento máximo (volumes)', '3');
+    clicar(el, 'Códigos externos');
+    await esperar(f);
+    clicar(el, 'Acrescentar código externo');
+    await esperar(f);
+    digitar(el, 'Sistema', 'ERP antigo');
+    digitar(el, 'Código', 'X-100');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_dados']).toMatchObject({
+      gtin: '7891000100103',
+      peso_kg: 25.5,
+      empilhamento_max: 3,
+      altura_cm: null,
+      tipo_substancia_id: null,
+      almoxarifados_permitidos: [],
+      codigos_externos: [{ sistema: 'ERP antigo', codigo: 'X-100' }],
+    });
+  });
+
+  it('mostra as pendências do produto e a origem da cópia', async () => {
+    const { banco } = preparar();
+    banco.respostas['pendencias_do_produto'] = {
+      bloqueiam: ['registro na ANVISA e validade do registro'],
+      avisos: ['Sem composição vigente: cadastre a fórmula e leve à aprovação.'],
+      origem: { id: 'o1', codigo: 'PA-1', descricao: 'Produto de origem' },
+    };
+    const { el } = await abrir(REGISTRO);
+    expect(el.textContent).toContain('Para ativar este produto faltam');
+    expect(el.textContent).toContain('registro na ANVISA e validade do registro');
+    expect(el.textContent).toContain('Sem composição vigente');
+    expect(el.textContent).toContain('duplicado de PA-1');
+  });
+
+  it('duplica o produto pedindo o código e a descrição novos', async () => {
+    const { banco } = preparar();
+    banco.respostas['duplicar_material'] = 'copia-id';
+    TestBed.inject(SessaoService);
+    (
+      TestBed.inject(SessaoService) as unknown as { _permissoes: { set: (p: unknown) => void } }
+    )._permissoes.set([
+      permissao('cadastros.materiais', {
+        incluir: true,
+        alterar: true,
+        imprimir: true,
+        consultar_historico: true,
+      }),
+    ]);
+    const { f, el, aoSalvar } = await abrir(REGISTRO);
+    clicar(el, 'Duplicar produto');
+    await esperar(f);
+    const janela = document.querySelector<HTMLElement>('il-janela')!;
+    digitar(janela, 'Código do novo produto', 'MP-COPIA');
+    digitar(janela, 'Descrição do novo produto', 'Dipirona cópia');
+    clicar(janela, 'Duplicar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'duplicar_material')?.args;
+    expect(args).toEqual({ p_origem: 'm1', p_codigo: 'MP-COPIA', p_descricao: 'Dipirona cópia' });
+    expect(aoSalvar).toHaveBeenCalledWith({ id: 'copia-id', alteracao: false });
   });
 
   it('não tem violações de acessibilidade', async () => {

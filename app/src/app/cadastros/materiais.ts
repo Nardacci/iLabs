@@ -18,8 +18,8 @@ export const TIPOS_DE_MATERIAL = [
  */
 export const materiais = definirCadastro({
   tabela: 'materiais',
-  titulo: 'Material',
-  singular: 'material',
+  titulo: 'Produto',
+  singular: 'produto',
   genero: 'm',
   funcao: 'cadastros.materiais',
   identificador: 'descricao',

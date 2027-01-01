@@ -92,7 +92,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   t = await novo(`insert into ilab.materiais_insumo (material_id, importado) values ('${mi.id}', true)`);
   registrar('excipiente grava os dados de insumo sem DCB', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id) values ('${m1.id}')`);
-  registrar('insumo ATIVO sem DCB é recusado', !!t.erro && /precisa da DCB/.test(t.erro), t.erro);
+  registrar('insumo ATIVO sem DCB é recusado', !!t.erro && /DCB/.test(t.erro), t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id, dcb) values ('${m1.id}', 'Amoxicilina')`);
   registrar('insumo ativo com DCB grava', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_insumo (material_id, dcb) values ('${m1.id}', 'Amoxicilina 2')`);
@@ -104,42 +104,42 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   registrar('extensão de material que não existe é recusada', !!t.erro, t.erro);
 
   console.log('  extensão: medicamento (registro na ANVISA, GTIN)');
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa.id}', '1.0000.0001-1', current_date + 400)`);
+  t = await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa.id}', '1.0000.0001.001-1', current_date + 400)`);
   registrar('medicamento com registro e validade futura grava', !t.erro, t.erro);
   const pa2 = await mat('MU-022', 'Xarope de amoxicilina', 'produto_acabado');
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa2.id}', '1.0000.0002-2', current_date - 1)`);
+  t = await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa2.id}', '1.0000.0002.001-2', current_date - 1)`);
   registrar('registro vencido é recusado (o legado aceitava)', !!t.erro && /vencido/.test(t.erro), t.erro);
   t = await tenta(`insert into ilab.materiais_medicamento (material_id) values ('${pa2.id}')`);
   registrar('medicamento sem registro e sem notificação simplificada é recusado', !!t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada) values ('${pa2.id}', true)`);
   registrar('produto com notificação simplificada não precisa de registro', !t.erro, t.erro);
-  const pa3 = await mat('MU-023', 'Pomada com GTIN', 'produto_acabado');
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '4006381333932')`);
+  const pa3 = await mat('MU-023', 'Pomada com GTIN', 'material_apoio');
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"4006381333932"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN com dígito verificador errado é recusado', !!t.erro, t.erro);
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '40063813339AB')`);
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"40063813339AB"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN com letras é recusado', !!t.erro, t.erro);
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '4006381333931')`);
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"4006381333931"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN-13 válido grava', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada) values ('${m1.id}', true)`);
   registrar('insumo não tem dados de medicamento', !!t.erro && /não valem para este tipo/.test(t.erro), t.erro);
   const medPa = (await q(`select id from ilab.materiais_medicamento where material_id = $1`, [pa.id]))[0].id;
-  t = await alterar('materiais_medicamento', medPa, { conservacao: 'Manter em local seco, abaixo de 25 °C' }, 'Texto de conservação conforme a bula');
+  t = await alterar('materiais_medicamento', medPa, { ium_cuidados: 'Manter em local seco, abaixo de 25 °C' }, 'Texto de conservação conforme a bula');
   registrar('altera a extensão pela função, com motivo', !t.erro, t.erro);
   t = await alterar('materiais_medicamento', medPa, { registro_validade: '2020-01-01' }, 'Tentando pôr um registro vencido');
   registrar('não deixa trocar a validade do registro por uma data vencida', !!t.erro && /vencido/.test(t.erro), t.erro);
   t = await alterar('materiais_medicamento', medPa, { material_id: pa2.id }, 'Tentando passar os dados para outro material');
   registrar('os dados não passam de um material para outro', !!t.erro, t.erro);
-  t = await tenta(`update ilab.materiais_medicamento set conservacao = 'direto' where id = '${medPa}'`);
+  t = await tenta(`update ilab.materiais_medicamento set ium_cuidados = 'direto' where id = '${medPa}'`);
   registrar('alterar a extensão direto pela API é recusado', !!t.erro && /só vale pela função de alteração/.test(t.erro), t.erro);
 
   console.log('  extensão: embalagem');
   const eb = await mat('MU-030', 'Frasco âmbar 100 mL', 'embalagem_primaria');
-  t = await tenta(`insert into ilab.materiais_embalagem (material_id, acondicionamento, apresentacao) values ('${eb.id}', 'Frasco', 'Caixa com 50')`);
+  t = await tenta(`insert into ilab.materiais_embalagem (material_id, acondicionamento_id, apresentacao_id) values ('${eb.id}', (select id from ilab.lista_valores where lista = 'acondicionamento' and codigo = 'FRVIDRO'), (select id from ilab.lista_valores where lista = 'apresentacao_embalagem' and codigo = 'CAIXA'))`);
   registrar('embalagem primária grava acondicionamento e apresentação', !t.erro, t.erro);
   const eb2 = await mat('MU-031', 'Caixa de papelão', 'embalagem_secundaria');
   t = await tenta(`insert into ilab.materiais_embalagem (material_id) values ('${eb2.id}')`);
   registrar('embalagem sem acondicionamento e sem apresentação é recusada', !!t.erro, t.erro);
-  t = await tenta(`insert into ilab.materiais_embalagem (material_id, apresentacao) values ('${mi.id}', 'Saco')`);
+  t = await tenta(`insert into ilab.materiais_embalagem (material_id, apresentacao_id) values ('${mi.id}', (select id from ilab.lista_valores where lista = 'apresentacao_embalagem' and codigo = 'POTE'))`);
   registrar('excipiente não tem dados de embalagem', !!t.erro && /não valem para este tipo/.test(t.erro), t.erro);
 
   console.log('  tipo e controles não mudam depois do uso; extensões acompanham o tipo');
@@ -202,9 +202,9 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
 
   console.log('  alerta de vencimento do registro na ANVISA');
   const pa4 = await mat('MU-050', 'Cápsula com registro perto de vencer', 'produto_acabado');
-  await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa4.id}', '1.0000.0050-5', current_date + 30)`);
+  await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa4.id}', '1.0000.0050.001-5', current_date + 30)`);
   const pa5 = await mat('MU-051', 'Solução vencendo hoje', 'produto_acabado');
-  await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa5.id}', '1.0000.0051-6', current_date)`);
+  await tenta(`insert into ilab.materiais_medicamento (material_id, registro_anvisa, registro_validade) values ('${pa5.id}', '1.0000.0051.001-6', current_date)`);
   const alerta90 = await q(`select codigo, dias_restantes from ilab.registros_a_vencer(90) order by dias_restantes`);
   registrar('o alerta de 90 dias lista os registros que vencem em até 90 dias, do mais próximo ao mais distante',
     JSON.stringify(alerta90.map((x) => [x.codigo, x.dias_restantes])) === JSON.stringify([['MU-051', 0], ['MU-050', 30]]), JSON.stringify(alerta90));

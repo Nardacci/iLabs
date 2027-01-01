@@ -254,7 +254,59 @@ describe('Composição do produto', () => {
     const c = banco.chamadas.find((x) => x.nome === 'salvar_composicao');
     const a = c?.args as Record<string, unknown>;
     expect(a['p_quantidade_base']).toBeNull();
-    expect(a['p_itens']).toEqual([{ item: '', quantidade: null, perda: null, observacao: '' }]);
+    expect(a['p_itens']).toEqual([
+      {
+        item: '',
+        quantidade: null,
+        perda: null,
+        observacao: '',
+        concentracao: null,
+        concentracao_unidade: '',
+        percentual: null,
+        parte: 'nucleo',
+      },
+    ]);
+  });
+
+  it('dentro do Produto mostra só a fórmula dele, sem filtros nem exportação', async () => {
+    preparar([BASE, { ...BASE, id: 'c9', numero: 'COM-000009', material_id: 'outro' }]);
+    const f = TestBed.createComponent(Composicoes);
+    f.componentRef.setInput('produtoId', BASE.material_id);
+    await esperar(f);
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('tbody tr').length).toBe(1);
+    expect(el.textContent).toContain('Estrutura e fórmula');
+    expect(el.textContent).not.toContain('Buscar (produto, número)');
+    expect(el.textContent).not.toContain('Exportar lista');
+  });
+
+  it('mostra a soma dos percentuais e registra a justificativa quando fora de 98 a 102', async () => {
+    const banco = preparar();
+    banco.respostas['detalhe_da_composicao'] = {
+      ...(banco.respostas['detalhe_da_composicao'] as Record<string, unknown>),
+      conferencia: {
+        usa_percentual: true,
+        soma_percentual: 85,
+        dentro_da_faixa: false,
+        justificativa_soma: null,
+      },
+    };
+    banco.respostas['justificar_soma_composicao'] = null;
+    const { f, el } = await abrir();
+    clicar(el, 'Abrir');
+    await esperar(f);
+    expect(el.textContent).toContain('Soma dos percentuais: 85 %');
+    expect(el.textContent).toContain('fora da faixa de 98 a 102');
+    const campo = [...el.querySelectorAll('label')].find((l) =>
+      (l.textContent ?? '').includes('Justificativa da soma'),
+    );
+    const input = el.querySelector<HTMLInputElement>(`#${campo?.getAttribute('for') ?? ''}`)!;
+    input.value = 'Umidade compensada na secagem';
+    input.dispatchEvent(new Event('input'));
+    clicar(el, 'Registrar justificativa');
+    await esperar(f);
+    const c = banco.chamadas.find((x) => x.nome === 'justificar_soma_composicao');
+    expect(c?.args).toMatchObject({ p_texto: 'Umidade compensada na secagem' });
   });
 
   it('exportar baixa a lista pelo banco', async () => {

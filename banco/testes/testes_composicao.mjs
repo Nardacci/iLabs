@@ -42,6 +42,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   const interm = await novo('COM-IN1', 'produto_intermediario', lt), interm2 = await novo('COM-IN2', 'produto_intermediario', lt);
   const ativo = await novo('COM-IA1', 'insumo_ativo'), exc = await novo('COM-EX1', 'excipiente'), exc2 = await novo('COM-EX2', 'excipiente');
   const emb = await novo('COM-EB1', 'embalagem_primaria', lt), apoio = await novo('COM-AP1', 'material_apoio');
+  await q(`insert into ilab.materiais_embalagem (empresa_id, material_id, acondicionamento_id) select '${eA}', '${emb}', id from ilab.lista_valores where empresa_id = '${eA}' and lista = 'acondicionamento' limit 1`);
   const inativo = await novo('COM-INA', 'excipiente');
   await como(A); await tenta(`select ilab.mudar_situacao('materiais', '${inativo}', 'inativo', 'Inativado para o teste')`); await dono();
   const it = (item, quantidade, perda = 0, obs = '') => ({ item, quantidade, perda, observacao: obs });

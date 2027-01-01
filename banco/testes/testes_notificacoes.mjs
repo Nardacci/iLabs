@@ -1,3 +1,4 @@
+import { medicamentoCompleto, umaClassificacao } from './apoio_produto.mjs';
 // Testes da migração 32: Central de Notificações (avisos calculados do dado, leitura por pessoa).
 export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB }) {
   const q = async (sql) => (await db.query(sql)).rows;
@@ -6,7 +7,10 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   const cont = async () => (await q('select * from ilab.contar_notificacoes()'))[0];
   const un = async () => (await q(`select id from ilab.unidades_medida where sigla = 'kg'`))[0].id;
   const medic = async (codigo, dias) => {
-    const r = await tenta(`select ilab.salvar_material(null, '{"codigo":"${codigo}","descricao":"Medicamento ${codigo}","tipo":"produto_acabado","unidade_id":"${await un()}"}'::jsonb, jsonb_build_object('registro_anvisa','1234567890','registro_validade',(current_date + ${dias})::text), null, '') v`);
+    const jj = (v) => `'${JSON.stringify(v).replace(/'/g, "''")}'::jsonb`;
+    const venc = (await q(`select (current_date + ${dias})::text d`))[0].d;
+    const dados = { codigo, descricao: `Medicamento ${codigo}`, tipo: 'produto_acabado', unidade_id: await un(), classificacao_id: await umaClassificacao(q) };
+    const r = await tenta(`select ilab.salvar_material(null, ${jj(dados)}, ${jj(await medicamentoCompleto(q, { registro_validade: venc }))}, null, '') v`);
     return r.r?.rows[0]?.v;
   };
 

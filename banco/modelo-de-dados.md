@@ -471,6 +471,49 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 66: Produto completo, 4ª fatia: duplicar e pendências (aplicada em 01/01/2027)
+
+Arquivo: `banco/migracoes/20270210090000_produto_duplicar_e_pendencias.sql` (AR-PRD-01, fatia PRD-4; D-PRD-09). Teste: `banco/testes/testes_produto_duplicar.mjs`.
+
+- **`materiais.origem_id`:** de qual produto este foi duplicado.
+- **Duplicar (`ilab.duplicar_material`):** copia os dados do produto, do medicamento (sem registro na ANVISA), do insumo, da embalagem, os fornecedores e os almoxarifados permitidos. Não copia GTIN, códigos externos nem a fórmula. A cópia nasce **inativa** (o "rascunho": todo cadastro nasce ativo e só o material completo pode ser ativado).
+- **Uma regra só para "está completo" (`faltas_do_material`):** vale ao salvar um material ativo e agora também ao **ativar** (antes só valia ao salvar). Produto ativo sem registro na ANVISA (e sem notificação simplificada) é recusado por gatilho; a restrição da tabela passou a aceitar o registro ainda não informado.
+- **Pendências (`ilab.pendencias_do_produto`):** o que falta para ativar e os avisos (sem composição vigente, comercializado sem GTIN, sem almoxarifado padrão, sem fornecedor), mais a origem da cópia.
+- **Falta:** copiar a fórmula (tem versão e aprovação próprias) e os códigos externos.
+
+## Migração 65: Produto completo, 3ª fatia: dados do Item (aplicada em 01/01/2027)
+
+Arquivo: `banco/migracoes/20270209090000_produto_item_dados.sql` (AR-PRD-01, fatia PRD-3; D-PRD-04, 08, 10). Teste: `banco/testes/testes_produto_item.mjs` (40 verificações).
+
+- **`materiais` (12 colunas novas):** `gtin` (para qualquer tipo, sai do medicamento; um GTIN identifica um só produto), `custo_inicial` (opcional), `peso_kg`, `altura_cm`, `largura_cm`, `profundidade_cm`, `empilhamento_max` (1 a 100), `dias_reposicao` (0 a 3650), `exige_pesagem_entrada`, `grau_pureza_pct` (acima de 0 e até 100), `tipo_substancia_id` (lista da Portaria 344) e `comercializado`.
+- **Tabelas novas:** `material_almoxarifados` (almoxarifados permitidos) e `material_codigos_externos` (sistema e código do produto em outros sistemas; o mesmo código não repete no mesmo sistema). Sem exclusão física: retirar inativa.
+- **Regras no banco (produto ativo, em `salvar_material`):** teor exige o grau de pureza; substância controlada exige o tipo de substância; o tipo só vale em substância controlada; o almoxarifado padrão precisa estar entre os permitidos (quando há permitidos).
+- **Lista de apoio nova:** `tipo_substancia` (A1 a F), carga sugerida a conferir com a Qualidade (agora 15 listas).
+- **Vem do legado (achados corrigidos):** GTIN só no medicamento; pesagem só na saída; teor sem grau de pureza; substância controlada só como marca.
+- **Falta:** o Estoque ainda não confere os almoxarifados permitidos nas movimentações nem se o produto cabe no endereço pelas medidas; nível de segurança, contas contábeis, cliente e SJB ficaram de fora (decisões D-PRD-04 e 05).
+
+## Migração 64: Produto completo, 2ª fatia: fórmula com concentração e percentual (aplicada em 01/01/2027)
+
+Arquivo: `banco/migracoes/20270208090000_formula_com_concentracao.sql` (AR-PRD-01, fatia PRD-2; D-PRD-06 e 07). Teste: `banco/testes/testes_formula_concentracao.mjs` (22 verificações).
+
+- **`material_composicao_itens`:** `concentracao_valor` + `concentracao_unidade_id` (juntos; só para insumo ativo), `percentual` (maior que 0 e até 100) e `parte` (núcleo ou revestimento).
+- **`material_composicoes`:** `justificativa_soma` (10 a 500 caracteres), apagada quando a fórmula é alterada.
+- **Regra no envio para aprovação:** se algum item tem percentual, todos precisam ter; a soma tem de ficar entre 98 e 102 ou haver justificativa. O legado só avisava e deixava passar; aqui o banco recusa.
+- **Funções novas:** `conferencia_da_composicao` (soma e situação) e `justificar_soma_composicao`. **Atualizadas:** `salvar_composicao`, `nova_versao_composicao` (copia os campos novos), `enviar_composicao` e `detalhe_da_composicao`.
+- **Tela:** a composição passou a abrir de dentro do Produto, na aba "Estrutura e fórmula" (produto acabado ou intermediário já gravado, para quem pode consultar composições). A tela própria `cadastros/composicoes` continua existindo para a lista geral.
+- **Limite:** a exportação da lista de composições continua com as colunas antigas.
+
+## Migração 63: Produto completo, 1ª fatia: medicamento e embalagem (aplicada em 01/01/2027)
+
+Arquivo: `banco/migracoes/20270207090000_produto_medicamento_completo.sql` (AR-PRD-01, fatia PRD-1; D-PRD-01 a 11). Teste: `banco/testes/testes_produto_medicamento.mjs` (37 verificações; apoio em `apoio_produto.mjs`).
+
+- **Listas de apoio (8 novas, total 14):** classe terapêutica (14 grupos ATC), forma farmacêutica, via de administração, restrição de uso e venda, destinação do produto, cuidados de conservação, acondicionamento e embalagem de apresentação. Carga inicial **sugerida** (a Qualidade ajusta na tela Listas); empresa nova recebe por gatilho.
+- **`materiais_medicamento`:** saem os seis textos livres e a validade em meses; entram `data_registro`, `validade_produto_valor` + `validade_produto_unidade` (dias até 3650, meses até 120, anos até 10), `uso_adulto`, `uso_pediatrico`, `idade_minima_anos` (0 a 120), `idade_minima_meses` (0 a 11), seis escolhas de lista (classe, forma, via, restrição de venda, acondicionamento, embalagem de apresentação), `destinacoes` e `cuidados_conservacao` (vários valores) e `ium_cuidados`, `ium_conteudo`.
+- **`materiais_embalagem`:** acondicionamento e apresentação passam a valores das mesmas listas (pelo menos um).
+- **Regras no banco:** registro na ANVISA com 13 dígitos (guardado sem pontuação); data do registro entre 01/01/1980 e hoje e não posterior à validade do registro; valor de lista da lista certa, da empresa e ativo (também entre os vários); `salvar_material` exige do produto acabado ativo: data do registro (se não for notificação simplificada), classe, forma, via, restrição de venda, uso adulto ou pediátrico, validade, destinação, acondicionamento, embalagem de apresentação, cuidados de conservação e classificação.
+- **Vem do legado (achados corrigidos):** texto livre onde o legado usa lista; validade do produto só em meses; sem faixa etária; sem data do registro.
+- **Falta (próximas fatias):** aba Estrutura e fórmula dentro do Produto (PRD-2), Item (PRD-3), duplicar produto e rótulo "Produto" no menu (PRD-4).
+
 ## Migração 62: Estabilidade do produto acabado (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270206090000_estabilidade.sql` (AR-ETB-01; D-ETB-01 a 08). Teste: `banco/testes/testes_estabilidade.mjs` (83 verificações).

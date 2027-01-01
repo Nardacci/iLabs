@@ -1,4 +1,5 @@
 // Testes da migração 30: gravação do material "tudo ou nada" e exportações de Material e Classificação do material.
+import { medicamentoCompleto, umaClassificacao, valorDeLista } from './apoio_produto.mjs';
 export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB }) {
   const q = async (sql) => (await db.query(sql)).rows;
   console.log('\nMigração 30: salvar material (tudo ou nada) e exportações');
@@ -13,6 +14,8 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await como(A);
   const kg = await un('kg');
   const base = (codigo, descricao, tipo, extra = {}) => ({ codigo, descricao, tipo, unidade_id: kg, ...extra });
+  const cl = await umaClassificacao(q);
+  const medBase = (codigo, descricao) => base(codigo, descricao, 'produto_acabado', { classificacao_id: cl });
 
   console.log('  criar');
   let t = await salvar(null, base('S-EXC', 'Lactose salvar', 'excipiente'));
@@ -27,18 +30,18 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   registrar('a extensão do insumo foi gravada junto', (await contar('materiais_insumo', `material_id = '${atv}'`)) === 1);
   t = await salvar(null, base('S-MED', 'Medicamento sem dados', 'produto_acabado'));
   registrar('produto acabado sem os dados de medicamento é recusado', !!t.erro && /medicamento/.test(t.erro), t.erro);
-  t = await salvar(null, base('S-MED', 'Medicamento vencido', 'produto_acabado'), { registro_anvisa: '1234567890', registro_validade: '2020-01-01' });
+  t = await salvar(null, medBase('S-MED', 'Medicamento vencido'), await medicamentoCompleto(q, { registro_validade: '2020-01-01' }));
   registrar('registro ANVISA vencido é recusado e nada fica gravado', !!t.erro && /vencido/.test(t.erro) && (await contar('materiais', `codigo = 'S-MED'`)) === 0, t.erro);
-  t = await salvar(null, base('S-MED', 'Medicamento válido', 'produto_acabado'), { registro_anvisa: '1234567890', registro_validade: '2099-01-01', gtin: '7891000100103' });
+  t = await salvar(null, { ...medBase('S-MED', 'Medicamento válido'), gtin: '7891000100103' }, await medicamentoCompleto(q));
   registrar('grava o medicamento com registro válido e GTIN', !t.erro, t.erro);
   const med = t.id;
-  t = await salvar(null, base('S-MED2', 'Medicamento GTIN ruim', 'produto_acabado'), { notificacao_simplificada: true, gtin: '7891000100104' });
+  t = await salvar(null, { ...medBase('S-MED2', 'Medicamento GTIN ruim'), gtin: '7891000100104' }, await medicamentoCompleto(q, { notificacao_simplificada: true }));
   registrar('GTIN com dígito errado é recusado e nada fica gravado', !!t.erro && (await contar('materiais', `codigo = 'S-MED2'`)) === 0, t.erro);
-  t = await salvar(null, base('S-MED3', 'Notificado', 'produto_acabado'), { notificacao_simplificada: true });
+  t = await salvar(null, medBase('S-MED3', 'Notificado'), await medicamentoCompleto(q, { notificacao_simplificada: true, registro_anvisa: null, registro_validade: null, data_registro: null }));
   registrar('notificação simplificada dispensa o registro', !t.erro, t.erro);
   t = await salvar(null, base('S-EMB', 'Embalagem sem dados', 'embalagem_primaria'));
   registrar('embalagem sem acondicionamento nem apresentação é recusada', !!t.erro && /acondicionamento/.test(t.erro), t.erro);
-  t = await salvar(null, base('S-EMB', 'Frasco âmbar', 'embalagem_primaria'), { acondicionamento: 'Frasco', apresentacao: '100 mL' });
+  t = await salvar(null, base('S-EMB', 'Frasco âmbar', 'embalagem_primaria'), { acondicionamento_id: await valorDeLista(q, 'acondicionamento', 'FRAMBAR'), apresentacao_id: await valorDeLista(q, 'apresentacao_embalagem', 'CAIXA') });
   registrar('grava a embalagem', !t.erro, t.erro);
   t = await salvar(null, base('S-APO', 'Detergente', 'material_apoio'), { dcb: 'x' });
   registrar('dados complementares num tipo que não tem são recusados', !!t.erro && /não tem dados complementares/.test(t.erro), t.erro);
@@ -79,7 +82,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   registrar('o mesmo fornecedor volta (reativa o vínculo, sem duplicar)', !t.erro && (await contar('materiais_fornecedores', `material_id = '${f1}'`)) === 1, t.erro);
   t = await salvar(atv, { descricao: 'Ativo trocado' }, { dcb: '' }, null, 'Tentando apagar a DCB');
   registrar('apagar a DCB do insumo ativo é recusado e nada muda', !!t.erro && (await q(`select descricao from ilab.materiais where id = '${atv}'`))[0].descricao === 'Ativo com DCB', t.erro);
-  t = await salvar(med, {}, { registro_anvisa: '9876543210', registro_validade: '2099-06-01' }, null, 'Registro renovado');
+  t = await salvar(med, {}, { registro_anvisa: '9876543210123', registro_validade: '2099-06-01' }, null, 'Registro renovado');
   registrar('renovar o registro do medicamento grava', !t.erro, t.erro);
   t = await salvar(exc, { tipo: 'produto_acabado' }, null, null, 'Trocando o tipo');
   registrar('trocar o tipo sem os dados do novo tipo é recusado', !!t.erro, t.erro);

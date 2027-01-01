@@ -3485,6 +3485,19 @@ export type Database = {
           condicao_armazenagem_id: string | null
           exige_pesagem: boolean
           diferenca_pesagem_pct: number | null
+          gtin: string | null
+          custo_inicial: number | null
+          peso_kg: number | null
+          altura_cm: number | null
+          largura_cm: number | null
+          profundidade_cm: number | null
+          empilhamento_max: number | null
+          dias_reposicao: number | null
+          exige_pesagem_entrada: boolean
+          grau_pureza_pct: number | null
+          tipo_substancia_id: string | null
+          comercializado: boolean
+          origem_id: string | null
         }
         Insert: {
           id?: string
@@ -3524,6 +3537,19 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           exige_pesagem?: boolean
           diferenca_pesagem_pct?: number | null
+          gtin?: string | null
+          custo_inicial?: number | null
+          peso_kg?: number | null
+          altura_cm?: number | null
+          largura_cm?: number | null
+          profundidade_cm?: number | null
+          empilhamento_max?: number | null
+          dias_reposicao?: number | null
+          exige_pesagem_entrada?: boolean
+          grau_pureza_pct?: number | null
+          tipo_substancia_id?: string | null
+          comercializado?: boolean
+          origem_id?: string | null
         }
         Update: {
           id?: string
@@ -3563,6 +3589,19 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           exige_pesagem?: boolean
           diferenca_pesagem_pct?: number | null
+          gtin?: string | null
+          custo_inicial?: number | null
+          peso_kg?: number | null
+          altura_cm?: number | null
+          largura_cm?: number | null
+          profundidade_cm?: number | null
+          empilhamento_max?: number | null
+          dias_reposicao?: number | null
+          exige_pesagem_entrada?: boolean
+          grau_pureza_pct?: number | null
+          tipo_substancia_id?: string | null
+          comercializado?: boolean
+          origem_id?: string | null
         }
         Relationships: []
       }
@@ -3571,40 +3610,40 @@ export type Database = {
           id: string
           empresa_id: string
           material_id: string
-          acondicionamento: string | null
-          apresentacao: string | null
           situacao: string
           ativo: boolean | null
           criado_em: string
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          acondicionamento_id: string | null
+          apresentacao_id: string | null
         }
         Insert: {
           id?: string
           empresa_id: string
           material_id: string
-          acondicionamento?: string | null
-          apresentacao?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
         }
         Update: {
           id?: string
           empresa_id?: string
           material_id?: string
-          acondicionamento?: string | null
-          apresentacao?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
         }
         Relationships: []
       }
@@ -3703,15 +3742,103 @@ export type Database = {
           notificacao_simplificada: boolean
           registro_anvisa: string | null
           registro_validade: string | null
-          validade_produto_meses: number | null
-          classe_terapeutica: string | null
-          forma_farmaceutica: string | null
-          via_administracao: string | null
-          restricao_uso: string | null
-          destinacao: string | null
-          conservacao: string | null
           composicao: string | null
-          gtin: string | null
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+          data_registro: string | null
+          validade_produto_valor: number | null
+          validade_produto_unidade: string | null
+          uso_adulto: boolean
+          uso_pediatrico: boolean
+          idade_minima_anos: number | null
+          idade_minima_meses: number | null
+          classe_terapeutica_id: string | null
+          forma_farmaceutica_id: string | null
+          via_administracao_id: string | null
+          restricao_venda_id: string | null
+          acondicionamento_id: string | null
+          apresentacao_id: string | null
+          destinacoes: string[]
+          cuidados_conservacao: string[]
+          ium_cuidados: string | null
+          ium_conteudo: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          notificacao_simplificada?: boolean
+          registro_anvisa?: string | null
+          registro_validade?: string | null
+          composicao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          data_registro?: string | null
+          validade_produto_valor?: number | null
+          validade_produto_unidade?: string | null
+          uso_adulto?: boolean
+          uso_pediatrico?: boolean
+          idade_minima_anos?: number | null
+          idade_minima_meses?: number | null
+          classe_terapeutica_id?: string | null
+          forma_farmaceutica_id?: string | null
+          via_administracao_id?: string | null
+          restricao_venda_id?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
+          destinacoes?: string[]
+          cuidados_conservacao?: string[]
+          ium_cuidados?: string | null
+          ium_conteudo?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          notificacao_simplificada?: boolean
+          registro_anvisa?: string | null
+          registro_validade?: string | null
+          composicao?: string | null
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+          data_registro?: string | null
+          validade_produto_valor?: number | null
+          validade_produto_unidade?: string | null
+          uso_adulto?: boolean
+          uso_pediatrico?: boolean
+          idade_minima_anos?: number | null
+          idade_minima_meses?: number | null
+          classe_terapeutica_id?: string | null
+          forma_farmaceutica_id?: string | null
+          via_administracao_id?: string | null
+          restricao_venda_id?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
+          destinacoes?: string[]
+          cuidados_conservacao?: string[]
+          ium_cuidados?: string | null
+          ium_conteudo?: string | null
+        }
+        Relationships: []
+      }
+      material_almoxarifados: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          almoxarifado_id: string
           situacao: string
           ativo: boolean | null
           criado_em: string
@@ -3723,18 +3850,7 @@ export type Database = {
           id?: string
           empresa_id: string
           material_id: string
-          notificacao_simplificada?: boolean
-          registro_anvisa?: string | null
-          registro_validade?: string | null
-          validade_produto_meses?: number | null
-          classe_terapeutica?: string | null
-          forma_farmaceutica?: string | null
-          via_administracao?: string | null
-          restricao_uso?: string | null
-          destinacao?: string | null
-          conservacao?: string | null
-          composicao?: string | null
-          gtin?: string | null
+          almoxarifado_id: string
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
@@ -3746,18 +3862,49 @@ export type Database = {
           id?: string
           empresa_id?: string
           material_id?: string
-          notificacao_simplificada?: boolean
-          registro_anvisa?: string | null
-          registro_validade?: string | null
-          validade_produto_meses?: number | null
-          classe_terapeutica?: string | null
-          forma_farmaceutica?: string | null
-          via_administracao?: string | null
-          restricao_uso?: string | null
-          destinacao?: string | null
-          conservacao?: string | null
-          composicao?: string | null
-          gtin?: string | null
+          almoxarifado_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      material_codigos_externos: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          sistema: string
+          codigo: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          sistema: string
+          codigo: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          sistema?: string
+          codigo?: string
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
@@ -3812,6 +3959,10 @@ export type Database = {
           quantidade: number
           perda_pct: number
           observacao: string | null
+          concentracao_valor: number | null
+          concentracao_unidade_id: string | null
+          percentual: number | null
+          parte: string
         }
         Insert: {
           id?: string
@@ -3822,6 +3973,10 @@ export type Database = {
           quantidade: number
           perda_pct?: number
           observacao?: string | null
+          concentracao_valor?: number | null
+          concentracao_unidade_id?: string | null
+          percentual?: number | null
+          parte?: string
         }
         Update: {
           id?: string
@@ -3832,6 +3987,10 @@ export type Database = {
           quantidade?: number
           perda_pct?: number
           observacao?: string | null
+          concentracao_valor?: number | null
+          concentracao_unidade_id?: string | null
+          percentual?: number | null
+          parte?: string
         }
         Relationships: []
       }
@@ -3860,6 +4019,7 @@ export type Database = {
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          justificativa_soma: string | null
         }
         Insert: {
           id?: string
@@ -3885,6 +4045,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          justificativa_soma?: string | null
         }
         Update: {
           id?: string
@@ -3910,6 +4071,7 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          justificativa_soma?: string | null
         }
         Relationships: []
       }
@@ -6518,6 +6680,7 @@ export type Database = {
       concluir_devolucao: { Args: { p_id: string; p_versao: number; p_destinos?: Json }; Returns: string }
       concluir_estudo: { Args: { p_estudo: string; p_versao: number; p_resultado: string; p_temperatura: number; p_conclusao: string }; Returns: undefined }
       concluir_tempo: { Args: { p_estudo: string; p_versao: number; p_tempo: string }; Returns: string }
+      conferencia_da_composicao: { Args: { p_id: string }; Returns: Json }
       conferir_pesagem: { Args: { p_id: string; p_versao: number }; Returns: undefined }
       conferir_recebimento: { Args: { p_recebimento: string; p_versao: number; p_conferencias: Json }; Returns: undefined }
       conferir_saldos: { Args: never; Returns: { lote_id: string | null; endereco_id: string | null; guardado: number | null; soma: number | null }[] }
@@ -6551,6 +6714,7 @@ export type Database = {
       devolver_composicao: { Args: { p_id: string; p_versao: number; p_motivo: string }; Returns: undefined }
       devolver_protocolo: { Args: { p_protocolo: string; p_versao: number; p_motivo: string }; Returns: undefined }
       devolver_regra: { Args: { p_tabela: string; p_regra: string; p_versao: number; p_motivo: string }; Returns: undefined }
+      duplicar_material: { Args: { p_origem: string; p_codigo: string; p_descricao: string }; Returns: string }
       efeito_da_ultima_alteracao: { Args: { p_tabela: string; p_id: string }; Returns: { exige_novo_login: boolean | null; proprio: boolean | null; nome: string | null; campos: string[] | null }[] }
       emitir_etiqueta_lote: { Args: { p_lote: string; p_motivo?: string; p_somente_aprovado?: boolean }; Returns: { via: number | null; numero_interno: string | null; lote_fabricante: string | null; material: string | null; validade: string | null; quantidade: number | null; unidade: string | null; situacao: string | null; destaque: string | null; emitida_em: string | null; emitida_por: string | null }[] }
       emitir_laudo: { Args: { p_analise: string; p_versao: number; p_decisao: string; p_motivo: string; p_validade: string }; Returns: string }
@@ -6636,6 +6800,7 @@ export type Database = {
       itens_do_recebimento: { Args: { p_recebimento: string }; Returns: { item_id: string | null; ordem: number | null; material_codigo: string | null; material_descricao: string | null; exige_analise: boolean | null; fabricante: string | null; lote_fabricante: string | null; validade: string | null; quantidade: number | null; quantidade_conferida: number | null; justificativa_divergencia: string | null; lote_numero: string | null; lote_situacao: string | null; endereco: string | null; solicitacao_analise: string | null }[] }
       itens_para_contar: { Args: { p_inventario: string }; Returns: { item_id: string | null; lote: string | null; material: string | null; unidade: string | null; endereco: string | null; contagem_numero: number | null; estado: string | null; pode_contar: boolean | null }[] }
       justificar_item: { Args: { p_item: string; p_justificativa: string }; Returns: undefined }
+      justificar_soma_composicao: { Args: { p_id: string; p_versao: number; p_texto: string }; Returns: undefined }
       kb_arquivo_ja_existe: { Args: { p_checksum: string }; Returns: { documento_id: string | null; titulo: string | null; numero: number | null }[] }
       kb_buscar: { Args: { p_consulta: string; p_tipos?: string[]; p_fonte_id?: string; p_limite?: number; p_modulo?: string }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; fonte_nome: string | null; caminho: string | null; secao: string | null; pagina: number | null; trecho: string | null; relevancia: number | null; repetido_em: number | null; tipo_arquivo: string | null; modulo: string | null; legenda: string | null }[] }
       kb_buscar_para_ia: { Args: { p_consulta: string; p_limite?: number }; Returns: { trecho_id: string | null; documento_id: string | null; versao_id: string | null; versao_numero: number | null; titulo: string | null; tipo: string | null; origem: string | null; identificacao_oficial: string | null; consultado_em: string | null; situacao_lida: string | null; secao: string | null; pagina: number | null; texto: string | null; relevancia: number | null }[] }
@@ -6715,6 +6880,7 @@ export type Database = {
       pedidos_da_amostra: { Args: { p_amostra: string }; Returns: { id: string | null; quantidade: number | null; motivo: string | null; justificativa: string | null; situacao: string | null; pedido_por: string | null; pedido_em: string | null; decidido_por: string | null; motivo_recusa: string | null }[] }
       pedir_reanalise: { Args: { p_lote: string; p_tipo: string; p_justificativa: string; p_nova_validade?: string }; Returns: string }
       pedir_saida_antecipada: { Args: { p_amostra: string; p_versao: number; p_quantidade: number; p_motivo: string; p_justificativa: string }; Returns: string }
+      pendencias_do_produto: { Args: { p_id: string }; Returns: Json }
       pesagens_do_lote: { Args: { p_lote: string }; Returns: { pesagem_id: string | null; codigo: string | null; situacao: string | null; solicitacao: string | null; balanca: string | null; volumes: number | null; quantidade_separada: number | null; liquido_total: number | null; diferenca_pct: number | null; pesado_por: string | null; pesado_em: string | null; conferido_por: string | null }[] }
       programar_amostragem: { Args: { p_solicitacao: string; p_tipo: string; p_responsavel: string; p_data: string }; Returns: string }
       programar_analise: { Args: { p_solicitacao: string; p_tipo: string; p_analista: string; p_data: string }; Returns: string }

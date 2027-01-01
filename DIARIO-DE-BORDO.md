@@ -2,6 +2,60 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (96) · Claude · Produto completo, fatia PRD-4: duplicar e pendências
+
+- **Pedido:** "Começar PRD-4" (AR-PRD-01).
+- **Feito no banco:** migração `20270210090000_produto_duplicar_e_pendencias.sql` (**aplicada no Supabase em 01/01/2027, com autorização; conferida no banco real**): duplicar produto com rastro da origem (cópia nasce inativa, sem registro ANVISA, GTIN e fórmula); uma regra única do que falta para o material estar ativo, agora também exigida ao **ativar**; função de pendências. Testes de banco: 3305 passam, 0 falham (ajustados dois testes antigos: fixture de embalagem sem dados e texto da recusa da DCB).
+- **Feito na tela:** menu e título passam a "Produto"; no cadastro aparecem a origem, o que falta para ativar, os avisos e o botão "Duplicar produto". 588 testes do front, lint, formatação e build verdes.
+- **Efeito a saber:** um material inativo incompleto não pode mais ser reativado até ser completado.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 66).
+- **Não fiz:** não vi a tela no navegador; a fórmula e os códigos externos não são copiados.
+- **Próximo:** ver o cadastro de Produto no navegador; depois os itens do Principal e do Estoque em aberto.
+
+## 2027-01-01 (95) · Claude · Produto completo, fatia PRD-3: dados do Item
+
+- **Pedido:** "Começar PRD-3" (AR-PRD-01): trazer para o único cadastro de Produto os dados do Item do legado.
+- **Feito no banco:** migração `20270209090000_produto_item_dados.sql` (**aplicada no Supabase em 01/01/2027, com autorização; conferida no banco real: 12 colunas, 2 tabelas, 15 listas**): GTIN para todos os tipos, custo inicial, peso, medidas, empilhamento, dias de reposição, pesagem na entrada, grau de pureza, tipo de substância (Portaria 344, lista nova) e comercializado; almoxarifados permitidos e códigos externos em tabelas próprias; regras: teor exige grau de pureza, substância controlada exige tipo, padrão entre os permitidos. Testes de banco: 3280 passam, 0 falham (ajustados os que tratavam o GTIN no medicamento).
+- **Feito na tela:** novos campos nas abas Geral, Controles e Armazenagem, escolha múltipla dos almoxarifados permitidos e aba "Códigos externos". 586 testes do front, lint, formatação e build verdes.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 65).
+- **Não fiz:** não vi a tela no navegador; o Estoque ainda não confere almoxarifados permitidos nem o "cabe no endereço".
+- **Próximo:** PRD-4 (duplicar produto, rótulo "Produto" no menu, pendências).
+
+## 2027-01-01 (94) · Claude · Migração 64 aplicada no Supabase
+
+- **Feito:** autorizada pelo responsável, a migração `20270208090000_formula_com_concentracao.sql` foi aplicada e conferida: 4 colunas novas nos itens da fórmula, a justificativa da soma, as 3 funções novas e o envio para aprovação já com a conferência dos percentuais. Cabeçalho e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** PRD-3 (Item: dados físicos, armazenagem, almoxarifados permitidos, grau de pureza, pesagem na entrada, tipo de substância, códigos externos, GTIN).
+
+## 2027-01-01 (93) · Claude · Produto completo, fatia PRD-2: fórmula com concentração e aba dentro do Produto
+
+- **Pedido:** "Começar PRD-2" (AR-PRD-01): a estrutura e a fórmula passam a ser uma aba do único cadastro de Produto, com concentração, percentual e parte.
+- **Feito no banco:** migração `20270208090000_formula_com_concentracao.sql` (**NÃO aplicada**): concentração (valor e unidade, só insumo ativo), percentual e parte (núcleo ou revestimento) em cada item; no envio para aprovação a soma dos percentuais precisa ficar entre 98 e 102, ou ter justificativa (o legado só avisava). Testes de banco: 3244 passam, 0 falham.
+- **Feito na tela:** aba "Estrutura e fórmula" no Produto (produto acabado ou intermediário já gravado, para quem pode consultar composições); formulário da fórmula com os campos novos, soma dos percentuais e campo de justificativa. 585 testes do front, lint, formatação e build verdes.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 64).
+- **Não fiz:** não vi a tela no navegador (e2e só no CI); a exportação da lista de composições não traz os campos novos.
+- **Próximo:** aplicar a migração 64 (aguarda "Autorizo aplicar"); depois PRD-3 (Item).
+
+## 2027-01-01 (92) · Claude · Migração 63 aplicada no Supabase
+
+- **Feito:** o responsável autorizou; a migração `20270207090000_produto_medicamento_completo.sql` foi aplicada e conferida no banco: 14 listas, 81 valores novos da carga inicial, colunas novas no medicamento e na embalagem, colunas antigas removidas. Cabeçalho e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** PRD-2 (aba Estrutura e fórmula dentro do Produto).
+
+## 2027-01-01 (91) · Claude · Produto completo, fatia PRD-1 (medicamento): migração 63 e formulário
+
+- **Pedido:** o responsável confirmou as decisões D-PRD-01 a 11 ("Confirmar e começar"); esta é a fatia PRD-1 da análise AR-PRD-01.
+- **Feito no banco:** migração `20270207090000_produto_medicamento_completo.sql` (**NÃO aplicada**): 8 listas de apoio novas com carga sugerida; medicamento com data do registro, validade em dias/meses/anos, faixa etária, classe/forma/via/restrição/acondicionamento/embalagem de apresentação por lista, destinação e conservação múltiplas e textos do IUM; embalagem por lista; registro com 13 dígitos; produto acabado ativo só grava completo. Tabelas de medicamento e embalagem estavam vazias no banco aplicado (conferido), sem perda de dados. Testes: 3222 passam, 0 falham (novo `testes_produto_medicamento.mjs`; ajustados os testes antigos que criavam produto com poucos dados).
+- **Feito na tela:** aba "Medicamento" do Produto com listas, caixas de marcação (destinação e conservação), validade com número e unidade, faixa etária, data do registro e os três textos do IUM. Tipos do banco regerados. 582 testes do front, lint, formatação e build verdes.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 63); `docs/roadmap/analise-produto-item-legado.md`.
+- **Não fiz:** não vi a tela no navegador (e2e só no CI). A carga das listas é sugestão, a conferir com a Qualidade.
+- **Próximo:** aplicar a migração 63 (aguarda "Autorizo aplicar"); depois PRD-2 (Estrutura e fórmula dentro do Produto).
+
+## 2027-01-01 (90) · Claude · Análise do cadastro de Produto e de Item do legado (AR-PRD-01)
+
+- **Pedido do responsável:** o cadastro que temos está "muito aquém do planejado"; analisar o cadastro de Produto (Produção) e o de Item (Estoque) do legado. **Diretrizes dadas no mesmo pedido:** um único cadastro, o de **Produto**; e nele ficam a estrutura do produto, as fórmulas e o que mais o produto precisar.
+- **Feito:** `docs/roadmap/analise-produto-item-legado.md`, com 74 pontos conferidos nas telas (`produto_ed`, `item_ed`) e nas tabelas do legado, contra o nosso banco e a tela do Material: **29 já temos, 17 em parte, 24 faltam, 4 somem ou viram consulta**. Conclusão: a arquitetura (um cadastro com extensões) está certa, mas o medicamento foi desenhado curto (texto livre onde o legado tem lista, sem data do registro, faixa etária, validade em dias e anos, embalagem do produto acabado), a fórmula não guarda concentração, e o Item perdeu dados físicos e de armazenagem. Propõe 11 decisões (D-PRD-01 a 11) e 4 fatias (PRD-1 a 4).
+- **Não fiz:** nenhuma mudança de banco ou de tela. Não conferi dados cadastrados, a ficha técnica, o significado de SJB e das referências, nem a lista de tipos de item do legado.
+- **Próximo:** o responsável confirma as decisões (ou corrige) e autoriza a fatia PRD-1.
+
 ## 2027-01-01 (89) · Claude · Telas da Estabilidade (protocolos e estudos)
 
 - **Feito:** duas telas no menu Qualidade, ligadas às funções já aplicadas (migração 62): **Protocolos de estabilidade** (criar/editar rascunho, enviar, aprovar com assinatura, devolver, descartar, nova versão, histórico) e **Estudos de estabilidade** (abrir estudo de lote liberado, ficha com os tempos, gerar coleta, digitar resultados, concluir tempo com assinatura, liberar estudo retido, interromper, concluir, exportar lista). O front só coleta e mostra: toda regra (ordem dos tempos, janela, fora da especificação, segregação, assinatura) é do banco.

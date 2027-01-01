@@ -227,7 +227,7 @@ export const rotasInternas: Routes = [
     canActivate: [guardaPermissao],
     data: {
       ...dados({
-        titulo: 'Material',
+        titulo: 'Produto',
         funcao: 'cadastros.materiais',
         menu: { grupo: 'Cadastros Farmacêuticos' },
       }),
