@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (103) · Claude · Estrutura do produto novo reorganizada
+
+- **Pedido:** (1) buscar o item por código e descrição; (2) começar pela escolha do item, não pela quantidade-base; (3) no máximo 2 linhas de campos.
+- **Feito:** aba "Estrutura e fórmula" do produto novo em dois passos: "1. Item que compõe o produto" (campos Código e Descrição com botão Pesquisar; a lista de resultados aparece e se atualiza enquanto digita, com "Usar"; linha seguinte com quantidade, perda e "Incluir item") e, depois da grade, "2. Dados do lote" (quantidade-base e rendimentos numa linha). Só tela; a busca é conveniência, o banco confere tudo. 590 testes, lint, formatação e build verdes.
+
 ## 2027-01-01 (102) · Claude · Estrutura sempre visível no produto novo
 
 - **Pedido:** deixar a estrutura aparecendo no Produto novo independente do tipo.
