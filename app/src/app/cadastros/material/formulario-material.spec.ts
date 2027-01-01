@@ -45,20 +45,30 @@ function preparar() {
       Promise.resolve(
         tabela === 'unidades_medida'
           ? [{ id: 'u1', sigla: 'kg' }]
-          : tabela === 'materiais_insumo'
-            ? [{ dcb: 'Dipirona', importado: false }]
-            : tabela === 'materiais_fornecedores'
-              ? [
-                  {
-                    id: 'f1',
-                    pessoa_juridica_id: 'p1',
-                    papel: 'fornecedor',
-                    codigo_no_fornecedor: 'ALF-1',
-                  },
-                ]
-              : tabela === 'pessoas_juridicas'
-                ? [{ id: 'p1', razao_social: 'Alfa Química', tipos: ['fornecedor'] }]
-                : [],
+          : tabela === 'materiais'
+            ? [
+                {
+                  id: 'm1',
+                  codigo: 'IA-1',
+                  descricao: 'Ativo',
+                  tipo: 'insumo_ativo',
+                  unidade_id: 'u1',
+                },
+              ]
+            : tabela === 'materiais_insumo'
+              ? [{ dcb: 'Dipirona', importado: false }]
+              : tabela === 'materiais_fornecedores'
+                ? [
+                    {
+                      id: 'f1',
+                      pessoa_juridica_id: 'p1',
+                      papel: 'fornecedor',
+                      codigo_no_fornecedor: 'ALF-1',
+                    },
+                  ]
+                : tabela === 'pessoas_juridicas'
+                  ? [{ id: 'p1', razao_social: 'Alfa Química', tipos: ['fornecedor'] }]
+                  : [],
       ),
     ),
   };
@@ -308,7 +318,41 @@ describe('formulário do Material', () => {
     expect(abas(nova.el)).toContain('Estrutura e fórmula');
     clicar(nova.el, 'Estrutura e fórmula');
     await esperar(nova.f);
-    expect(nova.el.textContent).toContain('cadastrada depois que o produto é gravado'); // ainda sem produto gravado
+    expect(nova.el.textContent).toContain('Informe os itens e as quantidades');
+  });
+
+  it('no produto novo inclui itens da estrutura numa grade e manda junto com o produto', async () => {
+    const { banco } = preparar();
+    const { f, el } = await abrir();
+    digitar(el, 'Código', 'PI-1');
+    digitar(el, 'Descrição', 'Granel');
+    digitar(el, 'Tipo', 'produto_intermediario');
+    digitar(el, 'Unidade de medida', 'u1');
+    clicar(el, 'Estrutura e fórmula');
+    await esperar(f);
+    digitar(el, 'Quantidade-base do produto', '1000');
+    digitar(el, 'Rendimento mínimo (%)', '95');
+    digitar(el, 'Rendimento máximo (%)', '105');
+    digitar(el, 'Item da estrutura', 'm1');
+    digitar(el, 'Quantidade do item', '100');
+    clicar(el, 'Incluir item');
+    await esperar(f);
+    expect(el.querySelector('table')?.textContent).toContain('IA-1 · Ativo');
+    expect(el.querySelector('table')?.textContent).toContain('100 kg');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_dados']).toMatchObject({
+      estrutura: {
+        quantidade_base: 1000,
+        rendimento_min: 95,
+        rendimento_max: 105,
+        itens: [{ item: 'm1', quantidade: 100, perda: null }],
+      },
+    });
   });
 
   it('envia os dados do Item, os almoxarifados permitidos e os códigos externos junto', async () => {

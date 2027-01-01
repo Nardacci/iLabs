@@ -17,10 +17,18 @@ import { mensagemDeErro } from '../../compartilhado/dados/mensagem';
 import { Campo, type OpcaoDeLista } from '../../compartilhado/ui/campo';
 import { Janela } from '../../compartilhado/ui/janela';
 import { SessaoService } from '../../compartilhado/sessao/sessao.service';
+import type { Json } from '../../../tipos-do-banco';
 import { Composicoes } from '../composicoes';
 import { TIPOS_DE_MATERIAL } from '../materiais';
 
 type Linha = Record<string, unknown>;
+interface ItemDaEstrutura {
+  item: string;
+  rotulo: string;
+  unidade: string;
+  quantidade: string;
+  perda: string;
+}
 interface ListaDoBanco {
   id: string | null;
   nome: string | null;
@@ -484,11 +492,92 @@ function extensaoDoTipo(tipo: string): {
               }
             </p>
           } @else if (!editando()) {
-            <p class="msg">
-              A estrutura do produto (os itens e as quantidades para produzi-lo) é cadastrada depois
-              que o produto é gravado. Preencha as outras abas, clique em Salvar e abra o produto de
-              novo.
+            <p class="dica">
+              Informe os itens e as quantidades para produzir este produto. A estrutura é gravada
+              junto com o produto, como rascunho; depois ela é enviada para aprovação na própria
+              aba.
             </p>
+            <div class="estrutura-nova">
+              <div class="grade-campos">
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Quantidade-base do produto"
+                  modo="decimal"
+                  [controle]="estBase"
+                />
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Rendimento mínimo (%)"
+                  modo="decimal"
+                  [controle]="estRendMin"
+                />
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Rendimento máximo (%)"
+                  modo="decimal"
+                  [controle]="estRendMax"
+                />
+              </div>
+              <div class="grade-campos">
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Item da estrutura"
+                  tipo="lista"
+                  [opcoes]="opcoesDeItem()"
+                  [controle]="novoItem"
+                />
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Quantidade do item"
+                  modo="decimal"
+                  [controle]="novaQtd"
+                />
+                <il-campo
+                  (keydown.enter)="impedirEnvio($event)"
+                  rotulo="Perda prevista (%)"
+                  modo="decimal"
+                  [controle]="novaPerda"
+                />
+              </div>
+            </div>
+            <div class="acoes">
+              <button type="button" class="btn" (click)="incluirItemDaEstrutura()">
+                Incluir item
+              </button>
+            </div>
+            @if (estrutura().length > 0) {
+              <table class="tabela">
+                <caption class="visually-hidden">
+                  Itens da estrutura
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Item</th>
+                    <th scope="col">Quantidade</th>
+                    <th scope="col">Perda (%)</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (e of estrutura(); track $index) {
+                    <tr>
+                      <td>{{ $index + 1 }}</td>
+                      <td>{{ e.rotulo }}</td>
+                      <td>{{ e.quantidade }} {{ e.unidade }}</td>
+                      <td>{{ e.perda || '0' }}</td>
+                      <td>
+                        <button type="button" class="btn" (click)="tirarItemDaEstrutura($index)">
+                          Remover
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="msg">Nenhum item incluído ainda.</p>
+            }
           } @else {
             <p class="msg bad" role="status">
               Seu perfil não tem acesso à estrutura e fórmula. Peça ao administrador a função
@@ -611,13 +700,13 @@ function extensaoDoTipo(tipo: string): {
       </div>
 
       <div class="acoes">
-        @if (aba() !== 'formula') {
+        @if (aba() !== 'formula' || !editando()) {
           <button type="submit" class="btn primary" [disabled]="trabalhando()">
             {{ trabalhando() ? 'Salvando…' : 'Salvar' }}
           </button>
         }
         <button type="button" class="btn" (click)="aoCancelar()()">
-          {{ aba() === 'formula' ? 'Fechar' : 'Cancelar' }}
+          {{ aba() === 'formula' && editando() ? 'Fechar' : 'Cancelar' }}
         </button>
       </div>
     </form>
@@ -700,6 +789,16 @@ export class FormularioMaterial implements OnInit {
   protected readonly formulario = new FormGroup<Record<string, FormControl<string>>>({});
   protected readonly fornecedores = new FormArray<GrupoDeTexto>([]);
   protected readonly codigos = new FormArray<GrupoDeTexto>([]);
+  // estrutura do produto novo: vai junto com o produto; quem confere é o banco
+  protected readonly estBase = new FormControl('', { nonNullable: true });
+  protected readonly estRendMin = new FormControl('', { nonNullable: true });
+  protected readonly estRendMax = new FormControl('', { nonNullable: true });
+  protected readonly novoItem = new FormControl('', { nonNullable: true });
+  protected readonly novaQtd = new FormControl('', { nonNullable: true });
+  protected readonly novaPerda = new FormControl('', { nonNullable: true });
+  protected readonly estrutura = signal<readonly ItemDaEstrutura[]>([]);
+  protected readonly opcoesDeItem = signal<readonly OpcaoDeLista[]>([]);
+  private readonly unidadeDoItem = new Map<string, string>();
   protected readonly motivo = new FormControl('', { nonNullable: true });
   protected readonly formMotivo = new FormGroup({ motivo: this.motivo });
 
@@ -795,6 +894,75 @@ export class FormularioMaterial implements OnInit {
       );
     }
     void this.carregar();
+    void this.carregarItensDaEstrutura();
+  }
+
+  private async carregarItensDaEstrutura(): Promise<void> {
+    try {
+      const [mats, unidades] = await Promise.all([
+        this.consulta.linhas('materiais', 'id,codigo,descricao,tipo,unidade_id', {
+          onde: { situacao: 'ativo' },
+          ordenarPor: 'codigo',
+        }),
+        this.consulta.linhas('unidades_medida', 'id,sigla', { onde: { situacao: 'ativo' } }),
+      ]);
+      const sigla = new Map(unidades.map((u) => [texto(u['id']), texto(u['sigla'])]));
+      // só conveniência da lista: quem confere os tipos é o banco
+      const lista = mats.filter((m) => m['tipo'] !== 'produto_acabado');
+      for (const m of lista)
+        this.unidadeDoItem.set(texto(m['id']), sigla.get(texto(m['unidade_id'])) ?? '');
+      this.opcoesDeItem.set(
+        lista.map((m) => ({
+          valor: texto(m['id']),
+          rotulo: `${texto(m['codigo'])} · ${texto(m['descricao'])}`,
+        })),
+      );
+    } catch {
+      this.opcoesDeItem.set([]);
+    }
+  }
+
+  protected incluirItemDaEstrutura(): void {
+    const item = this.novoItem.value;
+    if (!item || !this.novaQtd.value.trim()) {
+      this.erroDaJanela.set('Escolha o item e informe a quantidade.');
+      return;
+    }
+    this.erroDaJanela.set(null);
+    const rotulo = this.opcoesDeItem().find((o) => o.valor === item)?.rotulo ?? item;
+    this.estrutura.update((l) => [
+      ...l,
+      {
+        item,
+        rotulo,
+        unidade: this.unidadeDoItem.get(item) ?? '',
+        quantidade: this.novaQtd.value.trim(),
+        perda: this.novaPerda.value.trim(),
+      },
+    ]);
+    for (const c of [this.novoItem, this.novaQtd, this.novaPerda]) c.setValue('');
+  }
+
+  protected tirarItemDaEstrutura(indice: number): void {
+    this.estrutura.update((l) => l.filter((_, i) => i !== indice));
+  }
+
+  private estruturaParaGravar(): Record<string, Json> | null {
+    if (this.registro() !== null || this.estrutura().length === 0) return null;
+    const n = (t: string): number | null => {
+      const v = t.trim().replace(',', '.');
+      return v === '' || Number.isNaN(Number(v)) ? null : Number(v);
+    };
+    return {
+      quantidade_base: n(this.estBase.value),
+      rendimento_min: n(this.estRendMin.value),
+      rendimento_max: n(this.estRendMax.value),
+      itens: this.estrutura().map((e) => ({
+        item: e.item,
+        quantidade: n(e.quantidade),
+        perda: n(e.perda),
+      })),
+    };
   }
 
   private async carregar(): Promise<void> {
@@ -1145,6 +1313,7 @@ export class FormularioMaterial implements OnInit {
         p_dados: {
           ...this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM]),
           codigos_externos: this.itensDeCodigo(),
+          ...(this.estruturaParaGravar() ? { estrutura: this.estruturaParaGravar() } : {}),
         },
         p_extensao: ext ? this.objeto(ext.campos) : null,
         p_fornecedores: this.itensDeFornecedor(),

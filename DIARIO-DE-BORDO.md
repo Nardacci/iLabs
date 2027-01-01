@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (101) · Claude · PRD-6: estrutura informada junto com o produto novo
+
+- **Pedido:** na aba "Estrutura e fórmula" do produto novo, poder incluir um ou mais itens com quantidade e vê-los numa grade.
+- **Feito:** migração 68 (`20270212090000_produto_com_estrutura.sql`, **aplicada em 01/01/2027 e conferida no banco real**): `salvar_material` aceita a estrutura na inclusão e grava a fórmula em rascunho na mesma transação; tela com os campos, "Incluir item" e grade. Detalhe em `banco/modelo-de-dados.md`.
+- **Testes:** banco 3338 passaram, 0 falharam; front 590 testes, lint, formatação e build verdes.
+- **Falta:** PR. A regra de quando a aba aparece (só acabado e semiacabado) fica para depois, por decisão do responsável.
+
 ## 2027-01-01 (100) · Claude · Aba "Estrutura e fórmula" sempre visível; teste instável corrigido
 
 - **Problema:** o responsável abriu "Novo produto" e não viu a estrutura: a aba só aparecia depois de escolher o tipo (acabado ou intermediário).
