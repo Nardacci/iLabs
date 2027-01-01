@@ -471,6 +471,14 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 68: Produto completo, 6ª fatia: estrutura informada junto com o produto novo (não aplicada)
+
+Arquivo: `banco/migracoes/20270212090000_produto_com_estrutura.sql` (PRD-6). Teste: `banco/testes/testes_produto_com_estrutura.mjs` (13 verificações).
+
+- **`salvar_material`:** na inclusão aceita a chave especial `estrutura` (`quantidade_base`, `rendimento_min`, `rendimento_max`, `itens`). A fórmula nasce como **rascunho**, na mesma transação: se `salvar_composicao` recusar (tipo sem fórmula, item inativo, excesso sem justificativa etc.), o produto também não é gravado. Na alteração a chave é recusada (a fórmula tem versão e aprovação próprias).
+- **Tela:** no produto novo (acabado ou intermediário) a aba "Estrutura e fórmula" tem quantidade-base, rendimentos, escolha de item com quantidade e perda, botão "Incluir item" e grade com os itens (com "Remover"). O botão Salvar fica visível na aba.
+- **Falta:** no produto novo a grade só tem item, quantidade e perda; concentração, percentual, parte, excesso e correção por teor são preenchidos depois, na tela de composições.
+
 ## Migração 67: Produto completo, 5ª fatia: perda no processo, excesso e correção por teor (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270211090000_formula_perda_excesso_teor.sql` (PRD-5; origem: `docs/roadmap/conhecimento-fabril-medicamentos.md`, RDC 658/2022 art. 134, III). Teste: `banco/testes/testes_formula_perda_excesso.mjs`.
