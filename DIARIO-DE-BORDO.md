@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (90) · Claude · Análise do cadastro de Produto e de Item do legado (AR-PRD-01)
+
+- **Pedido do responsável:** o cadastro que temos está "muito aquém do planejado"; analisar o cadastro de Produto (Produção) e o de Item (Estoque) do legado. **Diretrizes dadas no mesmo pedido:** um único cadastro, o de **Produto**; e nele ficam a estrutura do produto, as fórmulas e o que mais o produto precisar.
+- **Feito:** `docs/roadmap/analise-produto-item-legado.md`, com 74 pontos conferidos nas telas (`produto_ed`, `item_ed`) e nas tabelas do legado, contra o nosso banco e a tela do Material: **29 já temos, 17 em parte, 24 faltam, 4 somem ou viram consulta**. Conclusão: a arquitetura (um cadastro com extensões) está certa, mas o medicamento foi desenhado curto (texto livre onde o legado tem lista, sem data do registro, faixa etária, validade em dias e anos, embalagem do produto acabado), a fórmula não guarda concentração, e o Item perdeu dados físicos e de armazenagem. Propõe 11 decisões (D-PRD-01 a 11) e 4 fatias (PRD-1 a 4).
+- **Não fiz:** nenhuma mudança de banco ou de tela. Não conferi dados cadastrados, a ficha técnica, o significado de SJB e das referências, nem a lista de tipos de item do legado.
+- **Próximo:** o responsável confirma as decisões (ou corrige) e autoriza a fatia PRD-1.
+
 ## 2027-01-01 (89) · Claude · Telas da Estabilidade (protocolos e estudos)
 
 - **Feito:** duas telas no menu Qualidade, ligadas às funções já aplicadas (migração 62): **Protocolos de estabilidade** (criar/editar rascunho, enviar, aprovar com assinatura, devolver, descartar, nova versão, histórico) e **Estudos de estabilidade** (abrir estudo de lote liberado, ficha com os tempos, gerar coleta, digitar resultados, concluir tempo com assinatura, liberar estudo retido, interromper, concluir, exportar lista). O front só coleta e mostra: toda regra (ordem dos tempos, janela, fora da especificação, segregação, assinatura) é do banco.
