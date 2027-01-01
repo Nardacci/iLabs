@@ -1,4 +1,5 @@
 -- iLabs, nova versão. Migração 68: Produto completo, 6ª fatia (PRD-6): estrutura (fórmula) informada junto com o produto novo.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_produto_com_estrutura.mjs.
 --
 -- Origem: pedido do responsável em 01/01/2027: no cadastro de Produto novo, a aba "Estrutura e fórmula" deve permitir incluir
 -- um ou mais itens com a quantidade e mostrá-los numa grade, antes de gravar.
