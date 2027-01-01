@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (98) · Claude · Estudo do conhecimento fabril
+
+- **Pedido:** estudar e reunir o maior conhecimento possível sobre fabricação de medicamentos; o responsável também lembrou que o produto semiacabado tem estrutura.
+- **Feito:** `docs/roadmap/conhecimento-fabril-medicamentos.md`: o caminho do medicamento, o que a RDC 658/2022 pede da fórmula e do dossiê de lote (arts. 133 a 139), regras de produção (arts. 152 a 228), forma por forma farmacêutica, termos do setor e uma tabela do que muda no iLabs. Semiacabado já tem estrutura no sistema.
+- **Achados:** falta marcar na fórmula a substância que se perde no processo (art. 134, III); não há correção por teor nem excesso; instruções de processo e registro do lote são da Produção.
+- **Limite:** seções de forma farmacêutica e termos são conhecimento do setor, a confirmar com a Qualidade. Não li as normas de estéreis, validação de limpeza e mudanças pós-registro.
+
 ## 2027-01-01 (97) · Claude · Aba "Estrutura e fórmula" sempre visível no produto
 
 - **Pedido:** o responsável, validando o Produto, não viu a estrutura (itens e quantidades para produzir, ex.: Paracetamol).
