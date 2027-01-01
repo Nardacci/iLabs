@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 63: Produto completo, 1ª fatia (AR-PRD-01, PRD-1): medicamento e embalagem com listas de apoio.
--- NÃO APLICADA (aguarda autorização do responsável; CLAUDE.md). Testes: banco/testes/testes_produto_medicamento.mjs.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_produto_medicamento.mjs.
 --
 -- Origem: docs/roadmap/analise-produto-item-legado.md (01/01/2027, decisões D-PRD-01 a 11 confirmadas pelo responsável).
 -- O cadastro de Produto do legado (produto_ed) tinha 41 colunas; o medicamento do iLabs tinha 11, com texto livre onde o legado usa lista.

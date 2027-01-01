@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (92) · Claude · Migração 63 aplicada no Supabase
+
+- **Feito:** o responsável autorizou; a migração `20270207090000_produto_medicamento_completo.sql` foi aplicada e conferida no banco: 14 listas, 81 valores novos da carga inicial, colunas novas no medicamento e na embalagem, colunas antigas removidas. Cabeçalho e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** PRD-2 (aba Estrutura e fórmula dentro do Produto).
+
 ## 2027-01-01 (91) · Claude · Produto completo, fatia PRD-1 (medicamento): migração 63 e formulário
 
 - **Pedido:** o responsável confirmou as decisões D-PRD-01 a 11 ("Confirmar e começar"); esta é a fatia PRD-1 da análise AR-PRD-01.
