@@ -471,7 +471,20 @@ function extensaoDoTipo(tipo: string): {
 
       <div id="painel-material" role="tabpanel" [attr.aria-labelledby]="'aba-material-' + aba()">
         @if (aba() === 'formula') {
-          <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
+          @if (comFormula()) {
+            <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
+          } @else if (!editando()) {
+            <p class="msg">
+              A estrutura do produto (os itens e as quantidades para produzi-lo) é cadastrada depois
+              que o produto é gravado. Preencha as outras abas, clique em Salvar e abra o produto de
+              novo.
+            </p>
+          } @else {
+            <p class="msg bad" role="status">
+              Seu perfil não tem acesso à estrutura e fórmula. Peça ao administrador a função
+              “Composição do material: elaborar e consultar”.
+            </p>
+          }
         } @else if (aba() === 'codigos') {
           <p class="dica">
             Código deste produto em outros sistemas (o sistema antigo, um distribuidor, um cliente).
@@ -717,7 +730,9 @@ export class FormularioMaterial implements OnInit {
   });
   protected readonly abasVisiveis = computed(() =>
     ABAS.filter((a) =>
-      a.id === 'extensao' ? this.extensao() !== null : a.id !== 'formula' || this.comFormula(),
+      a.id === 'extensao'
+        ? this.extensao() !== null
+        : a.id !== 'formula' || COM_FORMULA.has(this.tipo()),
     ).map((a) => (a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a)),
   );
   protected readonly camposDaAba = computed<readonly CampoDoMaterial[]>(() => {

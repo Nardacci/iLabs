@@ -270,10 +270,13 @@ describe('formulário do Material', () => {
     });
   });
 
-  it('no produto já gravado mostra a aba Estrutura e fórmula só a quem pode consultá-la', async () => {
+  it('no produto já gravado mostra a aba Estrutura e fórmula e explica quando ela ainda não está liberada', async () => {
     preparar();
-    const { el } = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
-    expect(abas(el)).not.toContain('Estrutura e fórmula');
+    const { f: f0, el } = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
+    expect(abas(el)).toContain('Estrutura e fórmula');
+    clicar(el, 'Estrutura e fórmula');
+    await esperar(f0);
+    expect(el.textContent).toContain('Seu perfil não tem acesso à estrutura e fórmula');
     TestBed.resetTestingModule();
     preparar();
     (
@@ -291,7 +294,10 @@ describe('formulário do Material', () => {
     const nova = await abrir();
     digitar(nova.el, 'Tipo', 'produto_acabado');
     await esperar(nova.f);
-    expect(abas(nova.el)).not.toContain('Estrutura e fórmula'); // produto novo ainda não tem fórmula
+    expect(abas(nova.el)).toContain('Estrutura e fórmula');
+    clicar(nova.el, 'Estrutura e fórmula');
+    await esperar(nova.f);
+    expect(nova.el.textContent).toContain('cadastrada depois que o produto é gravado'); // ainda sem produto gravado
   });
 
   it('envia os dados do Item, os almoxarifados permitidos e os códigos externos junto', async () => {
