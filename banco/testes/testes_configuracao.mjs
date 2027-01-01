@@ -1,3 +1,4 @@
+import { medicamentoCompleto, umaClassificacao } from './apoio_produto.mjs';
 // Testes da migração 31: Configuração da Plataforma (parâmetros por empresa).
 export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB }) {
   const q = async (sql) => (await db.query(sql)).rows;
@@ -80,7 +81,9 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   await dono();
   await como(A);
   const un = (await q(`select id from ilab.unidades_medida where sigla = 'kg'`))[0].id;
-  const mat = await tenta(`select ilab.salvar_material(null, '{"codigo":"CFG-1","descricao":"Medicamento aviso","tipo":"produto_acabado","unidade_id":"${un}"}'::jsonb, jsonb_build_object('registro_anvisa','1234567890','registro_validade',(current_date + 40)::text), null, '')`);
+  const venc40 = (await q(`select (current_date + 40)::text d`))[0].d;
+  const dadosCfg = { codigo: 'CFG-1', descricao: 'Medicamento aviso', tipo: 'produto_acabado', unidade_id: un, classificacao_id: await umaClassificacao(q) };
+  const mat = await tenta(`select ilab.salvar_material(null, ${j(dadosCfg)}, ${j(await medicamentoCompleto(q, { registro_validade: venc40 }))}, null, '')`);
   registrar('prepara um registro que vence em 40 dias', !mat.erro, mat.erro);
   let av = await q('select * from ilab.registros_a_vencer_da_empresa()');
   registrar('com aviso de 10 dias, o registro de 40 dias não aparece', !av.some((r) => r.codigo === 'CFG-1'), String(av.length));

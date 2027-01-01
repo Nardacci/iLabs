@@ -19,6 +19,11 @@ import { Janela } from '../../compartilhado/ui/janela';
 import { TIPOS_DE_MATERIAL } from '../materiais';
 
 type Linha = Record<string, unknown>;
+interface ListaDoBanco {
+  id: string | null;
+  nome: string | null;
+  ativo: boolean | null;
+}
 type GrupoDeTexto = FormGroup<Record<string, FormControl<string>>>;
 
 const SIM_NAO: readonly OpcaoDeLista[] = [
@@ -30,13 +35,15 @@ const SIM_NAO: readonly OpcaoDeLista[] = [
 interface CampoDoMaterial {
   nome: string;
   rotulo: string;
-  tipo?: 'texto' | 'numero' | 'data' | 'textolongo' | 'simnao' | 'lista';
+  tipo?: 'texto' | 'numero' | 'data' | 'textolongo' | 'simnao' | 'lista' | 'multipla';
   obrigatorio?: boolean;
   max?: number;
   dica?: string;
   padrao?: string;
   opcoes?: readonly OpcaoDeLista[];
   ref?: { tabela: NomeDaTabela; rotulo: string };
+  /** Chave de uma lista de apoio (tela Listas). Em `multipla`, a pessoa marca um ou mais valores. */
+  lista?: string;
 }
 
 type Aba = 'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores';
@@ -133,34 +140,126 @@ const INSUMO: readonly CampoDoMaterial[] = [
   { nome: 'importado', rotulo: 'Importado', tipo: 'simnao' },
 ];
 
+const UNIDADES_DE_VALIDADE: readonly OpcaoDeLista[] = [
+  { valor: 'dias', rotulo: 'dias' },
+  { valor: 'meses', rotulo: 'meses' },
+  { valor: 'anos', rotulo: 'anos' },
+];
+
 const MEDICAMENTO: readonly CampoDoMaterial[] = [
   {
     nome: 'notificacao_simplificada',
     rotulo: 'Notificação simplificada',
     tipo: 'simnao',
-    dica: 'Se "Sim", o registro não é exigido.',
+    dica: 'Se "Sim", o registro e a data do registro não são exigidos.',
   },
-  { nome: 'registro_anvisa', rotulo: 'Registro na ANVISA', max: 30 },
+  {
+    nome: 'registro_anvisa',
+    rotulo: 'Registro na ANVISA',
+    max: 20,
+    dica: '13 dígitos, com ou sem pontuação.',
+  },
+  { nome: 'data_registro', rotulo: 'Data do registro', tipo: 'data' },
   { nome: 'registro_validade', rotulo: 'Validade do registro', tipo: 'data' },
-  { nome: 'validade_produto_meses', rotulo: 'Validade do produto (meses)', tipo: 'numero' },
-  { nome: 'classe_terapeutica', rotulo: 'Classe terapêutica', max: 120 },
-  { nome: 'forma_farmaceutica', rotulo: 'Forma farmacêutica', max: 120 },
-  { nome: 'via_administracao', rotulo: 'Via de administração', max: 120 },
+  {
+    nome: 'classe_terapeutica_id',
+    rotulo: 'Classe terapêutica',
+    tipo: 'lista',
+    lista: 'classe_terapeutica',
+    obrigatorio: true,
+  },
+  {
+    nome: 'forma_farmaceutica_id',
+    rotulo: 'Forma farmacêutica',
+    tipo: 'lista',
+    lista: 'forma_farmaceutica',
+    obrigatorio: true,
+  },
+  {
+    nome: 'via_administracao_id',
+    rotulo: 'Via de administração',
+    tipo: 'lista',
+    lista: 'via_administracao',
+    obrigatorio: true,
+  },
+  {
+    nome: 'restricao_venda_id',
+    rotulo: 'Restrição de uso e venda',
+    tipo: 'lista',
+    lista: 'restricao_venda',
+    obrigatorio: true,
+  },
+  { nome: 'uso_adulto', rotulo: 'Uso adulto', tipo: 'simnao' },
+  { nome: 'uso_pediatrico', rotulo: 'Uso pediátrico', tipo: 'simnao' },
+  { nome: 'idade_minima_anos', rotulo: 'Idade mínima (anos)', tipo: 'numero', dica: 'De 0 a 120.' },
+  {
+    nome: 'idade_minima_meses',
+    rotulo: 'Idade mínima (meses)',
+    tipo: 'numero',
+    dica: 'De 0 a 11.',
+  },
+  {
+    nome: 'validade_produto_valor',
+    rotulo: 'Validade do produto',
+    tipo: 'numero',
+    obrigatorio: true,
+    dica: 'Até 3650 dias, 120 meses ou 10 anos.',
+  },
+  {
+    nome: 'validade_produto_unidade',
+    rotulo: 'Unidade da validade',
+    tipo: 'lista',
+    opcoes: UNIDADES_DE_VALIDADE,
+    obrigatorio: true,
+  },
+  {
+    nome: 'acondicionamento_id',
+    rotulo: 'Acondicionamento',
+    tipo: 'lista',
+    lista: 'acondicionamento',
+    obrigatorio: true,
+  },
+  {
+    nome: 'apresentacao_id',
+    rotulo: 'Embalagem de apresentação',
+    tipo: 'lista',
+    lista: 'apresentacao_embalagem',
+    obrigatorio: true,
+  },
+  {
+    nome: 'destinacoes',
+    rotulo: 'Destinação',
+    tipo: 'multipla',
+    lista: 'destinacao_produto',
+    obrigatorio: true,
+  },
+  {
+    nome: 'cuidados_conservacao',
+    rotulo: 'Cuidados de conservação',
+    tipo: 'multipla',
+    lista: 'cuidado_conservacao',
+    obrigatorio: true,
+  },
   { nome: 'gtin', rotulo: 'GTIN', max: 14, dica: 'Código de barras de 8, 12, 13 ou 14 dígitos.' },
-  { nome: 'restricao_uso', rotulo: 'Restrição de uso', tipo: 'textolongo', max: 500 },
-  { nome: 'destinacao', rotulo: 'Destinação', tipo: 'textolongo', max: 500 },
-  { nome: 'conservacao', rotulo: 'Conservação', tipo: 'textolongo', max: 500 },
-  { nome: 'composicao', rotulo: 'Composição', tipo: 'textolongo', max: 2000 },
+  { nome: 'composicao', rotulo: 'Composição (texto do IUM)', tipo: 'textolongo', max: 2000 },
+  { nome: 'ium_cuidados', rotulo: 'Cuidados (texto do IUM)', tipo: 'textolongo', max: 2000 },
+  { nome: 'ium_conteudo', rotulo: 'Conteúdo (texto do IUM)', tipo: 'textolongo', max: 2000 },
 ];
 
 const EMBALAGEM: readonly CampoDoMaterial[] = [
   {
-    nome: 'acondicionamento',
+    nome: 'acondicionamento_id',
     rotulo: 'Acondicionamento',
-    max: 120,
+    tipo: 'lista',
+    lista: 'acondicionamento',
     dica: 'Informe o acondicionamento ou a apresentação.',
   },
-  { nome: 'apresentacao', rotulo: 'Apresentação', max: 120 },
+  {
+    nome: 'apresentacao_id',
+    rotulo: 'Apresentação',
+    tipo: 'lista',
+    lista: 'apresentacao_embalagem',
+  },
 ];
 
 const PAPEIS_DO_FORNECEDOR: readonly OpcaoDeLista[] = [
@@ -175,6 +274,11 @@ const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'extensao', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
 ];
+
+/** Valor do banco para o controle (texto): lista de valores vira ids separados por vírgula. */
+function paraControle(v: unknown): string {
+  return Array.isArray(v) ? v.map((x) => texto(x)).join(',') : texto(v);
+}
 
 function texto(v: unknown): string {
   if (typeof v === 'string') return v;
@@ -227,6 +331,18 @@ function extensaoDoTipo(tipo: string): {
     .aba[aria-selected='true'] {
       font-weight: 600;
       border-bottom-color: var(--accent, #2563eb);
+    }
+    .multipla {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px 12px;
+      margin: 0;
+    }
+    .marca {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      margin: 4px 16px 4px 0;
     }
     .item {
       border: 1px solid var(--line);
@@ -309,17 +425,41 @@ function extensaoDoTipo(tipo: string): {
         } @else {
           <div class="grade-campos">
             @for (campo of camposDaAba(); track campo.nome) {
-              <il-campo
-                [class.largo]="campo.tipo === 'textolongo'"
-                [rotulo]="campo.rotulo"
-                [tipo]="tipoDoCampo(campo)"
-                [opcoes]="opcoesDe(campo)"
-                [obrigatorio]="campo.obrigatorio ?? false"
-                [maximo]="campo.max"
-                [modo]="campo.tipo === 'numero' ? 'decimal' : undefined"
-                [dica]="campo.dica"
-                [controle]="c(campo.nome)"
-              />
+              @if (campo.tipo === 'multipla') {
+                <fieldset class="largo multipla">
+                  <legend>
+                    {{ campo.rotulo }}
+                    @if (campo.obrigatorio) {
+                      <span aria-hidden="true">*</span>
+                    }
+                  </legend>
+                  @for (o of opcoesDe(campo); track o.valor) {
+                    <label class="marca">
+                      <input
+                        type="checkbox"
+                        [checked]="marcado(campo.nome, o.valor)"
+                        (change)="alternar(campo.nome, o.valor)"
+                      />
+                      {{ o.rotulo }}
+                    </label>
+                  }
+                  @if (opcoesDe(campo).length === 0) {
+                    <p class="dica">Nenhum valor cadastrado na lista. Cadastre em Listas.</p>
+                  }
+                </fieldset>
+              } @else {
+                <il-campo
+                  [class.largo]="campo.tipo === 'textolongo'"
+                  [rotulo]="campo.rotulo"
+                  [tipo]="tipoDoCampo(campo)"
+                  [opcoes]="opcoesDe(campo)"
+                  [obrigatorio]="campo.obrigatorio ?? false"
+                  [maximo]="campo.max"
+                  [modo]="campo.tipo === 'numero' ? 'decimal' : undefined"
+                  [dica]="campo.dica"
+                  [controle]="c(campo.nome)"
+                />
+              }
             }
           </div>
         }
@@ -464,8 +604,11 @@ export class FormularioMaterial implements OnInit {
             onde: { material_id: id, situacao: 'ativo' },
           });
           const dados = linhas[0];
-          if (dados)
-            for (const campo of ext.campos) this.c(campo.nome).setValue(texto(dados[campo.nome]));
+          if (dados) {
+            for (const campo of ext.campos)
+              this.c(campo.nome).setValue(paraControle(dados[campo.nome]));
+          }
+          await this.carregarListasDeApoio(ext.campos, dados ?? {});
         }
         const forn = await this.consulta.linhas(
           'materiais_fornecedores',
@@ -477,6 +620,7 @@ export class FormularioMaterial implements OnInit {
         this.erro.set(mensagemDeErro(e));
       }
     }
+    if (!r) await this.carregarListasDeApoio(this.todosOsCampos(), {});
     this.c('tipo').valueChanges.subscribe((v) => this.tipo.set(v));
     this.inicial = JSON.stringify(this.fotografia());
     this.formulario.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
@@ -520,6 +664,52 @@ export class FormularioMaterial implements OnInit {
     }
   }
 
+  /** Valores ativos das listas de apoio; o valor já gravado reaparece mesmo se foi inativado depois. */
+  private async carregarListasDeApoio(
+    campos: readonly CampoDoMaterial[],
+    gravado: Linha,
+  ): Promise<void> {
+    const mapa = { ...this.opcoesDeApoio() };
+    for (const campo of campos.filter((c) => c.lista)) {
+      if (!campo.lista) continue;
+      try {
+        const ja = paraControle(gravado[campo.nome])
+          .split(',')
+          .filter((x) => x !== '');
+        const buscar = async (incluir: string | null): Promise<ListaDoBanco[]> =>
+          this.banco.rpc('valores_ativos_da_lista', {
+            p_lista: campo.lista ?? '',
+            p_incluir: incluir as unknown as string,
+          });
+        let valores = await buscar(ja[0] ?? null);
+        for (const id of ja.slice(1)) {
+          if (!valores.some((v) => v.id === id))
+            valores = [...valores, ...(await buscar(id)).filter((v) => v.id === id)];
+        }
+        mapa[campo.nome] = valores.map((v) => ({
+          valor: v.id ?? '',
+          rotulo: `${v.nome ?? ''}${v.ativo === false ? ' (inativo)' : ''}`,
+        }));
+      } catch (e) {
+        this.erro.set(mensagemDeErro(e));
+      }
+    }
+    this.opcoesDeApoio.set(mapa);
+  }
+
+  protected marcado(nome: string, valor: string): boolean {
+    this.versao();
+    return this.c(nome).value.split(',').includes(valor);
+  }
+
+  protected alternar(nome: string, valor: string): void {
+    const atuais = this.c(nome)
+      .value.split(',')
+      .filter((x) => x !== '');
+    const novos = atuais.includes(valor) ? atuais.filter((x) => x !== valor) : [...atuais, valor];
+    this.c(nome).setValue(novos.join(','));
+  }
+
   protected c(nome: string): FormControl<string> {
     return this.formulario.get(nome) as FormControl<string>;
   }
@@ -537,7 +727,7 @@ export class FormularioMaterial implements OnInit {
 
   protected opcoesDe(campo: CampoDoMaterial): readonly OpcaoDeLista[] {
     if (campo.tipo === 'simnao') return SIM_NAO;
-    if (campo.ref) return this.opcoesDeApoio()[campo.nome] ?? [];
+    if (campo.ref || campo.lista) return this.opcoesDeApoio()[campo.nome] ?? [];
     return campo.opcoes ?? [];
   }
 
@@ -570,10 +760,15 @@ export class FormularioMaterial implements OnInit {
   }
 
   // ---- salvar ----
-  private valorDoCampo(campo: CampoDoMaterial): string | boolean | number | null {
+  private valorDoCampo(campo: CampoDoMaterial): string | boolean | number | string[] | null {
     const bruto = this.c(campo.nome).value.trim();
     if (campo.tipo === 'simnao') return bruto === 'true'; // sim/não nunca vai vazio: o banco tem padrão
-    if (bruto === '') return campo.obrigatorio ? '' : null;
+    if (campo.tipo === 'multipla') return bruto === '' ? [] : bruto.split(',');
+    if (bruto === '') {
+      // o banco recusa vazio em campo de lista, número e data; nulo deixa a regra dele falar
+      const novo = campo.lista !== undefined || campo.tipo === 'numero' || campo.tipo === 'data';
+      return campo.obrigatorio && !novo ? '' : null;
+    }
     if (campo.tipo === 'numero') {
       const n = Number(bruto.replace(',', '.'));
       return Number.isNaN(n) ? bruto : n;
@@ -583,7 +778,7 @@ export class FormularioMaterial implements OnInit {
 
   private objeto(
     campos: readonly CampoDoMaterial[],
-  ): Record<string, string | boolean | number | null> {
+  ): Record<string, string | boolean | number | string[] | null> {
     return Object.fromEntries(campos.map((campo) => [campo.nome, this.valorDoCampo(campo)]));
   }
 

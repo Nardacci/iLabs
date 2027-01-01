@@ -214,6 +214,49 @@ describe('formulário do Material', () => {
     expect(aoSalvar).toHaveBeenCalledWith({ id: 'novo-id', alteracao: true });
   });
 
+  it('no produto acabado usa as listas de apoio, escolhas múltiplas, validade e faixa etária', async () => {
+    const { banco } = preparar();
+    banco.respostas['valores_ativos_da_lista'] = [
+      { id: 'v1', codigo: 'A', nome: 'Valor 1', ativo: true },
+      { id: 'v2', codigo: 'B', nome: 'Valor 2', ativo: true },
+    ];
+    const { f, el } = await abrir();
+    digitar(el, 'Código', 'PA-100');
+    digitar(el, 'Descrição', 'Comprimido teste');
+    digitar(el, 'Tipo', 'produto_acabado');
+    digitar(el, 'Unidade de medida', 'u1');
+    await esperar(f);
+    clicar(el, 'Medicamento');
+    await esperar(f);
+    digitar(el, 'Classe terapêutica', 'v1');
+    digitar(el, 'Forma farmacêutica', 'v2');
+    digitar(el, 'Validade do produto', '24');
+    digitar(el, 'Unidade da validade', 'meses');
+    digitar(el, 'Idade mínima (anos)', '12');
+    const caixas = [...el.querySelectorAll<HTMLInputElement>('fieldset input[type="checkbox"]')];
+    expect(caixas.length).toBeGreaterThanOrEqual(4); // destinação e cuidados, dois valores cada
+    caixas[0]?.click();
+    caixas[1]?.click();
+    await esperar(f);
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_extensao']).toMatchObject({
+      classe_terapeutica_id: 'v1',
+      forma_farmaceutica_id: 'v2',
+      validade_produto_valor: 24,
+      validade_produto_unidade: 'meses',
+      idade_minima_anos: 12,
+      destinacoes: ['v1', 'v2'],
+      cuidados_conservacao: [],
+      data_registro: null,
+      via_administracao_id: null,
+    });
+  });
+
   it('não tem violações de acessibilidade', async () => {
     preparar();
     const { f } = await abrir(REGISTRO);

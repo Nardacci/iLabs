@@ -471,6 +471,17 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 63: Produto completo, 1ª fatia: medicamento e embalagem (NÃO aplicada, aguarda autorização)
+
+Arquivo: `banco/migracoes/20270207090000_produto_medicamento_completo.sql` (AR-PRD-01, fatia PRD-1; D-PRD-01 a 11). Teste: `banco/testes/testes_produto_medicamento.mjs` (37 verificações; apoio em `apoio_produto.mjs`).
+
+- **Listas de apoio (8 novas, total 14):** classe terapêutica (14 grupos ATC), forma farmacêutica, via de administração, restrição de uso e venda, destinação do produto, cuidados de conservação, acondicionamento e embalagem de apresentação. Carga inicial **sugerida** (a Qualidade ajusta na tela Listas); empresa nova recebe por gatilho.
+- **`materiais_medicamento`:** saem os seis textos livres e a validade em meses; entram `data_registro`, `validade_produto_valor` + `validade_produto_unidade` (dias até 3650, meses até 120, anos até 10), `uso_adulto`, `uso_pediatrico`, `idade_minima_anos` (0 a 120), `idade_minima_meses` (0 a 11), seis escolhas de lista (classe, forma, via, restrição de venda, acondicionamento, embalagem de apresentação), `destinacoes` e `cuidados_conservacao` (vários valores) e `ium_cuidados`, `ium_conteudo`.
+- **`materiais_embalagem`:** acondicionamento e apresentação passam a valores das mesmas listas (pelo menos um).
+- **Regras no banco:** registro na ANVISA com 13 dígitos (guardado sem pontuação); data do registro entre 01/01/1980 e hoje e não posterior à validade do registro; valor de lista da lista certa, da empresa e ativo (também entre os vários); `salvar_material` exige do produto acabado ativo: data do registro (se não for notificação simplificada), classe, forma, via, restrição de venda, uso adulto ou pediátrico, validade, destinação, acondicionamento, embalagem de apresentação, cuidados de conservação e classificação.
+- **Vem do legado (achados corrigidos):** texto livre onde o legado usa lista; validade do produto só em meses; sem faixa etária; sem data do registro.
+- **Falta (próximas fatias):** aba Estrutura e fórmula dentro do Produto (PRD-2), Item (PRD-3), duplicar produto e rótulo "Produto" no menu (PRD-4).
+
 ## Migração 62: Estabilidade do produto acabado (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270206090000_estabilidade.sql` (AR-ETB-01; D-ETB-01 a 08). Teste: `banco/testes/testes_estabilidade.mjs` (83 verificações).

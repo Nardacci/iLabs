@@ -3571,40 +3571,40 @@ export type Database = {
           id: string
           empresa_id: string
           material_id: string
-          acondicionamento: string | null
-          apresentacao: string | null
           situacao: string
           ativo: boolean | null
           criado_em: string
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          acondicionamento_id: string | null
+          apresentacao_id: string | null
         }
         Insert: {
           id?: string
           empresa_id: string
           material_id: string
-          acondicionamento?: string | null
-          apresentacao?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
         }
         Update: {
           id?: string
           empresa_id?: string
           material_id?: string
-          acondicionamento?: string | null
-          apresentacao?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
         }
         Relationships: []
       }
@@ -3703,13 +3703,6 @@ export type Database = {
           notificacao_simplificada: boolean
           registro_anvisa: string | null
           registro_validade: string | null
-          validade_produto_meses: number | null
-          classe_terapeutica: string | null
-          forma_farmaceutica: string | null
-          via_administracao: string | null
-          restricao_uso: string | null
-          destinacao: string | null
-          conservacao: string | null
           composicao: string | null
           gtin: string | null
           situacao: string
@@ -3718,6 +3711,23 @@ export type Database = {
           criado_por: string | null
           atualizado_em: string | null
           atualizado_por: string | null
+          data_registro: string | null
+          validade_produto_valor: number | null
+          validade_produto_unidade: string | null
+          uso_adulto: boolean
+          uso_pediatrico: boolean
+          idade_minima_anos: number | null
+          idade_minima_meses: number | null
+          classe_terapeutica_id: string | null
+          forma_farmaceutica_id: string | null
+          via_administracao_id: string | null
+          restricao_venda_id: string | null
+          acondicionamento_id: string | null
+          apresentacao_id: string | null
+          destinacoes: string[]
+          cuidados_conservacao: string[]
+          ium_cuidados: string | null
+          ium_conteudo: string | null
         }
         Insert: {
           id?: string
@@ -3726,13 +3736,6 @@ export type Database = {
           notificacao_simplificada?: boolean
           registro_anvisa?: string | null
           registro_validade?: string | null
-          validade_produto_meses?: number | null
-          classe_terapeutica?: string | null
-          forma_farmaceutica?: string | null
-          via_administracao?: string | null
-          restricao_uso?: string | null
-          destinacao?: string | null
-          conservacao?: string | null
           composicao?: string | null
           gtin?: string | null
           situacao?: string
@@ -3741,6 +3744,23 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          data_registro?: string | null
+          validade_produto_valor?: number | null
+          validade_produto_unidade?: string | null
+          uso_adulto?: boolean
+          uso_pediatrico?: boolean
+          idade_minima_anos?: number | null
+          idade_minima_meses?: number | null
+          classe_terapeutica_id?: string | null
+          forma_farmaceutica_id?: string | null
+          via_administracao_id?: string | null
+          restricao_venda_id?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
+          destinacoes?: string[]
+          cuidados_conservacao?: string[]
+          ium_cuidados?: string | null
+          ium_conteudo?: string | null
         }
         Update: {
           id?: string
@@ -3749,13 +3769,6 @@ export type Database = {
           notificacao_simplificada?: boolean
           registro_anvisa?: string | null
           registro_validade?: string | null
-          validade_produto_meses?: number | null
-          classe_terapeutica?: string | null
-          forma_farmaceutica?: string | null
-          via_administracao?: string | null
-          restricao_uso?: string | null
-          destinacao?: string | null
-          conservacao?: string | null
           composicao?: string | null
           gtin?: string | null
           situacao?: string
@@ -3764,6 +3777,23 @@ export type Database = {
           criado_por?: string | null
           atualizado_em?: string | null
           atualizado_por?: string | null
+          data_registro?: string | null
+          validade_produto_valor?: number | null
+          validade_produto_unidade?: string | null
+          uso_adulto?: boolean
+          uso_pediatrico?: boolean
+          idade_minima_anos?: number | null
+          idade_minima_meses?: number | null
+          classe_terapeutica_id?: string | null
+          forma_farmaceutica_id?: string | null
+          via_administracao_id?: string | null
+          restricao_venda_id?: string | null
+          acondicionamento_id?: string | null
+          apresentacao_id?: string | null
+          destinacoes?: string[]
+          cuidados_conservacao?: string[]
+          ium_cuidados?: string | null
+          ium_conteudo?: string | null
         }
         Relationships: []
       }

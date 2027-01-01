@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (91) · Claude · Produto completo, fatia PRD-1 (medicamento): migração 63 e formulário
+
+- **Pedido:** o responsável confirmou as decisões D-PRD-01 a 11 ("Confirmar e começar"); esta é a fatia PRD-1 da análise AR-PRD-01.
+- **Feito no banco:** migração `20270207090000_produto_medicamento_completo.sql` (**NÃO aplicada**): 8 listas de apoio novas com carga sugerida; medicamento com data do registro, validade em dias/meses/anos, faixa etária, classe/forma/via/restrição/acondicionamento/embalagem de apresentação por lista, destinação e conservação múltiplas e textos do IUM; embalagem por lista; registro com 13 dígitos; produto acabado ativo só grava completo. Tabelas de medicamento e embalagem estavam vazias no banco aplicado (conferido), sem perda de dados. Testes: 3222 passam, 0 falham (novo `testes_produto_medicamento.mjs`; ajustados os testes antigos que criavam produto com poucos dados).
+- **Feito na tela:** aba "Medicamento" do Produto com listas, caixas de marcação (destinação e conservação), validade com número e unidade, faixa etária, data do registro e os três textos do IUM. Tipos do banco regerados. 582 testes do front, lint, formatação e build verdes.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 63); `docs/roadmap/analise-produto-item-legado.md`.
+- **Não fiz:** não vi a tela no navegador (e2e só no CI). A carga das listas é sugestão, a conferir com a Qualidade.
+- **Próximo:** aplicar a migração 63 (aguarda "Autorizo aplicar"); depois PRD-2 (Estrutura e fórmula dentro do Produto).
+
 ## 2027-01-01 (90) · Claude · Análise do cadastro de Produto e de Item do legado (AR-PRD-01)
 
 - **Pedido do responsável:** o cadastro que temos está "muito aquém do planejado"; analisar o cadastro de Produto (Produção) e o de Item (Estoque) do legado. **Diretrizes dadas no mesmo pedido:** um único cadastro, o de **Produto**; e nele ficam a estrutura do produto, as fórmulas e o que mais o produto precisar.
