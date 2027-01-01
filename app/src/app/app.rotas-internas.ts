@@ -726,6 +726,28 @@ export const rotasInternas: Routes = [
     loadComponent: () => import('./qualidade/etiquetas').then((m) => m.Etiquetas),
   },
   {
+    path: 'qualidade/estabilidade/protocolos',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Protocolos de estabilidade',
+      funcao: 'qualidade.estabilidade',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () =>
+      import('./qualidade/estabilidade-protocolos').then((m) => m.EstabilidadeProtocolos),
+  },
+  {
+    path: 'qualidade/estabilidade/estudos',
+    canActivate: [guardaPermissao],
+    data: dados({
+      titulo: 'Estudos de estabilidade',
+      funcao: 'qualidade.estabilidade',
+      menu: { grupo: 'Qualidade' },
+    }),
+    loadComponent: () =>
+      import('./qualidade/estabilidade-estudos').then((m) => m.EstabilidadeEstudos),
+  },
+  {
     path: 'qualidade/qualificacao-fornecedor',
     canActivate: [guardaPermissao],
     data: dados({
