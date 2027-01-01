@@ -471,6 +471,17 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 65: Produto completo, 3ª fatia: dados do Item (NÃO aplicada, aguarda autorização)
+
+Arquivo: `banco/migracoes/20270209090000_produto_item_dados.sql` (AR-PRD-01, fatia PRD-3; D-PRD-04, 08, 10). Teste: `banco/testes/testes_produto_item.mjs` (40 verificações).
+
+- **`materiais` (12 colunas novas):** `gtin` (para qualquer tipo, sai do medicamento; um GTIN identifica um só produto), `custo_inicial` (opcional), `peso_kg`, `altura_cm`, `largura_cm`, `profundidade_cm`, `empilhamento_max` (1 a 100), `dias_reposicao` (0 a 3650), `exige_pesagem_entrada`, `grau_pureza_pct` (acima de 0 e até 100), `tipo_substancia_id` (lista da Portaria 344) e `comercializado`.
+- **Tabelas novas:** `material_almoxarifados` (almoxarifados permitidos) e `material_codigos_externos` (sistema e código do produto em outros sistemas; o mesmo código não repete no mesmo sistema). Sem exclusão física: retirar inativa.
+- **Regras no banco (produto ativo, em `salvar_material`):** teor exige o grau de pureza; substância controlada exige o tipo de substância; o tipo só vale em substância controlada; o almoxarifado padrão precisa estar entre os permitidos (quando há permitidos).
+- **Lista de apoio nova:** `tipo_substancia` (A1 a F), carga sugerida a conferir com a Qualidade (agora 15 listas).
+- **Vem do legado (achados corrigidos):** GTIN só no medicamento; pesagem só na saída; teor sem grau de pureza; substância controlada só como marca.
+- **Falta:** o Estoque ainda não confere os almoxarifados permitidos nas movimentações nem se o produto cabe no endereço pelas medidas; nível de segurança, contas contábeis, cliente e SJB ficaram de fora (decisões D-PRD-04 e 05).
+
 ## Migração 64: Produto completo, 2ª fatia: fórmula com concentração e percentual (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270208090000_formula_com_concentracao.sql` (AR-PRD-01, fatia PRD-2; D-PRD-06 e 07). Teste: `banco/testes/testes_formula_concentracao.mjs` (22 verificações).

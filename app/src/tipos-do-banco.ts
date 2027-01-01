@@ -3485,6 +3485,18 @@ export type Database = {
           condicao_armazenagem_id: string | null
           exige_pesagem: boolean
           diferenca_pesagem_pct: number | null
+          gtin: string | null
+          custo_inicial: number | null
+          peso_kg: number | null
+          altura_cm: number | null
+          largura_cm: number | null
+          profundidade_cm: number | null
+          empilhamento_max: number | null
+          dias_reposicao: number | null
+          exige_pesagem_entrada: boolean
+          grau_pureza_pct: number | null
+          tipo_substancia_id: string | null
+          comercializado: boolean
         }
         Insert: {
           id?: string
@@ -3524,6 +3536,18 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           exige_pesagem?: boolean
           diferenca_pesagem_pct?: number | null
+          gtin?: string | null
+          custo_inicial?: number | null
+          peso_kg?: number | null
+          altura_cm?: number | null
+          largura_cm?: number | null
+          profundidade_cm?: number | null
+          empilhamento_max?: number | null
+          dias_reposicao?: number | null
+          exige_pesagem_entrada?: boolean
+          grau_pureza_pct?: number | null
+          tipo_substancia_id?: string | null
+          comercializado?: boolean
         }
         Update: {
           id?: string
@@ -3563,6 +3587,18 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           exige_pesagem?: boolean
           diferenca_pesagem_pct?: number | null
+          gtin?: string | null
+          custo_inicial?: number | null
+          peso_kg?: number | null
+          altura_cm?: number | null
+          largura_cm?: number | null
+          profundidade_cm?: number | null
+          empilhamento_max?: number | null
+          dias_reposicao?: number | null
+          exige_pesagem_entrada?: boolean
+          grau_pureza_pct?: number | null
+          tipo_substancia_id?: string | null
+          comercializado?: boolean
         }
         Relationships: []
       }
@@ -3704,7 +3740,6 @@ export type Database = {
           registro_anvisa: string | null
           registro_validade: string | null
           composicao: string | null
-          gtin: string | null
           situacao: string
           ativo: boolean | null
           criado_em: string
@@ -3737,7 +3772,6 @@ export type Database = {
           registro_anvisa?: string | null
           registro_validade?: string | null
           composicao?: string | null
-          gtin?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
@@ -3770,7 +3804,6 @@ export type Database = {
           registro_anvisa?: string | null
           registro_validade?: string | null
           composicao?: string | null
-          gtin?: string | null
           situacao?: string
           ativo?: boolean | null
           criado_em?: string
@@ -3794,6 +3827,87 @@ export type Database = {
           cuidados_conservacao?: string[]
           ium_cuidados?: string | null
           ium_conteudo?: string | null
+        }
+        Relationships: []
+      }
+      material_almoxarifados: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          almoxarifado_id: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          almoxarifado_id: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          almoxarifado_id?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Relationships: []
+      }
+      material_codigos_externos: {
+        Row: {
+          id: string
+          empresa_id: string
+          material_id: string
+          sistema: string
+          codigo: string
+          situacao: string
+          ativo: boolean | null
+          criado_em: string
+          criado_por: string | null
+          atualizado_em: string | null
+          atualizado_por: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          material_id: string
+          sistema: string
+          codigo: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          material_id?: string
+          sistema?: string
+          codigo?: string
+          situacao?: string
+          ativo?: boolean | null
+          criado_em?: string
+          criado_por?: string | null
+          atualizado_em?: string | null
+          atualizado_por?: string | null
         }
         Relationships: []
       }

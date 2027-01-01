@@ -32,10 +32,10 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, 
   registrar('produto acabado sem os dados de medicamento é recusado', !!t.erro && /medicamento/.test(t.erro), t.erro);
   t = await salvar(null, medBase('S-MED', 'Medicamento vencido'), await medicamentoCompleto(q, { registro_validade: '2020-01-01' }));
   registrar('registro ANVISA vencido é recusado e nada fica gravado', !!t.erro && /vencido/.test(t.erro) && (await contar('materiais', `codigo = 'S-MED'`)) === 0, t.erro);
-  t = await salvar(null, medBase('S-MED', 'Medicamento válido'), await medicamentoCompleto(q, { gtin: '7891000100103' }));
+  t = await salvar(null, { ...medBase('S-MED', 'Medicamento válido'), gtin: '7891000100103' }, await medicamentoCompleto(q));
   registrar('grava o medicamento com registro válido e GTIN', !t.erro, t.erro);
   const med = t.id;
-  t = await salvar(null, medBase('S-MED2', 'Medicamento GTIN ruim'), await medicamentoCompleto(q, { notificacao_simplificada: true, gtin: '7891000100104' }));
+  t = await salvar(null, { ...medBase('S-MED2', 'Medicamento GTIN ruim'), gtin: '7891000100104' }, await medicamentoCompleto(q, { notificacao_simplificada: true }));
   registrar('GTIN com dígito errado é recusado e nada fica gravado', !!t.erro && (await contar('materiais', `codigo = 'S-MED2'`)) === 0, t.erro);
   t = await salvar(null, medBase('S-MED3', 'Notificado'), await medicamentoCompleto(q, { notificacao_simplificada: true, registro_anvisa: null, registro_validade: null, data_registro: null }));
   registrar('notificação simplificada dispensa o registro', !t.erro, t.erro);

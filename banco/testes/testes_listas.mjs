@@ -15,7 +15,7 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   console.log('  valores iniciais');
   const cont = async (emp, lista) => (await q(`select count(*)::int n from ilab.lista_valores where empresa_id = '${emp}' and lista = '${lista}'`))[0].n;
   registrar('as duas empresas existentes receberam os valores iniciais', (await cont(eA, 'escolaridade')) === 7 && (await cont(eB, 'escolaridade')) === 7 && (await cont(eA, 'grau_contaminacao')) === 4);
-  registrar('o catálogo tem 14 listas', (await q(`select count(*)::int n from ilab.listas`))[0].n === 14);
+  registrar('o catálogo tem 15 listas', (await q(`select count(*)::int n from ilab.listas`))[0].n === 15);
   const nova = (await q(`insert into ilab.empresas (codigo, nome) values ('LSTNOVA', 'Empresa de listas') returning id`))[0].id;
   registrar('empresa nova nasce com os valores iniciais', (await cont(nova, 'tipo_agua')) === 3 && (await cont(nova, 'tipo_manutencao')) === 4);
 

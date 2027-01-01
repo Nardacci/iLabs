@@ -118,7 +118,13 @@ describe('formulário do Material', () => {
   it('mostra a aba dos dados do tipo só quando o tipo pede', async () => {
     preparar();
     const { f, el } = await abrir();
-    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+    expect(abas(el)).toEqual([
+      'Geral',
+      'Controles',
+      'Armazenagem',
+      'Fornecedores',
+      'Códigos externos',
+    ]);
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
     expect(abas(el)).toContain('Medicamento');
@@ -130,7 +136,13 @@ describe('formulário do Material', () => {
     expect(abas(el)).toContain('Embalagem');
     digitar(el, 'Tipo', 'material_apoio');
     await esperar(f);
-    expect(abas(el)).toEqual(['Geral', 'Controles', 'Armazenagem', 'Fornecedores']);
+    expect(abas(el)).toEqual([
+      'Geral',
+      'Controles',
+      'Armazenagem',
+      'Fornecedores',
+      'Códigos externos',
+    ]);
   });
 
   it('na inclusão envia material, dados do tipo e fornecedores numa chamada só', async () => {
@@ -280,6 +292,41 @@ describe('formulário do Material', () => {
     digitar(nova.el, 'Tipo', 'produto_acabado');
     await esperar(nova.f);
     expect(abas(nova.el)).not.toContain('Estrutura e fórmula'); // produto novo ainda não tem fórmula
+  });
+
+  it('envia os dados do Item, os almoxarifados permitidos e os códigos externos junto', async () => {
+    const { banco } = preparar();
+    const { f, el } = await abrir();
+    digitar(el, 'Código', 'MP-200');
+    digitar(el, 'Descrição', 'Talco');
+    digitar(el, 'Tipo', 'excipiente');
+    digitar(el, 'Unidade de medida', 'u1');
+    digitar(el, 'GTIN (código de barras)', '7891000100103');
+    clicar(el, 'Armazenagem');
+    await esperar(f);
+    digitar(el, 'Peso (kg)', '25,5');
+    digitar(el, 'Empilhamento máximo (volumes)', '3');
+    clicar(el, 'Códigos externos');
+    await esperar(f);
+    clicar(el, 'Acrescentar código externo');
+    await esperar(f);
+    digitar(el, 'Sistema', 'ERP antigo');
+    digitar(el, 'Código', 'X-100');
+    clicar(el, 'Salvar');
+    await esperar(f);
+    const args = banco.chamadas.find((c) => c.nome === 'salvar_material')?.args as Record<
+      string,
+      unknown
+    >;
+    expect(args['p_dados']).toMatchObject({
+      gtin: '7891000100103',
+      peso_kg: 25.5,
+      empilhamento_max: 3,
+      altura_cm: null,
+      tipo_substancia_id: null,
+      almoxarifados_permitidos: [],
+      codigos_externos: [{ sistema: 'ERP antigo', codigo: 'X-100' }],
+    });
   });
 
   it('não tem violações de acessibilidade', async () => {

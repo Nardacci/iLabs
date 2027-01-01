@@ -48,7 +48,8 @@ interface CampoDoMaterial {
   lista?: string;
 }
 
-type Aba = 'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores' | 'formula';
+type Aba =
+  'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores' | 'codigos' | 'formula';
 
 const COM_FORMULA = new Set(['produto_acabado', 'produto_intermediario']);
 
@@ -83,6 +84,19 @@ const GERAL: readonly CampoDoMaterial[] = [
     ref: { tabela: 'classificacoes_material', rotulo: 'nome' },
   },
   { nome: 'ncm', rotulo: 'NCM', max: 8, dica: '8 dígitos, só números.' },
+  {
+    nome: 'gtin',
+    rotulo: 'GTIN (código de barras)',
+    max: 14,
+    dica: '8, 12, 13 ou 14 dígitos. Um GTIN identifica um só produto.',
+  },
+  {
+    nome: 'custo_inicial',
+    rotulo: 'Custo inicial (opcional)',
+    tipo: 'numero',
+    dica: 'O custo médio e o último são calculados pelo Estoque.',
+  },
+  { nome: 'comercializado', rotulo: 'Comercializado (permite venda)', tipo: 'simnao' },
 ];
 
 const CONTROLES: readonly CampoDoMaterial[] = [
@@ -92,6 +106,12 @@ const CONTROLES: readonly CampoDoMaterial[] = [
   { nome: 'prazo_reteste_dias', rotulo: 'Prazo de reteste (dias)', tipo: 'numero' },
   { nome: 'controla_destruicao', rotulo: 'Controla destruição', tipo: 'simnao' },
   { nome: 'exige_teor', rotulo: 'Exige teor', tipo: 'simnao' },
+  {
+    nome: 'grau_pureza_pct',
+    rotulo: 'Grau de pureza esperado (%)',
+    tipo: 'numero',
+    dica: 'Obrigatório quando exige teor. Acima de 0 e até 100.',
+  },
   { nome: 'exige_umidade', rotulo: 'Exige umidade', tipo: 'simnao' },
   { nome: 'exige_amostra_retencao', rotulo: 'Exige amostra de retenção', tipo: 'simnao' },
   { nome: 'exige_amostra_referencia', rotulo: 'Exige amostra de referência', tipo: 'simnao' },
@@ -100,6 +120,14 @@ const CONTROLES: readonly CampoDoMaterial[] = [
   { nome: 'controle_policia_federal', rotulo: 'Controle da Polícia Federal', tipo: 'simnao' },
   { nome: 'controle_exercito', rotulo: 'Controle do Exército', tipo: 'simnao' },
   { nome: 'substancia_controlada', rotulo: 'Substância controlada', tipo: 'simnao' },
+  {
+    nome: 'tipo_substancia_id',
+    rotulo: 'Tipo de substância (Portaria 344)',
+    tipo: 'lista',
+    lista: 'tipo_substancia',
+    dica: 'Obrigatório quando a substância é controlada.',
+  },
+  { nome: 'exige_pesagem_entrada', rotulo: 'Exige pesagem na entrada', tipo: 'simnao' },
   { nome: 'exige_pesagem', rotulo: 'Exige pesagem na saída', tipo: 'simnao' },
   {
     nome: 'diferenca_pesagem_pct',
@@ -132,6 +160,24 @@ const ARMAZENAGEM: readonly CampoDoMaterial[] = [
     padrao: 'true',
   },
   { nome: 'exige_fabricante', rotulo: 'Exige fabricante', tipo: 'simnao' },
+  {
+    nome: 'almoxarifados_permitidos',
+    rotulo: 'Almoxarifados permitidos',
+    tipo: 'multipla',
+    ref: { tabela: 'almoxarifados', rotulo: 'nome' },
+    dica: 'Se marcar algum, o almoxarifado padrão precisa estar entre eles.',
+  },
+  { nome: 'peso_kg', rotulo: 'Peso (kg)', tipo: 'numero' },
+  { nome: 'altura_cm', rotulo: 'Altura (cm)', tipo: 'numero' },
+  { nome: 'largura_cm', rotulo: 'Largura (cm)', tipo: 'numero' },
+  { nome: 'profundidade_cm', rotulo: 'Profundidade (cm)', tipo: 'numero' },
+  {
+    nome: 'empilhamento_max',
+    rotulo: 'Empilhamento máximo (volumes)',
+    tipo: 'numero',
+    dica: 'De 1 a 100.',
+  },
+  { nome: 'dias_reposicao', rotulo: 'Dias de reposição', tipo: 'numero', dica: 'De 0 a 3650.' },
 ];
 
 const INSUMO: readonly CampoDoMaterial[] = [
@@ -244,7 +290,6 @@ const MEDICAMENTO: readonly CampoDoMaterial[] = [
     lista: 'cuidado_conservacao',
     obrigatorio: true,
   },
-  { nome: 'gtin', rotulo: 'GTIN', max: 14, dica: 'Código de barras de 8, 12, 13 ou 14 dígitos.' },
   { nome: 'composicao', rotulo: 'Composição (texto do IUM)', tipo: 'textolongo', max: 2000 },
   { nome: 'ium_cuidados', rotulo: 'Cuidados (texto do IUM)', tipo: 'textolongo', max: 2000 },
   { nome: 'ium_conteudo', rotulo: 'Conteúdo (texto do IUM)', tipo: 'textolongo', max: 2000 },
@@ -277,6 +322,7 @@ const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'armazenagem', rotulo: 'Armazenagem' },
   { id: 'extensao', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
+  { id: 'codigos', rotulo: 'Códigos externos' },
   { id: 'formula', rotulo: 'Estrutura e fórmula' },
 ];
 
@@ -392,6 +438,41 @@ function extensaoDoTipo(tipo: string): {
       <div id="painel-material" role="tabpanel" [attr.aria-labelledby]="'aba-material-' + aba()">
         @if (aba() === 'formula') {
           <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
+        } @else if (aba() === 'codigos') {
+          <p class="dica">
+            Código deste produto em outros sistemas (o sistema antigo, um distribuidor, um cliente).
+            O mesmo código não se repete no mesmo sistema.
+          </p>
+          @for (e of codigos.controls; track e; let i = $index) {
+            <div
+              class="item"
+              [formGroup]="e"
+              role="group"
+              [attr.aria-label]="'Código externo ' + (i + 1)"
+            >
+              <div class="item-topo">
+                <strong>Código externo {{ i + 1 }}</strong>
+                <button type="button" class="btn" (click)="tirarCodigo(i)">Retirar</button>
+              </div>
+              <div class="grade-campos">
+                <il-campo
+                  rotulo="Sistema"
+                  [obrigatorio]="true"
+                  [maximo]="40"
+                  [controle]="g(e, 'sistema')"
+                />
+                <il-campo
+                  rotulo="Código"
+                  [obrigatorio]="true"
+                  [maximo]="60"
+                  [controle]="g(e, 'codigo')"
+                />
+              </div>
+            </div>
+          }
+          <button type="button" class="btn" (click)="acrescentarCodigo()">
+            Acrescentar código externo
+          </button>
         } @else if (aba() === 'fornecedores') {
           <p class="dica">
             Pessoas jurídicas que fornecem ou fabricam este material. O papel precisa estar marcado
@@ -530,6 +611,7 @@ export class FormularioMaterial implements OnInit {
   /** Todos os campos do formulário (material e dados do tipo) ficam num grupo só, pelo nome da coluna. */
   protected readonly formulario = new FormGroup<Record<string, FormControl<string>>>({});
   protected readonly fornecedores = new FormArray<GrupoDeTexto>([]);
+  protected readonly codigos = new FormArray<GrupoDeTexto>([]);
   protected readonly motivo = new FormControl('', { nonNullable: true });
   protected readonly formMotivo = new FormGroup({ motivo: this.motivo });
 
@@ -588,13 +670,16 @@ export class FormularioMaterial implements OnInit {
     const atual = this.fotografia() as Record<string, unknown>;
     const campos = [...GERAL, ...CONTROLES, ...ARMAZENAGEM, ...(this.extensao()?.campos ?? [])];
     for (const campo of campos) {
-      const antes = texto((ini['campos'] as Linha | undefined)?.[campo.nome]);
-      if (antes !== texto((atual['campos'] as Linha)[campo.nome])) {
+      const antes = (ini['campos'] as Linha | undefined)?.[campo.nome];
+      if (JSON.stringify(antes) !== JSON.stringify((atual['campos'] as Linha)[campo.nome])) {
         lista.push(`${campo.rotulo} mudou`);
       }
     }
     if (JSON.stringify(ini['fornecedores']) !== JSON.stringify(atual['fornecedores'])) {
       lista.push('Fornecedores e fabricantes mudaram');
+    }
+    if (JSON.stringify(ini['codigos']) !== JSON.stringify(atual['codigos'])) {
+      lista.push('Códigos externos mudaram');
     }
     return lista;
   });
@@ -619,6 +704,7 @@ export class FormularioMaterial implements OnInit {
         this.c(campo.nome).setValue(texto(r[campo.nome]));
       }
       this.tipo.set(texto(r['tipo']));
+      await this.carregarListasDeApoio([...GERAL, ...CONTROLES, ...ARMAZENAGEM], r);
       const id = texto(r['id']);
       try {
         const ext = extensaoDoTipo(this.tipo());
@@ -639,6 +725,17 @@ export class FormularioMaterial implements OnInit {
           { onde: { material_id: id, situacao: 'ativo' }, ordenarPor: 'criado_em' },
         );
         for (const f of forn) this.fornecedores.push(this.novoFornecedor(f));
+        const alm = await this.consulta.linhas('material_almoxarifados', 'almoxarifado_id', {
+          onde: { material_id: id, situacao: 'ativo' },
+        });
+        this.c('almoxarifados_permitidos').setValue(
+          alm.map((a) => texto(a['almoxarifado_id'])).join(','),
+        );
+        const cods = await this.consulta.linhas('material_codigos_externos', 'sistema,codigo', {
+          onde: { material_id: id, situacao: 'ativo' },
+          ordenarPor: 'criado_em',
+        });
+        for (const c of cods) this.codigos.push(this.novoCodigo(c));
       } catch (e) {
         this.erro.set(mensagemDeErro(e));
       }
@@ -648,6 +745,7 @@ export class FormularioMaterial implements OnInit {
     this.inicial = JSON.stringify(this.fotografia());
     this.formulario.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
     this.fornecedores.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
+    this.codigos.valueChanges.subscribe(() => this.versao.update((v) => v + 1));
   }
 
   /** Listas de escolha: só os registros ativos (mais o que já estava gravado, que o banco aceita). */
@@ -779,6 +877,28 @@ export class FormularioMaterial implements OnInit {
     });
   }
 
+  protected acrescentarCodigo(): void {
+    this.codigos.push(this.novoCodigo({}));
+  }
+
+  protected tirarCodigo(i: number): void {
+    this.codigos.removeAt(i);
+  }
+
+  private novoCodigo(valores: Linha): GrupoDeTexto {
+    return new FormGroup<Record<string, FormControl<string>>>({
+      sistema: new FormControl(texto(valores['sistema']), { nonNullable: true }),
+      codigo: new FormControl(texto(valores['codigo']), { nonNullable: true }),
+    });
+  }
+
+  private itensDeCodigo(): Record<string, string>[] {
+    return this.codigos.controls.map((grupo) => ({
+      sistema: (grupo.controls['sistema']?.value ?? '').trim(),
+      codigo: (grupo.controls['codigo']?.value ?? '').trim(),
+    }));
+  }
+
   protected acrescentarFornecedor(): void {
     this.fornecedores.push(this.novoFornecedor({}));
   }
@@ -824,11 +944,16 @@ export class FormularioMaterial implements OnInit {
     });
   }
 
-  private fotografia(): { campos: Linha; fornecedores: Record<string, string>[] } {
+  private fotografia(): {
+    campos: Linha;
+    fornecedores: Record<string, string>[];
+    codigos: Record<string, string>[];
+  } {
     const ext = this.extensao()?.campos ?? [];
     return {
       campos: this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM, ...ext]),
       fornecedores: this.itensDeFornecedor(),
+      codigos: this.itensDeCodigo(),
     };
   }
 
@@ -869,7 +994,10 @@ export class FormularioMaterial implements OnInit {
       const ext = this.extensao();
       const id = await this.banco.rpc('salvar_material', {
         p_id: (atual ? texto(atual['id']) : null) as unknown as string, // nulo = inclusão (o banco aceita)
-        p_dados: this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM]),
+        p_dados: {
+          ...this.objeto([...GERAL, ...CONTROLES, ...ARMAZENAGEM]),
+          codigos_externos: this.itensDeCodigo(),
+        },
         p_extensao: ext ? this.objeto(ext.campos) : null,
         p_fornecedores: this.itensDeFornecedor(),
         p_motivo: (atual ? this.motivo.value : null) as unknown as string,

@@ -113,12 +113,12 @@ export async function rodar({ db, registrar, como, tenta, dono, A, B, X, eA, eB 
   registrar('medicamento sem registro e sem notificação simplificada é recusado', !!t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada) values ('${pa2.id}', true)`);
   registrar('produto com notificação simplificada não precisa de registro', !t.erro, t.erro);
-  const pa3 = await mat('MU-023', 'Pomada com GTIN', 'produto_acabado');
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '4006381333932')`);
+  const pa3 = await mat('MU-023', 'Pomada com GTIN', 'material_apoio');
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"4006381333932"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN com dígito verificador errado é recusado', !!t.erro, t.erro);
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '40063813339AB')`);
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"40063813339AB"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN com letras é recusado', !!t.erro, t.erro);
-  t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada, gtin) values ('${pa3.id}', true, '4006381333931')`);
+  t = await tenta(`select ilab.salvar_material('${pa3.id}', '{"gtin":"4006381333931"}'::jsonb, null, null, 'Teste de GTIN')`);
   registrar('GTIN-13 válido grava', !t.erro, t.erro);
   t = await tenta(`insert into ilab.materiais_medicamento (material_id, notificacao_simplificada) values ('${m1.id}', true)`);
   registrar('insumo não tem dados de medicamento', !!t.erro && /não valem para este tipo/.test(t.erro), t.erro);
