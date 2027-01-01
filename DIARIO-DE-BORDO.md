@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (97) · Claude · Aba "Estrutura e fórmula" sempre visível no produto
+
+- **Pedido:** o responsável, validando o Produto, não viu a estrutura (itens e quantidades para produzir, ex.: Paracetamol).
+- **Causa:** a aba só aparecia com o produto já gravado e para quem tem a função "Composição do material: elaborar e consultar"; sem isso, sumia sem explicação.
+- **Feito:** a aba aparece sempre que o tipo é produto acabado ou intermediário; produto novo mostra "grave o produto primeiro"; perfil sem acesso mostra qual função pedir. 588 testes do front, lint, formatação e build verdes. Só tela; o banco não mudou.
+- **Onde ver:** Produto, abrir um produto acabado gravado, aba "Estrutura e fórmula".
+
 ## 2027-01-01 (96) · Claude · Produto completo, fatia PRD-4: duplicar e pendências
 
 - **Pedido:** "Começar PRD-4" (AR-PRD-01).
