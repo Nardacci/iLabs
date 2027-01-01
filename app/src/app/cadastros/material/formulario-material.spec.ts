@@ -307,7 +307,7 @@ describe('formulário do Material', () => {
     expect(abas(semTipo.el)).toContain('Estrutura e fórmula');
     clicar(semTipo.el, 'Estrutura e fórmula');
     await esperar(semTipo.f);
-    expect(semTipo.el.textContent).toContain('Informe os itens e as quantidades');
+    expect(semTipo.el.textContent).toContain('Informe o item (pesquise');
     expect(semTipo.el.textContent).toContain('Incluir item');
     const insumo = await abrir({ ...REGISTRO, tipo: 'insumo_ativo' });
     clicar(insumo.el, 'Estrutura e fórmula');
@@ -319,7 +319,7 @@ describe('formulário do Material', () => {
     expect(abas(nova.el)).toContain('Estrutura e fórmula');
     clicar(nova.el, 'Estrutura e fórmula');
     await esperar(nova.f);
-    expect(nova.el.textContent).toContain('Informe os itens e as quantidades');
+    expect(nova.el.textContent).toContain('Informe o item (pesquise');
   });
 
   it('no produto novo inclui itens da estrutura numa grade e manda junto com o produto', async () => {
@@ -333,7 +333,8 @@ describe('formulário do Material', () => {
     await esperar(f);
     digitar(el, 'Código do item', 'ia');
     await esperar(f);
-    expect(el.textContent).toContain('IA-1');
+    expect(el.textContent).toContain('Estrutura do produto: PI-1 · Granel');
+    expect(el.textContent).toContain('Nenhum item incluído ainda.');
     digitar(el, 'Descrição do item', 'zzz');
     await esperar(f);
     expect(el.textContent).toContain('Nenhum item encontrado');
@@ -341,13 +342,18 @@ describe('formulário do Material', () => {
     await esperar(f);
     clicar(el, 'Usar');
     await esperar(f);
-    expect(el.textContent).toContain('Item escolhido: IA-1 · Ativo');
-    digitar(el, 'Quantidade do item', '100');
+    expect(campo(el, 'Código do item').value).toBe('IA-1');
+    expect(campo(el, 'Descrição do item').value).toBe('Ativo');
     clicar(el, 'Incluir item');
     await esperar(f);
+    expect(el.textContent).toContain('Informe a quantidade do item');
+    digitar(el, 'Quantidade do item', '100');
     digitar(el, 'Quantidade-base do produto', '1000');
     digitar(el, 'Rendimento mínimo (%)', '95');
     digitar(el, 'Rendimento máximo (%)', '105');
+    clicar(el, 'Incluir item');
+    await esperar(f);
+    expect(campo(el, 'Quantidade-base do produto').value).toBe('1000');
     expect(el.querySelector('table')?.textContent).toContain('IA-1 · Ativo');
     expect(el.querySelector('table')?.textContent).toContain('100 kg');
     clicar(el, 'Salvar');

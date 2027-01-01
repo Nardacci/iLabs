@@ -390,26 +390,22 @@ function extensaoDoTipo(tipo: string): {
       align-items: end;
       margin: 0 0 10px;
     }
-    .linha-estrutura.busca {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    .linha-estrutura.linha1 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     }
-    .linha-estrutura.inclusao {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    .linha-estrutura.linha2 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
     }
-    .linha-estrutura.lote {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .linha-estrutura .escolhido {
-      margin: 0 0 14px;
+    .produto-da-estrutura {
+      margin: 0 0 6px;
     }
     .sub {
       margin: 14px 0 6px;
       font-size: 1rem;
     }
     @media (max-width: 760px) {
-      .linha-estrutura.busca,
-      .linha-estrutura.inclusao,
-      .linha-estrutura.lote {
+      .linha-estrutura.linha1,
+      .linha-estrutura.linha2 {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -517,10 +513,15 @@ function extensaoDoTipo(tipo: string): {
           @if (comFormula()) {
             <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
           } @else if (!editando()) {
+            <p class="produto-da-estrutura" role="status">
+              Estrutura do produto:
+              <strong>{{ produtoDaEstrutura() }}</strong>
+            </p>
             <p class="dica">
-              Informe os itens e as quantidades para produzir este produto. A estrutura é gravada
-              junto com o produto, como rascunho; depois ela é enviada para aprovação na própria
-              aba.
+              Informe o item (pesquise pelo código ou pela descrição), a quantidade e a perda
+              prevista. A quantidade-base é a quantidade de produto a que as quantidades dos itens
+              se referem, e o rendimento é a faixa esperada, em %, do que será obtido. A estrutura é
+              gravada junto com o produto, como rascunho.
             </p>
             @if (tipoAtual() && !tipoComFormula()) {
               <p class="msg bad" role="status">
@@ -528,19 +529,32 @@ function extensaoDoTipo(tipo: string): {
                 produto a granel ou intermediário têm; o sistema vai recusar a estrutura ao salvar.
               </p>
             }
-            <h3 class="sub">1. Item que compõe o produto</h3>
-            <div class="linha-estrutura busca">
+            <div class="linha-estrutura linha1">
               <il-campo
-                (keydown.enter)="pesquisarItem($event)"
+                (keydown.enter)="impedirEnvio($event)"
                 rotulo="Código do item"
+                [obrigatorio]="true"
                 [controle]="buscaCodigo"
               />
               <il-campo
-                (keydown.enter)="pesquisarItem($event)"
+                (keydown.enter)="impedirEnvio($event)"
                 rotulo="Descrição do item"
+                [obrigatorio]="true"
                 [controle]="buscaDescricao"
               />
-              <button type="button" class="btn" (click)="pesquisarItem()">Pesquisar</button>
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Quantidade do item"
+                modo="decimal"
+                [obrigatorio]="true"
+                [controle]="novaQtd"
+              />
+              <il-campo
+                (keydown.enter)="impedirEnvio($event)"
+                rotulo="Perda prevista (%)"
+                modo="decimal"
+                [controle]="novaPerda"
+              />
             </div>
             @if (listaAberta()) {
               @if (resultadosDaBusca().itens.length > 0) {
@@ -579,86 +593,68 @@ function extensaoDoTipo(tipo: string): {
                 <p class="msg">Nenhum item encontrado.</p>
               }
             }
-            <div class="linha-estrutura inclusao">
-              <p class="escolhido" role="status">
-                @if (itemEscolhido(); as e) {
-                  Item escolhido: <strong>{{ e.codigo }} · {{ e.descricao }}</strong> ({{
-                    e.unidade
-                  }})
-                } @else {
-                  Nenhum item escolhido. Pesquise e clique em Usar.
-                }
-              </p>
-              <il-campo
-                (keydown.enter)="impedirEnvio($event)"
-                rotulo="Quantidade do item"
-                modo="decimal"
-                [controle]="novaQtd"
-              />
-              <il-campo
-                (keydown.enter)="impedirEnvio($event)"
-                rotulo="Perda prevista (%)"
-                modo="decimal"
-                [controle]="novaPerda"
-              />
-              <button type="button" class="btn primary" (click)="incluirItemDaEstrutura()">
-                Incluir item
-              </button>
-            </div>
-            @if (estrutura().length > 0) {
-              <table class="tabela">
-                <caption class="visually-hidden">
-                  Itens da estrutura
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Item</th>
-                    <th scope="col">Quantidade</th>
-                    <th scope="col">Perda (%)</th>
-                    <th scope="col">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (e of estrutura(); track $index) {
-                    <tr>
-                      <td>{{ $index + 1 }}</td>
-                      <td>{{ e.rotulo }}</td>
-                      <td>{{ e.quantidade }} {{ e.unidade }}</td>
-                      <td>{{ e.perda || '0' }}</td>
-                      <td>
-                        <button type="button" class="btn" (click)="tirarItemDaEstrutura($index)">
-                          Remover
-                        </button>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            } @else {
-              <p class="msg">Nenhum item incluído ainda.</p>
+            @if (erroDaEstrutura(); as texto) {
+              <p class="msg bad" role="alert">{{ texto }}</p>
             }
-            <h3 class="sub">2. Dados do lote</h3>
-            <div class="linha-estrutura lote">
+            <div class="linha-estrutura linha2">
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
                 rotulo="Quantidade-base do produto"
                 modo="decimal"
+                [obrigatorio]="true"
                 [controle]="estBase"
               />
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
                 rotulo="Rendimento mínimo (%)"
                 modo="decimal"
+                [obrigatorio]="true"
                 [controle]="estRendMin"
               />
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
                 rotulo="Rendimento máximo (%)"
                 modo="decimal"
+                [obrigatorio]="true"
                 [controle]="estRendMax"
               />
+              <button type="button" class="btn primary" (click)="incluirItemDaEstrutura()">
+                Incluir item
+              </button>
             </div>
+            <table class="tabela">
+              <caption class="visually-hidden">
+                Itens da estrutura
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">Quantidade</th>
+                  <th scope="col">Perda (%)</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of estrutura(); track $index) {
+                  <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ e.rotulo }}</td>
+                    <td>{{ e.quantidade }} {{ e.unidade }}</td>
+                    <td>{{ e.perda || '0' }}</td>
+                    <td>
+                      <button type="button" class="btn" (click)="tirarItemDaEstrutura($index)">
+                        Remover
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5">Nenhum item incluído ainda.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           } @else if (!tipoComFormula()) {
             <p class="msg">
               @if (tipoAtual()) {
@@ -893,6 +889,17 @@ export class FormularioMaterial implements OnInit {
   protected readonly itemEscolhido = signal<ItemPesquisado | null>(null);
   protected readonly listaAberta = signal(false);
   private readonly termos = signal(0);
+  private preenchendoBusca = false;
+  protected readonly erroDaEstrutura = signal<string | null>(null);
+  /** Código e descrição já digitados na aba Geral: a estrutura é deste produto. */
+  protected readonly produtoDaEstrutura = computed(() => {
+    this.versao();
+    const cod = this.c('codigo').value.trim();
+    const desc = this.c('descricao').value.trim();
+    return cod || desc
+      ? `${cod} · ${desc}`.replace(/^ · | · $/g, '')
+      : 'informe o código e a descrição na aba Geral';
+  });
   protected readonly resultadosDaBusca = computed(() => {
     this.termos();
     const cod = this.buscaCodigo.value.trim().toLowerCase();
@@ -1001,6 +1008,8 @@ export class FormularioMaterial implements OnInit {
     // a lista aparece e se atualiza enquanto digita
     for (const c of [this.buscaCodigo, this.buscaDescricao]) {
       c.valueChanges.subscribe(() => {
+        if (this.preenchendoBusca) return;
+        this.itemEscolhido.set(null);
         this.listaAberta.set(true);
         this.termos.update((v) => v + 1);
       });
@@ -1041,17 +1050,33 @@ export class FormularioMaterial implements OnInit {
   }
 
   protected escolherItem(item: ItemPesquisado): void {
+    this.preenchendoBusca = true;
+    this.buscaCodigo.setValue(item.codigo);
+    this.buscaDescricao.setValue(item.descricao);
+    this.preenchendoBusca = false;
     this.itemEscolhido.set(item);
-    this.erroDaJanela.set(null);
+    this.listaAberta.set(false);
+    this.erroDaEstrutura.set(null);
   }
 
   protected incluirItemDaEstrutura(): void {
     const escolhido = this.itemEscolhido();
-    if (!escolhido || !this.novaQtd.value.trim()) {
-      this.erroDaJanela.set('Escolha o item na pesquisa e informe a quantidade.');
+    if (!escolhido) {
+      this.erroDaEstrutura.set('Pesquise o item pelo código ou pela descrição e clique em Usar.');
       return;
     }
-    this.erroDaJanela.set(null);
+    if (
+      !this.novaQtd.value.trim() ||
+      !this.estBase.value.trim() ||
+      !this.estRendMin.value.trim() ||
+      !this.estRendMax.value.trim()
+    ) {
+      this.erroDaEstrutura.set(
+        'Informe a quantidade do item, a quantidade-base e os rendimentos mínimo e máximo.',
+      );
+      return;
+    }
+    this.erroDaEstrutura.set(null);
     this.estrutura.update((l) => [
       ...l,
       {
