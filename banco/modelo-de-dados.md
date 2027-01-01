@@ -221,7 +221,7 @@ Conta pela função `ilab.converter_quantidade` (recusa se não há conversão c
 
 Gravação pela função `ilab.salvar_pessoa_juridica` (uma transação só); leitura direta por RLS.
 
-## Migração 25: avaliação do iLabs pelo cliente (não aplicada)
+## Migração 25: avaliação do iLabs pelo cliente (aplicada em 01/01/2027)
 
 Origem: `docs/roadmap/formularios-de-avaliacao-do-cliente.md` (09/12/2026). Arquivo: `banco/migracoes/20261209090000_avaliacao_do_cliente.sql`; testes em `banco/testes/testes_avaliacao_do_cliente.mjs`.
 
@@ -471,7 +471,7 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
-## Migração 67: Produto completo, 5ª fatia: perda no processo, excesso e correção por teor (não aplicada)
+## Migração 67: Produto completo, 5ª fatia: perda no processo, excesso e correção por teor (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270211090000_formula_perda_excesso_teor.sql` (PRD-5; origem: `docs/roadmap/conhecimento-fabril-medicamentos.md`, RDC 658/2022 art. 134, III). Teste: `banco/testes/testes_formula_perda_excesso.mjs`.
 

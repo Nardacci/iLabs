@@ -1,4 +1,5 @@
 -- iLabs, nova versão. Migração 67: Produto completo, 5ª fatia (PRD-5): substância que se perde no processo, excesso e correção por teor.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_formula_perda_excesso.mjs.
 --
 -- Origem: docs/roadmap/conhecimento-fabril-medicamentos.md (RDC 658/2022, art. 134, III: a fórmula indica a substância que pode
 -- desaparecer no processo) e práticas do setor (excesso para compensar perda prevista; correção pelo teor do lote do insumo).
@@ -268,7 +269,7 @@ begin
         join ilab.material_composicao_itens i2 on i2.composicao_id = c2.id
        where e.nivel < 10)
     select m.id, m.codigo || ' - ' || m.descricao, m.tipo, u.sigla, round(sum(e.qtd), 6),
-           case when bool_or(e.sem_teor) then 'Teor não informado: considerado 100 %%.' end
+           case when bool_or(e.sem_teor) then 'Teor não informado: considerado 100 %.' end
       from exp e
       join ilab.materiais m on m.id = e.item_id and m.empresa_id = v_emp
       join ilab.unidades_medida u on u.id = m.unidade_id and u.empresa_id = m.empresa_id
