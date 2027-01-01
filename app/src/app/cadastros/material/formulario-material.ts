@@ -481,22 +481,18 @@ function extensaoDoTipo(tipo: string): {
         @if (aba() === 'formula') {
           @if (comFormula()) {
             <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
-          } @else if (!tipoComFormula()) {
-            <p class="msg">
-              @if (tipoAtual()) {
-                Este tipo de produto não tem estrutura e fórmula. Só o produto acabado e o produto a
-                granel ou intermediário (semiacabado) têm.
-              } @else {
-                Escolha o tipo na aba Geral. O produto acabado e o produto a granel ou intermediário
-                (semiacabado) têm estrutura e fórmula: os itens e as quantidades para produzi-lo.
-              }
-            </p>
           } @else if (!editando()) {
             <p class="dica">
               Informe os itens e as quantidades para produzir este produto. A estrutura é gravada
               junto com o produto, como rascunho; depois ela é enviada para aprovação na própria
               aba.
             </p>
+            @if (tipoAtual() && !tipoComFormula()) {
+              <p class="msg bad" role="status">
+                Atenção: este tipo de produto não tem estrutura e fórmula. Só o produto acabado e o
+                produto a granel ou intermediário têm; o sistema vai recusar a estrutura ao salvar.
+              </p>
+            }
             <div class="estrutura-nova">
               <div class="grade-campos">
                 <il-campo
@@ -578,6 +574,16 @@ function extensaoDoTipo(tipo: string): {
             } @else {
               <p class="msg">Nenhum item incluído ainda.</p>
             }
+          } @else if (!tipoComFormula()) {
+            <p class="msg">
+              @if (tipoAtual()) {
+                Este tipo de produto não tem estrutura e fórmula. Só o produto acabado e o produto a
+                granel ou intermediário (semiacabado) têm.
+              } @else {
+                Escolha o tipo na aba Geral. O produto acabado e o produto a granel ou intermediário
+                (semiacabado) têm estrutura e fórmula: os itens e as quantidades para produzi-lo.
+              }
+            </p>
           } @else {
             <p class="msg bad" role="status">
               Seu perfil não tem acesso à estrutura e fórmula. Peça ao administrador a função

@@ -307,7 +307,8 @@ describe('formulário do Material', () => {
     expect(abas(semTipo.el)).toContain('Estrutura e fórmula');
     clicar(semTipo.el, 'Estrutura e fórmula');
     await esperar(semTipo.f);
-    expect(semTipo.el.textContent).toContain('Escolha o tipo na aba Geral');
+    expect(semTipo.el.textContent).toContain('Informe os itens e as quantidades');
+    expect(semTipo.el.textContent).toContain('Incluir item');
     const insumo = await abrir({ ...REGISTRO, tipo: 'insumo_ativo' });
     clicar(insumo.el, 'Estrutura e fórmula');
     await esperar(insumo.f);
