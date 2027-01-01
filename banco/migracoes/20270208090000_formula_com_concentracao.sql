@@ -1,5 +1,5 @@
 -- iLabs, nova versão. Migração 64: Produto completo, 2ª fatia (AR-PRD-01, PRD-2): concentração, percentual e parte na fórmula.
--- NÃO APLICADA (aguarda autorização do responsável; CLAUDE.md). Testes: banco/testes/testes_formula_concentracao.mjs.
+-- APLICADA no Supabase em 01/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_formula_concentracao.mjs.
 --
 -- Origem: docs/roadmap/analise-produto-item-legado.md, decisões D-PRD-06 (concentração e percentual) e D-PRD-07 (revestimento).
 -- O legado guardava, em cada item da fórmula, a concentração (valor e unidade), o percentual e o tipo (ativo ou excipiente) e

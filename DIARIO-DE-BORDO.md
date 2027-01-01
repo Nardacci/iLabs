@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (94) · Claude · Migração 64 aplicada no Supabase
+
+- **Feito:** autorizada pelo responsável, a migração `20270208090000_formula_com_concentracao.sql` foi aplicada e conferida: 4 colunas novas nos itens da fórmula, a justificativa da soma, as 3 funções novas e o envio para aprovação já com a conferência dos percentuais. Cabeçalho e `banco/modelo-de-dados.md` marcados como aplicada.
+- **Próximo:** PRD-3 (Item: dados físicos, armazenagem, almoxarifados permitidos, grau de pureza, pesagem na entrada, tipo de substância, códigos externos, GTIN).
+
 ## 2027-01-01 (93) · Claude · Produto completo, fatia PRD-2: fórmula com concentração e aba dentro do Produto
 
 - **Pedido:** "Começar PRD-2" (AR-PRD-01): a estrutura e a fórmula passam a ser uma aba do único cadastro de Produto, com concentração, percentual e parte.
