@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (88) · Claude · Migração 62 (Estabilidade) aplicada no Supabase
+
+- **Autorizado:** "Autorizo aplicar". Conferido no banco real: 5 tabelas com RLS, 20 funções, 2 funções de acesso, 2 parâmetros e 2 tipos de aviso. Cabeçalho da migração e `banco/modelo-de-dados.md` atualizados (a entrada 87 dizia 18 funções; são 20).
+- **Falta:** a tela da Estabilidade (protocolos, estudos, ficha) e o aviso de cobertura anual. Depois, o Monitoramento de água e ambiente (fatia E2).
+
 ## 2027-01-01 (87) · Claude · Estabilidade construída no banco (migração 62, não aplicada)
 
 - **Pedido:** "Aprovo todas" (D-ETB-01 a 08).

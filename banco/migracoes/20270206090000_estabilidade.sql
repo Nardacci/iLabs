@@ -1,5 +1,5 @@
 -- Migração 62: Estabilidade do produto acabado (AR-ETB-01, decisões D-ETB-01 a 08 aprovadas em 31/12/2026).
--- NÃO APLICADA (aguarda "Autorizo aplicar" do responsável).
+-- APLICADA em 01/01/2027, com autorização do responsável. Testes: banco/testes/testes_estabilidade.mjs.
 --
 -- Protocolo versionado e aprovado com assinatura; estudo aberto sobre lote liberado de produto acabado; cada tempo vira
 -- uma coleta de resultados (gerada por botão, na janela da data); o banco classifica dentro ou fora da especificação;

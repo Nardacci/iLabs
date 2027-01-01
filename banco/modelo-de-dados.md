@@ -471,7 +471,7 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
-## Migração 62: Estabilidade do produto acabado (NÃO APLICADA, aguarda autorização)
+## Migração 62: Estabilidade do produto acabado (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270206090000_estabilidade.sql` (AR-ETB-01; D-ETB-01 a 08). Teste: `banco/testes/testes_estabilidade.mjs` (83 verificações).
 
