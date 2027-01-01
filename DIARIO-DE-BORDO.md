@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (104) · Claude · Estrutura do produto novo: tela linear, com o botão no fim
+
+- **Pedido:** item primeiro; sem títulos de seção; campos lineares; "Incluir item" no fim da linha, depois de todos os campos obrigatórios; grade já visível e vazia; a estrutura deve dizer a que produto se refere.
+- **Feito:** linha 1 (Código do item, Descrição do item, Quantidade do item, Perda prevista), linha 2 (Quantidade-base, Rendimento mínimo e máximo e o botão Incluir item); a pesquisa aparece enquanto digita, "Usar" preenche código e descrição; grade sempre visível ("Nenhum item incluído ainda."); linha "Estrutura do produto: código · descrição" no alto; campos obrigatórios marcados; base e rendimentos permanecem preenchidos ao incluir o próximo item. O Salvar grava produto e estrutura juntos (nunca fica estrutura sem produto).
+- **Corrigido de passagem:** as mensagens de validação dessa área não apareciam; agora aparecem em alerta na própria aba. 590 testes, lint, formatação e build verdes. Não visto no navegador.
+
 ## 2027-01-01 (103) · Claude · Estrutura do produto novo reorganizada
 
 - **Pedido:** (1) buscar o item por código e descrição; (2) começar pela escolha do item, não pela quantidade-base; (3) no máximo 2 linhas de campos.
