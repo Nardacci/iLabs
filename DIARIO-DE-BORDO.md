@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (102) · Claude · Estrutura sempre visível no produto novo
+
+- **Pedido:** deixar a estrutura aparecendo no Produto novo independente do tipo.
+- **Feito:** no produto novo os campos da estrutura (quantidade-base, rendimentos, item, quantidade, perda, grade) aparecem sempre; se o tipo escolhido não tem fórmula, a tela avisa e o banco recusa ao salvar. Em produto já gravado, a explicação por tipo continua. 590 testes, lint, formatação e build verdes.
+
 ## 2027-01-01 (101) · Claude · PRD-6: estrutura informada junto com o produto novo
 
 - **Pedido:** na aba "Estrutura e fórmula" do produto novo, poder incluir um ou mais itens com quantidade e vê-los numa grade.
