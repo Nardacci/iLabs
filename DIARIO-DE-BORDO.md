@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-01 (99) · Claude · PRD-5: perda no processo, excesso e correção por teor
+
+- **Pedido:** "os dois itens" (marca "perde-se no processo" e excesso/correção por teor).
+- **Feito:** migração 67 (`20270211090000_formula_perda_excesso_teor.sql`, **ainda não aplicada**) com os campos no item da fórmula, o parâmetro `composicao_permite_excesso` (padrão sim, com justificativa) e o cálculo da necessidade com excesso e teor; tela com os campos, coluna "Ajustes" e teor no cálculo. Detalhe em `banco/modelo-de-dados.md`.
+- **Testes:** banco 3325 passaram, 0 falharam; front 589 testes, lint, formatação e build verdes.
+- **Decisões a confirmar com a Qualidade:** padrão do excesso (permitido com justificativa); o teor é informado por quem calcula, pois o lote ainda não guarda teor.
+- **Falta:** aplicar no Supabase (aguarda autorização) e PR.
+
 ## 2027-01-01 (98) · Claude · Estudo do conhecimento fabril
 
 - **Pedido:** estudar e reunir o maior conhecimento possível sobre fabricação de medicamentos; o responsável também lembrou que o produto semiacabado tem estrutura.
