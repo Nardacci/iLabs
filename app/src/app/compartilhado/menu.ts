@@ -61,6 +61,13 @@ const ESTRUTURA: Estrutura[] = [
   { grupo: 'Estudo do roadmap', icone: 'cadastros', lateral: false },
 ];
 
+/**
+ * Menu do Estoque em montagem (pedido do responsável, 02/01/2027): o menu foi esvaziado e as telas voltam uma a uma.
+ * Para trazer uma tela de volta, acrescente aqui o caminho dela (por exemplo 'estoque/lotes').
+ * As telas continuam existindo e abrem pelo endereço; só deixam de aparecer no menu e na pesquisa.
+ */
+export const ESTOQUE_NO_MENU: ReadonlySet<string> = new Set<string>([]);
+
 /** O menu é GERADO das rotas: criar a rota com `data.menu` já cria o item. `pode` é o resultado de minhas_permissoes. */
 export function menuDasRotas(
   rotas: Route[],
@@ -72,6 +79,7 @@ export function menuDasRotas(
     const d = r.data as DadosDaRota | undefined;
     if (!d?.menu || typeof r.path !== 'string') continue;
     comTela.add(d.menu.grupo);
+    if (d.menu.grupo === 'Estoque' && !ESTOQUE_NO_MENU.has(r.path)) continue;
     if (!pode(d.funcao)) continue;
     const lista = itensPorGrupo.get(d.menu.grupo) ?? [];
     lista.push({ rotulo: d.titulo, rota: `/${r.path}` });
