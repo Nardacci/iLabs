@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (111) · Claude · Medicamento sempre com todos os campos
+
+- **Pedido:** a aba Medicamento deve mostrar todos os campos, e não só quando o tipo escolhido é Produto acabado.
+- **Causa:** com tipo Insumo ou Embalagem, a aba trocava de nome e mostrava os campos daquele tipo; os de medicamento sumiam.
+- **Feito (só tela):** a aba Medicamento mostra sempre os campos de medicamento. Insumo e Embalagem ganharam aba própria ("Insumo farmacêutico", "Embalagem"), que só aparece quando o tipo é um deles. Os dados de medicamento só são gravados quando o tipo é Produto acabado (aviso na aba; a regra segue no banco). 594 testes do front passaram.
+- **Em aberto:** a regra de quando cada aba aparece (tipo, permissão) fica para depois, como combinado.
+
 ## 2027-01-02 (110) · Claude · Aba Medicamento sempre visível e teor do lote
 
 - **Pedido:** "Sim, agora" para o teor e o laudo do fornecedor no lote (D-LOT-11) e deixar a aba Medicamento sempre visível no Produto, independente do tipo.

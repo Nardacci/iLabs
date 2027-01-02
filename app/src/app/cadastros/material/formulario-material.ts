@@ -85,6 +85,7 @@ type Aba =
   | 'controles'
   | 'armazenagem'
   | 'extensao'
+  | 'dadosdotipo'
   | 'fornecedores'
   | 'codigos'
   | 'formula'
@@ -361,7 +362,8 @@ const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'formula', rotulo: 'Estrutura e fórmula' },
   { id: 'estrutura', rotulo: 'Estrutura' },
   { id: 'armazenagem', rotulo: 'Armazenagem' },
-  { id: 'extensao', rotulo: '' },
+  { id: 'extensao', rotulo: 'Medicamento' },
+  { id: 'dadosdotipo', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
   { id: 'codigos', rotulo: 'Códigos externos' },
 ];
@@ -931,7 +933,7 @@ function extensaoDoTipo(tipo: string): {
             Acrescentar fornecedor ou fabricante
           </button>
         } @else {
-          @if (aba() === 'extensao' && !extensao()) {
+          @if (aba() === 'extensao' && !medicamentoGrava()) {
             <p class="dica">
               Estes dados só são gravados quando o tipo do produto é Produto acabado.
             </p>
@@ -1153,10 +1155,16 @@ export class FormularioMaterial implements OnInit {
   private inicial = '';
 
   protected readonly extensao = computed(() => extensaoDoTipo(this.tipo()));
-  /** A aba dos dados do tipo: sem tipo que tenha dados próprios, mostra os de medicamento (a regra de quando aparece fica para depois). */
-  protected readonly extensaoDaAba = computed(
-    () => this.extensao() ?? extensaoDoTipo('produto_acabado'),
+  /** A aba Medicamento mostra sempre os campos de medicamento (a regra de quando aparece fica para depois). */
+  protected readonly extensaoDaAba = computed(() => extensaoDoTipo('produto_acabado'));
+  protected readonly medicamentoGrava = computed(
+    () => this.extensao()?.tabela === 'materiais_medicamento',
   );
+  /** Insumo e embalagem têm dados próprios: aparecem numa aba à parte, só quando o tipo é um deles. */
+  protected readonly extensaoDoOutroTipo = computed(() => {
+    const e = this.extensao();
+    return e && e.tabela !== 'materiais_medicamento' ? e : null;
+  });
   /** A fórmula só existe depois do produto gravado (ela precisa do código do produto) e para quem pode consultá-la. */
   protected readonly comFormula = computed(
     () =>
@@ -1173,10 +1181,10 @@ export class FormularioMaterial implements OnInit {
     return ABAS.filter((a) => {
       // produto já gravado: estrutura e fórmula seguem juntas na composição versionada
       if (a.id === 'estrutura') return novo;
+      if (a.id === 'dadosdotipo') return this.extensaoDoOutroTipo() !== null;
       return true;
     }).map((a) => {
-      if (a.id === 'extensao')
-        return { ...a, rotulo: this.extensaoDaAba()?.titulo ?? 'Medicamento' };
+      if (a.id === 'dadosdotipo') return { ...a, rotulo: this.extensaoDoOutroTipo()?.titulo ?? '' };
       if (a.id === 'formula' && novo) return { ...a, rotulo: 'Fórmula' };
       return a;
     });
@@ -1191,6 +1199,8 @@ export class FormularioMaterial implements OnInit {
         return ARMAZENAGEM;
       case 'extensao':
         return this.extensaoDaAba()?.campos ?? [];
+      case 'dadosdotipo':
+        return this.extensaoDoOutroTipo()?.campos ?? [];
       default:
         return [];
     }
@@ -1484,6 +1494,7 @@ export class FormularioMaterial implements OnInit {
       }
     }
     if (!r) await this.carregarListasDeApoio(this.todosOsCampos(), {});
+    else await this.carregarListasDeApoio(MEDICAMENTO, {});
     if (r) void this.carregarPendencias(texto(r['id']));
     this.c('tipo').valueChanges.subscribe((v) => this.tipo.set(v));
     this.inicial = JSON.stringify(this.fotografia());
