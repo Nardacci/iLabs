@@ -271,6 +271,8 @@ export class Layout implements OnInit, OnDestroy {
   protected readonly menuLateral = computed(() =>
     this.menu().filter((g) => {
       if (g.lateral === false) return false;
+      // Menu do Estoque em montagem (02/01/2027): só o Início; as opções voltam uma a uma.
+      if (this.moduloAtual.chave() === 'estoque') return g.direto === true;
       const modulo = MODULO_DO_GRUPO[g.grupo];
       return !modulo || modulo === this.moduloAtual.chave();
     }),
