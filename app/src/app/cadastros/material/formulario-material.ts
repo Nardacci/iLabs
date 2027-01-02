@@ -930,16 +930,12 @@ function extensaoDoTipo(tipo: string): {
           <button type="button" class="btn" (click)="acrescentarFornecedor()">
             Acrescentar fornecedor ou fabricante
           </button>
-        } @else if (aba() === 'extensao' && !extensao()) {
-          <p class="msg">
-            @if (tipo()) {
-              Este tipo de produto não tem dados complementares.
-            } @else {
-              Escolha o tipo na aba Geral para ver os dados complementares: medicamento, insumo
-              farmacêutico ou embalagem.
-            }
-          </p>
         } @else {
+          @if (aba() === 'extensao' && !extensao()) {
+            <p class="dica">
+              Estes dados só são gravados quando o tipo do produto é Produto acabado.
+            </p>
+          }
           <div class="grade-campos">
             @for (campo of camposDaAba(); track campo.nome) {
               @if (campo.tipo === 'multipla') {
@@ -1157,6 +1153,10 @@ export class FormularioMaterial implements OnInit {
   private inicial = '';
 
   protected readonly extensao = computed(() => extensaoDoTipo(this.tipo()));
+  /** A aba dos dados do tipo: sem tipo que tenha dados próprios, mostra os de medicamento (a regra de quando aparece fica para depois). */
+  protected readonly extensaoDaAba = computed(
+    () => this.extensao() ?? extensaoDoTipo('produto_acabado'),
+  );
   /** A fórmula só existe depois do produto gravado (ela precisa do código do produto) e para quem pode consultá-la. */
   protected readonly comFormula = computed(
     () =>
@@ -1175,7 +1175,8 @@ export class FormularioMaterial implements OnInit {
       if (a.id === 'estrutura') return novo;
       return true;
     }).map((a) => {
-      if (a.id === 'extensao') return { ...a, rotulo: this.extensao()?.titulo ?? 'Dados do tipo' };
+      if (a.id === 'extensao')
+        return { ...a, rotulo: this.extensaoDaAba()?.titulo ?? 'Medicamento' };
       if (a.id === 'formula' && novo) return { ...a, rotulo: 'Fórmula' };
       return a;
     });
@@ -1189,7 +1190,7 @@ export class FormularioMaterial implements OnInit {
       case 'armazenagem':
         return ARMAZENAGEM;
       case 'extensao':
-        return this.extensao()?.campos ?? [];
+        return this.extensaoDaAba()?.campos ?? [];
       default:
         return [];
     }

@@ -280,5 +280,7 @@ const m67 = await import('./testes_formula_perda_excesso.mjs');
 await m67.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 const m68 = await import('./testes_produto_com_estrutura.mjs');
 await m68.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
+const m69 = await import('./testes_teor_do_lote.mjs');
+await m69.rodar({ db, registrar, como, tenta, dono, A, B, C, X, eA, eB });
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

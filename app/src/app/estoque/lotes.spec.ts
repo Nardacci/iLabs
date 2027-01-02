@@ -40,6 +40,13 @@ function preparar(extras = { alterar: true, imprimir: true, consultar_historico:
       quem: 'Admin A',
     },
   ];
+  banco.respostas['teores_do_lote'] = {
+    controla: true,
+    vigente: null,
+    historico_permitido: true,
+    historico: [],
+  };
+  banco.respostas['registrar_teor_do_lote'] = 'novo-id';
   banco.respostas['reter_lote'] = null;
   banco.respostas['liberar_retencao_lote'] = null;
   (
@@ -118,6 +125,89 @@ describe('Lotes', () => {
     clicar(el, 'Confirmar');
     await esperar(f);
     expect(el.querySelector('il-janela [role="alert"]')).not.toBeNull();
+  });
+
+  it('teor: sem laudo mostra o aviso e registra o primeiro laudo', async () => {
+    const banco = preparar();
+    const { f, el } = await abrir();
+    clicar(el, 'Teor');
+    await esperar(f);
+    expect(el.textContent).toContain('Nenhum teor registrado neste lote.');
+    expect(el.textContent).not.toContain('Motivo da substituição');
+    digitar(el, 'Número do laudo', 'LAU-1');
+    digitar(el, 'Validade do laudo', '2028-01-31');
+    digitar(el, 'Teor (%)', '99,5');
+    digitar(el, 'Grau de pureza (%)', '99,9');
+    clicar(el, 'Registrar o laudo');
+    await esperar(f);
+    const chamada = banco.chamadas.find((c) => c.nome === 'registrar_teor_do_lote');
+    expect(chamada?.args).toMatchObject({
+      p_lote: 'l1',
+      p_numero_laudo: 'LAU-1',
+      p_validade_laudo: '2028-01-31',
+      p_teor: 99.5,
+      p_grau_pureza: 99.9,
+    });
+    expect(el.textContent).toContain('Teor do lote registrado.');
+  });
+
+  it('teor: com laudo vigente pede o motivo da substituição e mostra o histórico', async () => {
+    const banco = preparar();
+    banco.respostas['teores_do_lote'] = {
+      controla: true,
+      vigente: {
+        numero_laudo: 'LAU-0',
+        validade_laudo: '2027-06-30',
+        teor: 98.5,
+        grau_pureza: null,
+        vencido: true,
+      },
+      historico_permitido: true,
+      historico: [
+        {
+          numero_laudo: 'LAU-0',
+          validade_laudo: '2027-06-30',
+          teor: 98.5,
+          grau_pureza: null,
+          situacao: 'vigente',
+          motivo: null,
+          registrado_em: '2027-01-02T10:00:00Z',
+          registrado_por: 'Admin A',
+        },
+      ],
+    };
+    const { f, el } = await abrir();
+    clicar(el, 'Teor');
+    await esperar(f);
+    expect(el.textContent).toContain('LAU-0');
+    expect(el.textContent).toContain('98,5 %');
+    expect(el.textContent).toContain('Laudo vencido');
+    expect(el.textContent).toContain('Motivo da substituição');
+    expect(el.textContent).toContain('Substituir o laudo');
+  });
+
+  it('teor: material que não exige teor explica e não mostra o formulário', async () => {
+    const banco = preparar();
+    banco.respostas['teores_do_lote'] = {
+      controla: false,
+      vigente: null,
+      historico_permitido: true,
+      historico: [],
+    };
+    const { f, el } = await abrir();
+    clicar(el, 'Teor');
+    await esperar(f);
+    expect(el.textContent).toContain('Este material não controla teor');
+    expect(el.textContent).not.toContain('Registrar o laudo');
+  });
+
+  it('teor: sem a permissão de alterar só consulta', async () => {
+    preparar({ alterar: false, imprimir: true, consultar_historico: true });
+    const { f, el } = await abrir();
+    clicar(el, 'Teor');
+    await esperar(f);
+    expect(el.textContent).toContain('Nenhum teor registrado neste lote.');
+    expect(el.textContent).not.toContain('Registrar o laudo');
   });
 
   it('abre o histórico do lote', async () => {
