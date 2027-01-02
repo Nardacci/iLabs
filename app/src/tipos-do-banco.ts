@@ -3392,6 +3392,51 @@ export type Database = {
         }
         Relationships: []
       }
+      lote_teores: {
+        Row: {
+          id: string
+          empresa_id: string
+          lote_id: string
+          numero_laudo: string
+          validade_laudo: string
+          teor: number
+          grau_pureza: number | null
+          situacao: string
+          motivo: string | null
+          registrado_por: string | null
+          registrado_em: string
+          substituido_em: string | null
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          lote_id: string
+          numero_laudo: string
+          validade_laudo: string
+          teor: number
+          grau_pureza?: number | null
+          situacao?: string
+          motivo?: string | null
+          registrado_por?: string | null
+          registrado_em?: string
+          substituido_em?: string | null
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          lote_id?: string
+          numero_laudo?: string
+          validade_laudo?: string
+          teor?: number
+          grau_pureza?: number | null
+          situacao?: string
+          motivo?: string | null
+          registrado_por?: string | null
+          registrado_em?: string
+          substituido_em?: string | null
+        }
+        Relationships: []
+      }
       lotes: {
         Row: {
           id: string
@@ -6919,6 +6964,7 @@ export type Database = {
       registrar_resultado: { Args: { p_analise: string; p_versao: number; p_ensaio: string; p_resultado: string; p_data: string; p_equipamento: string; p_padrao: string; p_calculo: string; p_teor: number; p_observacao: string; p_motivo?: string }; Returns: undefined }
       registrar_resultado_tempo: { Args: { p_estudo: string; p_resultado: string; p_valor: string }; Returns: string }
       registrar_saida_estoque: { Args: { p_lote: string; p_endereco: string; p_quantidade: number; p_motivo: string; p_observacao?: string }; Returns: string }
+      registrar_teor_do_lote: { Args: { p_lote: string; p_numero_laudo: string; p_validade_laudo: string; p_teor: number; p_grau_pureza: number; p_motivo: string }; Returns: string }
       registrar_troca_de_senha: { Args: { p_usuario_id: string; p_ip?: string; p_navegador?: string }; Returns: undefined }
       registros_a_vencer: { Args: { p_dias?: number }; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
       registros_a_vencer_da_empresa: { Args: never; Returns: { material_id: string | null; codigo: string | null; descricao: string | null; registro_anvisa: string | null; registro_validade: string | null; dias_restantes: number | null }[] }
@@ -6950,6 +6996,7 @@ export type Database = {
       solicitacoes_para_amostragem: { Args: never; Returns: { id: string | null; lote: string | null; lote_fabricante: string | null; material: string | null; situacao: string | null; aberta_em: string | null; tipos_programados: string | null }[] }
       solicitacoes_para_analise: { Args: never; Returns: { id: string | null; lote: string | null; lote_fabricante: string | null; material: string | null; tipo_analise: string | null; concluida_em: string | null }[] }
       sugerir_lotes: { Args: { p_item: string }; Returns: { lote_id: string | null; numero_interno: string | null; lote_fabricante: string | null; validade: string | null; endereco_id: string | null; endereco: string | null; livre: number | null; ordem: number | null }[] }
+      teores_do_lote: { Args: { p_lote: string }; Returns: Json }
       transferir_estoque: { Args: { p_lote: string; p_origem: string; p_destino: string; p_quantidade: number; p_motivo: string; p_observacao?: string }; Returns: string }
       trocar_perfil_usuario: { Args: { p_usuario_id: string; p_perfil_ids: string[]; p_motivo: string }; Returns: undefined }
       usos_cadastro: { Args: { p_tabela: string; p_id: string }; Returns: number }

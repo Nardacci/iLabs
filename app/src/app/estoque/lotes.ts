@@ -46,6 +46,24 @@ interface Ficha {
   passos: (Passo & { fonte: string; assinada: boolean })[];
   passosPermitidos: boolean;
 }
+interface LaudoDoLote {
+  numero: string;
+  validade: string;
+  teor: string;
+  pureza: string;
+  situacao: string;
+  motivo: string;
+  quem: string;
+  em: string;
+  vencido: boolean;
+}
+interface TeorDoLote {
+  lote: Lote;
+  controla: boolean;
+  vigente: LaudoDoLote | null;
+  historico: LaudoDoLote[];
+  historicoPermitido: boolean;
+}
 type Parte = Record<string, unknown>;
 const SEM_PERMISSAO = 'Sem permissão para esta parte da ficha.';
 
@@ -181,6 +199,7 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
                   @if (sessao.pode('estoque.etiquetas', 'incluir')) {
                     <button type="button" class="btn" (click)="abrirEtiqueta(l)">Etiqueta</button>
                   }
+                  <button type="button" class="btn" (click)="abrirTeor(l)">Teor</button>
                   @if (sessao.pode('estoque.lotes', 'consultar_historico')) {
                     <button type="button" class="btn" (click)="abrirHistorico(l)">Histórico</button>
                   }
@@ -373,6 +392,117 @@ const SITUACOES: readonly OpcaoDeLista[] = Object.entries(ROTULO_SITUACAO).map(
       </il-janela>
     }
 
+    @if (teorDe(); as t) {
+      <il-janela
+        [titulo]="'Teor e laudo do lote ' + t.lote.numeroInterno"
+        (fechar)="teorDe.set(null)"
+      >
+        @if (!t.controla) {
+          <p class="msg">
+            Este material não controla teor. Marque “Exige teor” no cadastro do produto para
+            registrar o laudo do lote.
+          </p>
+        } @else {
+          @if (t.vigente; as v) {
+            <p role="status">
+              Laudo vigente: <strong>{{ v.numero }}</strong> · teor <strong>{{ v.teor }} %</strong>
+              @if (v.pureza) {
+                · pureza {{ v.pureza }} %
+              }
+              · válido até {{ v.validade }}
+              @if (v.vencido) {
+                <span class="pill bad">Laudo vencido</span>
+              }
+            </p>
+          } @else {
+            <p class="msg">Nenhum teor registrado neste lote.</p>
+          }
+          @if (sessao.pode('estoque.lotes', 'alterar')) {
+            <div class="grade-campos">
+              <il-campo
+                rotulo="Número do laudo"
+                [obrigatorio]="true"
+                [maximo]="100"
+                [controle]="laudoNumero"
+              />
+              <il-campo
+                rotulo="Validade do laudo"
+                tipo="date"
+                [obrigatorio]="true"
+                [controle]="laudoValidade"
+              />
+              <il-campo
+                rotulo="Teor (%)"
+                modo="decimal"
+                [obrigatorio]="true"
+                [controle]="laudoTeor"
+              />
+              <il-campo rotulo="Grau de pureza (%)" modo="decimal" [controle]="laudoPureza" />
+              @if (t.vigente) {
+                <il-campo
+                  class="largo"
+                  rotulo="Motivo da substituição"
+                  tipo="textolongo"
+                  [obrigatorio]="true"
+                  [controle]="laudoMotivo"
+                />
+              }
+            </div>
+            @if (erroDoTeor(); as texto) {
+              <p class="msg bad" role="alert">{{ texto }}</p>
+            }
+            <div class="acoes">
+              <button
+                type="button"
+                class="btn primary"
+                [disabled]="trabalhando()"
+                (click)="registrarTeor()"
+              >
+                {{ t.vigente ? 'Substituir o laudo' : 'Registrar o laudo' }}
+              </button>
+            </div>
+          }
+          @if (t.historicoPermitido && t.historico.length > 0) {
+            <table class="tabela">
+              <caption class="visually-hidden">
+                Laudos do lote
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Laudo</th>
+                  <th scope="col">Teor (%)</th>
+                  <th scope="col">Pureza (%)</th>
+                  <th scope="col">Validade</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Registrado</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (h of t.historico; track h.numero) {
+                  <tr>
+                    <td>{{ h.numero }}</td>
+                    <td>{{ h.teor }}</td>
+                    <td>{{ h.pureza || '—' }}</td>
+                    <td>{{ h.validade }}</td>
+                    <td>
+                      {{ h.situacao === 'vigente' ? 'Vigente' : 'Substituído' }}
+                      @if (h.motivo) {
+                        <br /><span class="sub">{{ h.motivo }}</span>
+                      }
+                    </td>
+                    <td>{{ h.em }} · {{ h.quem }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+        <div class="acoes">
+          <button type="button" class="btn" (click)="teorDe.set(null)">Fechar</button>
+        </div>
+      </il-janela>
+    }
+
     @if (motivoDe(); as m) {
       <il-janela
         [titulo]="
@@ -428,6 +558,13 @@ export class Lotes implements OnInit {
   protected readonly ficha = signal<Ficha | null>(null);
   protected readonly historico = signal<{ lote: Lote; passos: Passo[] } | null>(null);
   protected readonly motivoDe = signal<{ lote: Lote; acao: 'reter' | 'liberar' } | null>(null);
+  protected readonly teorDe = signal<TeorDoLote | null>(null);
+  protected readonly erroDoTeor = signal<string | null>(null);
+  protected readonly laudoNumero = new FormControl('', { nonNullable: true });
+  protected readonly laudoValidade = new FormControl('', { nonNullable: true });
+  protected readonly laudoTeor = new FormControl('', { nonNullable: true });
+  protected readonly laudoPureza = new FormControl('', { nonNullable: true });
+  protected readonly laudoMotivo = new FormControl('', { nonNullable: true });
   protected readonly busca = new FormControl('', { nonNullable: true });
   protected readonly filtroSituacao = new FormControl('', { nonNullable: true });
   protected readonly motivo = new FormControl('', { nonNullable: true });
@@ -661,6 +798,91 @@ export class Lotes implements OnInit {
       this.erro.set(mensagemDeErro(e));
     } finally {
       this.exportando.set(false);
+    }
+  }
+
+  protected async abrirTeor(lote: Lote): Promise<void> {
+    this.erro.set(null);
+    this.aviso.set(null);
+    this.erroDoTeor.set(null);
+    for (const c of [
+      this.laudoNumero,
+      this.laudoValidade,
+      this.laudoTeor,
+      this.laudoPureza,
+      this.laudoMotivo,
+    ])
+      c.setValue('');
+    await this.carregarTeor(lote);
+  }
+
+  private async carregarTeor(lote: Lote): Promise<void> {
+    try {
+      const j = (await this.banco.rpc('teores_do_lote', { p_lote: lote.id })) as unknown as Parte;
+      const data = (v: unknown): string =>
+        typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)
+          ? v.slice(0, 10).split('-').reverse().join('/')
+          : '';
+      const num = (v: unknown): string =>
+        v === null || v === undefined ? '' : String(Number(v)).replace('.', ',');
+      const txt = (v: unknown, padrao = ''): string => (typeof v === 'string' ? v : padrao);
+      const laudo = (p: Parte): LaudoDoLote => ({
+        numero: txt(p['numero_laudo']),
+        validade: data(p['validade_laudo']),
+        teor: num(p['teor']),
+        pureza: num(p['grau_pureza']),
+        situacao: txt(p['situacao'], 'vigente'),
+        motivo: txt(p['motivo']),
+        quem: txt(p['registrado_por']),
+        em: data(p['registrado_em']),
+        vencido: p['vencido'] === true,
+      });
+      const vig = j['vigente'] as Parte | null;
+      this.teorDe.set({
+        lote,
+        controla: j['controla'] === true,
+        vigente: vig ? laudo(vig) : null,
+        historico: ((j['historico'] ?? []) as Parte[]).map(laudo),
+        historicoPermitido: j['historico_permitido'] === true,
+      });
+    } catch (e) {
+      this.teorDe.set(null);
+      this.erro.set(mensagemDeErro(e));
+    }
+  }
+
+  protected async registrarTeor(): Promise<void> {
+    const alvo = this.teorDe();
+    if (!alvo || this.trabalhando()) return;
+    const n = (t: string): number | null => {
+      const v = t.trim().replace(',', '.');
+      return v === '' || Number.isNaN(Number(v)) ? null : Number(v);
+    };
+    this.trabalhando.set(true);
+    this.erroDoTeor.set(null);
+    try {
+      await this.banco.rpc('registrar_teor_do_lote', {
+        p_lote: alvo.lote.id,
+        p_numero_laudo: this.laudoNumero.value,
+        p_validade_laudo: this.laudoValidade.value,
+        p_teor: n(this.laudoTeor.value) as unknown as number,
+        p_grau_pureza: n(this.laudoPureza.value) as unknown as number,
+        p_motivo: this.laudoMotivo.value,
+      });
+      for (const c of [
+        this.laudoNumero,
+        this.laudoValidade,
+        this.laudoTeor,
+        this.laudoPureza,
+        this.laudoMotivo,
+      ])
+        c.setValue('');
+      await this.carregarTeor(alvo.lote);
+      this.aviso.set('Teor do lote registrado.');
+    } catch (e) {
+      this.erroDoTeor.set(mensagemDeErro(e));
+    } finally {
+      this.trabalhando.set(false);
     }
   }
 

@@ -2,6 +2,15 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (110) · Claude · Aba Medicamento sempre visível e teor do lote
+
+- **Pedido:** "Sim, agora" para o teor e o laudo do fornecedor no lote (D-LOT-11) e deixar a aba Medicamento sempre visível no Produto, independente do tipo.
+- **Feito (tela):** a aba se chama Medicamento e aparece sempre; com outro tipo, um aviso diz que os dados só são gravados quando o tipo é Produto acabado (a gravação continua conferida pelo banco).
+- **Feito (banco, migração 69, ainda não aplicada):** tabela `lote_teores`, funções `registrar_teor_do_lote` e `teores_do_lote`; teste novo com 27 verificações; suíte do banco: 3365 passaram, 0 falharam.
+- **Feito (tela):** botão "Teor" em Lotes (registrar, substituir com motivo, histórico). Front: 594 testes passaram.
+- **Onde ver:** `banco/modelo-de-dados.md` (Migração 69) e `docs/roadmap/analise-lote.md` (D-LOT-11).
+- **Em aberto:** autorizar a aplicação da migração 69 no Supabase; a pesagem exigir o teor vigente; D-LOT-12 a 17.
+
 ## 2027-01-02 (109) · Claude · Análise do Lote (AR-LOT-03)
 
 - **Pedido:** "analisa tudo sobre o lote" enquanto o responsável valida o Produto.

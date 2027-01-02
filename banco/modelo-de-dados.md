@@ -471,6 +471,16 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 69: Teor e laudo do fornecedor por lote (AR-LOT-03, D-LOT-11; ainda não aplicada)
+
+Arquivo: `banco/migracoes/20270213090000_teor_e_laudo_do_lote.sql`. Teste: `banco/testes/testes_teor_do_lote.mjs` (27 verificações).
+
+- **`lote_teores`:** número do laudo, validade do laudo, teor (maior que 0 e até 120 %), grau de pureza (opcional, até 100 %), situação (vigente ou substituído), motivo e quem registrou. Um só vigente por lote; o laudo gravado não se altera nem se apaga (só passa de vigente para substituído); auditada.
+- **`registrar_teor_do_lote`:** só para material que exige teor; laudo vencido é recusado; o mesmo número de laudo não se repete no lote; substituir o vigente exige motivo (mínimo de 10 caracteres). Permissão `estoque.lotes` (alterar).
+- **`teores_do_lote`:** o vigente (com marca de vencido) e o histórico, para a tela; o histórico só para quem pode ver o histórico do lote.
+- **Tela:** botão "Teor" na lista de Lotes (registrar, substituir e ver o histórico dos laudos).
+- **Falta (próximos passos):** a pesagem e a fórmula passarem a exigir teor vigente quando o item é corrigido por teor; fabricante e fornecedor no lote (D-LOT-14).
+
 ## Migração 68: Produto completo, 6ª fatia: estrutura informada junto com o produto novo (aplicada em 01/01/2027)
 
 Arquivo: `banco/migracoes/20270212090000_produto_com_estrutura.sql` (PRD-6). Teste: `banco/testes/testes_produto_com_estrutura.mjs` (13 verificações).
