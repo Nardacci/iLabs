@@ -1,5 +1,4 @@
 -- iLabs, nova versão. Migração 69: Teor e laudo do fornecedor por lote (AR-LOT-03, decisão D-LOT-11, 02/01/2027).
--- Não aplicada. Testes: banco/testes/testes_teor_do_lote.mjs.
 -- APLICADA no Supabase em 02/01/2027 (autorizada pelo responsável). Testes: banco/testes/testes_teor_do_lote.mjs.
 -- Origem: docs/roadmap/analise-lote.md. O legado guardava, por lote (TBL_ITEM_LOTE_TEOR), o número do laudo, a validade
 -- do laudo, o teor e o grau de pureza. O iLabs não guardava nada disso, e a fórmula (migração 67) já corrige por teor.
