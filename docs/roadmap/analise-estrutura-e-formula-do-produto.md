@@ -35,6 +35,8 @@ Duas abas no cadastro de Produto, **Fórmula** e **Estrutura**, na ordem em que 
 | D-FOR-04 | O revestimento fica na mesma aba Fórmula (parte "revestimento") ou numa terceira aba? | Mesma aba, como parte do item (já está no banco) |
 | D-FOR-05 | A aba Estrutura pode **calcular a quantidade** a partir do percentual e da quantidade-base? | Sim, como sugestão na tela (o banco confere); depois da validação das abas |
 
+**Decidido em 02/01/2027:** D-FOR-01 = **uma lista, duas abas** (escolha do responsável). As demais seguem a recomendação até nova palavra. **Feito no produto novo:** abas Fórmula e Estrutura sobre a mesma lista; o produto já gravado segue com "Estrutura e fórmula" junto (tela de composições), a separar num passo seguinte.
+
 ## 5. Substitui / atende
 
 Substitui 1 tela do legado (Fórmula Padrão e o revestimento dentro do produto) e 2 tabelas (`TBL_ITENS_FORMULA` e a de revestimento), sem tabela nova no iLabs. Atende a RDC 658/2022, art. 134.

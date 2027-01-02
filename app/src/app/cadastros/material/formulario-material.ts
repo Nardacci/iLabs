@@ -27,13 +27,25 @@ interface ItemPesquisado {
   codigo: string;
   descricao: string;
   unidade: string;
+  tipo: string;
+  dcb: string;
 }
+/** Uma lista só: a aba Fórmula e a aba Estrutura mostram partes diferentes do mesmo item. */
 interface ItemDaEstrutura {
   item: string;
   rotulo: string;
   unidade: string;
+  tipo: string;
+  dcb: string;
+  naFormula: boolean;
+  naEstrutura: boolean;
   quantidade: string;
   perda: string;
+  concentracao: string;
+  concUnidade: string;
+  concSigla: string;
+  percentual: string;
+  parte: string;
 }
 interface ListaDoBanco {
   id: string | null;
@@ -69,7 +81,14 @@ interface PendenciasDoProduto {
 }
 
 type Aba =
-  'geral' | 'controles' | 'armazenagem' | 'extensao' | 'fornecedores' | 'codigos' | 'formula';
+  | 'geral'
+  | 'controles'
+  | 'armazenagem'
+  | 'extensao'
+  | 'fornecedores'
+  | 'codigos'
+  | 'formula'
+  | 'estrutura';
 
 const COM_FORMULA = new Set(['produto_acabado', 'produto_intermediario']);
 
@@ -344,6 +363,11 @@ const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'fornecedores', rotulo: 'Fornecedores' },
   { id: 'codigos', rotulo: 'Códigos externos' },
   { id: 'formula', rotulo: 'Estrutura e fórmula' },
+  { id: 'estrutura', rotulo: 'Estrutura' },
+];
+const PARTES_DO_ITEM: readonly OpcaoDeLista[] = [
+  { valor: 'nucleo', rotulo: 'Núcleo' },
+  { valor: 'revestimento', rotulo: 'Revestimento' },
 ];
 
 /** Valor do banco para o controle (texto): lista de valores vira ids separados por vírgula. */
@@ -393,6 +417,12 @@ function extensaoDoTipo(tipo: string): {
     .linha-estrutura.linha1 {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     }
+    .linha-estrutura.linha-formula1 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .linha-estrutura.linha-formula2 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
     .linha-estrutura.linha2 {
       grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
     }
@@ -405,7 +435,9 @@ function extensaoDoTipo(tipo: string): {
     }
     @media (max-width: 760px) {
       .linha-estrutura.linha1,
-      .linha-estrutura.linha2 {
+      .linha-estrutura.linha2,
+      .linha-estrutura.linha-formula1,
+      .linha-estrutura.linha-formula2 {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -514,14 +546,11 @@ function extensaoDoTipo(tipo: string): {
             <il-composicoes [produtoId]="idDoProduto()" (keydown.enter)="impedirEnvio($event)" />
           } @else if (!editando()) {
             <p class="produto-da-estrutura" role="status">
-              Estrutura do produto:
-              <strong>{{ produtoDaEstrutura() }}</strong>
+              Produto: <strong>{{ produtoDaEstrutura() }}</strong>
             </p>
             <p class="dica">
-              Informe o item (pesquise pelo código ou pela descrição), a quantidade e a perda
-              prevista. A quantidade-base é a quantidade de produto a que as quantidades dos itens
-              se referem, e o rendimento é a faixa esperada, em %, do que será obtido. A estrutura é
-              gravada junto com o produto, como rascunho.
+              Informe o que há em uma unidade do produto: cada substância ativa, com a concentração,
+              e cada excipiente. Os percentuais devem somar de 98 % a 102 %.
             </p>
             @if (tipoAtual() && !tipoComFormula()) {
               <p class="msg bad" role="status">
@@ -529,7 +558,7 @@ function extensaoDoTipo(tipo: string): {
                 produto a granel ou intermediário têm; o sistema vai recusar a estrutura ao salvar.
               </p>
             }
-            <div class="linha-estrutura linha1">
+            <div class="linha-estrutura linha-formula1">
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
                 rotulo="Código do item"
@@ -544,16 +573,16 @@ function extensaoDoTipo(tipo: string): {
               />
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
-                rotulo="Quantidade do item"
+                rotulo="Concentração"
                 modo="decimal"
-                [obrigatorio]="true"
-                [controle]="novaQtd"
+                [controle]="fConcentracao"
               />
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
-                rotulo="Perda prevista (%)"
-                modo="decimal"
-                [controle]="novaPerda"
+                rotulo="Unidade da concentração"
+                tipo="lista"
+                [opcoes]="opcoesDeUnidade()"
+                [controle]="fUnidade"
               />
             </div>
             @if (listaAberta()) {
@@ -593,68 +622,85 @@ function extensaoDoTipo(tipo: string): {
                 <p class="msg">Nenhum item encontrado.</p>
               }
             }
+            @if (itemEscolhido(); as e) {
+              <p class="dica">
+                {{ e.tipo === 'insumo_ativo' ? 'Substância ativa' : 'Excipiente ou outro item' }}
+                @if (e.dcb) {
+                  · DCB: {{ e.dcb }}
+                }
+                @if (e.tipo !== 'insumo_ativo') {
+                  · a concentração só se informa para substância ativa
+                }
+              </p>
+            }
             @if (erroDaEstrutura(); as texto) {
               <p class="msg bad" role="alert">{{ texto }}</p>
             }
-            <div class="linha-estrutura linha2">
+            <div class="linha-estrutura linha-formula2">
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
-                rotulo="Quantidade-base do produto"
+                rotulo="Percentual (%)"
                 modo="decimal"
                 [obrigatorio]="true"
-                [controle]="estBase"
+                [controle]="fPercentual"
               />
               <il-campo
                 (keydown.enter)="impedirEnvio($event)"
-                rotulo="Rendimento mínimo (%)"
-                modo="decimal"
-                [obrigatorio]="true"
-                [controle]="estRendMin"
+                rotulo="Parte"
+                tipo="lista"
+                [opcoes]="partesDoItem"
+                [controle]="fParte"
               />
-              <il-campo
-                (keydown.enter)="impedirEnvio($event)"
-                rotulo="Rendimento máximo (%)"
-                modo="decimal"
-                [obrigatorio]="true"
-                [controle]="estRendMax"
-              />
-              <button type="button" class="btn primary" (click)="incluirItemDaEstrutura()">
-                Incluir item
+              <button type="button" class="btn primary" (click)="incluirNaFormula()">
+                Incluir na fórmula
               </button>
             </div>
             <table class="tabela">
               <caption class="visually-hidden">
-                Itens da estrutura
+                Itens da fórmula
               </caption>
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Item</th>
-                  <th scope="col">Quantidade</th>
-                  <th scope="col">Perda (%)</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Concentração</th>
+                  <th scope="col">Percentual (%)</th>
+                  <th scope="col">Parte</th>
                   <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>
-                @for (e of estrutura(); track $index) {
+                @for (e of itensDaFormula(); track e.item; let n = $index) {
                   <tr>
-                    <td>{{ $index + 1 }}</td>
+                    <td>{{ n + 1 }}</td>
                     <td>{{ e.rotulo }}</td>
-                    <td>{{ e.quantidade }} {{ e.unidade }}</td>
-                    <td>{{ e.perda || '0' }}</td>
+                    <td>{{ e.tipo === 'insumo_ativo' ? 'Substância ativa' : 'Excipiente' }}</td>
+                    <td>{{ e.concentracao ? e.concentracao + ' ' + e.concSigla : '—' }}</td>
+                    <td>{{ e.percentual }}</td>
+                    <td>{{ e.parte === 'revestimento' ? 'Revestimento' : 'Núcleo' }}</td>
                     <td>
-                      <button type="button" class="btn" (click)="tirarItemDaEstrutura($index)">
+                      <button type="button" class="btn" (click)="tirarDaFormula(e.item)">
                         Remover
                       </button>
                     </td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="5">Nenhum item incluído ainda.</td>
+                    <td colspan="7">Nenhum item incluído ainda.</td>
                   </tr>
                 }
               </tbody>
             </table>
+            @if (itensDaFormula().length > 0) {
+              <p [class]="somaFora() ? 'msg bad' : 'msg'" role="status">
+                Soma dos percentuais: <strong>{{ somaDosPercentuais() }} %</strong>
+                @if (somaFora()) {
+                  · fora da faixa de 98 % a 102 %: corrija os percentuais ou justifique ao enviar a
+                  fórmula para aprovação
+                }
+              </p>
+            }
           } @else if (!tipoComFormula()) {
             <p class="msg">
               @if (tipoAtual()) {
@@ -671,6 +717,147 @@ function extensaoDoTipo(tipo: string): {
               “Composição do material: elaborar e consultar”.
             </p>
           }
+        } @else if (aba() === 'estrutura') {
+          <p class="produto-da-estrutura" role="status">
+            Produto: <strong>{{ produtoDaEstrutura() }}</strong>
+          </p>
+          <p class="dica">
+            Informe quanto de cada item entra em uma quantidade-base do produto (o lote), a perda
+            prevista e a faixa de rendimento esperada, em %. Os itens já incluídos na aba Fórmula
+            aparecem na busca.
+          </p>
+          @if (tipoAtual() && !tipoComFormula()) {
+            <p class="msg bad" role="status">
+              Atenção: este tipo de produto não tem estrutura e fórmula. Só o produto acabado e o
+              produto a granel ou intermediário têm; o sistema vai recusar a estrutura ao salvar.
+            </p>
+          }
+          <div class="linha-estrutura linha1">
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Código do item"
+              [obrigatorio]="true"
+              [controle]="buscaCodigo"
+            />
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Descrição do item"
+              [obrigatorio]="true"
+              [controle]="buscaDescricao"
+            />
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Quantidade do item"
+              modo="decimal"
+              [obrigatorio]="true"
+              [controle]="novaQtd"
+            />
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Perda prevista (%)"
+              modo="decimal"
+              [controle]="novaPerda"
+            />
+          </div>
+          @if (listaAberta()) {
+            @if (resultadosDaBusca().itens.length > 0) {
+              <table class="tabela">
+                <caption class="visually-hidden">
+                  Itens encontrados
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Código</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col">Unidade</th>
+                    <th scope="col">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (r of resultadosDaBusca().itens; track r.id) {
+                    <tr>
+                      <td>{{ r.codigo }}</td>
+                      <td>{{ r.descricao }}</td>
+                      <td>{{ r.unidade }}</td>
+                      <td>
+                        <button type="button" class="btn" (click)="escolherItem(r)">Usar</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (resultadosDaBusca().total > resultadosDaBusca().itens.length) {
+                <p class="dica">
+                  Mostrando {{ resultadosDaBusca().itens.length }} de
+                  {{ resultadosDaBusca().total }}. Refine o código ou a descrição.
+                </p>
+              }
+            } @else {
+              <p class="msg">Nenhum item encontrado.</p>
+            }
+          }
+          @if (erroDaEstrutura(); as texto) {
+            <p class="msg bad" role="alert">{{ texto }}</p>
+          }
+          <div class="linha-estrutura linha2">
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Quantidade-base do produto"
+              modo="decimal"
+              [obrigatorio]="true"
+              [controle]="estBase"
+            />
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Rendimento mínimo (%)"
+              modo="decimal"
+              [obrigatorio]="true"
+              [controle]="estRendMin"
+            />
+            <il-campo
+              (keydown.enter)="impedirEnvio($event)"
+              rotulo="Rendimento máximo (%)"
+              modo="decimal"
+              [obrigatorio]="true"
+              [controle]="estRendMax"
+            />
+            <button type="button" class="btn primary" (click)="incluirItemDaEstrutura()">
+              Incluir item
+            </button>
+          </div>
+          <table class="tabela">
+            <caption class="visually-hidden">
+              Itens da estrutura
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Item</th>
+                <th scope="col">Quantidade</th>
+                <th scope="col">Perda (%)</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of itensDaEstrutura(); track e.item; let n = $index) {
+                <tr>
+                  <td>{{ n + 1 }}</td>
+                  <td>{{ e.rotulo }}</td>
+                  <td>{{ e.quantidade }} {{ e.unidade }}</td>
+                  <td>{{ e.perda || '0' }}</td>
+                  <td>
+                    <button type="button" class="btn" (click)="tirarDaEstrutura(e.item)">
+                      Remover
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5">Nenhum item incluído ainda.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
         } @else if (aba() === 'codigos') {
           <p class="dica">
             Código deste produto em outros sistemas (o sistema antigo, um distribuidor, um cliente).
@@ -891,6 +1078,29 @@ export class FormularioMaterial implements OnInit {
   private readonly termos = signal(0);
   private preenchendoBusca = false;
   protected readonly erroDaEstrutura = signal<string | null>(null);
+  protected readonly partesDoItem = PARTES_DO_ITEM;
+  protected readonly opcoesDeUnidade = signal<readonly OpcaoDeLista[]>([]);
+  private readonly siglaDaUnidade = new Map<string, string>();
+  protected readonly fConcentracao = new FormControl('', { nonNullable: true });
+  protected readonly fUnidade = new FormControl('', { nonNullable: true });
+  protected readonly fPercentual = new FormControl('', { nonNullable: true });
+  protected readonly fParte = new FormControl('nucleo', { nonNullable: true });
+  protected readonly itensDaFormula = computed(() => this.estrutura().filter((e) => e.naFormula));
+  protected readonly itensDaEstrutura = computed(() =>
+    this.estrutura().filter((e) => e.naEstrutura),
+  );
+  /** Só conveniência: quem confere a soma (98 % a 102 %) é o banco. */
+  protected readonly somaDosPercentuais = computed(() => {
+    const soma = this.itensDaFormula().reduce(
+      (t, e) => t + (Number(e.percentual.replace(',', '.')) || 0),
+      0,
+    );
+    return Math.round(soma * 1000) / 1000;
+  });
+  protected readonly somaFora = computed(() => {
+    const soma = this.somaDosPercentuais();
+    return soma < 98 || soma > 102;
+  });
   /** Código e descrição já digitados na aba Geral: a estrutura é deste produto. */
   protected readonly produtoDaEstrutura = computed(() => {
     this.versao();
@@ -949,11 +1159,19 @@ export class FormularioMaterial implements OnInit {
     const r = this.registro();
     return r ? texto(r['id']) : null;
   });
-  protected readonly abasVisiveis = computed(() =>
-    ABAS.filter((a) => (a.id === 'extensao' ? this.extensao() !== null : true)).map((a) =>
-      a.id === 'extensao' ? { ...a, rotulo: this.extensao()?.titulo ?? '' } : a,
-    ),
-  );
+  protected readonly abasVisiveis = computed(() => {
+    const novo = !this.editando();
+    return ABAS.filter((a) => {
+      if (a.id === 'extensao') return this.extensao() !== null;
+      // produto já gravado: estrutura e fórmula seguem juntas na composição versionada
+      if (a.id === 'estrutura') return novo;
+      return true;
+    }).map((a) => {
+      if (a.id === 'extensao') return { ...a, rotulo: this.extensao()?.titulo ?? '' };
+      if (a.id === 'formula' && novo) return { ...a, rotulo: 'Fórmula' };
+      return a;
+    });
+  });
   protected readonly camposDaAba = computed<readonly CampoDoMaterial[]>(() => {
     switch (this.aba()) {
       case 'geral':
@@ -1019,7 +1237,7 @@ export class FormularioMaterial implements OnInit {
   private async carregarItensDaEstrutura(): Promise<void> {
     try {
       const [mats, unidades] = await Promise.all([
-        this.consulta.linhas('materiais', 'id,codigo,descricao,tipo,unidade_id', {
+        this.consulta.linhas('materiais', 'id,codigo,descricao,tipo,unidade_id,dcb', {
           onde: { situacao: 'ativo' },
           ordenarPor: 'codigo',
         }),
@@ -1035,8 +1253,14 @@ export class FormularioMaterial implements OnInit {
             codigo: texto(m['codigo']),
             descricao: texto(m['descricao']),
             unidade: sigla.get(texto(m['unidade_id'])) ?? '',
+            tipo: texto(m['tipo']),
+            dcb: texto(m['dcb']),
           })),
       );
+      this.opcoesDeUnidade.set(
+        unidades.map((u) => ({ valor: texto(u['id']), rotulo: texto(u['sigla']) })),
+      );
+      for (const o of this.opcoesDeUnidade()) this.siglaDaUnidade.set(o.valor, o.rotulo);
     } catch {
       this.itensCadastrados.set([]);
     }
@@ -1059,6 +1283,76 @@ export class FormularioMaterial implements OnInit {
     this.erroDaEstrutura.set(null);
   }
 
+  private mesclar(item: ItemPesquisado, parcial: Partial<ItemDaEstrutura>): void {
+    this.estrutura.update((l) => {
+      if (l.some((x) => x.item === item.id))
+        return l.map((x) => (x.item === item.id ? { ...x, ...parcial } : x));
+      return [
+        ...l,
+        {
+          item: item.id,
+          rotulo: `${item.codigo} · ${item.descricao}`,
+          unidade: item.unidade,
+          tipo: item.tipo,
+          dcb: item.dcb,
+          naFormula: false,
+          naEstrutura: false,
+          quantidade: '',
+          perda: '',
+          concentracao: '',
+          concUnidade: '',
+          concSigla: '',
+          percentual: '',
+          parte: 'nucleo',
+          ...parcial,
+        },
+      ];
+    });
+  }
+
+  private limparBusca(): void {
+    this.itemEscolhido.set(null);
+    this.listaAberta.set(false);
+    this.preenchendoBusca = true;
+    for (const c of [this.buscaCodigo, this.buscaDescricao]) c.setValue('');
+    this.preenchendoBusca = false;
+  }
+
+  protected incluirNaFormula(): void {
+    const item = this.itemEscolhido();
+    if (!item) {
+      this.erroDaEstrutura.set('Pesquise o item pelo código ou pela descrição e clique em Usar.');
+      return;
+    }
+    const ativo = item.tipo === 'insumo_ativo';
+    const conc = this.fConcentracao.value.trim();
+    const unidade = this.fUnidade.value;
+    if (!this.fPercentual.value.trim()) {
+      this.erroDaEstrutura.set('Informe o percentual do item.');
+      return;
+    }
+    if (ativo && (!conc || !unidade)) {
+      this.erroDaEstrutura.set('Informe a concentração e a unidade da substância ativa.');
+      return;
+    }
+    if (!ativo && (conc || unidade)) {
+      this.erroDaEstrutura.set('A concentração só se informa para substância ativa.');
+      return;
+    }
+    this.erroDaEstrutura.set(null);
+    this.mesclar(item, {
+      naFormula: true,
+      concentracao: conc,
+      concUnidade: unidade,
+      concSigla: this.siglaDaUnidade.get(unidade) ?? '',
+      percentual: this.fPercentual.value.trim(),
+      parte: this.fParte.value,
+    });
+    this.limparBusca();
+    for (const c of [this.fConcentracao, this.fUnidade, this.fPercentual]) c.setValue('');
+    this.fParte.setValue('nucleo');
+  }
+
   protected incluirItemDaEstrutura(): void {
     const escolhido = this.itemEscolhido();
     if (!escolhido) {
@@ -1077,24 +1371,41 @@ export class FormularioMaterial implements OnInit {
       return;
     }
     this.erroDaEstrutura.set(null);
-    this.estrutura.update((l) => [
-      ...l,
-      {
-        item: escolhido.id,
-        rotulo: `${escolhido.codigo} · ${escolhido.descricao}`,
-        unidade: escolhido.unidade,
-        quantidade: this.novaQtd.value.trim(),
-        perda: this.novaPerda.value.trim(),
-      },
-    ]);
-    this.itemEscolhido.set(null);
-    for (const c of [this.buscaCodigo, this.buscaDescricao, this.novaQtd, this.novaPerda])
-      c.setValue('');
-    this.listaAberta.set(false);
+    this.mesclar(escolhido, {
+      naEstrutura: true,
+      quantidade: this.novaQtd.value.trim(),
+      perda: this.novaPerda.value.trim(),
+    });
+    this.limparBusca();
+    for (const c of [this.novaQtd, this.novaPerda]) c.setValue('');
   }
 
-  protected tirarItemDaEstrutura(indice: number): void {
-    this.estrutura.update((l) => l.filter((_, i) => i !== indice));
+  protected tirarDaFormula(item: string): void {
+    this.estrutura.update((l) =>
+      l
+        .map((x) =>
+          x.item === item
+            ? {
+                ...x,
+                naFormula: false,
+                concentracao: '',
+                concUnidade: '',
+                concSigla: '',
+                percentual: '',
+                parte: 'nucleo',
+              }
+            : x,
+        )
+        .filter((x) => x.naFormula || x.naEstrutura),
+    );
+  }
+
+  protected tirarDaEstrutura(item: string): void {
+    this.estrutura.update((l) =>
+      l
+        .map((x) => (x.item === item ? { ...x, naEstrutura: false, quantidade: '', perda: '' } : x))
+        .filter((x) => x.naFormula || x.naEstrutura),
+    );
   }
 
   private estruturaParaGravar(): Record<string, Json> | null {
@@ -1111,6 +1422,10 @@ export class FormularioMaterial implements OnInit {
         item: e.item,
         quantidade: n(e.quantidade),
         perda: n(e.perda),
+        concentracao: n(e.concentracao),
+        concentracao_unidade: e.concUnidade || null,
+        percentual: n(e.percentual),
+        parte: e.parte,
       })),
     };
   }
@@ -1454,6 +1769,12 @@ export class FormularioMaterial implements OnInit {
   private async gravar(): Promise<void> {
     if (this.trabalhando()) return;
     const atual = this.registro();
+    // só conveniência: o banco confere as quantidades de toda composição
+    if (!atual && this.estrutura().some((e) => !e.naEstrutura)) {
+      this.aba.set('estrutura');
+      this.erroDaEstrutura.set('Informe a quantidade dos itens da fórmula na aba Estrutura.');
+      return;
+    }
     this.trabalhando.set(true);
     this.erroDaJanela.set(null);
     try {

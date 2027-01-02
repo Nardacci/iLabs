@@ -134,7 +134,8 @@ describe('formulário do Material', () => {
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
-      'Estrutura e fórmula',
+      'Fórmula',
+      'Estrutura',
     ]);
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
@@ -153,7 +154,8 @@ describe('formulário do Material', () => {
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
-      'Estrutura e fórmula',
+      'Fórmula',
+      'Estrutura',
     ]);
   });
 
@@ -304,37 +306,34 @@ describe('formulário do Material', () => {
     const comPermissao = await abrir({ ...REGISTRO, tipo: 'produto_acabado' });
     expect(abas(comPermissao.el)).toContain('Estrutura e fórmula');
     const semTipo = await abrir();
-    expect(abas(semTipo.el)).toContain('Estrutura e fórmula');
-    clicar(semTipo.el, 'Estrutura e fórmula');
+    expect(abas(semTipo.el)).toEqual(expect.arrayContaining(['Fórmula', 'Estrutura']));
+    expect(abas(semTipo.el)).not.toContain('Estrutura e fórmula');
+    clicar(semTipo.el, 'Fórmula');
     await esperar(semTipo.f);
-    expect(semTipo.el.textContent).toContain('Informe o item (pesquise');
+    expect(semTipo.el.textContent).toContain('Informe o que há em uma unidade do produto');
+    expect(semTipo.el.textContent).toContain('Incluir na fórmula');
+    clicar(semTipo.el, 'Estrutura');
+    await esperar(semTipo.f);
+    expect(semTipo.el.textContent).toContain('Informe quanto de cada item');
     expect(semTipo.el.textContent).toContain('Incluir item');
     const insumo = await abrir({ ...REGISTRO, tipo: 'insumo_ativo' });
     clicar(insumo.el, 'Estrutura e fórmula');
     await esperar(insumo.f);
     expect(insumo.el.textContent).toContain('Este tipo de produto não tem estrutura e fórmula');
-    const nova = await abrir();
-    digitar(nova.el, 'Tipo', 'produto_acabado');
-    await esperar(nova.f);
-    expect(abas(nova.el)).toContain('Estrutura e fórmula');
-    clicar(nova.el, 'Estrutura e fórmula');
-    await esperar(nova.f);
-    expect(nova.el.textContent).toContain('Informe o item (pesquise');
   });
 
-  it('no produto novo inclui itens da estrutura numa grade e manda junto com o produto', async () => {
+  it('no produto novo a fórmula e a estrutura usam uma lista só de itens e seguem junto com o produto', async () => {
     const { banco } = preparar();
     const { f, el } = await abrir();
     digitar(el, 'Código', 'PI-1');
     digitar(el, 'Descrição', 'Granel');
     digitar(el, 'Tipo', 'produto_intermediario');
     digitar(el, 'Unidade de medida', 'u1');
-    clicar(el, 'Estrutura e fórmula');
+    clicar(el, 'Fórmula');
     await esperar(f);
+    expect(el.textContent).toContain('Produto: PI-1 · Granel');
     digitar(el, 'Código do item', 'ia');
     await esperar(f);
-    expect(el.textContent).toContain('Estrutura do produto: PI-1 · Granel');
-    expect(el.textContent).toContain('Nenhum item incluído ainda.');
     digitar(el, 'Descrição do item', 'zzz');
     await esperar(f);
     expect(el.textContent).toContain('Nenhum item encontrado');
@@ -343,18 +342,41 @@ describe('formulário do Material', () => {
     clicar(el, 'Usar');
     await esperar(f);
     expect(campo(el, 'Código do item').value).toBe('IA-1');
-    expect(campo(el, 'Descrição do item').value).toBe('Ativo');
+    expect(el.textContent).toContain('Substância ativa');
+    clicar(el, 'Incluir na fórmula');
+    await esperar(f);
+    expect(el.textContent).toContain('Informe o percentual do item');
+    digitar(el, 'Percentual (%)', '100');
+    clicar(el, 'Incluir na fórmula');
+    await esperar(f);
+    expect(el.textContent).toContain('Informe a concentração e a unidade');
+    digitar(el, 'Concentração', '500');
+    digitar(el, 'Unidade da concentração', 'u1');
+    clicar(el, 'Incluir na fórmula');
+    await esperar(f);
+    expect(el.querySelector('table')?.textContent).toContain('IA-1 · Ativo');
+    expect(el.querySelector('table')?.textContent).toContain('500 kg');
+    expect(el.textContent).toContain('Soma dos percentuais: 100 %');
+    // sem a quantidade na estrutura, a gravação é barrada com aviso
+    clicar(el, 'Salvar');
+    await esperar(f);
+    expect(el.textContent).toContain('Informe a quantidade dos itens da fórmula na aba Estrutura');
+    expect(banco.chamadas.some((c) => c.nome === 'salvar_material')).toBe(false);
+    expect(el.textContent).toContain('Nenhum item incluído ainda.');
+    digitar(el, 'Código do item', 'ia');
+    await esperar(f);
+    clicar(el, 'Usar');
+    await esperar(f);
+    digitar(el, 'Quantidade do item', '100');
     clicar(el, 'Incluir item');
     await esperar(f);
-    expect(el.textContent).toContain('Informe a quantidade do item');
-    digitar(el, 'Quantidade do item', '100');
+    expect(el.textContent).toContain('Informe a quantidade do item, a quantidade-base');
     digitar(el, 'Quantidade-base do produto', '1000');
     digitar(el, 'Rendimento mínimo (%)', '95');
     digitar(el, 'Rendimento máximo (%)', '105');
     clicar(el, 'Incluir item');
     await esperar(f);
     expect(campo(el, 'Quantidade-base do produto').value).toBe('1000');
-    expect(el.querySelector('table')?.textContent).toContain('IA-1 · Ativo');
     expect(el.querySelector('table')?.textContent).toContain('100 kg');
     clicar(el, 'Salvar');
     await esperar(f);
@@ -367,7 +389,17 @@ describe('formulário do Material', () => {
         quantidade_base: 1000,
         rendimento_min: 95,
         rendimento_max: 105,
-        itens: [{ item: 'm1', quantidade: 100, perda: null }],
+        itens: [
+          {
+            item: 'm1',
+            quantidade: 100,
+            perda: null,
+            concentracao: 500,
+            concentracao_unidade: 'u1',
+            percentual: 100,
+            parte: 'nucleo',
+          },
+        ],
       },
     });
   });

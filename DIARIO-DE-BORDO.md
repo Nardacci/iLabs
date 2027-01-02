@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (106) · Claude · Produto novo: abas Fórmula e Estrutura sobre uma lista só
+
+- **Decisão do responsável:** "uma lista, duas abas" (D-FOR-01 da AR-PRD-02).
+- **Feito (só tela, sem mudar o banco):** no produto novo, a aba **Fórmula** (busca do item, concentração e unidade, percentual, parte, "Incluir na fórmula", grade com a soma dos percentuais e aviso fora de 98 % a 102 %) e a aba **Estrutura** (quantidade, perda, base e rendimento). O mesmo insumo aparece nas duas, com campos diferentes; remover numa aba não apaga a outra. Salvar sem a quantidade dos itens da fórmula leva para a aba Estrutura com aviso; o banco continua conferindo tudo.
+- **Falta:** no produto já gravado as duas ainda ficam juntas ("Estrutura e fórmula", tela de composições). 590 testes, lint, formatação e build verdes. Não visto no navegador.
+
 ## 2027-01-02 (105) · Claude · Análise da fórmula do produto (antes do lote)
 
 - **Pedido:** antes do cadastro do Lote, analisar a parte da fórmula que faltou (tela "Fórmula Padrão" do legado) e separar Estrutura e Fórmula em abas.
