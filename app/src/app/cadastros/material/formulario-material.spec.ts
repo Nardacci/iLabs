@@ -125,7 +125,7 @@ function abas(el: HTMLElement): string[] {
 }
 
 describe('formulário do Material', () => {
-  it('mostra a aba dos dados do tipo sempre e dá a ela o nome do tipo escolhido', async () => {
+  it('mostra a aba Medicamento sempre e troca o nome quando o tipo tem outros dados', async () => {
     preparar();
     const { f, el } = await abrir();
     expect(abas(el)).toEqual([
@@ -134,13 +134,13 @@ describe('formulário do Material', () => {
       'Fórmula',
       'Estrutura',
       'Armazenagem',
-      'Dados do tipo',
+      'Medicamento',
       'Fornecedores',
       'Códigos externos',
     ]);
-    clicar(el, 'Dados do tipo');
+    clicar(el, 'Medicamento');
     await esperar(f);
-    expect(el.textContent).toContain('Escolha o tipo na aba Geral');
+    expect(el.textContent).toContain('só são gravados quando o tipo do produto é Produto acabado');
     clicar(el, 'Geral');
     await esperar(f);
     digitar(el, 'Tipo', 'produto_acabado');
@@ -160,7 +160,7 @@ describe('formulário do Material', () => {
       'Fórmula',
       'Estrutura',
       'Armazenagem',
-      'Dados do tipo',
+      'Medicamento',
       'Fornecedores',
       'Códigos externos',
     ]);
