@@ -134,9 +134,13 @@ describe('formulário do Material', () => {
       'Fórmula',
       'Estrutura',
       'Armazenagem',
+      'Dados do tipo',
       'Fornecedores',
       'Códigos externos',
     ]);
+    clicar(el, 'Dados do tipo');
+    await esperar(f);
+    expect(el.textContent).toContain('Escolha o tipo na aba Geral');
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
     expect(abas(el)).toContain('Medicamento');
@@ -154,6 +158,7 @@ describe('formulário do Material', () => {
       'Fórmula',
       'Estrutura',
       'Armazenagem',
+      'Dados do tipo',
       'Fornecedores',
       'Códigos externos',
     ]);

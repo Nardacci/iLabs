@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (108) · Claude · Aba do tipo sempre visível
+
+- **Pedido:** deixar tudo visível agora; tipo, permissão e afins se decidem depois.
+- **Feito (só tela):** a aba "Dados do tipo" aparece sempre, depois de Armazenagem; sem tipo escolhido explica que é preciso escolher o tipo na Geral; escolhido o tipo, o nome vira Medicamento, Insumo farmacêutico ou Embalagem, como antes. 590 testes, lint, formatação e build verdes.
+
 ## 2027-01-02 (107) · Claude · Ordem das abas do Produto
 
 - **Pedido:** Geral, Controles, Fórmula, Estrutura, Armazenagem, Fornecedores; e dúvida se "Código externo" precisa de aba.
