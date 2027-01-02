@@ -2,6 +2,11 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (109) · Claude · Análise do Lote (AR-LOT-03)
+
+- **Pedido:** "analisa tudo sobre o lote" enquanto o responsável valida o Produto.
+- **Feito:** `docs/roadmap/analise-lote.md`. "Lote" são cinco coisas no legado (material, lote padrão, lote de fabricação, registro do lote, lote na saída); só a primeira existe no iLabs e está bem coberta; faltam o **teor e o laudo do fornecedor por lote** e fabricante/fornecedor no lote; as outras quatro são da Produção e da Rastreabilidade. Oito decisões (D-LOT-10 a 17). Nenhum código mudou.
+
 ## 2027-01-02 (108) · Claude · Aba do tipo sempre visível
 
 - **Pedido:** deixar tudo visível agora; tipo, permissão e afins se decidem depois.
