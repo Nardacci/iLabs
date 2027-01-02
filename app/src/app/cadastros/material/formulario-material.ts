@@ -358,12 +358,12 @@ const PAPEIS_DO_FORNECEDOR: readonly OpcaoDeLista[] = [
 const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'geral', rotulo: 'Geral' },
   { id: 'controles', rotulo: 'Controles' },
+  { id: 'formula', rotulo: 'Estrutura e fórmula' },
+  { id: 'estrutura', rotulo: 'Estrutura' },
   { id: 'armazenagem', rotulo: 'Armazenagem' },
   { id: 'extensao', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
   { id: 'codigos', rotulo: 'Códigos externos' },
-  { id: 'formula', rotulo: 'Estrutura e fórmula' },
-  { id: 'estrutura', rotulo: 'Estrutura' },
 ];
 const PARTES_DO_ITEM: readonly OpcaoDeLista[] = [
   { valor: 'nucleo', rotulo: 'Núcleo' },
@@ -930,6 +930,15 @@ function extensaoDoTipo(tipo: string): {
           <button type="button" class="btn" (click)="acrescentarFornecedor()">
             Acrescentar fornecedor ou fabricante
           </button>
+        } @else if (aba() === 'extensao' && !extensao()) {
+          <p class="msg">
+            @if (tipo()) {
+              Este tipo de produto não tem dados complementares.
+            } @else {
+              Escolha o tipo na aba Geral para ver os dados complementares: medicamento, insumo
+              farmacêutico ou embalagem.
+            }
+          </p>
         } @else {
           <div class="grade-campos">
             @for (campo of camposDaAba(); track campo.nome) {
@@ -1162,12 +1171,11 @@ export class FormularioMaterial implements OnInit {
   protected readonly abasVisiveis = computed(() => {
     const novo = !this.editando();
     return ABAS.filter((a) => {
-      if (a.id === 'extensao') return this.extensao() !== null;
       // produto já gravado: estrutura e fórmula seguem juntas na composição versionada
       if (a.id === 'estrutura') return novo;
       return true;
     }).map((a) => {
-      if (a.id === 'extensao') return { ...a, rotulo: this.extensao()?.titulo ?? '' };
+      if (a.id === 'extensao') return { ...a, rotulo: this.extensao()?.titulo ?? 'Dados do tipo' };
       if (a.id === 'formula' && novo) return { ...a, rotulo: 'Fórmula' };
       return a;
     });
