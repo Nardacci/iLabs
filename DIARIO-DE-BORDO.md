@@ -2,6 +2,13 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (113) · Claude · Cadastros do Estoque no menu
+
+- **Pedido:** começar o menu do módulo Estoque pelos cadastros (imagem do menu "Cadastros" do legado, 30 entradas).
+- **Feito (só tela):** grupo "Cadastros do Estoque" no menu do módulo Estoque com 8 atalhos: Almoxarifados, Produto, Classificação do material, Condições de armazenagem, Unidades de medida, Conversão de unidades, Motivos de movimentação e Centros de custo. As 30 entradas do legado viram essas 8 telas (locais e andar/rua/coluna são abas do Almoxarifado; grupo, subgrupo e classe são a Classificação).
+- **Onde ver:** `docs/roadmap/cadastros-do-estoque-no-menu.md` (tabela do que entrou e do que ficou de fora, com o motivo). 595 testes do front passaram.
+- **Em aberto:** Grupo usuário–almoxarifado, Tipo de movimentação/referência, fiscal (NCM, natureza da operação), Nível de segurança e SJB.
+
 ## 2027-01-02 (112) · Claude · Menu do Estoque esvaziado
 
 - **Pedido:** limpar o menu do módulo Estoque e ir adicionando as telas uma a uma.

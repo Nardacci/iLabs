@@ -111,6 +111,7 @@ export const MODULO_DO_GRUPO: Readonly<Record<string, string>> = {
   'Cadastros Corporativos': 'principal',
   'Cadastros Farmacêuticos': 'principal',
   Estoque: 'estoque',
+  'Cadastros do Estoque': 'estoque',
   Qualidade: 'controle-qualidade',
 };
 
