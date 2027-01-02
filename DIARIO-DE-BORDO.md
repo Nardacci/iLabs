@@ -2,6 +2,14 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (114) · Claude · Local de armazenagem: cliente, almoxarifado e Sim/Não
+
+- **Pedido:** (1) faltou o Cliente no local; (2) não precisa do combo Almoxarifado, pois já se está no almoxarifado; (3) melhorar os campos Sim/Não (telas do legado e do iLabs lado a lado).
+- **Feito (tela):** na aba Locais, "Novo local" só habilita depois de escolher o almoxarifado ao lado; o formulário mostra "Almoxarifado: nome" e não pergunta de novo (vale também ao alterar). Quarentena, Refrigerado, Controlado, Umidade controlada e Refugo viram botões de opção Sim/Não, com Não marcado (componente novo `simnao`, reaproveitável). Campo Cliente (só pessoas jurídicas do tipo cliente).
+- **Feito (banco, migração 70, ainda NÃO aplicada):** `enderecos_almoxarifado.cliente_id` com conferência (só no local; cliente ativo). Suíte do banco: 3376 passaram, 0 falharam. Front: 599 testes passaram.
+- **Limite:** o produto ainda não tem dono (cliente), então o Estoque ainda não impede material de outro dono num local de cliente. Grupo e Subgrupo de itens do local do legado não entraram (o legado tinha o círculo Local↔Item; decisão D-AL).
+- **Em aberto:** autorizar a migração 70; o mesmo Sim/Não nas outras telas (Produto usa lista).
+
 ## 2027-01-02 (113) · Claude · Cadastros do Estoque no menu
 
 - **Pedido:** começar o menu do módulo Estoque pelos cadastros (imagem do menu "Cadastros" do legado, 30 entradas).

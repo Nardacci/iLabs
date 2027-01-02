@@ -7,7 +7,7 @@ export interface CampoDeCadastro {
   /** Nome da coluna no banco. */
   nome: string;
   rotulo: string;
-  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data' | 'numero';
+  tipo?: 'texto' | 'textolongo' | 'email' | 'lista' | 'data' | 'numero' | 'simnao';
   obrigatorio?: boolean;
   min?: number;
   max?: number;
@@ -115,6 +115,11 @@ export interface DescricaoDeCadastro {
    * exportação. Serve para telas que mostram uma parte de uma tabela, como "Equipamentos" dentro de "bens".
    */
   valoresFixos?: Readonly<Record<string, string>>;
+  /**
+   * Coluna de filtro que precisa estar escolhida para incluir (por exemplo, o almoxarifado ao cadastrar locais). Escolhido,
+   * o campo some do formulário (a tela já sabe) e vai preenchido. Sem escolher, "Novo" fica desabilitado e a tela diz por quê.
+   */
+  filtroParaIncluir?: string;
 }
 
 /** Só confere o formato da descrição em tempo de compilação. */

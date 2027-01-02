@@ -1,10 +1,5 @@
 import { definirCadastro } from '../compartilhado/cadastro/descricao';
 
-const SIM_NAO = [
-  { valor: 'true', rotulo: 'Sim' },
-  { valor: 'false', rotulo: 'Não' },
-] as const;
-
 /**
  * Endereços do estoque (AR-AL-01): árvore de quatro níveis dentro de um almoxarifado (local, rua, coluna, andar).
  * O banco confere a ordem dos níveis, o código completo, as marcações (só no local) e a segregação.
@@ -20,6 +15,7 @@ export const enderecosEstoque = definirCadastro({
   ordenarPor: 'codigo_completo',
   arvore: { pai: 'pai_id' },
   filtros: ['almoxarifado_id'],
+  filtroParaIncluir: 'almoxarifado_id',
   exportacao: {
     funcaoDoBanco: 'exportar_enderecos_almoxarifado',
     arquivo: 'enderecos-do-estoque',
@@ -80,47 +76,54 @@ export const enderecosEstoque = definirCadastro({
     {
       nome: 'quarentena',
       rotulo: 'Quarentena',
-      tipo: 'lista',
+      tipo: 'simnao',
       obrigatorio: true,
       padrao: 'false',
-      opcoes: SIM_NAO,
       naLista: false,
     },
     {
       nome: 'refrigerado',
       rotulo: 'Refrigerado',
-      tipo: 'lista',
+      tipo: 'simnao',
       obrigatorio: true,
       padrao: 'false',
-      opcoes: SIM_NAO,
       naLista: false,
     },
     {
       nome: 'controlado',
       rotulo: 'Controlado',
-      tipo: 'lista',
+      tipo: 'simnao',
       obrigatorio: true,
       padrao: 'false',
-      opcoes: SIM_NAO,
       naLista: false,
     },
     {
       nome: 'umidade_controlada',
       rotulo: 'Umidade controlada',
-      tipo: 'lista',
+      tipo: 'simnao',
       obrigatorio: true,
       padrao: 'false',
-      opcoes: SIM_NAO,
       naLista: false,
     },
     {
       nome: 'refugo',
       rotulo: 'Refugo',
-      tipo: 'lista',
+      tipo: 'simnao',
       obrigatorio: true,
       padrao: 'false',
-      opcoes: SIM_NAO,
       naLista: false,
+    },
+    {
+      nome: 'cliente_id',
+      rotulo: 'Cliente',
+      tipo: 'lista',
+      referencia: {
+        tabela: 'pessoas_juridicas',
+        rotulo: 'razao_social',
+        onde: { coluna: 'tipos', valor: 'cliente' },
+      },
+      naLista: false,
+      dica: 'Só no local. Opcional: em branco, o local é de uso geral.',
     },
     {
       nome: 'condicao_armazenagem_id',

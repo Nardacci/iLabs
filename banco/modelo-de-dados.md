@@ -471,6 +471,15 @@ Arquivo: `banco/migracoes/20270205090000_aviso_remessa_parada.sql`.
 - Aviso `remessa_parada` na Central de Notificações, para quem tem `estoque.remessa`: remessa aberta sem andamento além do prazo (atenção) ou além do dobro (crítico). Reaproveita o parâmetro `horas_aviso_recebimento_parado` (padrão 24), o mesmo da entrada e do recebimento parados. Nenhuma tabela nem parâmetro novo.
 - **Calibração da balança:** não entra no Estoque. É cadastro do módulo Produção (ficha 14a); o gancho `balanca_calibrada` e o parâmetro `pesagem_exige_calibracao_valida` já esperam por ela.
 
+## Migração 70: Cliente no local de armazenagem (ainda não aplicada)
+
+Arquivo: `banco/migracoes/20270214090000_cliente_no_local.sql`. Teste: `banco/testes/testes_cliente_do_local.mjs` (11 verificações).
+
+- **`enderecos_almoxarifado.cliente_id`:** opcional, só no local (rua, coluna e andar seguem o local). Precisa ser pessoa jurídica ativa do tipo "cliente", da mesma empresa. Em branco, o local é de uso geral. Vem da tela "Local de armazenagem" do legado.
+- **Gravação:** `colunas_editaveis` passa a aceitar `cliente_id` no endereço (o resto da função é o da migração 63).
+- **Limite:** o produto ainda não tem dono (cliente); por isso o Estoque ainda não impede guardar material de outro dono num local de cliente. A regra entra junto com o dono do produto.
+- **Tela:** campo Cliente no formulário do local (só clientes); o almoxarifado deixa de ser perguntado (vem do filtro já escolhido); Sim/Não viram botões de opção.
+
 ## Migração 69: Teor e laudo do fornecedor por lote (AR-LOT-03, D-LOT-11; aplicada em 02/01/2027)
 
 Arquivo: `banco/migracoes/20270213090000_teor_e_laudo_do_lote.sql`. Teste: `banco/testes/testes_teor_do_lote.mjs` (27 verificações).

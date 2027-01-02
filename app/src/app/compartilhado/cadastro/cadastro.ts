@@ -155,9 +155,20 @@ const TAMANHO_DA_PAGINA = 10;
             </button>
           }
           @if (podeIncluir()) {
-            <button type="button" class="btn primary" (click)="abrirFormulario(null)">
+            <button
+              type="button"
+              class="btn primary"
+              [disabled]="faltaEscolherParaIncluir()"
+              [attr.aria-describedby]="faltaEscolherParaIncluir() ? 'falta-filtro' : null"
+              (click)="abrirFormulario(null)"
+            >
               {{ novo() }} {{ cadastro().singular }}
             </button>
+            @if (faltaEscolherParaIncluir()) {
+              <span class="hint" id="falta-filtro"
+                >Escolha {{ rotuloDoFiltroParaIncluir() }} ao lado para incluir.</span
+              >
+            }
           }
         </div>
         @if (erro(); as texto) {
@@ -420,7 +431,12 @@ const TAMANHO_DA_PAGINA = 10;
                   }
                 </div>
               }
-              @for (c of camposDoFormulario(); track c.nome) {
+              @if (contextoDoFormulario(); as contexto) {
+                <p class="largo contexto-do-formulario">
+                  {{ contexto.rotulo }}: <strong>{{ contexto.nome }}</strong>
+                </p>
+              }
+              @for (c of camposVisiveisDoFormulario(); track c.nome) {
                 <il-campo
                   [class.largo]="c.tipo === 'textolongo'"
                   [rotulo]="c.rotulo"
@@ -750,6 +766,31 @@ export class Cadastro {
   );
   /** Valores escolhidos nos filtros extras da barra (coluna -> id; vazio = todos). */
   protected readonly valoresDosFiltros = signal<Record<string, string>>({});
+  /** Cadastro que só inclui com um filtro escolhido (locais dentro de um almoxarifado): a coluna e o que já foi escolhido. */
+  private readonly colunaParaIncluir = computed(() => this.cadastro().filtroParaIncluir ?? null);
+  protected readonly faltaEscolherParaIncluir = computed(() => {
+    const c = this.colunaParaIncluir();
+    return c !== null && !this.valoresDosFiltros()[c];
+  });
+  protected readonly rotuloDoFiltroParaIncluir = computed(() => {
+    const c = this.colunaParaIncluir();
+    const rotulo = this.cadastro().campos.find((x) => x.nome === c)?.rotulo ?? '';
+    return `o ${rotulo.toLowerCase()}`;
+  });
+  /** A coluna de contexto some do formulário quando a tela já sabe o valor (escolhido no filtro ou já gravado). */
+  protected readonly contextoDoFormulario = computed(() => {
+    const c = this.colunaParaIncluir();
+    if (!c) return null;
+    const campo = this.cadastro().campos.find((x) => x.nome === c);
+    const id = this.alvo() ? this.texto(this.alvo()?.[c]) : (this.valoresDosFiltros()[c] ?? '');
+    if (!campo || !id) return null;
+    const nome = (this.opcoesDeReferencia()[c] ?? []).find((o) => o.valor === id)?.rotulo;
+    return nome ? { rotulo: campo.rotulo, nome } : null;
+  });
+  protected readonly camposVisiveisDoFormulario = computed(() => {
+    const oculto = this.contextoDoFormulario() ? this.colunaParaIncluir() : null;
+    return this.camposDoFormulario().filter((c) => c.nome !== oculto);
+  });
   protected readonly editando = computed(
     () => this.alvo() !== null && this.janela() === 'formulario',
   );
@@ -952,16 +993,20 @@ export class Cadastro {
     return nome && linha ? this.texto(linha[nome]) : '';
   }
 
-  protected tipoDoCampo(c: CampoDeCadastro): 'text' | 'email' | 'lista' | 'textolongo' | 'date' {
-    return c.tipo === 'lista'
-      ? 'lista'
-      : c.tipo === 'textolongo'
-        ? 'textolongo'
-        : c.tipo === 'email'
-          ? 'email'
-          : c.tipo === 'data'
-            ? 'date'
-            : 'text';
+  protected tipoDoCampo(
+    c: CampoDeCadastro,
+  ): 'text' | 'email' | 'lista' | 'textolongo' | 'date' | 'simnao' {
+    return c.tipo === 'simnao'
+      ? 'simnao'
+      : c.tipo === 'lista'
+        ? 'lista'
+        : c.tipo === 'textolongo'
+          ? 'textolongo'
+          : c.tipo === 'email'
+            ? 'email'
+            : c.tipo === 'data'
+              ? 'date'
+              : 'text';
   }
 
   /** Arquivo escolhido no cadastro com envio: confere o básico, sugere o título e avisa de arquivo repetido. */
@@ -1201,7 +1246,11 @@ export class Cadastro {
         ...(c.tipo === 'email' ? [Validators.email] : []),
       ];
       controles[c.nome] = new FormControl(
-        linha ? this.texto(linha[c.nome]).replace('—', '') : (c.padrao ?? ''),
+        linha
+          ? this.texto(linha[c.nome]).replace('—', '')
+          : c.nome === this.colunaParaIncluir()
+            ? (this.valoresDosFiltros()[c.nome] ?? '')
+            : (c.padrao ?? ''),
         {
           nonNullable: true,
           validators: validadores,

@@ -30,15 +30,59 @@ export function mensagemDoCampo(erros: ValidationErrors | null): string | null {
   selector: 'il-campo',
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .simnao {
+      display: flex;
+      gap: 20px;
+      min-height: 40px;
+      align-items: center;
+    }
+    .simnao .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .rotulo-simnao {
+      font-weight: 700;
+      font-size: 13px;
+    }
+  `,
   template: `
     <div class="field">
-      <label [for]="id"
-        >{{ rotulo() }}
-        @if (obrigatorio()) {
-          <span aria-hidden="true"> *</span>
-        }
-      </label>
+      @if (tipo() === 'simnao') {
+        <span class="rotulo-simnao" [id]="id + '-rotulo'"
+          >{{ rotulo() }}
+          @if (obrigatorio()) {
+            <span aria-hidden="true"> *</span>
+          }
+        </span>
+      } @else {
+        <label [for]="id"
+          >{{ rotulo() }}
+          @if (obrigatorio()) {
+            <span aria-hidden="true"> *</span>
+          }
+        </label>
+      }
       @switch (tipo()) {
+        @case ('simnao') {
+          <div
+            class="simnao"
+            role="radiogroup"
+            [attr.aria-labelledby]="id + '-rotulo'"
+            [attr.aria-describedby]="descricaoId()"
+          >
+            <label class="marca">
+              <input type="radio" [name]="id" value="true" [formControl]="controle()" /> Sim
+            </label>
+            <label class="marca">
+              <input type="radio" [name]="id" value="false" [formControl]="controle()" /> Não
+            </label>
+          </div>
+        }
         @case ('lista') {
           <select
             class="input"
@@ -91,7 +135,7 @@ export class Campo {
   readonly rotulo = input.required<string>();
   readonly controle = input.required<FormControl<string>>();
   readonly tipo = input<
-    'text' | 'email' | 'password' | 'tel' | 'number' | 'date' | 'lista' | 'textolongo'
+    'text' | 'email' | 'password' | 'tel' | 'number' | 'date' | 'lista' | 'textolongo' | 'simnao'
   >('text');
   readonly opcoes = input<readonly OpcaoDeLista[]>([]);
   readonly dica = input<string>();

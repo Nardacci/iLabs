@@ -1826,6 +1826,7 @@ export type Database = {
           condicao_armazenagem_id: string | null
           codigo_completo: string
           marcacoes: string | null
+          cliente_id: string | null
         }
         Insert: {
           id?: string
@@ -1850,6 +1851,7 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           codigo_completo: string
           marcacoes?: string | null
+          cliente_id?: string | null
         }
         Update: {
           id?: string
@@ -1874,6 +1876,7 @@ export type Database = {
           condicao_armazenagem_id?: string | null
           codigo_completo?: string
           marcacoes?: string | null
+          cliente_id?: string | null
         }
         Relationships: []
       }
