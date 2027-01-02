@@ -148,9 +148,16 @@ describe('formulário do Material', () => {
     expect(abas(el)).toContain('Medicamento');
     digitar(el, 'Tipo', 'insumo_ativo');
     await esperar(f);
+    expect(abas(el)).toContain('Medicamento');
     expect(abas(el)).toContain('Insumo farmacêutico');
+    clicar(el, 'Medicamento');
+    await esperar(f);
+    expect(el.querySelectorAll('il-campo').length).toBeGreaterThan(3);
+    clicar(el, 'Geral');
+    await esperar(f);
     digitar(el, 'Tipo', 'embalagem_primaria');
     await esperar(f);
+    expect(abas(el)).toContain('Medicamento');
     expect(abas(el)).toContain('Embalagem');
     digitar(el, 'Tipo', 'material_apoio');
     await esperar(f);
