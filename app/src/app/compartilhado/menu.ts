@@ -25,6 +25,8 @@ export interface GrupoDeMenu {
   emBreve?: boolean;
   /** `false` = não aparece no menu lateral (continua na pesquisa de telas). */
   lateral?: boolean;
+  /** Grupo montado no menu só de atalhos para telas que já pertencem a outro grupo (não entra de novo na pesquisa). */
+  atalhos?: boolean;
 }
 
 interface Estrutura {
@@ -47,6 +49,7 @@ const ESTRUTURA: Estrutura[] = [
   { grupo: 'Cadastros Corporativos', icone: 'corporativo' },
   { grupo: 'Cadastros Farmacêuticos', icone: 'farmaceuticos' },
   { grupo: 'Estoque', icone: 'fisica' },
+  { grupo: 'Cadastros do Estoque', icone: 'cadastros' },
   { grupo: 'Qualidade', icone: 'cadastros' },
   { grupo: 'Tabelas Compartilhadas', icone: 'cadastros' },
   // Onde o cliente avalia o iLabs (IN 134/2022, arts. 21 a 23 e 35): formulários A a D.
@@ -68,6 +71,22 @@ const ESTRUTURA: Estrutura[] = [
  */
 export const ESTOQUE_NO_MENU: ReadonlySet<string> = new Set<string>([]);
 
+/**
+ * Cadastros do Estoque (pedido do responsável, 02/01/2027): atalhos, na ordem do menu, para os cadastros que o módulo
+ * Estoque usa. As telas continuam nos grupos de origem (Principal, Tabelas Compartilhadas); aqui só aparecem de novo.
+ * O que o menu do Estoque antigo tinha e ainda não existe aqui: docs/roadmap/cadastros-do-estoque-no-menu.md.
+ */
+export const CADASTROS_DO_ESTOQUE: readonly string[] = [
+  'cadastros/almoxarifados',
+  'cadastros/materiais',
+  'cadastros/classificacoes-material',
+  'cadastros/condicoes-armazenagem',
+  'cadastros/unidades-medida',
+  'cadastros/conversoes-unidade',
+  'cadastros/motivos-movimentacao',
+  'centros-custo',
+];
+
 /** O menu é GERADO das rotas: criar a rota com `data.menu` já cria o item. `pode` é o resultado de minhas_permissoes. */
 export function menuDasRotas(
   rotas: Route[],
@@ -75,15 +94,25 @@ export function menuDasRotas(
 ): GrupoDeMenu[] {
   const itensPorGrupo = new Map<string, ItemDeMenu[]>();
   const comTela = new Set<string>();
+  const porCaminho = new Map<string, DadosDaRota>();
   for (const r of rotas) {
     const d = r.data as DadosDaRota | undefined;
     if (!d?.menu || typeof r.path !== 'string') continue;
+    porCaminho.set(r.path, d);
     comTela.add(d.menu.grupo);
     if (d.menu.grupo === 'Estoque' && !ESTOQUE_NO_MENU.has(r.path)) continue;
     if (!pode(d.funcao)) continue;
     const lista = itensPorGrupo.get(d.menu.grupo) ?? [];
     lista.push({ rotulo: d.titulo, rota: `/${r.path}` });
     itensPorGrupo.set(d.menu.grupo, lista);
+  }
+  comTela.add('Cadastros do Estoque');
+  for (const caminho of CADASTROS_DO_ESTOQUE) {
+    const d = porCaminho.get(caminho);
+    if (!d || !pode(d.funcao)) continue;
+    const lista = itensPorGrupo.get('Cadastros do Estoque') ?? [];
+    lista.push({ rotulo: d.titulo, rota: `/${caminho}` });
+    itensPorGrupo.set('Cadastros do Estoque', lista);
   }
   const conhecidos = new Set(ESTRUTURA.map((e) => e.grupo));
   const estrutura: Estrutura[] = [
@@ -104,6 +133,7 @@ export function menuDasRotas(
       ...(e.direto ? { direto: true } : {}),
       ...(emBreve ? { emBreve: true } : {}),
       ...(e.lateral === false ? { lateral: false } : {}),
+      ...(e.grupo === 'Cadastros do Estoque' ? { atalhos: true } : {}),
     });
   }
   return menu;

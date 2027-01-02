@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { rotasInternas } from '../app.rotas-internas';
 import { guardaPermissao } from './guardas/guardas';
-import { ESTOQUE_NO_MENU, menuDasRotas } from './menu';
+import { CADASTROS_DO_ESTOQUE, ESTOQUE_NO_MENU, menuDasRotas } from './menu';
 import { SessaoService } from './sessao/sessao.service';
 import { comBancoFalso, permissao } from '../../testing/apoio';
 
@@ -28,6 +28,7 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
       'Estrutura Física',
       'Cadastros Corporativos',
       'Cadastros Farmacêuticos',
+      'Cadastros do Estoque',
       'Qualidade',
       'Tabelas Compartilhadas',
       'Avaliação do sistema',
@@ -48,6 +49,10 @@ describe('menu por permissão e guarda de rota (mesmo resultado)', () => {
     const todas = menuDasRotas(rotasInternas, () => true);
     expect(todas.find((g) => g.grupo === 'Estoque')).toBeUndefined();
     expect(ESTOQUE_NO_MENU.size).toBe(0);
+    const cadastros = todas.find((g) => g.grupo === 'Cadastros do Estoque');
+    expect(cadastros?.atalhos).toBe(true);
+    expect(cadastros?.itens.map((i) => i.rota)).toEqual(CADASTROS_DO_ESTOQUE.map((c) => `/${c}`));
+    expect(cadastros?.itens[0]?.rotulo).toBe('Almoxarifados');
   });
 
   it('a segurança da conta fica fora do menu lateral, mas continua na pesquisa', () => {

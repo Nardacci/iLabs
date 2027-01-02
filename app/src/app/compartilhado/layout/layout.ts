@@ -272,15 +272,20 @@ export class Layout implements OnInit, OnDestroy {
     this.menu().filter((g) => {
       if (g.lateral === false) return false;
       // Menu do Estoque em montagem (02/01/2027): só o Início; as opções voltam uma a uma.
-      if (this.moduloAtual.chave() === 'estoque') return g.direto === true;
+      if (
+        this.moduloAtual.chave() === 'estoque' &&
+        !g.direto &&
+        MODULO_DO_GRUPO[g.grupo] !== 'estoque'
+      )
+        return false;
       const modulo = MODULO_DO_GRUPO[g.grupo];
       return !modulo || modulo === this.moduloAtual.chave();
     }),
   );
   protected readonly itensDeBusca = computed<ItemDeBusca[]>(() =>
-    this.menu().flatMap((g) =>
-      g.itens.map((i) => ({ rotulo: i.rotulo, grupo: g.grupo, rota: i.rota })),
-    ),
+    this.menu()
+      .filter((g) => !g.atalhos)
+      .flatMap((g) => g.itens.map((i) => ({ rotulo: i.rotulo, grupo: g.grupo, rota: i.rota }))),
   );
   protected readonly iniciais = computed(() =>
     this.sessao
@@ -311,9 +316,12 @@ export class Layout implements OnInit, OnDestroy {
   /** O grupo da tela aberta fica sempre aberto no menu. */
   protected readonly grupoAtivo = computed(() => {
     const url = this.url().split(/[?#]/)[0] ?? '';
-    return this.menu().find((g) =>
+    const doModulo = this.moduloAtual.chave();
+    const candidatos = this.menu().filter((g) =>
       g.itens.some((i) => url === i.rota || url.startsWith(`${i.rota}/`)),
-    )?.grupo;
+    );
+    // a tela que aparece em mais de um grupo (atalhos do Estoque) fica no módulo em que a pessoa já está
+    return (candidatos.find((g) => MODULO_DO_GRUPO[g.grupo] === doModulo) ?? candidatos[0])?.grupo;
   });
 
   /** Texto do sino para quem usa leitor de tela (a contagem vem do banco). */
