@@ -7,6 +7,7 @@ Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê
 - **Pedido:** limpar o menu do módulo Estoque e ir adicionando as telas uma a uma.
 - **Feito (só tela):** o grupo Estoque some do menu lateral e da pesquisa (Ctrl + K). As telas e as rotas continuam existindo e abrem pelo endereço; o cartão do módulo Estoque na página inicial segue funcionando. 595 testes do front passaram.
 - **Como trazer uma tela de volta:** acrescentar o caminho dela em `ESTOQUE_NO_MENU`, em `app/src/app/compartilhado/menu.ts` (por exemplo `'estoque/lotes'`).
+- **Ajuste (mesmo dia):** dentro do módulo Estoque o menu lateral mostra só o Início; os grupos compartilhados (Tabelas Compartilhadas, Avaliação, Central de Notificações, Configuração) também saem desse módulo (`layout.ts`). Nos outros módulos nada mudou.
 - **Em aberto:** a ordem em que as telas voltam (o responsável decide).
 
 ## 2027-01-02 (111) · Claude · Medicamento sempre com todos os campos
