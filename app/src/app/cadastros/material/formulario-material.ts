@@ -358,12 +358,12 @@ const PAPEIS_DO_FORNECEDOR: readonly OpcaoDeLista[] = [
 const ABAS: readonly { id: Aba; rotulo: string }[] = [
   { id: 'geral', rotulo: 'Geral' },
   { id: 'controles', rotulo: 'Controles' },
+  { id: 'formula', rotulo: 'Estrutura e fórmula' },
+  { id: 'estrutura', rotulo: 'Estrutura' },
   { id: 'armazenagem', rotulo: 'Armazenagem' },
   { id: 'extensao', rotulo: '' },
   { id: 'fornecedores', rotulo: 'Fornecedores' },
   { id: 'codigos', rotulo: 'Códigos externos' },
-  { id: 'formula', rotulo: 'Estrutura e fórmula' },
-  { id: 'estrutura', rotulo: 'Estrutura' },
 ];
 const PARTES_DO_ITEM: readonly OpcaoDeLista[] = [
   { valor: 'nucleo', rotulo: 'Núcleo' },

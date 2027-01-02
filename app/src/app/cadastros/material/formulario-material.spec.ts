@@ -131,11 +131,11 @@ describe('formulário do Material', () => {
     expect(abas(el)).toEqual([
       'Geral',
       'Controles',
+      'Fórmula',
+      'Estrutura',
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
-      'Fórmula',
-      'Estrutura',
     ]);
     digitar(el, 'Tipo', 'produto_acabado');
     await esperar(f);
@@ -151,11 +151,11 @@ describe('formulário do Material', () => {
     expect(abas(el)).toEqual([
       'Geral',
       'Controles',
+      'Fórmula',
+      'Estrutura',
       'Armazenagem',
       'Fornecedores',
       'Códigos externos',
-      'Fórmula',
-      'Estrutura',
     ]);
   });
 

@@ -2,6 +2,12 @@
 
 Quem termina uma sessão acrescenta a sua entrada **no topo**. Quem começa, lê a primeira.
 
+## 2027-01-02 (107) · Claude · Ordem das abas do Produto
+
+- **Pedido:** Geral, Controles, Fórmula, Estrutura, Armazenagem, Fornecedores; e dúvida se "Código externo" precisa de aba.
+- **Feito (só tela):** nova ordem; a aba do tipo (Medicamento, Insumo, Embalagem) fica depois de Armazenagem, como antes; Códigos externos por último. No produto já gravado, "Estrutura e fórmula" ocupa o lugar 3. 590 testes, lint, formatação e build verdes.
+- **Em aberto:** decisão sobre Códigos externos (manter a aba, ou um campo na Geral).
+
 ## 2027-01-02 (106) · Claude · Produto novo: abas Fórmula e Estrutura sobre uma lista só
 
 - **Decisão do responsável:** "uma lista, duas abas" (D-FOR-01 da AR-PRD-02).
